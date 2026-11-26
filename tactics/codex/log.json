@@ -5364,5 +5364,43 @@
     "aanvullingen": 5,
     "afgekeurd": [],
     "gecorrigeerd": 0
+  },
+  {
+    "videoId": "uVwJxlx2Bwc",
+    "titel": "Are Dark Elves GOOD now!?",
+    "start": "2026-11-26T22:15:34.224Z",
+    "modus": "uit",
+    "model": "gpt-6.1-sol",
+    "effort": "high",
+    "pogingen": 1,
+    "promptKB": 290,
+    "sec": 80,
+    "exit": 0,
+    "usage": {
+      "input_tokens": 684022,
+      "cached_input_tokens": 569344,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2511,
+      "reasoning_output_tokens": 1369
+    },
+    "items": {
+      "agent_message": 3,
+      "command_execution": 6
+    },
+    "commandos": [
+      "\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -LiteralPath 'tactics/ruw/uVwJxlx2Bwc.fixed.txt'\"",
+      "\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -LiteralPath 'tactics/ruw/uVwJxlx2Bwc.fixed.txt' | Select-Object -Skip 90 -First 100\"",
+      "\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -LiteralPath 'tactics/ruw/uVwJxlx2Bwc.fixed.txt' | Select-Object -Skip 190 -First 100\"",
+      "\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -LiteralPath 'tactics/ruw/uVwJxlx2Bwc.fixed.txt' | Select-Object -Skip 290\"",
+      "\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -LiteralPath 'tactics/ruw/uVwJxlx2Bwc.fixed.txt' | Select-Object -First 90\"",
+      "\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$lessonJson = @'\"'\n{\n  \\\"videoId\\\": \\\"uVwJxlx2Bwc\\\",\n  \\\"bronId\\\": \\\"yt-uVwJxlx2Bwc\\\",\n  \\\"model\\\": \\\"GPT-6\\\",\n  \\\"nieuw\\\": ["
+    ],
+    "bericht": "1 new lesson, 0 additions.",
+    "status": "ok",
+    "modelGemeld": "GPT-6",
+    "nieuw": 1,
+    "aanvullingen": 0,
+    "afgekeurd": [],
+    "gecorrigeerd": 0
   }
 ]
