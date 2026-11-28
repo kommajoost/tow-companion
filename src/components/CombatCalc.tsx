@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { TOW, towFont, engraved } from '../design/tow';
 import { TO_HIT_CHART, TO_WOUND_CHART } from '../lib/mathhammer';
+import { useExit } from '../lib/motion';
 
 const eb = engraved as React.CSSProperties;
 const goldGrad = `linear-gradient(180deg, ${TOW.goldBright} 0%, ${TOW.gold} 55%, ${TOW.goldDeep} 100%)`;
@@ -83,7 +84,8 @@ function QuickRollPanel() {
         <div style={{ ...eb, fontSize: 8.5, color: TOW.muted, lineHeight: 1.3 }}>
           {mode === 'hit' ? 'Roll to hit' : 'Roll to wound'}
         </div>
-        <div style={{ marginLeft: 'auto', fontFamily: towFont.display, fontWeight: 700, fontSize: 30, color: cantWound ? TOW.blood : TOW.goldDeep, lineHeight: 1 }}>
+        {/* The headline number: re-keyed on the result, so it pulses once when a tap changes it. */}
+        <div key={cantWound ? 'none' : val} className="m-pop" style={{ marginLeft: 'auto', fontFamily: towFont.display, fontWeight: 700, fontSize: 30, color: cantWound ? TOW.blood : TOW.goldDeep, lineHeight: 1 }}>
           {cantWound ? '—' : `${val}+`}
         </div>
       </div>
@@ -102,6 +104,7 @@ export function QuickRollButton({ onClick }: { onClick: () => void }) {
     <button
       onClick={onClick}
       aria-label="Quick roll calculator"
+      className="m-press"
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -130,21 +133,26 @@ export function QuickRollButton({ onClick }: { onClick: () => void }) {
 // the Rulebook header. Anchored to the bottom with a tap-away backdrop — never overlays
 // content while you read.
 export function QuickRollSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  // Every close (scrim, ×, Escape) slides the sheet out first. Called before the early return.
+  const { close, exitProps } = useExit(onClose, { open });
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') close();
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  }, [open, close]);
 
   if (!open) return null;
 
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 60, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
-      <div onClick={onClose} style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(1px)' }} />
+      <div className="m-backdrop" {...exitProps} onClick={close} style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(1px)' }} />
       <div
+        className="m-sheet"
+        {...exitProps}
         style={{
           position: 'relative',
           margin: '0 auto',
@@ -157,17 +165,15 @@ export function QuickRollSheet({ open, onClose }: { open: boolean; onClose: () =
           boxShadow: '0 -12px 40px rgba(40,24,8,0.28)',
           padding: '14px 16px max(20px, env(safe-area-inset-bottom))',
           color: TOW.ink,
-          animation: 'sheet-up 0.22s ease-out',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
           <span style={{ ...eb, fontSize: 9.5, color: TOW.goldDeep }}>Quick roll</span>
           <div style={{ margin: '0 auto', height: 4, width: 40, borderRadius: 99, background: TOW.line }} />
-          <button onClick={onClose} aria-label="Close" style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 22, lineHeight: 1, color: TOW.muted, padding: '0 2px' }}>×</button>
+          <button onClick={close} aria-label="Close" className="m-press" style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 22, lineHeight: 1, color: TOW.muted, padding: '0 2px' }}>×</button>
         </div>
         <QuickRollPanel />
       </div>
-      <style>{`@keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }`}</style>
     </div>
   );
 }

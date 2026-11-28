@@ -97,7 +97,7 @@ export function VersterkingKiezer({
           List settings › New reinforcement detachment.
         </div>
       ) : (
-        <div style={{ marginTop: 8 }}>
+        <div className="m-rise" style={{ marginTop: 8 }}>
           <ArmyListPicker
             onPick={onPick}
             lijsten={kandidaten}

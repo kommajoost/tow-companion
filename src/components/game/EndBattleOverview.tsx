@@ -2,6 +2,7 @@ import { unitToonRegel } from '../../lib/unitNaam';
 import { TOW, towFont, engraved } from '../../design/tow';
 import { useGame } from '../../game';
 import { useBackClose } from '../../lib/backStack';
+import { useExit } from '../../lib/motion';
 import { unitTotalStrength } from '../../lib/armyRules';
 import { CampaignResultReporter } from './CampaignResultReporter';
 import { VpPanel } from './VpPanel';
@@ -62,6 +63,8 @@ export function EndBattleOverview({
 
   // Hardware Back / Escape-nav sluit de modal (parent unmount 'm bij close, dus altijd active).
   useBackClose(true, onClose);
+  // Scrim tap and Close animate out; hardware Back closes directly (useBackClose above).
+  const { close, exitProps } = useExit(onClose);
 
   // DE HEADLINE VOLGT DE CAMPAGNE-TABEL bij een campagne-battle (21-08-2026). Hier stond de kale
   // rulebook-uitslag, en die is schaalloos: op een Battle March-tafel van 500 punten riep hij
@@ -92,7 +95,9 @@ export function EndBattleOverview({
 
   return (
     <div
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+      className="m-backdrop"
+      {...exitProps}
+      onClick={(e) => { if (e.target === e.currentTarget) close(); }}
       style={{
         position: 'fixed',
         inset: 0,
@@ -105,7 +110,7 @@ export function EndBattleOverview({
         overflowY: 'auto',
       }}
     >
-      <div style={card}>
+      <div className="m-dialog" {...exitProps} style={card}>
         {/* 1 — Header: eyebrow + uitslag-headline + marge */}
         <div style={{ ...eb, fontSize: 9, color: TOW.goldDeep, marginBottom: 6 }}>Battle ended</div>
         <div style={{ fontFamily: display, fontWeight: 700, fontSize: 24, lineHeight: 1.1, color: headlineColor }}>
@@ -163,7 +168,7 @@ export function EndBattleOverview({
           )}
         </div>
         <button
-          onClick={onClose}
+          onClick={close}
           style={{
             width: '100%',
             marginTop: 12,

@@ -6,6 +6,7 @@ import { TurnsIcon } from '../design/icons';
 import type { ErrataItem, NavSection } from '../types';
 import { RichText } from '../lib/RichText';
 import { QuickRollButton, QuickRollSheet } from './CombatCalc';
+import { useExit, withViewTransition, type VtKind } from '../lib/motion';
 
 const MAX_RESULTS = 60;
 
@@ -38,6 +39,7 @@ function TurnsButton({ onClick, compact }: { onClick: () => void; compact: boole
       aria-label="Turn companion"
       // `title` = muis-tooltip; op breed is dit alleen een icoon, dus die wil je erbij
       title="Turn companion"
+      className="m-press"
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -68,18 +70,21 @@ function PinnedMenu() {
   const { favorites, openRule, toggleFavorite } = useUI();
   const { getRule } = useData();
   const [open, setOpen] = useState(false);
+  // Every close from inside the menu fades it out first (the transparent tap-away layer has no
+  // animation of its own and keeps catching taps for those 200 ms).
+  const { close, exitProps } = useExit(() => setOpen(false), { open });
   return (
     <div className="relative">
-      <button onClick={() => setOpen((o) => !o)} aria-label="Pinned rules" aria-expanded={open}
-        className="flex items-center gap-1.5 rounded-lg border border-border bg-surface-2 px-2.5 py-2 text-sm text-gold active:bg-surface-3">
+      <button onClick={() => (open ? close() : setOpen(true))} aria-label="Pinned rules" aria-expanded={open}
+        className="m-press flex items-center gap-1.5 rounded-lg border border-border bg-surface-2 px-2.5 py-2 text-sm text-gold active:bg-surface-3">
         <span aria-hidden>★</span>
         {favorites.length > 0 && <span className="text-xs text-ink-faint">{favorites.length}</span>}
         <span aria-hidden className="text-[10px] text-ink-faint">▾</span>
       </button>
       {open && (
         <>
-          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 z-50 mt-1 w-64 rounded-xl border border-border bg-surface-2 p-1.5 shadow-xl">
+          <div className="fixed inset-0 z-40" onClick={close} />
+          <div className="m-dialog absolute right-0 z-50 mt-1 w-64 rounded-xl border border-border bg-surface-2 p-1.5 shadow-xl" {...exitProps}>
             <div className="px-2 py-1 font-display text-[10px] uppercase tracking-widest text-ink-faint">Pinned rules</div>
             {favorites.length === 0 ? (
               <p className="px-2 py-2 text-xs text-ink-faint">Tap the ★ on any rule to pin it here for quick access during a game.</p>
@@ -89,7 +94,7 @@ function PinnedMenu() {
                   const r = getRule(slug);
                   return (
                     <li key={slug} className="flex items-center gap-1">
-                      <button onClick={() => { openRule(slug); setOpen(false); }} className="min-w-0 flex-1 truncate rounded-md px-2 py-2 text-left text-sm text-ink active:bg-surface-3">{r?.name ?? slug}</button>
+                      <button onClick={() => { openRule(slug); close(); }} className="min-w-0 flex-1 truncate rounded-md px-2 py-2 text-left text-sm text-ink active:bg-surface-3">{r?.name ?? slug}</button>
                       <button aria-label="Unpin" onClick={() => toggleFavorite(slug)} className="shrink-0 px-2 py-1 text-gold active:scale-95">★</button>
                     </li>
                   );
@@ -130,6 +135,9 @@ export function BrowseMode({ onTurns }: { onTurns?: () => void } = {}) {
     return () => ro.disconnect();
   }, []);
   const wide = w >= 700;
+  // Phone: going into a section / Errata / FAQ slides in ('push'), "‹ All" slides back ('pop'). Wide
+  // swaps only the reading pane, which fades by itself (keyed m-fade below), so no page transition.
+  const navigeer = (update: () => void, kind: VtKind) => (wide ? update() : withViewTransition(update, kind));
 
   // Kop-knoppen in drie maten (Joost, 12-09), want de rij is krap: ★-menu + Quick roll + Turns
   // naast een titel past lang niet overal. Gemeten op een 375px-telefoon:
@@ -297,9 +305,10 @@ export function BrowseMode({ onTurns }: { onTurns?: () => void } = {}) {
           onClick={() => {
             if (e.soort === 'rule') { openRule(e.slug); return; }
             // Geen regelpagina: open het bijbehorende blad met dit item al uitgeklapt.
-            setBlad(e.soort); setSection(null); setOpen(e.slug); setFilter(''); setQuery('');
+            const soort = e.soort;
+            navigeer(() => { setBlad(soort); setSection(null); setOpen(e.slug); setFilter(''); setQuery(''); }, 'push');
           }}
-          className="flex w-full flex-col gap-0.5 rounded-lg border border-border-soft bg-surface-2 px-3 py-2.5 text-left active:bg-surface-3"
+          className="m-nopress flex w-full flex-col gap-0.5 rounded-lg border border-border-soft bg-surface-2 px-3 py-2.5 text-left active:bg-surface-3"
         >
           <span className="flex items-center gap-2">
             <span className="min-w-0 flex-1 truncate font-medium text-ink">{e.name}</span>
@@ -403,12 +412,13 @@ export function BrowseMode({ onTurns }: { onTurns?: () => void } = {}) {
         {bladZichtbaar.map((it) => (
           <li key={it.slug}>
             <button onClick={() => setOpen((o) => (o === it.slug ? null : it.slug))}
-              className="flex w-full items-start gap-2 rounded-lg border border-border-soft bg-surface/40 px-3 py-2.5 text-left active:bg-surface-3">
+              className="m-nopress flex w-full items-start gap-2 rounded-lg border border-border-soft bg-surface/40 px-3 py-2.5 text-left active:bg-surface-3">
               <span className="min-w-0 flex-1 text-ink">{it.name}</span>
               <span className="mt-0.5 shrink-0 text-ink-faint">{open === it.slug ? '–' : '+'}</span>
             </button>
+            {/* Conditional (285 items with rich text; one open at a time); the opened answer rises in. */}
             {open === it.slug && (
-              <div className="mt-1 rounded-lg border border-border-soft bg-surface-2 px-3 py-3 text-[13.5px] leading-relaxed text-ink">
+              <div className="m-rise mt-1 rounded-lg border border-border-soft bg-surface-2 px-3 py-3 text-[13.5px] leading-relaxed text-ink">
                 {it.body ? <RichText doc={it.body} /> : <p>{it.bodyIndex}</p>}
                 {it.source && <p className="mt-2 text-[11px] text-ink-faint">{it.source}</p>}
               </div>
@@ -445,7 +455,7 @@ export function BrowseMode({ onTurns }: { onTurns?: () => void } = {}) {
               const r = getRule(slug);
               return (
                 <li key={slug}>
-                  <button onClick={() => openRule(slug)} className="flex w-full items-center gap-2 rounded-lg border border-border-soft bg-surface/40 px-3 py-2.5 text-left active:bg-surface-3">
+                  <button onClick={() => openRule(slug)} className="m-nopress flex w-full items-center gap-2 rounded-lg border border-border-soft bg-surface/40 px-3 py-2.5 text-left active:bg-surface-3">
                     <span className="min-w-0 flex-1 truncate text-ink">{r?.name ?? slug}</span>
                     {r?.pageReference != null && <span className="shrink-0 text-xs text-ink-faint">p.{r.pageReference}</span>}
                     <span className="text-ink-faint">›</span>
@@ -532,7 +542,9 @@ export function BrowseMode({ onTurns }: { onTurns?: () => void } = {}) {
         </div>
 
         <div className="min-w-0 flex-1 overflow-y-auto">
-          <div className="mx-auto max-w-2xl px-7 py-7">
+          {/* Keyed on what the pane shows: picking another section (or starting a search) fades the
+              new content in. Typing within a search keeps the key, so results do not flicker. */}
+          <div key={q.length >= 2 ? '~search' : blad ? `~${blad}` : section ? section.slug : '~empty'} className="m-fade mx-auto max-w-2xl px-7 py-7">
             {q.length >= 2 ? (
               resultsList
             ) : blad ? (
@@ -597,7 +609,7 @@ export function BrowseMode({ onTurns }: { onTurns?: () => void } = {}) {
               <ul className="space-y-1.5">
                 {secs.map((s) => (
                   <li key={s.slug}>
-                    <button onClick={() => { setSection(s); setFilter(''); }} className="flex w-full items-center gap-3 rounded-xl border border-border bg-surface-2 px-3 py-3 text-left active:bg-surface-3">
+                    <button onClick={() => navigeer(() => { setSection(s); setFilter(''); }, 'push')} className="m-nopress flex w-full items-center gap-3 rounded-xl border border-border bg-surface-2 px-3 py-3 text-left active:bg-surface-3">
                       <span className="min-w-0 flex-1 truncate font-display text-lg text-ink">{s.name}</span>
                       <span className="shrink-0 text-xs text-ink-faint">{s.childSlugs.length || '—'}</span>
                       <span className="text-ink-faint">›</span>
@@ -612,7 +624,7 @@ export function BrowseMode({ onTurns }: { onTurns?: () => void } = {}) {
           <ul className="space-y-1.5">
             {([['errata', 'Errata', errata.length], ['faq', 'FAQ', faq.length]] as const).map(([id, label, n]) => (
               <li key={id}>
-                <button onClick={() => { setBlad(id); setOpen(null); setFilter(''); }} className="flex w-full items-center gap-3 rounded-xl border border-border bg-surface-2 px-3 py-3 text-left active:bg-surface-3">
+                <button onClick={() => navigeer(() => { setBlad(id); setOpen(null); setFilter(''); }, 'push')} className="m-nopress flex w-full items-center gap-3 rounded-xl border border-border bg-surface-2 px-3 py-3 text-left active:bg-surface-3">
                   <span className="min-w-0 flex-1 truncate font-display text-lg text-ink">{label}</span>
                   <span className="shrink-0 text-xs text-ink-faint">{n || '—'}</span>
                   <span className="text-ink-faint">›</span>
@@ -628,7 +640,7 @@ export function BrowseMode({ onTurns }: { onTurns?: () => void } = {}) {
     body = (
       <div ref={rootRef} className="flex h-full flex-col">
         <div className="flex items-center gap-2 border-b border-border-soft px-3 py-2">
-          <button onClick={() => { setBlad(null); setOpen(null); setFilter(''); }} className="rounded-lg px-2 py-1.5 text-sm text-ink-dim active:bg-surface-2">‹ All</button>
+          <button onClick={() => navigeer(() => { setBlad(null); setOpen(null); setFilter(''); }, 'pop')} className="rounded-lg px-2 py-1.5 text-sm text-ink-dim active:bg-surface-2">‹ All</button>
           <span className="min-w-0 flex-1 truncate font-display text-lg text-gold">{blad === 'errata' ? 'Errata' : 'FAQ'}</span>
           {headerControls}
         </div>
@@ -639,7 +651,7 @@ export function BrowseMode({ onTurns }: { onTurns?: () => void } = {}) {
     body = (
       <div ref={rootRef} className="flex h-full flex-col">
         <div className="flex items-center gap-2 border-b border-border-soft px-3 py-2">
-          <button onClick={() => { setSection(null); setFilter(''); }} className="rounded-lg px-2 py-1.5 text-sm text-ink-dim active:bg-surface-2">‹ All</button>
+          <button onClick={() => navigeer(() => { setSection(null); setFilter(''); }, 'pop')} className="rounded-lg px-2 py-1.5 text-sm text-ink-dim active:bg-surface-2">‹ All</button>
           <span className="min-w-0 flex-1 truncate font-display text-lg text-gold">{section?.name}</span>
           {headerControls}
         </div>

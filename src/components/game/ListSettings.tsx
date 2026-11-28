@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { TOW, towFont, engraved } from '../../design/tow';
 import { COMPOSITION_RULES } from '../../lib/owbBuilder';
 import { VERSTERKING_OVERAL } from '../../lib/versterking';
+import { useExit } from '../../lib/motion';
 
 // List settings: rename the list and change its army composition. Both were unreachable in the
 // redesigned builder — its army-summary rows called an `onEditArmyField` the container never
@@ -48,7 +49,14 @@ export function ListSettings({
   const rf = versterkingBasis != null;
   const [b, setB] = useState(versterkingBasis ?? 0);
   const vast = !!campagneLabel;
-  const opslaan = () => onOpslaan({ naam: n.trim() || naam, composition: comp, rule: r, points: p, basis: rf ? b : undefined });
+  // Close / Cancel / scrim animate out. Save writes the settings IMMEDIATELY (once: `closing` blocks a
+  // second Enter during the exit) and only then closes visually; the parent closes via onClose.
+  const { closing, close, exitProps } = useExit(onClose);
+  const opslaan = () => {
+    if (closing) return;
+    onOpslaan({ naam: n.trim() || naam, composition: comp, rule: r, points: p, basis: rf ? b : undefined });
+    close();
+  };
 
   const veld: React.CSSProperties = {
     width: '100%', boxSizing: 'border-box', padding: '9px 11px', borderRadius: 9,
@@ -58,11 +66,11 @@ export function ListSettings({
   const label: React.CSSProperties = { ...eb, fontSize: 8.5, color: TOW.muted };
 
   return (
-    <div onClick={onClose} style={{ position: 'fixed', inset: 0, zIndex: 90, background: 'rgba(30,20,8,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
-      <div onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxWidth: 420, maxHeight: '90vh', overflowY: 'auto', background: TOW.panel, borderRadius: 16, border: `1px solid ${TOW.lineStrong}`, boxShadow: '0 16px 50px rgba(40,24,8,0.34)', padding: 18 }}>
+    <div className="m-backdrop" {...exitProps} onClick={close} style={{ position: 'fixed', inset: 0, zIndex: 90, background: 'rgba(30,20,8,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
+      <div className="m-dialog" {...exitProps} onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxWidth: 420, maxHeight: '90vh', overflowY: 'auto', background: TOW.panel, borderRadius: 16, border: `1px solid ${TOW.lineStrong}`, boxShadow: '0 16px 50px rgba(40,24,8,0.34)', padding: 18 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
           <h2 style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 20, color: TOW.ink, margin: 0 }}>List settings</h2>
-          <button onClick={onClose} aria-label="Close" style={{ marginLeft: 'auto', width: 30, height: 30, borderRadius: 8, border: `1px solid ${TOW.line}`, background: TOW.cardLt, cursor: 'pointer', color: TOW.muted, fontSize: 18, lineHeight: 1 }}>×</button>
+          <button onClick={close} aria-label="Close" className="m-press" style={{ marginLeft: 'auto', width: 30, height: 30, borderRadius: 8, border: `1px solid ${TOW.line}`, background: TOW.cardLt, cursor: 'pointer', color: TOW.muted, fontSize: 18, lineHeight: 1 }}>×</button>
         </div>
 
         <div style={{ ...label, marginBottom: 6 }}>List name</div>
@@ -125,7 +133,7 @@ export function ListSettings({
         )}
 
         <div style={{ display: 'flex', gap: 8, marginTop: 20 }}>
-          <button onClick={onClose} style={{ flex: 1, padding: 12, borderRadius: 10, cursor: 'pointer', border: `1px solid ${TOW.lineStrong}`, background: TOW.cardLt, color: TOW.inkDim, fontFamily: towFont.display, fontWeight: 600, fontSize: 13 }}>Cancel</button>
+          <button onClick={close} style={{ flex: 1, padding: 12, borderRadius: 10, cursor: 'pointer', border: `1px solid ${TOW.lineStrong}`, background: TOW.cardLt, color: TOW.inkDim, fontFamily: towFont.display, fontWeight: 600, fontSize: 13 }}>Cancel</button>
           <button onClick={opslaan}
             style={{ flex: 1.4, padding: 12, borderRadius: 10, cursor: 'pointer', border: 'none', background: goldGrad, color: TOW.onGrad, fontFamily: towFont.display, fontWeight: 700, fontSize: 13.5 }}>Save</button>
         </div>

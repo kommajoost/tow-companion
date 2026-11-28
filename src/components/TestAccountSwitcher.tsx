@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { TOW, towFont, engraved } from '../design/tow';
+import { useExit } from '../lib/motion';
 import { SwitchIcon } from '../design/icons';
 import { useAuth } from '../lib/auth';
 import { useBackClose } from '../lib/backStack';
@@ -38,16 +40,18 @@ export function TestAccountSwitcher({ placement }: { placement: Placement }) {
 
   const close = useCallback(() => setOpen(false), []);
   useBackClose(open, close);
+  // Tap-away / Escape / re-tap fade the menu out; Back and resize keep the plain, instant close.
+  const { close: closeAnim, exitProps } = useExit(close, { open });
 
   // Sluit bij Escape en bij een resize (de vaste positie klopt dan niet meer).
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeAnim(); };
     const onResize = () => setOpen(false);
     window.addEventListener('keydown', onKey);
     window.addEventListener('resize', onResize);
     return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); };
-  }, [open]);
+  }, [open, closeAnim]);
 
   if (accounts.length === 0) return null;
 
@@ -60,7 +64,7 @@ export function TestAccountSwitcher({ placement }: { placement: Placement }) {
   const eigenActief = !!mail && (!actief || actief.eigen === true);
 
   const toggle = () => {
-    if (open) { setOpen(false); return; }
+    if (open) { closeAnim(); return; }
     const r = btnRef.current?.getBoundingClientRect();
     if (r) {
       setPos(placement === 'rail'
@@ -137,12 +141,17 @@ export function TestAccountSwitcher({ placement }: { placement: Placement }) {
   return (
     <>
       {button}
-      {open && (
+      {/* Portalled to <body>: the tab bar / rail around the button carries a view-transition-name
+          (m-vt-chrome), which makes it a stacking context; inside it this fixed menu could end up
+          under page content. Positions are viewport coordinates either way. */}
+      {open && createPortal(
         <>
           {/* Klik naast het menu = sluiten. */}
-          <div onClick={close} style={{ position: 'fixed', inset: 0, zIndex: 90, background: 'transparent' }} />
+          <div onClick={closeAnim} style={{ position: 'fixed', inset: 0, zIndex: 90, background: 'transparent' }} />
           <div
             role="menu"
+            className="m-dialog"
+            {...exitProps}
             style={{
               position: 'fixed', zIndex: 91, ...pos,
               width: 258, maxWidth: 'calc(100vw - 16px)',
@@ -257,7 +266,8 @@ export function TestAccountSwitcher({ placement }: { placement: Placement }) {
               Switching signs out and back in for real — the app reloads with that account’s lists.
             </div>
           </div>
-        </>
+        </>,
+        document.body,
       )}
     </>
   );

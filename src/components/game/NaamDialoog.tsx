@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { TOW, towFont, engraved } from '../../design/tow';
+import { useExit } from '../../lib/motion';
 import { stelNamenVoor } from '../../lib/naamForge';
 import type { CampaignUnit } from '../../lib/campaign';
 
@@ -38,28 +39,35 @@ export function NaamDialoog({ campagne = true, unitNaam, cat, armySlug, huidig, 
   // stap te veel op precies het moment dat je niet weet wat je moet invullen.
   useEffect(() => { setSuggesties(stelNamenVoor(armySlug, unitNaam, 4, cat)); }, [armySlug, unitNaam, cat]);
 
+  // Sluiten animeert uit; `onSluit` volgt na de exit. Bewaren schrijft de naam METEEN weg (precies
+  // één keer: `closing` blokkeert een tweede Enter tijdens de exit) en sluit daarna pas zichtbaar.
+  const { closing, close, exitProps } = useExit(onSluit);
   const klaar = concept.trim().length > 0;
-  const bewaar = () => { if (klaar) onBewaar(concept.trim()); };
+  const bewaar = () => { if (klaar && !closing) { onBewaar(concept.trim()); close(); } };
 
   return (
     <div
-      onClick={onSluit}
+      className="m-backdrop"
+      {...exitProps}
+      onClick={close}
       style={{
         position: 'absolute', inset: 0, zIndex: 70, background: 'rgba(30,20,8,0.5)',
         display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16,
       }}
     >
       <div
+        className="m-dialog"
+        {...exitProps}
         onClick={(ev) => ev.stopPropagation()}
         style={{
           width: '100%', maxWidth: 440, background: TOW.panel, borderRadius: 16,
           border: `1px solid ${TOW.lineStrong}`, boxShadow: '0 16px 50px rgba(40,24,8,0.34)',
-          padding: 16, animation: 'sheet-pop .18s ease-out',
+          padding: 16,
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
           <span style={{ ...eb, fontSize: 8, color: TOW.muted }}>{campagne ? `Campaign · ${unitNaam}` : unitNaam}</span>
-          <button onClick={onSluit} aria-label="Close" style={{ marginLeft: 'auto', width: 30, height: 30, borderRadius: 8, border: `1px solid ${TOW.line}`, background: TOW.cardLt, cursor: 'pointer', color: TOW.muted, fontSize: 18, lineHeight: 1 }}>×</button>
+          <button onClick={close} aria-label="Close" className="m-press" style={{ marginLeft: 'auto', width: 30, height: 30, borderRadius: 8, border: `1px solid ${TOW.line}`, background: TOW.cardLt, cursor: 'pointer', color: TOW.muted, fontSize: 18, lineHeight: 1 }}>×</button>
         </div>
         <div style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 18, color: TOW.ink, marginBottom: 4 }}>
           {cat === 'characters' ? 'Name this character' : 'Name this regiment'}

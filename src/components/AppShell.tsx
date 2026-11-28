@@ -24,6 +24,7 @@ import { gedeeldeCodeUitUrl } from '../lib/listShare';
 import { tegenLijstUitUrl } from '../lib/tegenLijst';
 import { TacticsPage } from './tactics/TacticsPage';
 import { isBeheerder } from '../lib/admin';
+import { withViewTransition } from '../lib/motion';
 
 type Tab = 'browse' | 'game' | 'army' | 'settings';
 type Screen = 'home' | 'app';
@@ -54,11 +55,12 @@ function TabBackLayer({ onBack }: { onBack: () => void }) {
 // zodat `useBackClose` pas registreert als de modus daadwerkelijk open is en hij bij het sluiten
 // zijn history-entry netjes opruimt — dezelfde vorm als ExportSheet/BattleSetup. Hij wordt NA de
 // tab-lagen gemount en staat dus bovenop de LIFO-stack: één Back sluit eerst de modus.
-function TurnsLayer({ onClose }: { onClose: () => void }) {
+// `onCloseTap` is the in-app back button (animated as a 'pop'); hardware Back keeps the plain onClose.
+function TurnsLayer({ onClose, onCloseTap }: { onClose: () => void; onCloseTap: () => void }) {
   useBackClose(true, onClose);
   return (
     <div style={{ position: 'absolute', inset: 0, zIndex: 30 }}>
-      <CompanionView onClose={onClose} />
+      <CompanionView onClose={onCloseTap} />
     </div>
   );
 }
@@ -349,7 +351,10 @@ export function AppShell() {
   // cover resets tab history — the shell unmounts its content, so there's no "back" across it.
   // `turns` opent de companion-modus meteen mee. Alle setState's zitten in één event-handler, dus
   // React verwerkt ze in één render: je ziet de Rulebook er niet eerst even doorheen flitsen.
-  const enterApp = (t: Tab, turns = false) => { setTabHistory([]); setTab(t); setTurnsOpen(turns); setScreen('app'); };
+  // Cover <-> app cross-fades (view transition). Only these taps; the deep-link effects above keep
+  // calling setScreen directly.
+  const enterApp = (t: Tab, turns = false) => withViewTransition(() => { setTabHistory([]); setTab(t); setTurnsOpen(turns); setScreen('app'); }, 'fade');
+  const goHome = () => withViewTransition(() => setScreen('home'), 'fade');
   if (screen === 'home') {
     return (
       <HomeCover
@@ -365,6 +370,14 @@ export function AppShell() {
   // it's allowed to leave the app. Rendered alongside the content in both layouts.
   const tabBackLayers = tabHistory.map((_, i) => <TabBackLayer key={i} onBack={goBackTab} />);
   const tacticsLayer = tacticsOpen ? <TacticsLayer onClose={() => setTacticsOpen(false)} /> : null;
+
+  // A tapped tab (bottom bar / rail) cross-fades the page; the chrome itself is kept out of the
+  // transition (m-vt-chrome). Hardware Back (goBackTab) stays instant. Re-tapping the current tab with
+  // nothing to close changes nothing, so it skips the transition (which would block taps for 180 ms).
+  const pickTab = (t: Tab) => {
+    if (t === tab && !turnsOpen) return;
+    withViewTransition(() => navTab(t), 'tab');
+  };
 
   // TESTBUILD-MARKERING (26-08-2026): een bundel die op de TESTdatabase praat mag er nooit uitzien
   // als de echte app -- dan rapporteer je een potje in de verkeerde wereld. Op een productiebundel
@@ -397,13 +410,18 @@ export function AppShell() {
       ) : (
         <>
           <div className="h-full pt-safe">
-            <BrowseMode onTurns={() => setTurnsOpen(true)} />
+            <BrowseMode onTurns={() => withViewTransition(() => setTurnsOpen(true), 'push')} />
           </div>
           {/* De companion legt zich OVER de Rulebook heen, binnen dit <main> — de tabbalk (telefoon)
               en de NavRail (breed) blijven dus gewoon bereikbaar, precies zoals toen Turns nog een
               eigen tab was. De Rulebook eronder blijft gemount, dus na sluiten sta je nog op
               dezelfde sectie/zoekopdracht. */}
-          {turnsOpen && <TurnsLayer onClose={() => setTurnsOpen(false)} />}
+          {turnsOpen && (
+            <TurnsLayer
+              onClose={() => setTurnsOpen(false)}
+              onCloseTap={() => withViewTransition(() => setTurnsOpen(false), 'pop')}
+            />
+          )}
         </>
       )}
     </main>
@@ -415,7 +433,7 @@ export function AppShell() {
       <div className="flex h-full" style={{ flexDirection: 'row' }}>
         {testMerk}
         {tabBackLayers}
-        <NavRail tab={tab} onTab={navTab} onHome={() => setScreen('home')} />
+        <NavRail tab={tab} onTab={pickTab} onHome={goHome} />
         {content}
         {tacticsLayer}
         <CeledonTour />
@@ -433,8 +451,10 @@ export function AppShell() {
       {testMerk}
       {tabBackLayers}
       {content}
+      {/* m-vt-chrome: the bar stays put while the page cross-fades. Only one of nav / NavRail is ever
+          rendered (wide vs phone branch), so the name is unique. */}
       <nav
-        className="tow-leather flex items-stretch pb-safe"
+        className="tow-leather m-vt-chrome flex items-stretch pb-safe"
         style={{ borderTop: `1px solid ${TOW.lineStrong}` }}
       >
         {TABS.map((t) => {
@@ -442,12 +462,14 @@ export function AppShell() {
           return (
             <button
               key={t.id}
-              onClick={() => navTab(t.id)}
+              onClick={() => pickTab(t.id)}
               data-tour={`tab-${t.id}`}
               className="flex flex-1 flex-col items-center gap-0.5 py-2.5 text-[11px]"
               style={{ color: active ? TOW.goldDeep : TOW.muted, fontFamily: 'var(--font-display)' }}
             >
-              <TowIcon id={t.icon} size={22} color={active ? TOW.goldDeep : TOW.muted} />
+              {/* currentColor (the icon default): the icon follows the button's colour, which eases
+                  through the global button transition, so icon and label change colour together. */}
+              <TowIcon id={t.icon} size={22} />
               {t.label}
             </button>
           );

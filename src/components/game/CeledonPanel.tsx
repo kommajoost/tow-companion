@@ -355,7 +355,7 @@ export function CeledonPanel({ lijsten, onOpen, onTour, eersteFout = null, onEer
                   <p style={{ ...tekstDim, marginTop: 6, fontStyle: 'italic' }}>&ldquo;{bewaardeNotitie}&rdquo;</p>
                 )}
                 {notitieOpen && (
-                  <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 7 }}>
+                  <div className="m-rise" style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 7 }}>
                     <p style={{ ...tekstDim, margin: 0 }}>
                       What is changing in your host this Act: who is marching in, what you finally had the coin
                       for, what you had to leave behind. Your chronicler uses it, and the veteran who judges the

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useUI } from '../../state';
 import { TOW, towFont, engraved } from '../../design/tow';
 import { DiceIcon, PinIcon } from '../../design/icons';
+import { withViewTransition } from '../../lib/motion';
 import {
   scenariosInGroep, scenarioById, TERRAIN_TYPES, TABLE_PRESETS, TRAIT_RULE, SECONDARY_OBJECTIVES,
   recommendedTerrainCount, scatterTerrain, shufflePlacement, addPieceBalanced, terrainType,
@@ -186,7 +187,7 @@ export function BattlefieldEditor({ sheet, onChange, stap, onStap }: {
           {BF_STEPS.map((naam, i) => (
             <button
               key={naam}
-              onClick={() => onStap(i)}
+              onClick={() => (i === stap ? onStap(i) : withViewTransition(() => onStap(i), i > stap ? 'push' : 'pop'))}
               aria-label={`Go to ${naam}`}
               title={naam}
               style={{ flex: 1, minWidth: 0, height: 14, padding: 0, border: 'none', background: 'transparent', cursor: 'pointer' }}

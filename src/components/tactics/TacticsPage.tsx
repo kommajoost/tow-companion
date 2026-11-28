@@ -5,6 +5,7 @@ import { laadTactics, type TacticsData } from '../../lib/tactics';
 import { TacticsSources } from './TacticsSources';
 import { TacticsLessons, type Laag } from './TacticsLessons';
 import { BackButton, EmptyLine, useTacticsWide } from './tacticsUi';
+import { useExit } from '../../lib/motion';
 
 type Tab = 'lessons' | 'sources';
 
@@ -20,6 +21,9 @@ const MAX_LAGEN = 6;
 // links en de bovenste laag rechts, en is de onderste laag rechts geen aparte Back-stap.
 export function TacticsPage({ onClose }: { onClose: () => void }) {
   const wide = useTacticsWide();
+  // The page slides in as a layer (m-layer on the root) and the header's back button slides it out
+  // again. Hardware Back (TacticsLayer's useBackClose) closes it directly, without the exit.
+  const { close, exitProps } = useExit(onClose);
   const [data, setData] = useState<TacticsData | null>(null);
   const [tab, setTab] = useState<Tab | null>(null);
   const [selKanaal, setSelKanaal] = useState<string | null>(null);
@@ -130,7 +134,7 @@ export function TacticsPage({ onClose }: { onClose: () => void }) {
   const terug = () => {
     if (diepte > 0) omhoog();
     else if (kanaalOpen) setSelKanaal(null);
-    else onClose();
+    else close();
   };
   const terugLabel = diepte > 0 ? laagNaam(lagen[lagen.length - 2]) : kanaalOpen ? 'Sources' : 'Back';
 
@@ -200,8 +204,12 @@ export function TacticsPage({ onClose }: { onClose: () => void }) {
   }
 
   return (
+    // m-layer: a fixed full-screen layer with no fixed descendants, so the slide is safe. No view
+    // transitions in here: this layer covers the tab bar, which would be painted on top of it during
+    // a page transition (the chrome is its own transition layer).
     <div
-      className="tow-field"
+      className="tow-field m-layer"
+      {...exitProps}
       style={{ position: 'fixed', inset: 0, zIndex: 50, display: 'flex', flexDirection: 'column', background: TOW.bg, color: TOW.ink, overflow: 'hidden' }}
     >
       <header
@@ -223,7 +231,9 @@ export function TacticsPage({ onClose }: { onClose: () => void }) {
           {tabKnop('sources', 'Sources', aantalKanalen)}
         </div>
       </header>
-      <div className="pb-safe" style={{ flex: 1, minHeight: 0, width: '100%', maxWidth: wide ? 'none' : 560, margin: '0 auto' }}>
+      {/* Keyed on the view: switching Lessons / Sources (or the first load) fades the content in.
+          Both views were separate components already, so they remounted on a switch before too. */}
+      <div key={tab ?? 'loading'} className="m-fade pb-safe" style={{ flex: 1, minHeight: 0, width: '100%', maxWidth: wide ? 'none' : 560, margin: '0 auto' }}>
         {inhoud}
       </div>
     </div>

@@ -17,6 +17,7 @@ import {
 } from '../lib/testAccounts';
 import { LogoMark } from './LogoMark';
 import { campaignUnitId } from '../lib/owbBuilder';
+import { withViewTransition } from '../lib/motion';
 
 const eb = engraved as React.CSSProperties;
 const APP_VERSION = __APP_VERSION__;
@@ -124,7 +125,9 @@ export function SettingsMode({ onTactics }: { onTactics?: () => void } = {}) {
             {(['light', 'dark'] as const).map((m) => {
               const on = mode === m;
               return (
-                <button key={m} onClick={() => setTheme(m)} aria-pressed={on}
+                // Ivory <-> Slate Night cross-fades (view transition) instead of flipping. Tapping the
+                // theme that is already on did nothing before and still does nothing.
+                <button key={m} onClick={() => { if (!on) withViewTransition(() => setTheme(m), 'fade'); }} aria-pressed={on}
                   style={{ flex: 1, padding: '11px 14px', borderRadius: 11, cursor: 'pointer', border: `1px solid ${on ? TOW.goldDeep : TOW.lineStrong}`, background: on ? 'rgba(138,108,48,0.14)' : 'transparent', color: on ? TOW.goldDeep : TOW.parchDim, fontFamily: towFont.display, fontWeight: 600, fontSize: 14.5 }}>
                   {m === 'light' ? 'Light' : 'Dark'}
                 </button>
@@ -155,6 +158,7 @@ export function SettingsMode({ onTactics }: { onTactics?: () => void } = {}) {
           <button
             type="button"
             onClick={onTactics}
+            className="m-nopress"
             style={{ ...card, width: '100%', minHeight: 52, display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', textAlign: 'left', color: TOW.ink }}
           >
             <span style={{ flex: 1, minWidth: 0, fontFamily: towFont.display, fontWeight: 600, fontSize: 15.5, color: TOW.ink }}>Tactics library</span>
@@ -267,8 +271,9 @@ function EerdereVersies({ body, ghostBtn }: { body: React.CSSProperties; ghostBt
     );
   }
 
+  // Stays a conditional render (opening loads the versions); the panel rises in.
   return (
-    <div style={{ marginTop: 10, border: `1px solid ${TOW.line}`, borderRadius: 10, padding: '10px 12px', background: TOW.panel }}>
+    <div className="m-rise" style={{ marginTop: 10, border: `1px solid ${TOW.line}`, borderRadius: 10, padding: '10px 12px', background: TOW.panel }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, marginBottom: 8 }}>
         <div style={{ ...eb, fontSize: 8.5, color: TOW.gold }}>Earlier versions</div>
         <button style={{ ...ghostBtn, padding: '4px 8px', fontSize: 12, borderColor: TOW.line, color: TOW.muted }} onClick={() => setOpen(false)}>Close</button>
@@ -872,7 +877,7 @@ function CampaignSection({
                       )}
                     </div>
                     {open && (
-                      <div style={{ display: 'flex', gap: 6, marginTop: 5 }}>
+                      <div className="m-rise" style={{ display: 'flex', gap: 6, marginTop: 5 }}>
                         <input
                           value={hernoemNaam}
                           onChange={(e) => setHernoemNaam(e.target.value)}
@@ -1061,7 +1066,7 @@ function FeedbackSection({
             Show feedback (owner)
           </button>
         ) : items === null ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div className="m-rise" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div style={{ ...eb, fontSize: 8.5, color: TOW.muted }}>Owner password</div>
             <input
               type="password"
@@ -1080,7 +1085,7 @@ function FeedbackSection({
             {viewError && <div style={{ ...body, color: TOW.blood }}>{viewError}</div>}
           </div>
         ) : (
-          <div>
+          <div className="m-rise">
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: 8 }}>
               <span style={{ ...eb, fontSize: 8.5, color: TOW.goldDeep }}>Feedback · {items!.length}</span>
               <button
@@ -1181,7 +1186,7 @@ function TestAccountsSection({
   }
 
   return (
-    <div style={card}>
+    <div className="m-rise" style={card}>
       <div style={{ display: 'flex', alignItems: 'center', marginBottom: 6 }}>
         <div style={{ ...title, marginBottom: 0 }}>Test accounts</div>
         <button

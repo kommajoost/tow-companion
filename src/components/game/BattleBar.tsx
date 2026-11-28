@@ -83,13 +83,13 @@ export function BattleBar({
     return (
       <span style={{ display: 'flex', alignItems: 'baseline', gap: 5, minWidth: 0, flex: 1, justifyContent: s === 'me' ? 'flex-start' : 'flex-end' }}>
         {s === 'opp' && (
-          <span style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 16, color: kleur, flexShrink: 0 }}>{vpOpp}</span>
+          <span key={vpOpp} className="m-pop" style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 16, color: kleur, flexShrink: 0 }}>{vpOpp}</span>
         )}
         <span style={{ minWidth: 0, fontFamily: towFont.serif, fontSize: 12, color: leader && !leads ? TOW.muted : TOW.parchDim, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {s === 'me' ? myName : opponentName}
         </span>
         {s === 'me' && (
-          <span style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 16, color: kleur, flexShrink: 0 }}>{vpMe}</span>
+          <span key={vpMe} className="m-pop" style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 16, color: kleur, flexShrink: 0 }}>{vpMe}</span>
         )}
       </span>
     );
@@ -100,17 +100,17 @@ export function BattleBar({
     return (
       <div style={{ display: 'flex', gap: 6, minWidth: 0 }}>
         <div style={{ ...card, gap: 5 }}>
-          <button onClick={() => editable && onRound(-1)} disabled={!editable} aria-label="Previous round" style={stepBtn(false)}><Minus c="currentColor" /></button>
-          <span title={laatsteRound ? 'Last round' : 'Battle round'} style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 15, color: TOW.ink, whiteSpace: 'nowrap' }}>
+          <button onClick={() => editable && onRound(-1)} disabled={!editable} aria-label="Previous round" className="m-press" style={stepBtn(false)}><Minus c="currentColor" /></button>
+          <span key={round} className="m-pop" title={laatsteRound ? 'Last round' : 'Battle round'} style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 15, color: TOW.ink, whiteSpace: 'nowrap' }}>
             {round}<span style={{ fontSize: 10.5, color: laatsteRound ? TOW.goldDeep : TOW.muted, fontWeight: 600 }}>/{maxRound}</span>
           </span>
-          <button onClick={() => editable && onRound(1)} disabled={!editable} aria-label="Next round" style={stepBtn(true)}><Plus c="currentColor" /></button>
+          <button onClick={() => editable && onRound(1)} disabled={!editable} aria-label="Next round" className="m-press" style={stepBtn(true)}><Plus c="currentColor" /></button>
         </div>
         <div style={{ ...card, gap: 6, padding: '0 9px' }} aria-label={`Victory points: ${myName} ${vpMe}, ${opponentName} ${vpOpp}`} title={`${myName} ${vpMe} · ${opponentName} ${vpOpp}`}>
           <span style={{ ...eb, fontSize: 7.5, color: TOW.muted }}>VP</span>
-          <span style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 15, color: kleur('me') }}>{vpMe}</span>
+          <span key={`me${vpMe}`} className="m-pop" style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 15, color: kleur('me') }}>{vpMe}</span>
           <span style={{ color: TOW.faint, fontSize: 12 }}>–</span>
-          <span style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 15, color: kleur('opp') }}>{vpOpp}</span>
+          <span key={`opp${vpOpp}`} className="m-pop" style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 15, color: kleur('opp') }}>{vpOpp}</span>
         </div>
       </div>
     );
@@ -120,17 +120,17 @@ export function BattleBar({
     <div style={vertical ? { display: 'flex', flexDirection: 'column', gap: 6 } : { display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr)', gap: 6 }}>
       {/* Battle Round: − [ROUND 1/5] + */}
       <div style={{ ...card, gap: 7, justifyContent: 'space-between' }}>
-        <button onClick={() => editable && onRound(-1)} disabled={!editable} aria-label="Previous round" style={stepBtn(false)}>
+        <button onClick={() => editable && onRound(-1)} disabled={!editable} aria-label="Previous round" className="m-press" style={stepBtn(false)}>
           <Minus c="currentColor" />
         </button>
         <span style={{ display: 'flex', alignItems: 'baseline', gap: 5, whiteSpace: 'nowrap' }}>
           <span style={{ ...eb, fontSize: 7.5, color: TOW.muted }}>{laatsteRound ? 'Last round' : 'Round'}</span>
-          <span style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 17, color: TOW.ink }}>
+          <span key={round} className="m-pop" style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 17, color: TOW.ink }}>
             {round}
             <span style={{ fontSize: 11, color: TOW.muted, fontWeight: 600 }}>/{maxRound}</span>
           </span>
         </span>
-        <button onClick={() => editable && onRound(1)} disabled={!editable} aria-label="Next round" style={stepBtn(true)}>
+        <button onClick={() => editable && onRound(1)} disabled={!editable} aria-label="Next round" className="m-press" style={stepBtn(true)}>
           <Plus c="currentColor" />
         </button>
       </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { TOW, towFont, engraved } from '../design/tow';
 import { usePwa } from '../pwa';
+import { useExit } from '../lib/motion';
 
 const eb = engraved as React.CSSProperties;
 
@@ -11,14 +12,20 @@ export function UpdatePrompt() {
   const [dismissed, setDismissed] = useState(false);
   const [showOffline, setShowOffline] = useState(false);
 
+  const showUpdate = needRefresh && !dismissed;
+  // Both toasts rise in (m-rise; no fixed descendants) and sink out: ✕ on the update banner, the
+  // 4-second timer on the offline toast. Hooks stay above the early return.
+  const updateExit = useExit(() => setDismissed(true), { open: showUpdate });
+  const offlineExit = useExit(() => setShowOffline(false), { open: showOffline });
+  const hideOffline = offlineExit.close;
+
   useEffect(() => {
     if (!offlineReady) return;
     setShowOffline(true);
-    const t = setTimeout(() => setShowOffline(false), 4000);
+    const t = setTimeout(hideOffline, 4000);
     return () => clearTimeout(t);
-  }, [offlineReady]);
+  }, [offlineReady, hideOffline]);
 
-  const showUpdate = needRefresh && !dismissed;
   if (!showUpdate && !showOffline) return null;
 
   const wrap: React.CSSProperties = {
@@ -30,9 +37,11 @@ export function UpdatePrompt() {
     width: 'min(440px, calc(100% - 24px))',
   };
 
+  // m-rise animates the separate `translate` property, so it composes with the inline
+  // translateX(-50%) centring instead of replacing it.
   if (showUpdate) {
     return (
-      <div style={wrap}>
+      <div className="m-rise" {...updateExit.exitProps} style={wrap}>
         <div
           style={{
             display: 'flex',
@@ -52,8 +61,9 @@ export function UpdatePrompt() {
             </div>
           </div>
           <button
-            onClick={() => setDismissed(true)}
+            onClick={updateExit.close}
             aria-label="Dismiss"
+            className="m-press"
             style={{ flexShrink: 0, border: 'none', background: 'transparent', color: TOW.muted, cursor: 'pointer', fontSize: 20, lineHeight: 1, padding: '6px 8px' }}
           >
             ✕
@@ -84,7 +94,7 @@ export function UpdatePrompt() {
 
   // offlineReady toast
   return (
-    <div style={wrap}>
+    <div className="m-rise" {...offlineExit.exitProps} style={wrap}>
       <div
         style={{
           display: 'flex',

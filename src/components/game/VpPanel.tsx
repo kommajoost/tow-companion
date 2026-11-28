@@ -105,13 +105,15 @@ export function VpPanel({ compact = false, res, hostName, guestName, hideOutcome
           compact blijft (belangrijk op mobiel, waar dit boven de roster staat). */}
       <button
         onClick={() => setBonusOpen((o) => !o)}
+        className="m-nopress"
         style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 7, background: 'none', border: 'none', cursor: 'pointer', padding: '4px 0', textAlign: 'left' }}
       >
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={TOW.muted} strokeWidth="2.6" style={{ flexShrink: 0, transform: bonusOpen ? 'rotate(90deg)' : 'none', transition: 'transform .18s ease' }} aria-hidden><path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={TOW.muted} strokeWidth="2.6" style={{ flexShrink: 0, transform: bonusOpen ? 'rotate(90deg)' : 'none', transition: 'transform var(--m-base) var(--m-ease-out)' }} aria-hidden><path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
         <span style={{ ...eb, fontSize: 8.5, color: TOW.muted }}>Bonuses &amp; objectives (General, standards, scenario)</span>
       </button>
+      {/* Conditional + m-rise (not m-collapse): ScenarioPosten inside loads the campaign battle on mount. */}
       {bonusOpen && stoelen && (
-        <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div className="m-rise" style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 10 }}>
           {stoelen.map(({ zijde, naam }) => {
             const hoofd = zijde === 'host' || zijde === 'guest';
             return (
@@ -121,7 +123,7 @@ export function VpPanel({ compact = false, res, hostName, guestName, hideOutcome
         </div>
       )}
       {bonusOpen && !stoelen && (
-        <div style={{ marginTop: 8 }}>
+        <div className="m-rise" style={{ marginTop: 8 }}>
           <BonusEditor name={hostName} zijde="host" bonus={tracker.bonus?.host} onSet={(p) => setBonus('host', p)} compact={compact} objectives={objDefs} schaal={schaal} scenario={scenario} />
           <div style={{ height: 10 }} />
           <BonusEditor name={guestName} zijde="guest" bonus={tracker.bonus?.guest} onSet={(p) => setBonus('guest', p)} compact={compact} objectives={objDefs} schaal={schaal} scenario={scenario} />
@@ -131,12 +133,17 @@ export function VpPanel({ compact = false, res, hostName, guestName, hideOutcome
       {/* Uitklapbare regel-referentie (ingeklapt by default). */}
       <button
         onClick={() => setRulesOpen((o) => !o)}
+        className="m-nopress"
         style={{ marginTop: 12, width: '100%', display: 'flex', alignItems: 'center', gap: 7, background: 'none', border: 'none', cursor: 'pointer', padding: '4px 0', textAlign: 'left' }}
       >
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={TOW.muted} strokeWidth="2.6" style={{ flexShrink: 0, transform: rulesOpen ? 'rotate(90deg)' : 'none', transition: 'transform .18s ease' }} aria-hidden><path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={TOW.muted} strokeWidth="2.6" style={{ flexShrink: 0, transform: rulesOpen ? 'rotate(90deg)' : 'none', transition: 'transform var(--m-base) var(--m-ease-out)' }} aria-hidden><path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
         <span style={{ ...eb, fontSize: 8.5, color: TOW.muted }}>Victory Points — how scoring works</span>
       </button>
-      {rulesOpen && <RuleReference schaal={schaal} battleMarch={tracker.battleMarch === true} />}
+      <div className="m-collapse" data-open={rulesOpen ? '' : undefined}>
+        <div className="m-collapse-inner">
+          <RuleReference schaal={schaal} battleMarch={tracker.battleMarch === true} />
+        </div>
+      </div>
     </div>
   );
 }
@@ -175,9 +182,10 @@ function BonusEditor({
   const toggle = (on: boolean, label: string, onClick: () => void) => (
     <button
       onClick={onClick}
-      style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', padding: '7px 9px', borderRadius: 8, border: `1px solid ${on ? TOW.goldDeep : TOW.line}`, background: on ? 'rgba(184,134,47,0.12)' : 'transparent', textAlign: 'left' }}
+      className="m-nopress"
+      style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', padding: '7px 9px', borderRadius: 8, border: `1px solid ${on ? TOW.goldDeep : TOW.line}`, background: on ? 'rgba(184,134,47,0.12)' : 'transparent', textAlign: 'left', transition: 'background-color var(--m-fast) var(--m-ease-out), border-color var(--m-fast) var(--m-ease-out)' }}
     >
-      <span style={{ width: 15, height: 15, borderRadius: 4, flexShrink: 0, border: `1px solid ${on ? TOW.goldDeep : TOW.lineStrong}`, background: on ? TOW.goldDeep : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <span style={{ width: 15, height: 15, borderRadius: 4, flexShrink: 0, border: `1px solid ${on ? TOW.goldDeep : TOW.lineStrong}`, background: on ? TOW.goldDeep : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'background-color var(--m-fast) var(--m-ease-out), border-color var(--m-fast) var(--m-ease-out)' }}>
         {on && <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.2 2.3 4.8-5" stroke={TOW.onGrad} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
       </span>
       <span style={{ flex: 1, minWidth: 0, fontFamily: serif, fontSize: 12.5, color: on ? TOW.ink : TOW.parchDim }}>{label}</span>

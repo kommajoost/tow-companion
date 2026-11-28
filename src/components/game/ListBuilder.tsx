@@ -921,7 +921,7 @@ export function ListBuilder() {
               ? { ...l, name: v.naam, composition: v.composition, rule: v.rule, points: helftVan(v.basis), versterking: { ...l.versterking, basis: v.basis }, updatedAt: Date.now() }
               : { ...l, name: v.naam, composition: v.composition, rule: v.rule, points: v.points, updatedAt: Date.now() }
             : l)));
-          setInstellingenOpen(false);
+          // ListSettings closes itself after saving (with its exit animation) through onClose.
         }}
       />
     );
@@ -1210,7 +1210,7 @@ export function ListBuilder() {
         )}
         {/* Same anatomy as the roster's UnitRow: name on one line, a faint whisper beneath, and the
             number right-aligned in tabular figures so a column of lists lines up. */}
-        <button onClick={() => { if (!aanraak.netGesleept()) setActiveId(l.id); }} style={{ flex: 1, minWidth: 0, textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', padding: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
+        <button className="m-nopress" onClick={() => { if (!aanraak.netGesleept()) setActiveId(l.id); }} style={{ flex: 1, minWidth: 0, textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', padding: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
           <span style={{ fontFamily: towFont.serif, fontWeight: 400, fontSize: 15.5, lineHeight: 1.25, color: TOW.ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{l.name}</span>
           <span style={{ fontFamily: towFont.serif, fontSize: 11, lineHeight: 1.3, color: TOW.faint, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {armyName(l.army)} · {compName(l.composition, l.army)}
@@ -1246,7 +1246,7 @@ export function ListBuilder() {
       // read as the same kind of divider.
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '14px 0 5px' }}>
         <button onClick={() => toggleCollapse(key)} aria-expanded={!isCol} style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: 6, border: 'none', background: 'transparent', cursor: 'pointer', padding: 0, textAlign: 'left' }}>
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke={TOW.goldDeep} strokeWidth="2.8" style={{ flexShrink: 0, transform: isCol ? 'none' : 'rotate(90deg)', transition: 'transform .15s ease' }} aria-hidden="true"><path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke={TOW.goldDeep} strokeWidth="2.8" style={{ flexShrink: 0, transform: isCol ? 'none' : 'rotate(90deg)', transition: 'transform var(--m-base) var(--m-ease-out)' }} aria-hidden="true"><path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
           <span style={{ ...eb, fontSize: 8.5, color: TOW.goldDeep, whiteSpace: 'nowrap' }}>{title}</span>
         </button>
         <span style={{ flex: 1, height: 1, background: TOW.line }} />
@@ -1269,7 +1269,7 @@ export function ListBuilder() {
       >
         {sectionHeader(key, title, targetId === null ? null : sectionLists.length, actions)}
         {!isCol && (
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div className="m-rise" style={{ display: 'flex', flexDirection: 'column' }}>
             {sectionLists.length === 0
               ? <div style={{ fontFamily: towFont.serif, fontStyle: 'italic', fontSize: 12.5, color: TOW.faint, padding: '8px 4px' }}>Drop lists here</div>
               : sectionLists.map((l) => renderCard(l, key))}
@@ -1287,7 +1287,7 @@ export function ListBuilder() {
     return (
       <div key={key} style={{ padding: '0 6px' }}>
         {sectionHeader(key, title, sectionLists.length)}
-        {!isCol && <div style={{ display: 'flex', flexDirection: 'column' }}>{sectionLists.map((l) => renderCard(l, key, false))}</div>}
+        {!isCol && <div className="m-rise" style={{ display: 'flex', flexDirection: 'column' }}>{sectionLists.map((l) => renderCard(l, key, false))}</div>}
       </div>
     );
   };
@@ -1317,7 +1317,7 @@ export function ListBuilder() {
   );
 
   return (
-    <div ref={lijstScrollerRef} className="tow-field" style={{ height: '100%', overflowY: 'auto', color: TOW.ink }}>
+    <div ref={lijstScrollerRef} className="tow-field m-fade" style={{ height: '100%', overflowY: 'auto', color: TOW.ink }}>
       {/* De lijst die je met je vinger sleept, zwevend boven je vinger (alleen tijdens aanraak-slepen). */}
       {aanraak.gesleept && (
         <div aria-hidden style={{
@@ -1422,20 +1422,21 @@ export function ListBuilder() {
               : 'No saved lists yet — tap “New list” to start building.'}
           </p>
         ) : ordening === 'faction' ? (
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
+          // Keyed per ordering, so switching Groups / Faction / Points cross-fades the new grouping in.
+          <div key="o-faction" className="m-fade" style={{ display: 'flex', flexDirection: 'column' }}>
             {perFactie().map((s) => renderAfgeleideSectie(s.key, s.title, s.ls))}
           </div>
         ) : ordening === 'points' ? (
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div key="o-points" className="m-fade" style={{ display: 'flex', flexDirection: 'column' }}>
             {perPunten().map((s) => renderAfgeleideSectie(s.key, s.title, s.ls))}
           </div>
         ) : groups.length === 0 ? (
           // No folders yet — keep the original flat look.
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div key="o-flat" className="m-fade" style={{ display: 'flex', flexDirection: 'column' }}>
             {ungrouped.map((l) => renderCard(l, UNGROUPED))}
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div key="o-groups" className="m-fade" style={{ display: 'flex', flexDirection: 'column' }}>
             {groups.map((g) => renderSection(g.id, g.name, listsInGroup(g.id), groupActions(g)))}
             {renderSection(null, 'Ungrouped', ungrouped)}
           </div>

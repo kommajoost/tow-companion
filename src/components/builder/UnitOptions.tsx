@@ -35,6 +35,7 @@ import { allowedLores as resolveLores } from '../../lib/armyRules';
 import { useData } from '../../data';
 import { TOW, towFont, engraved } from '../../design/tow';
 import { useBackClose } from '../../lib/backStack';
+import { useExit } from '../../lib/motion';
 import { makeTroopTypeLookup } from '../../lib/troopTypes';
 import {
   DEFAULT_MAGIC_BUDGET, canonicalMagicOptions, detachmentOptionKey, detachmentParents, detachmentStatus, dropNotWith,
@@ -81,6 +82,8 @@ function Indicator({ kind, on }: { kind: 'radio' | 'toggle'; on: boolean }): Rea
   const base: React.CSSProperties = {
     width: 15, height: 15, flexShrink: 0, boxSizing: 'border-box',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
+    // Ease between off and on instead of snapping (motion only; sizes are box-sizing bound).
+    transition: 'background-color var(--m-fast) var(--m-ease-out), border-color var(--m-fast) var(--m-ease-out), border-width var(--m-fast) var(--m-ease-out)',
   };
   if (kind === 'radio') {
     return (
@@ -231,8 +234,10 @@ const BTN_RESET: React.CSSProperties = {
  * PRICE keeps full contrast, because the whole point of showing a blocked item is that you can see
  * what it would cost. A chosen row that costs points gets the White row background.
  */
-function OptionRow({ kind, on, label, sub, delta, deltaMuted, blocked, reason, onToggle, onInfo, infoTitle, dense, locked }: {
+function OptionRow({ kind, on, label, sub, note, delta, deltaMuted, blocked, reason, onToggle, onInfo, infoTitle, dense, locked }: {
   kind: 'radio' | 'toggle'; on: boolean; label: string; sub?: string;
+  /** De beperking die de catalogus bij deze optie zet, letterlijk (zie `optionRow`). */
+  note?: string;
   delta: string; deltaMuted?: boolean; blocked?: boolean; reason?: string;
   onToggle: () => void; onInfo?: () => void; infoTitle?: string; dense?: boolean;
   /** Vaste uitrusting (16-10-2026): aangevinkt en niet uit te zetten, maar NIET gedimd -- het is geen
@@ -245,9 +250,11 @@ function OptionRow({ kind, on, label, sub, delta, deltaMuted, blocked, reason, o
       display: 'flex', alignItems: 'center', gap: dense ? 4 : 8, width: '100%',
       borderBottom: `1px solid ${HAIRLINE}`,
       background: on && !deltaMuted ? TOW.panel : 'transparent',
+      transition: 'background-color var(--m-fast) var(--m-ease-out)',
     }}>
       <button
         type="button"
+        className="m-nopress"
         disabled={blocked || locked}
         onClick={onToggle}
         aria-pressed={on}
@@ -268,6 +275,7 @@ function OptionRow({ kind, on, label, sub, delta, deltaMuted, blocked, reason, o
               purchase a magic standard"); left to wrap it doubled the row's height and made the group
               impossible to scan. The full text stays one tap away behind the eye. */}
           {sub ? <span style={{ ...ROW_SUB(dense), whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{sub}</span> : null}
+          {note ? <span style={ROW_SUB(dense)}>{note}</span> : null}
         </span>
         <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 1 }}>
           <span style={{ ...ROW_DELTA, color: deltaMuted ? TOW.faint : TOW.inkDim }}>{delta}</span>
@@ -287,8 +295,8 @@ function OptionRow({ kind, on, label, sub, delta, deltaMuted, blocked, reason, o
  *  once for the whole unit — a five-strong Wardancer unit taking additional hand weapons paid 1
  *  point instead of 5. The stepper is the same control the unit's own size uses, so the number in
  *  the middle means the same thing in both places: models. */
-function StackRow({ label, sub, each, count, max, onChange, onInfo, infoTitle, dense }: {
-  label: string; sub?: string; each: string; count: number; max: number;
+function StackRow({ label, sub, note, each, count, max, onChange, onInfo, infoTitle, dense }: {
+  label: string; sub?: string; note?: string; each: string; count: number; max: number;
   onChange: (n: number) => void; onInfo?: () => void; infoTitle?: string; dense?: boolean;
 }): React.JSX.Element {
   return (
@@ -296,11 +304,13 @@ function StackRow({ label, sub, each, count, max, onChange, onInfo, infoTitle, d
       display: 'flex', alignItems: 'center', gap: dense ? 4 : 8, width: '100%',
       borderBottom: `1px solid ${HAIRLINE}`,
       background: count > 0 ? TOW.panel : 'transparent',
+      transition: 'background-color var(--m-fast) var(--m-ease-out)',
       minHeight: dense ? 32 : 46, padding: dense ? '2px 0' : '4px 0',
     }}>
       <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
         <span style={ROW_LABEL(dense)}>{label}</span>
         {sub ? <span style={{ ...ROW_SUB(dense), whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{sub}</span> : null}
+        {note ? <span style={ROW_SUB(dense)}>{note}</span> : null}
       </span>
       <span style={{ ...ROW_DELTA, color: count > 0 ? TOW.inkDim : TOW.faint, whiteSpace: 'nowrap' }}>{each}</span>
       <Stepper value={count} min={0} max={max} onChange={onChange} dense={dense} what="taking it" />
@@ -323,7 +333,7 @@ function SpendMeter({ spent, budget }: { spent: number; budget: number }): React
 
 const Chevron = ({ open }: { open: boolean }): React.JSX.Element => (
   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={TOW.muted} strokeWidth="2.6"
-    style={{ flexShrink: 0, transform: open ? 'rotate(90deg)' : 'none' }} aria-hidden="true">
+    style={{ flexShrink: 0, transform: open ? 'rotate(90deg)' : 'none', transition: 'transform var(--m-base) var(--m-ease-out)' }} aria-hidden="true">
     <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
@@ -369,27 +379,34 @@ function PromoteSheet({ ctx, entry, from, to, onClose, onConfirm }: {
   );
   const breaks = useMemo(() => newWarningsFor(ctx, plan.entry), [ctx, plan.entry]);
   const delta = plan.pointsAfter - plan.pointsBefore;
+  // Cancel / × / scrim animate out. "Promote" keeps closing instantly: the promotion rewrites the
+  // entry, after which this sheet's `to` can vanish and unmount it before an exit timer would fire.
+  const { closing, close, exitProps } = useExit(onClose);
 
   return (
     <div
-      onClick={onClose}
+      className="m-backdrop"
+      {...exitProps}
+      onClick={close}
       style={{
         position: 'absolute', inset: 0, zIndex: 70, background: 'rgba(30,20,8,0.5)',
         display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16,
       }}
     >
       <div
+        className="m-dialog"
+        {...exitProps}
         onClick={(ev) => ev.stopPropagation()}
         style={{
           width: '100%', maxWidth: 440, maxHeight: '86%', overflowY: 'auto', boxSizing: 'border-box',
           background: TOW.panel, borderRadius: 16, border: `1px solid ${TOW.lineStrong}`,
-          boxShadow: '0 16px 50px rgba(40,24,8,0.34)', padding: 16, animation: 'sheet-pop .18s ease-out',
+          boxShadow: '0 16px 50px rgba(40,24,8,0.34)', padding: 16,
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
           <span style={{ ...eb, fontSize: 8, color: TOW.muted }}>Promotion</span>
           <button
-            type="button" onClick={onClose} aria-label="Close"
+            type="button" onClick={close} aria-label="Close" className="m-press"
             style={{ marginLeft: 'auto', width: 30, height: 30, borderRadius: 8, border: `1px solid ${TOW.line}`, background: TOW.cardLt, cursor: 'pointer', color: TOW.muted, fontSize: 18, lineHeight: 1 }}
           >×</button>
         </div>
@@ -439,14 +456,14 @@ function PromoteSheet({ ctx, entry, from, to, onClose, onConfirm }: {
         ) : null}
 
         <div style={{ display: 'flex', gap: 8 }}>
-          <button type="button" onClick={onClose} style={{ ...FOOT_BTN, flex: 1, borderColor: TOW.lineStrong, color: TOW.inkDim }}>
+          <button type="button" onClick={close} style={{ ...FOOT_BTN, flex: 1, borderColor: TOW.lineStrong, color: TOW.inkDim }}>
             Cancel
           </button>
           {/* Enabled even when the list would break: this app REPORTS limits, it does not block them
               (see the file header) — and half of promoting is deciding what to trim next. */}
           <button
             type="button"
-            onClick={() => { onConfirm(plan.entry); onClose(); }}
+            onClick={() => { if (closing) return; onConfirm(plan.entry); onClose(); }}
             style={{ ...FOOT_BTN, flex: 1, borderColor: TOW.gold, color: TOW.gold }}
           >
             Promote
@@ -557,6 +574,11 @@ export function UnitOptions(props: {
    *  if the baseline was captured before `itemsData` landed (otherwise every magic item on the entry
    *  would read as a change the user just made). */
   const baseline = useRef<{ pts: number; withItems: boolean } | null>(null);
+  /** Motion only: whether the header total should pulse (m-pop). Set when the points of the SAME
+   *  entry change between renders with the magic-item data already present; cleared when the editor
+   *  switches to another entry (the desktop inspector reuses this component across units). */
+  const ptsSeen = useRef<{ uid: string; pts: number; items: boolean } | null>(null);
+  const ptsPop = useRef(false);
   /** The promotion whose confirmation sheet is open, by target unit id. */
   const [promoteToId, setPromoteToId] = useState<string | null>(null);
   // This screen IS a layer: hardware/browser Back must return to the roster, not leave the app.
@@ -696,6 +718,12 @@ export function UnitOptions(props: {
     baseline.current = { pts: unitPoints, withItems: !!itemsData };
   }
   const change = unitPoints - baseline.current.pts;
+  {
+    const prev = ptsSeen.current;
+    if (!prev || prev.uid !== uid) ptsPop.current = false;
+    else if (prev.pts !== unitPoints && prev.items && !!itemsData) ptsPop.current = true;
+    ptsSeen.current = { uid, pts: unitPoints, items: !!itemsData };
+  }
 
   // Alleen het datasheet-minimum; de campagne-ondergrens is vervallen (zie setCount hierboven). Als
   // detachment geldt het detachment-minimum (16-10-2026).
@@ -798,11 +826,13 @@ export function UnitOptions(props: {
     // every option it covers — so Standard bearer and Veteran both carried it verbatim. Long, repeated,
     // and not what you are deciding at that moment.
     //
-    // HONEST NOTE: this text is now shown NOWHERE. The eye resolves a rule by NAME and has no channel
-    // for a per-option note, so calling it "behind the eye" would be wrong. The restriction is still
-    // ENFORCED (validate() checks it) — only the prose is gone. If it should come back, it needs a real
-    // home: an info panel that can take arbitrary text, not a second line on a list row.
+    // TERUG, als eigen regel (28-11-2026). Joost zag bij de Slayer Host dat "0-1 unit of Slayers with a
+    // Unit Strength of 10 or less" en "Only if Ungrim Ironfist is not in your list" nergens stonden, en
+    // dat ze ook niet getoetst werden. De notitie staat nu letterlijk (Engels, uit de data) onder de
+    // optie, mag doorlopen op een tweede regel, en de troop type van een rijdier blijft de `sub`. Welke
+    // notities validate() echt toetst staat bij de optie-beperkingen daar; de rest is alleen tekst.
     const sub = group === 'mounts' ? troopTypeFor(label) : undefined;
+    const note = opt.notes?.name_en?.trim() || undefined;
 
     // A stackable option is a COUNT of models, not a yes/no — see StackRow. Only top-level groups:
     // a nested sub-option keys as "subopt/<group>/<parent>" and none in the data is stackable, so
@@ -821,6 +851,7 @@ export function UnitOptions(props: {
           dense={dense}
           label={label}
           sub={capNote}
+          note={note}
           each={d.text ? `${d.text} each` : ''}
           count={now}
           max={max}
@@ -841,6 +872,7 @@ export function UnitOptions(props: {
         on={on}
         label={label}
         sub={sub}
+        note={note}
         delta={d.text}
         deltaMuted={d.muted}
         onToggle={onToggle}
@@ -966,6 +998,7 @@ export function UnitOptions(props: {
       <div key={`magic/${cat.id}`}>
         <button
           type="button"
+          className="m-nopress"
           aria-expanded={open}
           onClick={() => setOpenCats((s) => { const n = new Set(s); if (n.has(catKey)) n.delete(catKey); else n.add(catKey); return n; })}
           style={{
@@ -987,7 +1020,8 @@ export function UnitOptions(props: {
           }}>{!open && chosen.length ? chosen.join(', ') : ''}</span>
           {count ? <span style={{ ...eb, fontSize: 7.5, color: TOW.faint, flexShrink: 0 }}>{count}</span> : null}
         </button>
-        {open ? <div>{cat.items.map((item) => magicItemRow(cat, item, budget))}</div> : null}
+        {/* Kept as a conditional render (each row asks magicWouldExceed), so it rises in on open. */}
+        {open ? <div className="m-rise">{cat.items.map((item) => magicItemRow(cat, item, budget))}</div> : null}
       </div>
     );
   };
@@ -1088,7 +1122,13 @@ export function UnitOptions(props: {
               display: 'flex', alignItems: 'baseline', gap: 5, justifyContent: 'flex-end',
               fontVariantNumeric: 'tabular-nums', lineHeight: 1.1,
             }}>
-              <span style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 15, color: TOW.ink }}>
+              {/* Re-keyed on the value so a tap that changes it pulses once. Not on opening the
+                  editor, not when the magic items land, not when switching units (see ptsPop). */}
+              <span
+                key={unitPoints}
+                className={ptsPop.current ? 'm-pop' : undefined}
+                style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 15, color: TOW.ink }}
+              >
                 {fmt(unitPoints)}
               </span>
               {/* The pending delta, moved up here from the pinned footer that used to hold it. Same
@@ -1413,7 +1453,7 @@ export function UnitOptions(props: {
                     infoTitle={`About ${lore.name}`}
                   />
                   {on && spells.length > 0 ? (
-                    <div style={{ marginLeft: 25, paddingLeft: 11, borderLeft: `1px solid ${TOW.line}` }}>
+                    <div className="m-rise" style={{ marginLeft: 25, paddingLeft: 11, borderLeft: `1px solid ${TOW.line}` }}>
                       {spells.map((sp) => (
                         <button
                           key={sp.slug}
@@ -1524,7 +1564,7 @@ const FOOT_BTN: React.CSSProperties = {
  *  al naast, dus de knop sluit alleen dit paneel (deselecteert de unit). */
 function BackButton({ onClick, inPane }: { onClick: () => void; inPane?: boolean }): React.JSX.Element {
   return (
-    <button type="button" onClick={onClick} aria-label={inPane ? 'Close unit options' : 'Back to roster'} title={inPane ? 'Close' : undefined} style={{
+    <button type="button" className="m-press" onClick={onClick} aria-label={inPane ? 'Close unit options' : 'Back to roster'} title={inPane ? 'Close' : undefined} style={{
       ...BTN_RESET, flexShrink: 0, height: BUILDER.control.back, minWidth: 44, padding: '0 9px',
       borderRadius: BUILDER.radius.button, border: `1px solid ${TOW.line}`, background: TOW.panel,
       color: TOW.inkDim, cursor: 'pointer', fontFamily: towFont.display, fontWeight: 600, fontSize: 12,

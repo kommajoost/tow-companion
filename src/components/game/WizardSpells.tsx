@@ -6,6 +6,7 @@ import { TOW, towFont, engraved } from '../../design/tow';
 import { suggestedLores, wizardInfo, allowedLores as resolveLores } from '../../lib/armyRules';
 import { useBackClose } from '../../lib/backStack';
 import { useSwipeToDismiss, DragHandle } from '../../lib/useSwipeToDismiss';
+import { useExit } from '../../lib/motion';
 import type { ArmyUnit, Lore } from '../../types';
 import { spreukInfo } from '../../lib/spreukInfo';
 
@@ -189,17 +190,25 @@ function SpellPicker({
   const addable = loreList.filter((s) => !activeLores.includes(s)).map((s) => lores[s]).filter(Boolean);
   const fullLores = addable.filter((l) => l.spells.length >= 6);
   const sigLores = addable.filter((l) => l.spells.length < 6);
-  const { handleProps, sheetStyle } = useSwipeToDismiss(onClose);
+  // Close button, Done and scrim animate out; a swipe animates itself (plain onClose).
+  const { close, exitProps } = useExit(onClose);
+  const { handleProps, sheetStyle, backdropStyle } = useSwipeToDismiss(onClose);
 
   return (
     <div
-      onClick={onClose}
-      style={{ position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(30,20,8,0.45)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', padding: '0' }}
+      style={{ position: 'fixed', inset: 0, zIndex: 80, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', padding: '0' }}
     >
       <div
+        className="m-backdrop"
+        {...exitProps}
+        onClick={close}
+        style={{ position: 'absolute', inset: 0, background: 'rgba(30,20,8,0.45)', ...backdropStyle }}
+      />
+      <div
         onClick={(e) => e.stopPropagation()}
-        className="tow-field"
-        style={{ width: '100%', maxWidth: 480, maxHeight: '85vh', display: 'flex', flexDirection: 'column', background: TOW.panel2, borderTopLeftRadius: 18, borderTopRightRadius: 18, border: `1px solid ${TOW.lineStrong}`, boxShadow: '0 -10px 40px rgba(0,0,0,0.25)', ...sheetStyle }}
+        className="tow-field m-sheet"
+        {...exitProps}
+        style={{ position: 'relative', width: '100%', maxWidth: 480, maxHeight: '85vh', display: 'flex', flexDirection: 'column', background: TOW.panel2, borderTopLeftRadius: 18, borderTopRightRadius: 18, border: `1px solid ${TOW.lineStrong}`, boxShadow: '0 -10px 40px rgba(0,0,0,0.25)', ...sheetStyle }}
       >
         <DragHandle {...handleProps} />
         <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderBottom: `1px solid ${TOW.line}` }}>
@@ -207,7 +216,7 @@ function SpellPicker({
             <div style={{ ...eb, fontSize: 8.5, color: TOW.muted }}>Choose spells{level != null ? ` · Level ${level}` : ''}</div>
             <div style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 16, color: TOW.ink, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>{unitName}</div>
           </div>
-          <button onClick={onClose} aria-label="Close" style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 24, lineHeight: 1, color: TOW.muted, padding: '0 4px' }}>×</button>
+          <button onClick={close} aria-label="Close" className="m-press" style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 24, lineHeight: 1, color: TOW.muted, padding: '0 4px' }}>×</button>
         </div>
 
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '14px 16px' }}>
@@ -267,7 +276,7 @@ function SpellPicker({
         </div>
 
         <div style={{ flexShrink: 0, padding: '12px 16px', borderTop: `1px solid ${TOW.line}` }}>
-          <button onClick={onClose} style={{ width: '100%', border: 'none', borderRadius: 11, cursor: 'pointer', padding: '12px 18px', background: `linear-gradient(180deg, ${TOW.goldBright}, ${TOW.gold} 55%, ${TOW.goldDeep})`, color: TOW.onGrad, fontFamily: towFont.display, fontWeight: 700, fontSize: 15 }}>Done</button>
+          <button onClick={close} style={{ width: '100%', border: 'none', borderRadius: 11, cursor: 'pointer', padding: '12px 18px', background: `linear-gradient(180deg, ${TOW.goldBright}, ${TOW.gold} 55%, ${TOW.goldDeep})`, color: TOW.onGrad, fontFamily: towFont.display, fontWeight: 700, fontSize: 15 }}>Done</button>
         </div>
       </div>
     </div>

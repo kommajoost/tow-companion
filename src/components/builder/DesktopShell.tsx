@@ -476,6 +476,16 @@ export function DesktopShell(props: {
     return n;
   }, [ctx, list?.entries]);
 
+  // The total pulses (m-pop) when it changes, never on mount and not when the magic-item data lands
+  // and merely completes the total. Refs, so before the bail-out below.
+  const seenTotal = useRef<{ pts: number; items: boolean } | null>(null);
+  const totalPop = useRef(false);
+  {
+    const prev = seenTotal.current;
+    if (prev && prev.pts !== derived.totalPoints && prev.items && !!ctx.itemsData) totalPop.current = true;
+    seenTotal.current = { pts: derived.totalPoints, items: !!ctx.itemsData };
+  }
+
   // ── the < 1180 bail-out ───────────────────────────────────────────────────────────────────────
   // AFTER every hook, so the hook order is stable in both states. `box === null` (not yet measured)
   // deliberately does NOT bail: the root has to mount once for the observer to attach.
@@ -565,6 +575,7 @@ export function DesktopShell(props: {
   return (
     <div
       ref={rootRef}
+      className="m-fade"
       style={{
         width: '100%', height: '100%', minHeight: 0, minWidth: 0, boxSizing: 'border-box',
         display: 'flex', flexDirection: 'column', overflow: 'hidden',
@@ -657,6 +668,8 @@ export function DesktopShell(props: {
               }}
             >
               <span
+                key={derived.totalPoints}
+                className={totalPop.current ? 'm-pop' : undefined}
                 style={{
                   fontFamily: towFont.display, fontWeight: 700, fontSize: 15, lineHeight: 1,
                   color: derived.remainingPoints < 0 ? TOW.gold : TOW.ink,
@@ -712,7 +725,9 @@ export function DesktopShell(props: {
           shaped to avoid. That trade is deliberate: the messages have to be readable, and there is no
           height at which an unknown number of them fits. */}
       {bandActive ? (
+        // Rises in when the first problem appears (enter only; never delayed or held back).
         <div
+          className="m-rise"
           style={{
             flexShrink: 0, boxSizing: 'border-box', padding: `6px ${BUILDER.gutter}px 7px`,
             display: 'flex', alignItems: 'flex-start', gap: 9,
@@ -931,7 +946,8 @@ function Rail({
   const { derived, labels, list } = ctx;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
+    // Fades back in when the catalogue closes and the rail returns to the left column.
+    <div className="m-fade" style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
       {/* ── 1 · Add unit ──────────────────────────────────────────────────────────────────────────
           The rail used to list the SAVED ARMIES here, which was wrong twice over while a list is open:
           it filled the whole left column with a list-switcher nobody needs mid-build, and it left

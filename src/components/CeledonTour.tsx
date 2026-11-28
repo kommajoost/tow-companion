@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { TOW, towFont, engraved } from '../design/tow';
 import { getPersisted, setPersisted, usePersistentState } from '../store';
 import { useCampagnes, isCampagneLijst, type CampaignContext } from '../lib/campaign';
+import { useExit } from '../lib/motion';
 
 // A guided walk-through for players arriving from Isle of Celedon who have never seen this app.
 // It runs when `tow:celedon-tour` is 'pending' — set by the ?celedon=1 deep link on first arrival, or
@@ -156,6 +157,8 @@ export function CeledonTour() {
   const [voorbeeldNaam, setVoorbeeldNaam] = useState<string>();
 
   const loopt = stand === 'pending';
+  // Skip / "Got it" / Escape fade the tour out before it is marked done.
+  const { close: eindig, exitProps } = useExit(() => setStand('done'), { open: loopt });
 
   // Bij (her)starten weer bij stap 1 beginnen. Zonder dit bleef `i` op de laatste stap staan van de
   // vorige keer, dus "Show me around" opende meteen "That is all" — de tour leek niet te herstarten.
@@ -236,10 +239,10 @@ export function CeledonTour() {
   // Escape sluit de tour af, net als "Skip".
   useEffect(() => {
     if (!loopt) return;
-    const on = (e: KeyboardEvent) => { if (e.key === 'Escape') setStand('done'); };
+    const on = (e: KeyboardEvent) => { if (e.key === 'Escape') eindig(); };
     window.addEventListener('keydown', on);
     return () => window.removeEventListener('keydown', on);
-  }, [loopt, setStand]);
+  }, [loopt, eindig]);
 
   if (!loopt || !stap) return null;
 
@@ -251,7 +254,8 @@ export function CeledonTour() {
 
   const pad = 8;
   return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 200 }} role="dialog" aria-modal="true" aria-label="Guided tour">
+    // m-fade (opacity only) on the root: safe with the fixed spotlight and card inside.
+    <div className="m-fade" {...exitProps} style={{ position: 'fixed', inset: 0, zIndex: 200 }} role="dialog" aria-modal="true" aria-label="Guided tour">
       {/* Spotlight: één element dat tegelijk de rest dimt (enorme box-shadow) en het doel omlijnt.
           Zonder doel valt het terug op een egale dimlaag. */}
       {rect ? (
@@ -285,13 +289,16 @@ export function CeledonTour() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
             <span style={{ ...eb, fontSize: 8, color: TOW.goldDeep }}>{i + 1} / {stapjes.length}</span>
             <span style={{ flex: 1, height: 1, background: TOW.line }} />
-            <button onClick={() => setStand('done')} style={{
+            <button onClick={eindig} style={{
               border: 'none', background: 'transparent', cursor: 'pointer', padding: 0,
               fontFamily: towFont.serif, fontSize: 12.5, color: TOW.muted, textDecoration: 'underline',
             }}>Skip</button>
           </div>
-          <h2 style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 18, color: TOW.ink, margin: '0 0 6px' }}>{stap.titel}</h2>
-          <p style={{ fontFamily: towFont.serif, fontSize: 14, lineHeight: 1.6, color: TOW.parchDim, margin: 0 }}>{stap.tekst}</p>
+          {/* Keyed on the step: the new text fades in; the buttons below stay mounted (keeps focus). */}
+          <div key={i} className="m-fade">
+            <h2 style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 18, color: TOW.ink, margin: '0 0 6px' }}>{stap.titel}</h2>
+            <p style={{ fontFamily: towFont.serif, fontSize: 14, lineHeight: 1.6, color: TOW.parchDim, margin: 0 }}>{stap.tekst}</p>
+          </div>
           <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
             {i > 0 && (
               <button onClick={() => setI((n) => Math.max(0, n - 1))} style={{
@@ -301,7 +308,7 @@ export function CeledonTour() {
               }}>Back</button>
             )}
             <button
-              onClick={() => (laatste ? setStand('done') : setI((n) => n + 1))}
+              onClick={() => (laatste ? eindig() : setI((n) => n + 1))}
               style={{
                 flex: 1, padding: '10px 16px', borderRadius: 10, cursor: 'pointer',
                 border: 'none', background: goldGrad, color: TOW.onGrad,

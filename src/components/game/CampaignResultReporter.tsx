@@ -410,7 +410,7 @@ export function CampaignResultReporter({ embedded = false }: { embedded?: boolea
 
   if (!open && !embedded) {
     return (
-      <button onClick={() => setOpen(true)} style={{ ...box, width: '100%', textAlign: 'left', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 10 }}>
+      <button onClick={() => setOpen(true)} className="m-nopress" style={{ ...box, width: '100%', textAlign: 'left', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 10 }}>
         <span style={{ flex: 1, minWidth: 0 }}>
           <span style={{ display: 'block', fontFamily: display, fontWeight: 700, fontSize: 14, color: TOW.goldDeep }}>Report result to campaign</span>
           <span style={{ display: 'block', fontFamily: serif, fontSize: 12, color: TOW.muted }}>Send winner, VP and casualties back to the Isle of Celedon campaign — fill in the roster first: losses, Fleeing, Removed and Kills all count</span>
@@ -421,7 +421,7 @@ export function CampaignResultReporter({ embedded = false }: { embedded?: boolea
   }
 
   return (
-    <div style={formWrap}>
+    <div className={embedded ? undefined : 'm-rise'} style={formWrap}>
       <div style={{ ...eb, fontSize: 8.5, color: TOW.goldDeep, marginBottom: 8 }}>Report result · {code}</div>
 
       <div style={{ border: `1px solid ${TOW.goldDeep}`, borderRadius: 9, background: 'rgba(184,134,47,0.08)', padding: '8px 10px', marginBottom: 12 }}>

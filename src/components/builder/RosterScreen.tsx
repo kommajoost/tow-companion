@@ -156,6 +156,15 @@ export function RosterScreen(props: {
   useBackClose(actionUid !== null, closeActions);
 
   const bodyRef = useRef<HTMLDivElement | null>(null);
+  // The total pulses (m-pop) when it changes, but not on mount (opening the roster is not a change)
+  // and not when the magic-item data lands and the total is merely completed.
+  const seenTotal = useRef<{ pts: number; items: boolean } | null>(null);
+  const totalPop = useRef(false);
+  {
+    const prev = seenTotal.current;
+    if (prev && prev.pts !== derived.totalPoints && prev.items && !!ctx.itemsData) totalPop.current = true;
+    seenTotal.current = { pts: derived.totalPoints, items: !!ctx.itemsData };
+  }
   const sectionRefs = useRef<Partial<Record<Category, HTMLDivElement | null>>>({});
 
   // ── grouping: by the EFFECTIVE category (`row.category`), never `entry.cat` ──────────────────
@@ -363,6 +372,8 @@ export function RosterScreen(props: {
             }}
           >
             <span
+              key={derived.totalPoints}
+              className={totalPop.current ? 'm-pop' : undefined}
               style={{
                 fontFamily: towFont.display, fontWeight: 700, fontSize: 16, lineHeight: 1,
                 fontVariantNumeric: 'tabular-nums',
@@ -431,7 +442,9 @@ export function RosterScreen(props: {
           vertical padding, content on the screen gutter. Single line, ellipsised — the spec puts every
           active violation on ONE line, and a wrapping band would silently steal body height. */}
       {bandMessages.length > 0 ? (
+        // Rises in when the first problem appears (enter only; it is never delayed or held back).
         <div
+          className="m-rise"
           style={{
             flexShrink: 0, boxSizing: 'border-box', width: '100%',
             padding: `5px ${BUILDER.gutter}px`,
@@ -523,6 +536,7 @@ export function RosterScreen(props: {
                     />
                     {open ? (
                       <div
+                        className="m-fade"
                         style={{
                           position: 'absolute', top: 0, right: 0, bottom: 1, zIndex: 1,
                           display: 'flex', alignItems: 'center', gap: 6, paddingLeft: 16,
@@ -571,6 +585,7 @@ export function RosterScreen(props: {
         <button
           type="button"
           data-tour="lijst-toevoegen"
+          className="m-press"
           onClick={() => { closeActions(); onAddUnit(); }}
           style={{
             flexShrink: 0, height: BUILDER.control.primary, padding: '0 14px',

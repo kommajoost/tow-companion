@@ -169,7 +169,7 @@ export function TafelStoelKiezer() {
               const s = zitOp(gen.id);
               const aan = gen.id === gekozen;
               return (
-                <button key={gen.id} data-testid={`tafel-general-${gen.id}`} onClick={() => setGekozen(gen.id)} aria-pressed={aan} style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', marginBottom: 5, padding: '9px 10px', borderRadius: 10, cursor: 'pointer', textAlign: 'left', border: `1px solid ${aan ? TOW.goldDeep : TOW.line}`, background: aan ? TOW.cardLt : 'transparent' }}>
+                <button key={gen.id} data-testid={`tafel-general-${gen.id}`} onClick={() => setGekozen(gen.id)} aria-pressed={aan} className="m-nopress" style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', marginBottom: 5, padding: '9px 10px', borderRadius: 10, cursor: 'pointer', textAlign: 'left', border: `1px solid ${aan ? TOW.goldDeep : TOW.line}`, background: aan ? TOW.cardLt : 'transparent', transition: 'background-color var(--m-fast) var(--m-ease-out), border-color var(--m-fast) var(--m-ease-out)' }}>
                   <span style={{ width: 10, height: 10, borderRadius: 5, background: gen.kleur, flexShrink: 0 }} />
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{ display: 'block', fontFamily: display, fontWeight: 700, fontSize: 14.5, color: TOW.ink }}>{gen.naam}{gen.raider ? ' · raider' : ''}</span>

@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useState } from 'react';
 import { useData } from '../../data';
 import { TOW, towFont, engraved } from '../../design/tow';
 import { useSwipeToDismiss, DragHandle } from '../../lib/useSwipeToDismiss';
+import { useExit } from '../../lib/motion';
 import { berekenAanval, berekenGevecht, breedteVoor, situatiesVoor, situatiesVoorGevecht, wapensVoor, type AanvalSoort, type GevechtResultaat, type MathResultaat, type Situatie } from '../../lib/mathhammer';
 import { unitWeapons } from '../../lib/weaponStats';
 import { equipmentVoor } from '../../lib/unitDetails';
@@ -119,7 +120,9 @@ export function TargetCalc({
   // De Back-knop registreert de KAART (useBackClose(open) in UnitCard), niet dit scherm: een
   // useBackClose(true) bij het mounten wordt door StrictMode in dev direct weer opgeruimd, en dan sluit Back
   // de sheet niet.
-  const { handleProps, sheetStyle } = useSwipeToDismiss(onClose);
+  // Close button / scrim animate out; a swipe animates itself (plain onClose).
+  const { close, exitProps } = useExit(onClose);
+  const { handleProps, sheetStyle, backdropStyle } = useSwipeToDismiss(onClose);
 
   // Breed (Fold open): gecentreerd venster, lijst links en uitsplitsing rechts. De kolommen volgen de gemeten
   // breedte van het venster zelf, niet die van het scherm.
@@ -397,17 +400,24 @@ export function TargetCalc({
 
   return (
     <div
-      onClick={onClose}
-      style={{ position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(30,20,8,0.45)', display: 'flex', alignItems: dialoog ? 'center' : 'flex-end', justifyContent: 'center', padding: dialoog ? 16 : 0 }}
+      style={{ position: 'fixed', inset: 0, zIndex: 80, display: 'flex', alignItems: dialoog ? 'center' : 'flex-end', justifyContent: 'center', padding: dialoog ? 16 : 0 }}
     >
       <div
+        className="m-backdrop"
+        {...exitProps}
+        onClick={close}
+        style={{ position: 'absolute', inset: 0, background: 'rgba(30,20,8,0.45)', ...(dialoog ? null : backdropStyle) }}
+      />
+      <div
         ref={vakRef}
+        className={dialoog ? 'm-dialog' : 'm-sheet'}
+        {...exitProps}
         role="dialog"
         aria-label={`Target: ${naam ?? unit.name}`}
         data-testid="target-calc"
         onClick={(e) => e.stopPropagation()}
         style={{
-          width: '100%', maxWidth: dialoog ? 1000 : '100%', boxSizing: 'border-box',
+          position: 'relative', width: '100%', maxWidth: dialoog ? 1000 : '100%', boxSizing: 'border-box',
           height: tweeKolom ? '85vh' : undefined, maxHeight: dialoog ? '88vh' : '90vh',
           display: 'flex', flexDirection: 'column', overflow: tweeKolom ? 'hidden' : 'auto',
           background: TOW.panel2, border: `1px solid ${TOW.lineStrong}`, borderRadius: dialoog ? 16 : '18px 18px 0 0',
@@ -420,7 +430,7 @@ export function TargetCalc({
           <h3 style={{ margin: 0, flex: 1, minWidth: 0, fontFamily: towFont.display, fontWeight: 700, fontSize: 16, color: TOW.ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             Target <span style={{ fontFamily: towFont.serif, fontWeight: 400, fontSize: 14, color: TOW.parchDim }}>· {naam ?? unit.name}</span>
           </h3>
-          <button type="button" onClick={onClose} aria-label="Close" style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 22, lineHeight: 1, color: TOW.muted, padding: '0 4px' }}>×</button>
+          <button type="button" onClick={close} aria-label="Close" className="m-press" style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 22, lineHeight: 1, color: TOW.muted, padding: '0 4px' }}>×</button>
         </div>
         <div style={{ flexShrink: 0 }}>{bediening}</div>
         {tweeKolom ? (

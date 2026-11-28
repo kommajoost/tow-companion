@@ -38,12 +38,13 @@ export function NewPasswordDialog(): React.JSX.Element | null {
     fontFamily: towFont.serif, fontSize: 15, marginBottom: 8,
   };
 
+  // Enter only: this dialog has no close of its own (it goes away when the recovery flag clears).
   return (
-    <div style={{
+    <div className="m-backdrop" style={{
       position: 'fixed', inset: 0, zIndex: 95, background: 'rgba(30,20,8,0.6)',
       display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16,
     }}>
-      <div style={{
+      <div className="m-dialog" style={{
         width: '100%', maxWidth: 420, background: TOW.panel2,
         border: `1px solid ${TOW.lineStrong}`, borderRadius: 16, padding: 18,
       }}>

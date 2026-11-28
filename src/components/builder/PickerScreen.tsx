@@ -212,6 +212,8 @@ function EntryRow({ entry, selected, onSelect, onAdd }: {
   return (
     <div
       role="button"
+      // Full-width row: no shrink on press (the ＋ inside keeps its own press, see m-press below).
+      className="m-nopress"
       tabIndex={0}
       aria-pressed={selected}
       onClick={onSelect}
@@ -267,9 +269,12 @@ function EntryRow({ entry, selected, onSelect, onAdd }: {
 
       <button
         type="button"
+        className="m-press"
         aria-label={`Add ${name}`}
         onClick={(ev) => { ev.stopPropagation(); onAdd(); }}
         style={{
+          // Inside an m-nopress row the global press easing is off, so the ＋ eases its own scale.
+          transition: 'scale var(--m-fast) var(--m-ease-out)',
           // 44×44 TOUCH TARGET, 30×28 of ink. The <button> itself IS the target; the visible box is an
           // inner span, so the target size is not a layout dimension and cannot push anything around.
           // `marginRight: -7` spends the horizontal slack in the screen gutter instead of the row, so
@@ -540,6 +545,7 @@ export function PickerScreen(props: {
                 <button
                   key={b2.uid}
                   type="button"
+                  className="m-nopress"
                   onClick={() => { onRestore(b2); onBack(); }}
                   style={{
                     display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
@@ -609,6 +615,7 @@ export function PickerScreen(props: {
       {/* ── footer · only with a selection · 63px incl. 16px safe-area ────────────────────────── */}
       {selected ? (
         <div
+          className="m-rise"
           style={{
             flexShrink: 0, height: BUILDER.footerH, boxSizing: 'border-box',
             padding: `5px ${BUILDER.gutter}px 16px`,
@@ -651,6 +658,7 @@ export function PickerScreen(props: {
           </button>
           <button
             type="button"
+            className="m-press"
             onClick={() => add(selected)}
             style={{
               height: BUILDER.control.primary, flexShrink: 0, padding: '0 18px', boxSizing: 'border-box',

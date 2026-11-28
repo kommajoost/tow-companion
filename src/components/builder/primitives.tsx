@@ -313,6 +313,8 @@ export function UnitRow({
   return (
     <button
       type="button"
+      // Full-width row (and a long-press target): no shrink on press.
+      className="m-nopress"
       style={{ ...BUTTON_RESET, ...rowStyle }}
       {...handlers}
       onClick={() => { if (!consumeLongPress()) onClick(); }}
@@ -356,7 +358,7 @@ export function CompactRow({ count, name, points, trailing, muted, selected, onC
   );
 
   if (!onClick) return <div style={rowStyle}>{body}</div>;
-  return <button type="button" style={{ ...BUTTON_RESET, ...rowStyle }} onClick={onClick}>{body}</button>;
+  return <button type="button" className="m-nopress" style={{ ...BUTTON_RESET, ...rowStyle }} onClick={onClick}>{body}</button>;
 }
 
 // ─────────────────────────── StatStrip ───────────────────────────

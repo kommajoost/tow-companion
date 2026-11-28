@@ -159,6 +159,7 @@ export function GameLobby({ onEditSheet }: { onEditSheet?: () => void } = {}): R
       <button
         onClick={kopieer}
         title="Copy the code"
+        className="m-nopress"
         style={{ display: 'block', width: '100%', border: 'none', background: 'none', cursor: 'pointer', padding: '4px 0 2px', fontFamily: display, fontWeight: 700, fontSize: 40, letterSpacing: '0.22em', color: TOW.goldDeep, lineHeight: 1.1 }}
       >
         {code}

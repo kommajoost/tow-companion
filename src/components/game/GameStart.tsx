@@ -94,6 +94,7 @@ export function GameStart({ onNewBattle }: { onNewBattle: () => void }) {
                     <button
                       key={b.id}
                       onClick={() => setPersisted('tow:campaign-battle', b.code)}
+                      className="m-nopress"
                       style={{ display: 'flex', alignItems: 'center', gap: 11, width: '100%', textAlign: 'left', padding: '12px 14px', borderRadius: 11, cursor: 'pointer', border: `1px solid ${TOW.goldDeep}`, background: TOW.cardLt }}
                     >
                       <span style={{ flex: 1, minWidth: 0 }}>
@@ -138,6 +139,7 @@ export function GameStart({ onNewBattle }: { onNewBattle: () => void }) {
         {/* ── Nieuwe battle ────────────────────────────────────────────────────────────────────── */}
         <button
           onClick={onNewBattle}
+          className="m-nopress"
           style={{ display: 'flex', alignItems: 'center', gap: 12, width: '100%', textAlign: 'left', padding: '18px 16px', borderRadius: 14, cursor: 'pointer', border: `1px solid ${TOW.goldDeep}`, background: 'rgba(184,134,47,0.14)' }}
         >
           <span aria-hidden style={{ flexShrink: 0, color: TOW.goldDeep }}><MapIcon size={26} /></span>
@@ -172,6 +174,7 @@ export function GameStart({ onNewBattle }: { onNewBattle: () => void }) {
           <div style={{ marginTop: 26, paddingTop: 14, borderTop: `1px solid ${TOW.line}` }}>
             <button
               onClick={() => setTestOpen((v) => !v)}
+              className="m-nopress"
               style={{ display: 'flex', alignItems: 'center', gap: 9, width: '100%', textAlign: 'left', padding: '9px 11px', borderRadius: 10, cursor: 'pointer', border: `1px dashed ${TOW.lineStrong}`, background: 'transparent' }}
             >
               <span aria-hidden style={{ flexShrink: 0, color: TOW.muted }}><FlaskIcon size={16} /></span>
@@ -181,7 +184,7 @@ export function GameStart({ onNewBattle }: { onNewBattle: () => void }) {
               <span aria-hidden style={{ color: TOW.faint, fontSize: 15, flexShrink: 0 }}>{testOpen ? '⌄' : '›'}</span>
             </button>
             {testOpen && (
-              <div style={{ padding: '12px 4px 0' }}>
+              <div className="m-rise" style={{ padding: '12px 4px 0' }}>
                 <label style={labelStyle}>Attacker — your list</label>
                 <select value={testAanv} onChange={(e) => setTestAanv(e.target.value)} style={{ width: '100%', boxSizing: 'border-box', padding: '9px 11px', borderRadius: 9, border: `1px solid ${TOW.lineStrong}`, background: TOW.cardLt, color: TOW.ink, fontFamily: towFont.serif, fontSize: 13.5, marginBottom: 8 }}>
                   <option value="">Choose a list…</option>

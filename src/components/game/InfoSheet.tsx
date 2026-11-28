@@ -4,6 +4,7 @@ import { useUI } from '../../state';
 import { getRuleIndex, resolveRuleSlug, resolveOptionSlug } from '../../lib/armyRules';
 import { useBackClose } from '../../lib/backStack';
 import { useSwipeToDismiss, DragHandle } from '../../lib/useSwipeToDismiss';
+import { useExit } from '../../lib/motion';
 import { TOW, towFont, engraved } from '../../design/tow';
 import type { UnitProfile } from '../../types';
 import { splitsBoundSpell } from '../../lib/spreukInfo';
@@ -58,7 +59,10 @@ export function InfoSheet({ info, onClose }: { info: InfoSheetData | null; onClo
 
   // In-app Back closes the sheet instead of leaving the app.
   useBackClose(info !== null, onClose);
-  const { handleProps, sheetStyle } = useSwipeToDismiss(onClose);
+  // Close button / scrim tap animate out (useExit); a swipe animates itself, so it gets plain onClose.
+  // Switching `info` (terug, Cold One → Chariot) keeps `open` true, so the sheet stays put.
+  const { close, exitProps } = useExit(onClose, { open: info !== null });
+  const { handleProps, sheetStyle, backdropStyle } = useSwipeToDismiss(onClose);
   if (!info) return null;
 
   const th: React.CSSProperties = { ...eb, fontSize: 8.5, color: TOW.goldDeep, border: `1px solid ${TOW.line}`, padding: '3px 2px', textAlign: 'center', background: 'rgba(184,134,47,0.08)' };
@@ -111,14 +115,24 @@ export function InfoSheet({ info, onClose }: { info: InfoSheetData | null; onClo
 
   return (
     <div
-      onClick={onClose}
-      style={{ position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(30,20,8,0.45)', display: 'flex', alignItems: wide ? 'center' : 'flex-end', justifyContent: 'center', padding: wide ? 16 : 0 }}
+      style={{ position: 'fixed', inset: 0, zIndex: 80, display: 'flex', alignItems: wide ? 'center' : 'flex-end', justifyContent: 'center', padding: wide ? 16 : 0 }}
     >
       <div
+        className="m-backdrop"
+        {...exitProps}
+        onClick={close}
+        style={{ position: 'absolute', inset: 0, background: 'rgba(30,20,8,0.45)', ...(wide ? null : backdropStyle) }}
+      />
+      <div
+        className={wide ? 'm-dialog' : 'm-sheet'}
+        {...exitProps}
         onClick={(e) => e.stopPropagation()}
-        style={{ width: '100%', maxWidth: wide ? 440 : '100%', maxHeight: '85vh', overflowY: 'auto', background: TOW.panel2, border: `1px solid ${TOW.lineStrong}`, borderRadius: wide ? 16 : '18px 18px 0 0', padding: 16, paddingTop: wide ? 16 : 4, paddingBottom: wide ? 16 : 'max(16px, env(safe-area-inset-bottom))', boxShadow: '0 -10px 40px rgba(0,0,0,0.25)', ...sheetStyle }}
+        style={{ position: 'relative', width: '100%', maxWidth: wide ? 440 : '100%', maxHeight: '85vh', overflowY: 'auto', background: TOW.panel2, border: `1px solid ${TOW.lineStrong}`, borderRadius: wide ? 16 : '18px 18px 0 0', padding: 16, paddingTop: wide ? 16 : 4, paddingBottom: wide ? 16 : 'max(16px, env(safe-area-inset-bottom))', boxShadow: '0 -10px 40px rgba(0,0,0,0.25)', ...sheetStyle }}
       >
         {!wide && <DragHandle {...handleProps} />}
+        {/* Keyed on the title: re-opening with other content (terug, Cold One → Chariot) only fades
+            the content, the sheet itself stays where it is. */}
+        <div key={info.title} className="m-fade">
         {info.terug && (
           <button
             type="button"
@@ -130,7 +144,7 @@ export function InfoSheet({ info, onClose }: { info: InfoSheetData | null; onClo
         )}
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 6 }}>
           <h3 style={{ margin: 0, flex: 1, minWidth: 0, fontFamily: towFont.display, fontWeight: 700, fontSize: 16, color: TOW.ink }}>{info.title}</h3>
-          <button onClick={onClose} aria-label="Close" style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 22, lineHeight: 1, color: TOW.muted, padding: '0 4px' }}>×</button>
+          <button onClick={close} aria-label="Close" className="m-press" style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 22, lineHeight: 1, color: TOW.muted, padding: '0 4px' }}>×</button>
         </div>
 
         {/* The troop type is a LINK when the rulebook has a page for it, which it does for all fourteen
@@ -270,6 +284,7 @@ export function InfoSheet({ info, onClose }: { info: InfoSheetData | null; onClo
           && !info.wapen?.length && !info.details?.length && !info.flavour && !info.uitrusting?.length && !info.meta?.length && (
           <p style={{ fontFamily: towFont.serif, fontSize: 12.5, color: TOW.muted }}>No special rules listed.</p>
         )}
+        </div>
       </div>
     </div>
   );

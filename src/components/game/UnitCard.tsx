@@ -269,7 +269,7 @@ export function UnitCard({
         style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: collapsed ? 0 : 6, cursor: onToggleCollapse ? 'pointer' : 'default' }}
       >
         {onToggleCollapse && (
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={kiesRij && selected ? TOW.goldDeep : TOW.muted} strokeWidth="2.6" style={{ flexShrink: 0, transform: collapsed ? 'none' : 'rotate(90deg)', transition: 'transform .18s ease' }} aria-hidden="true"><path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={kiesRij && selected ? TOW.goldDeep : TOW.muted} strokeWidth="2.6" style={{ flexShrink: 0, transform: collapsed ? 'none' : 'rotate(90deg)', transition: 'transform var(--m-base) var(--m-ease-out)' }} aria-hidden="true"><path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
         )}
         <div style={{ flex: 1, minWidth: 0 }}>
           <h3 style={{ margin: 0, fontFamily: towFont.display, fontWeight: 700, fontSize: 16, color: TOW.ink, textDecoration: dead ? 'line-through' : 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: collapsed && !kiesRij ? 'nowrap' : 'normal' }}>
@@ -325,7 +325,9 @@ export function UnitCard({
         )}
       </div>
 
-      {!collapsed && (<>
+      {/* m-fade (opacity only), not m-rise: the body holds WizardSpells, whose picker is position: fixed.
+          Kept as a conditional render: a roster has many cards and the body is heavy. */}
+      {!collapsed && (<div className="m-fade">
       {/* MOUNT ALS EIGEN TABJE (Joost 28-10-2026): "die wil ik ook zoals een gewone unit kunnen zien, met al
           zijn stats en zijn regels … een soort van knop om zijn mount te kiezen". Rider | Manticore. */}
       {mounts.length > 0 && (
@@ -541,7 +543,7 @@ export function UnitCard({
           editable={editable}
         />
       )}
-      </>)}
+      </div>)}
 
       <InfoSheet info={info} onClose={() => setInfo(null)} />
       {targetOpen && kanMikken && (

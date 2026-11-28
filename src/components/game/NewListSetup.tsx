@@ -11,6 +11,7 @@ import { OwbInstructions } from './OwbInstructions';
 import { CompositionInfo } from './CompositionInfo';
 import { CompositionRulePicker } from './CompositionRulePicker';
 import { useCampagnes } from '../../lib/campaign';
+import { useExit } from '../../lib/motion';
 
 // OWB-style "new list" setup, shown before the builder opens: pick the army (faction), a name,
 // army composition, points target and composition rule. Choosing the army swaps which compositions
@@ -141,13 +142,18 @@ export function NewListSetup({ armies, compsByArmy, defaultArmy, defaultName, on
 
   const label: React.CSSProperties = { ...eb, fontSize: 8.5, color: TOW.muted };
   const field: React.CSSProperties = { width: '100%', boxSizing: 'border-box', padding: '9px 11px', borderRadius: 9, border: `1px solid ${TOW.lineStrong}`, background: TOW.cardLt, fontFamily: towFont.serif, fontSize: 14, color: TOW.ink, outline: 'none' };
+  // Cancel / × / scrim animate out. "Create list" / "Import list" is left to the parent, which
+  // closes this dialog and opens the new list in the same update.
+  const { close, exitProps } = useExit(onCancel);
 
   return (
-    <div onClick={onCancel} style={{ position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(30,20,8,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
-      <div onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxWidth: 420, maxHeight: '90vh', overflowY: 'auto', background: TOW.panel, borderRadius: 16, border: `1px solid ${TOW.lineStrong}`, boxShadow: '0 16px 50px rgba(40,24,8,0.34)', padding: 18, animation: 'sheet-pop .18s ease-out' }}>
+    <div className="m-backdrop" {...exitProps} onClick={close} style={{ position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(30,20,8,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
+      {/* The pickers inside (rule menu, composition info) portal to <body>, so the transform of
+          m-dialog cannot capture their fixed positioning. */}
+      <div className="m-dialog" {...exitProps} onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxWidth: 420, maxHeight: '90vh', overflowY: 'auto', background: TOW.panel, borderRadius: 16, border: `1px solid ${TOW.lineStrong}`, boxShadow: '0 16px 50px rgba(40,24,8,0.34)', padding: 18 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
           <h2 style={{ fontFamily: towFont.display, fontWeight: 700, fontSize: 20, color: TOW.ink, margin: 0 }}>New list</h2>
-          <button onClick={onCancel} aria-label="Close" style={{ marginLeft: 'auto', width: 30, height: 30, borderRadius: 8, border: `1px solid ${TOW.line}`, background: TOW.cardLt, cursor: 'pointer', color: TOW.muted, fontSize: 18, lineHeight: 1 }}>×</button>
+          <button onClick={close} aria-label="Close" className="m-press" style={{ marginLeft: 'auto', width: 30, height: 30, borderRadius: 8, border: `1px solid ${TOW.line}`, background: TOW.cardLt, cursor: 'pointer', color: TOW.muted, fontSize: 18, lineHeight: 1 }}>×</button>
         </div>
 
         <div style={{ ...label, marginBottom: 6 }}>List name</div>
@@ -224,11 +230,10 @@ export function NewListSetup({ armies, compsByArmy, defaultArmy, defaultName, on
         <CompositionInfo ruleId={compInfo} onClose={() => setCompInfo(null)} />
 
         <div style={{ display: 'flex', gap: 8, marginTop: 20 }}>
-          <button onClick={onCancel} style={{ flex: 1, padding: 12, borderRadius: 10, cursor: 'pointer', border: `1px solid ${TOW.lineStrong}`, background: TOW.cardLt, color: TOW.inkDim, fontFamily: towFont.display, fontWeight: 600, fontSize: 13, letterSpacing: '0.03em' }}>Cancel</button>
+          <button onClick={close} style={{ flex: 1, padding: 12, borderRadius: 10, cursor: 'pointer', border: `1px solid ${TOW.lineStrong}`, background: TOW.cardLt, color: TOW.inkDim, fontFamily: towFont.display, fontWeight: 600, fontSize: 13, letterSpacing: '0.03em' }}>Cancel</button>
           <button onClick={() => onCreate({ name: name.trim() || defaultName, army, composition, points, rule, entries: mode === 'import' ? (preview?.entries ?? []) : [] })} style={{ flex: 1.4, padding: 12, borderRadius: 10, cursor: 'pointer', border: 'none', background: goldGrad, color: TOW.onGrad, fontFamily: towFont.display, fontWeight: 700, fontSize: 13.5, letterSpacing: '0.03em' }}>{mode === 'import' ? 'Import list' : 'Create list'}</button>
         </div>
       </div>
-      <style>{`@keyframes sheet-pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }`}</style>
     </div>
   );
 }

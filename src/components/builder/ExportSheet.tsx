@@ -20,6 +20,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { TOW, towFont, engraved } from '../../design/tow';
 import { useBackClose } from '../../lib/backStack';
+import { useExit } from '../../lib/motion';
 import { exportFilename, listToText, type ExportMeta, type ExportOptions, type ExportRow, type Formatting, type ListType } from '../../lib/listExport';
 import { deelLijst, deelLink, deelStatus, stopDelen, type DeelbareLijst, type DeelStatus } from '../../lib/listShare';
 
@@ -158,6 +159,8 @@ export function ExportSheet({
 
   // Back sluit de sheet. Er is maar één laag: de sheet heeft geen tussenschermen meer.
   useBackClose(true, onClose);
+  // × en de scrim animeren uit; Back (hierboven) sluit direct.
+  const { close, exitProps } = useExit(onClose);
 
   const kopieer = async () => {
     try {
@@ -191,13 +194,17 @@ export function ExportSheet({
 
   return (
     <div
-      onClick={onClose}
+      className="m-backdrop"
+      {...exitProps}
+      onClick={close}
       style={{
         position: 'fixed', inset: 0, zIndex: 85, background: 'rgba(30,20,8,0.5)',
         display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 14,
       }}
     >
       <div
+        className="m-dialog"
+        {...exitProps}
         onClick={(e) => e.stopPropagation()}
         style={{
           width: '100%', maxWidth: 560, maxHeight: '88vh',
@@ -212,7 +219,7 @@ export function ExportSheet({
             <div style={{ ...eb, fontSize: 8.5, color: TOW.gold }}>Share</div>
             <h2 style={{ margin: 0, fontFamily: towFont.display, fontWeight: 700, fontSize: 17, color: TOW.ink }}>{meta.listName}</h2>
           </div>
-          <button onClick={onClose} aria-label="Close" style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 22, lineHeight: 1, color: TOW.muted, padding: '0 4px' }}>×</button>
+          <button onClick={close} aria-label="Close" className="m-press" style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 22, lineHeight: 1, color: TOW.muted, padding: '0 4px' }}>×</button>
         </div>
 
         {/* ── Deel-code ──────────────────────────────────────────────────────────────────────────

@@ -92,7 +92,7 @@ export function LockedListView({
   const cats = Array.from(new Set(list.entries.map((e) => e.cat)));
 
   return (
-    <div className="tow-field" style={{ height: '100%', overflowY: 'auto', color: TOW.ink }}>
+    <div className="tow-field m-fade" style={{ height: '100%', overflowY: 'auto', color: TOW.ink }}>
       <div style={{ maxWidth: 680, margin: '0 auto', padding: '14px 14px 48px' }}>
         <button onClick={onBack} style={{
           display: 'inline-flex', alignItems: 'center', gap: 6, border: 'none', background: 'transparent',

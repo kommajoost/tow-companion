@@ -68,6 +68,7 @@ export function ObjectivesTracker({ zijde, naam, editable = true, round }: {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
+        className="m-nopress"
         style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', border: 'none', background: 'none', padding: 0, cursor: 'pointer', textAlign: 'left' }}
       >
         <span style={{ ...eb, fontSize: 8.5, color: TOW.goldDeep, flex: 1, minWidth: 0 }}>
@@ -76,13 +77,14 @@ export function ObjectivesTracker({ zijde, naam, editable = true, round }: {
         <span style={{ fontFamily: display, fontWeight: 700, fontSize: 14, color: totaal > 0 ? TOW.goldDeep : TOW.muted }}>
           {totaal > 0 ? `+${totaal} VP` : '—'}
         </span>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={TOW.muted} strokeWidth="2.6" aria-hidden="true" style={{ transform: open ? 'rotate(90deg)' : 'none', transition: 'transform .18s ease' }}>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={TOW.muted} strokeWidth="2.6" aria-hidden="true" style={{ transform: open ? 'rotate(90deg)' : 'none', transition: 'transform var(--m-base) var(--m-ease-out)' }}>
           <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
 
+      {/* Conditional + m-rise (not m-collapse): ScenarioPosten inside loads the campaign battle on mount. */}
       {open && (
-        <div style={{ marginTop: 8 }}>
+        <div className="m-rise" style={{ marginTop: 8 }}>
           {/* De ronde erbij, want dat is waar deze tellers voor bestaan: aan het eind van elke
               speler-turn tik je aan wat je die beurt vasthield. */}
           <div style={{ fontFamily: serif, fontStyle: 'italic', fontSize: 11.5, color: TOW.muted, margin: '0 0 6px' }}>
@@ -104,6 +106,7 @@ export function ObjectivesTracker({ zijde, naam, editable = true, round }: {
                     <span style={{
                       width: 15, height: 15, flexShrink: 0, borderRadius: 4, boxSizing: 'border-box',
                       border: `1px solid ${aan ? TOW.gold : TOW.lineStrong}`, background: aan ? TOW.gold : 'transparent',
+                      transition: 'background-color var(--m-fast) var(--m-ease-out), border-color var(--m-fast) var(--m-ease-out)',
                     }} />
                     <span style={{ flex: 1, minWidth: 0, fontFamily: serif, fontSize: 12.5, color: TOW.parchDim }}>
                       {o.label} (+{o.vp})

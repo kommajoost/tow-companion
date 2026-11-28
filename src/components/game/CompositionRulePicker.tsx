@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { COMPOSITION_RULES } from '../../lib/owbBuilder';
 import { TOW, towFont } from '../../design/tow';
+import { useExit } from '../../lib/motion';
 
 // A custom dropdown for the composition rule: the menu lists every ruleset, each row with its OWN eye
 // that opens that ruleset's rules (so it's clear the explanation is per-ruleset, not one shared eye).
@@ -16,6 +17,9 @@ export function CompositionRulePicker({ value, onChange, onInfo, fieldStyle }: {
   const ref = useRef<HTMLButtonElement>(null);
   const [rect, setRect] = useState<{ left: number; width: number; top: number; bottom: number } | null>(null);
   const current = COMPOSITION_RULES.find((r) => r.id === value);
+  // The menu fades/scales out. Its invisible click-catcher deliberately gets no exit props: it keeps
+  // swallowing taps for the 200 ms exit, so a tap cannot land on the trigger and toggle it shut again.
+  const { close, exitProps } = useExit(() => setOpen(false), { open });
 
   const toggle = () => {
     const el = ref.current;
@@ -46,13 +50,13 @@ export function CompositionRulePicker({ value, onChange, onInfo, fieldStyle }: {
       </button>
       {open && rect && placement && createPortal(
         <>
-          <div onClick={() => setOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 84 }} />
-          <div role="listbox" style={{ position: 'fixed', left: rect.left, width: rect.width, ...placement.pos, maxHeight: placement.maxHeight, overflowY: 'auto', zIndex: 85, background: TOW.panel2, border: `1px solid ${TOW.lineStrong}`, borderRadius: 10, boxShadow: '0 12px 34px rgba(40,24,8,0.3)', padding: 4, WebkitOverflowScrolling: 'touch' }}>
+          <div onClick={close} style={{ position: 'fixed', inset: 0, zIndex: 84 }} />
+          <div role="listbox" className="m-dialog" {...exitProps} style={{ position: 'fixed', left: rect.left, width: rect.width, ...placement.pos, maxHeight: placement.maxHeight, overflowY: 'auto', zIndex: 85, background: TOW.panel2, border: `1px solid ${TOW.lineStrong}`, borderRadius: 10, boxShadow: '0 12px 34px rgba(40,24,8,0.3)', padding: 4, WebkitOverflowScrolling: 'touch' }}>
             {COMPOSITION_RULES.map((r) => {
               const sel = r.id === value;
               return (
                 <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                  <button onClick={() => { onChange(r.id); setOpen(false); }} style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 7, padding: '9px 9px', border: 'none', background: sel ? 'rgba(184,134,47,0.12)' : 'transparent', borderRadius: 7, cursor: 'pointer', textAlign: 'left', fontFamily: towFont.serif, fontSize: 14, color: sel ? TOW.goldDeep : TOW.ink, fontWeight: sel ? 600 : 400 }}>
+                  <button onClick={() => { onChange(r.id); close(); }} style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 7, padding: '9px 9px', border: 'none', background: sel ? 'rgba(184,134,47,0.12)' : 'transparent', borderRadius: 7, cursor: 'pointer', textAlign: 'left', fontFamily: towFont.serif, fontSize: 14, color: sel ? TOW.goldDeep : TOW.ink, fontWeight: sel ? 600 : 400 }}>
                     <span style={{ width: 13, flexShrink: 0, color: TOW.goldDeep }}>{sel ? '✓' : ''}</span>
                     {r.name}
                   </button>

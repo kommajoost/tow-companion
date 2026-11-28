@@ -97,7 +97,7 @@ export function TacticsSources({ data, lessen, wide, selId, onSelect, onOpenLess
     const actief = wide && sel?.id === k.id;
     return (
       <li key={k.id} style={{ ...rowCard, borderColor: actief ? TOW.goldDeep : TOW.line, background: actief ? 'rgba(138,108,48,0.10)' : TOW.panel2 }}>
-        <button type="button" onClick={() => onSelect(k.id)} style={rowButton} aria-current={actief ? 'true' : undefined}>
+        <button type="button" className="m-nopress" onClick={() => onSelect(k.id)} style={rowButton} aria-current={actief ? 'true' : undefined}>
           <span style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
             <span style={{ ...titleText, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{k.naam}</span>
             {!isVideo(k) && <Badge>{waarderingVan(k)}</Badge>}
@@ -181,7 +181,10 @@ export function TacticsSources({ data, lessen, wide, selId, onSelect, onOpenLess
           {lijst}
         </div>
         <div style={{ flex: 1, minWidth: 0, overflowY: 'auto', padding: '18px 24px 40px' }}>
-          {detail ?? <EmptyLine>Select a channel.</EmptyLine>}
+          {/* Keyed on the channel: picking another one fades its detail in. */}
+          <div key={sel?.id ?? '~none'} className="m-fade">
+            {detail ?? <EmptyLine>Select a channel.</EmptyLine>}
+          </div>
         </div>
       </div>
     );
@@ -189,10 +192,12 @@ export function TacticsSources({ data, lessen, wide, selId, onSelect, onOpenLess
 
   // Telefoon: de lijst blijft gemount (verborgen) terwijl een kanaal open is, zodat je na terug op
   // dezelfde scrollpositie staat. Terug gaat via de knop in de kop van de pagina.
+  // Motion: the opened channel slides in (m-layer); going back re-shows the list, which restarts its
+  // m-fade (an animation restarts when an element leaves display:none).
   return (
     <>
-      <div style={{ height: '100%', overflowY: 'auto', padding: '12px 12px 40px', display: sel ? 'none' : 'block' }}>{lijst}</div>
-      {sel && <div key={sel.id} style={{ height: '100%', overflowY: 'auto', padding: '14px 12px 40px' }}>{detail}</div>}
+      <div className="m-fade" style={{ height: '100%', overflowY: 'auto', padding: '12px 12px 40px', display: sel ? 'none' : 'block' }}>{lijst}</div>
+      {sel && <div key={sel.id} className="m-layer" style={{ height: '100%', overflowY: 'auto', padding: '14px 12px 40px' }}>{detail}</div>}
     </>
   );
 }

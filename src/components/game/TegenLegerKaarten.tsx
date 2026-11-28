@@ -80,7 +80,7 @@ export function TegenLegerKaarten({ lijst }: { lijst: DeelbareLijst }) {
   });
 
   return (
-    <div>
+    <div className="m-fade">
       <div style={{ display: 'flex', justifyContent: 'flex-end', margin: '0 0 2px' }}>
         <button
           type="button"

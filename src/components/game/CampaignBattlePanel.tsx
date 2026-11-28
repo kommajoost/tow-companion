@@ -142,6 +142,7 @@ function LijstBlok({ lijst, heading, open: openInit = true }: {
         onClick={() => setOpen((v) => !v)}
         disabled={units.length === 0}
         aria-expanded={open}
+        className="m-nopress"
         style={{
           display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10, width: '100%',
           border: `1px solid ${TOW.line}`, borderRadius: 9, background: TOW.panel2,
@@ -161,7 +162,9 @@ function LijstBlok({ lijst, heading, open: openInit = true }: {
           {units.length > 0 && <span style={{ fontFamily: serif, fontSize: 13, color: TOW.faint }}>{open ? '▾' : '▸'}</span>}
         </span>
       </button>
-      {open && units.length > 0 && (
+      {units.length > 0 && (
+        <div className="m-collapse" data-open={open ? '' : undefined}>
+        <div className="m-collapse-inner">
         <ul style={{ listStyle: 'none', margin: '6px 0 0', padding: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
           {units.map((u, i) => (
             <li key={u.uid ?? `${u.naam}-${i}`} style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10, padding: '0 3px' }}>
@@ -194,6 +197,8 @@ function LijstBlok({ lijst, heading, open: openInit = true }: {
             </li>
           )}
         </ul>
+        </div>
+        </div>
       )}
     </div>
   );
@@ -1147,7 +1152,7 @@ export function CampaignBattlePanel({ code, onDismiss }: { code: string; onDismi
 
 
   return wrap(
-    <>
+    <div className="m-fade">
       {header}
 
       <div style={{ ...eb, fontSize: 8.5, color: TOW.goldDeep, marginBottom: 6 }}>
@@ -1309,6 +1314,6 @@ export function CampaignBattlePanel({ code, onDismiss }: { code: string; onDismi
       {handFout && <div style={{ fontFamily: serif, fontSize: 13.5, color: TOW.blood, marginTop: 10 }}>{handFout}</div>}
 
       {error && <div style={{ fontFamily: serif, fontSize: 13.5, color: TOW.blood, marginTop: 12 }}>{error}</div>}
-    </>,
+    </div>,
   );
 }

@@ -397,3 +397,308 @@
 :root[data-theme='dark'] .tow-leather {
   background: linear-gradient(180deg, #161a1f, #12161b);
 }
+
+/* =====================================================================================
+   MOTION
+   Foundation for all UI motion. Reference + pitfalls: docs/motion.md. JS side: src/lib/motion.ts.
+   Rules of thumb baked in below:
+   - Enter animations use fill-mode BACKWARDS only. A forwards/both fill would keep overriding inline
+     styles after the animation ends (the swipe-to-dismiss hook drives the sheet via inline transform).
+   - Exit animations (under [data-closing]) use FORWARDS so the element stays hidden until unmount,
+     and all last exactly --m-exit so one JS timeout (M_EXIT_MS) fits every class.
+   - Movement uses the individual `translate` / `scale` properties instead of `transform`. They
+     compose with an element's own inline `transform` (e.g. translate(-50%,-50%) centring, or the
+     swipe offset) instead of clobbering it for the duration of the animation.
+   - Only opacity + translate/scale are animated (compositor-only). Exception: .m-collapse, which
+     has to animate grid rows to reveal content.
+   - Global press/focus rules live in @layer base and use :where(), so inline styles, existing
+     classes and Tailwind utilities always win.
+   ===================================================================================== */
+:root {
+  --m-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-ease-spring: cubic-bezier(0.32, 0.72, 0, 1); /* iOS sheet curve */
+  --m-ease-inout: cubic-bezier(0.45, 0, 0.25, 1);
+  --m-fast: 140ms;
+  --m-base: 240ms;
+  --m-slow: 380ms;
+  --m-exit: 200ms;
+}
+
+@layer base {
+  /* Press feedback: every tap is acknowledged. `scale` (not transform) so an inline transform on
+     the element survives. Labels are deliberately excluded (a label wrapping a whole row would
+     shrink the row). Opt out with .m-nopress on the element or any ancestor. An element that sets
+     its own inline `transition` still gets the scale, just without easing. */
+  :where(button:not(:disabled), [role='button']:not([aria-disabled='true']), a[href]):where(:not(.m-nopress, .m-nopress *)) {
+    transition-property: transform, scale, opacity, background-color, border-color, color, box-shadow, filter;
+    transition-duration: var(--m-fast);
+    transition-timing-function: var(--m-ease-out);
+  }
+  :where(button:not(:disabled), [role='button']:not([aria-disabled='true']), a[href]):where(:not(.m-nopress, .m-nopress *)):active {
+    scale: 0.97;
+  }
+  /* Stronger press for small pills, icon buttons and primary buttons. */
+  :where(.m-press):where(:not(:disabled, [aria-disabled='true'])):active {
+    scale: 0.95;
+  }
+
+  /* Calm focus ring for keyboard users. Outline never affects layout. Text inputs are left alone:
+     browsers match :focus-visible on every tap into a text field, which would flash a red ring. */
+  :where(button, a[href], summary, [role], [tabindex]:not([tabindex='-1']), input[type='checkbox'], input[type='radio'], input[type='range']):focus-visible {
+    outline: 2px solid var(--tow-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Hover only on devices that really hover; on touch, :hover sticks after a tap. */
+@media (hover: hover) {
+  :where(.m-hover):hover {
+    filter: brightness(1.04);
+  }
+}
+
+/* ---- Keyframes ----
+   Exit keyframes only define `to`, so they start from whatever the element currently shows
+   (including a half-dragged sheet). */
+@keyframes m-fade-in {
+  from { opacity: 0; }
+}
+@keyframes m-fade-out {
+  to { opacity: 0; }
+}
+@keyframes m-sheet-in {
+  from { translate: 0 100%; }
+}
+@keyframes m-sheet-out {
+  to { translate: 0 100%; }
+}
+@keyframes m-dialog-in {
+  from { opacity: 0; scale: 0.96; translate: 0 8px; }
+}
+@keyframes m-dialog-out {
+  to { opacity: 0; scale: 0.96; translate: 0 8px; }
+}
+@keyframes m-layer-in {
+  from { opacity: 0; translate: 28px 0; }
+}
+@keyframes m-layer-out {
+  to { opacity: 0; translate: 28px 0; }
+}
+@keyframes m-rise-in {
+  from { opacity: 0; translate: 0 8px; }
+}
+@keyframes m-rise-out {
+  to { opacity: 0; translate: 0 8px; }
+}
+@keyframes m-pop {
+  40% { scale: 1.08; }
+}
+
+@layer components {
+  /* Enter: fill BACKWARDS only (see header). */
+  .m-backdrop {
+    animation: m-fade-in var(--m-base) var(--m-ease-out) backwards;
+  }
+  .m-sheet {
+    animation: m-sheet-in var(--m-slow) var(--m-ease-spring) backwards;
+  }
+  .m-dialog {
+    animation: m-dialog-in var(--m-base) var(--m-ease-out) backwards;
+  }
+  .m-layer {
+    animation: m-layer-in 320ms var(--m-ease-out) backwards;
+  }
+  .m-rise {
+    animation: m-rise-in var(--m-base) var(--m-ease-out) backwards;
+  }
+  .m-fade {
+    animation: m-fade-in var(--m-base) var(--m-ease-out) backwards;
+  }
+  .m-stagger > * {
+    animation: m-rise-in var(--m-base) var(--m-ease-out) backwards;
+  }
+  .m-stagger > :nth-child(2) { animation-delay: 30ms; }
+  .m-stagger > :nth-child(3) { animation-delay: 60ms; }
+  .m-stagger > :nth-child(4) { animation-delay: 90ms; }
+  .m-stagger > :nth-child(5) { animation-delay: 120ms; }
+  .m-stagger > :nth-child(6) { animation-delay: 150ms; }
+  .m-stagger > :nth-child(7) { animation-delay: 180ms; }
+  .m-stagger > :nth-child(8) { animation-delay: 210ms; }
+  .m-stagger > :nth-child(9) { animation-delay: 240ms; }
+  .m-stagger > :nth-child(10) { animation-delay: 270ms; }
+  /* Children 11+ get no delay: a long list must not keep trickling in. */
+
+  .m-pop {
+    animation: m-pop 260ms var(--m-ease-out);
+  }
+
+  /* Exit: exactly --m-exit, fill FORWARDS so nothing flashes back before React unmounts.
+     pointer-events off so a second tap cannot hit a closing panel. */
+  /* The scrim keeps catching taps while it fades: in many overlays the scrim IS the wrapper, and
+     letting taps through would hit the page underneath (a double tap on the scrim would open a row).
+     A second tap just calls the idempotent close() again. */
+  .m-backdrop[data-closing] {
+    animation: m-fade-out var(--m-exit) var(--m-ease-out) forwards;
+  }
+  .m-fade[data-closing] {
+    animation: m-fade-out var(--m-exit) var(--m-ease-out) forwards;
+    pointer-events: none;
+  }
+  .m-sheet[data-closing] {
+    animation: m-sheet-out var(--m-exit) var(--m-ease-out) forwards;
+    pointer-events: none;
+  }
+  .m-dialog[data-closing] {
+    animation: m-dialog-out var(--m-exit) var(--m-ease-out) forwards;
+    pointer-events: none;
+  }
+  .m-layer[data-closing] {
+    animation: m-layer-out var(--m-exit) var(--m-ease-out) forwards;
+    pointer-events: none;
+  }
+  .m-rise[data-closing] {
+    animation: m-rise-out var(--m-exit) var(--m-ease-out) forwards;
+    pointer-events: none;
+  }
+
+  /* Disclosure height via grid rows 0fr -> 1fr: animates to the content's real height without
+     measuring, works in every engine we target (older ones just snap). Usage:
+       <div className="m-collapse" data-open={open ? '' : undefined}>
+         <div className="m-collapse-inner">...content...</div>
+       </div>
+     data-open="false" is treated as closed, so data-open={open} also works.
+     visibility is delayed on close so the content stays visible while collapsing, and hidden content
+     cannot be tabbed into. */
+  .m-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--m-base) var(--m-ease-out),
+      visibility 0s linear var(--m-base);
+  }
+  .m-collapse[data-open]:not([data-open='false']) {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows var(--m-base) var(--m-ease-out),
+      visibility 0s linear 0s;
+  }
+  .m-collapse > .m-collapse-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  /* Keep a chrome element (tab bar, nav rail) out of the page cross-fade. A view-transition-name
+     must be unique in the document, otherwise the browser aborts the transition: one element per
+     name, hence a second name for a second piece of chrome. */
+  .m-vt-chrome {
+    view-transition-name: m-chrome;
+  }
+  .m-vt-chrome-2 {
+    view-transition-name: m-chrome-2;
+  }
+}
+
+/* ---- View transitions (driven by withViewTransition in src/lib/motion.ts) ----
+   The helper sets html[data-vt] to the kind for the duration of the transition. These pseudo
+   elements only exist during a transition, so `both` fill is fine here. */
+@keyframes m-vt-fade-in {
+  from { opacity: 0; }
+}
+@keyframes m-vt-fade-out {
+  to { opacity: 0; }
+}
+@keyframes m-vt-rise-in {
+  from { translate: 0 6px; }
+}
+@keyframes m-vt-push-old {
+  to { opacity: 0; translate: -20px 0; }
+}
+@keyframes m-vt-push-new {
+  from { opacity: 0; translate: 28px 0; }
+}
+@keyframes m-vt-pop-old {
+  to { opacity: 0; translate: 20px 0; }
+}
+@keyframes m-vt-pop-new {
+  from { opacity: 0; translate: -28px 0; }
+}
+
+/* Default and `fade`: plain cross-fade. */
+::view-transition-old(root) {
+  animation: m-vt-fade-out 200ms var(--m-ease-out) both;
+}
+::view-transition-new(root) {
+  animation: m-vt-fade-in 200ms var(--m-ease-out) both;
+}
+html[data-vt='tab']::view-transition-old(root) {
+  animation: m-vt-fade-out 180ms var(--m-ease-out) both;
+}
+html[data-vt='tab']::view-transition-new(root) {
+  animation:
+    m-vt-fade-in 180ms var(--m-ease-out) both,
+    m-vt-rise-in 180ms var(--m-ease-out) both;
+}
+html[data-vt='push']::view-transition-old(root) {
+  animation: m-vt-push-old 280ms var(--m-ease-out) both;
+}
+html[data-vt='push']::view-transition-new(root) {
+  animation: m-vt-push-new 280ms var(--m-ease-out) both;
+}
+html[data-vt='pop']::view-transition-old(root) {
+  animation: m-vt-pop-old 280ms var(--m-ease-out) both;
+}
+html[data-vt='pop']::view-transition-new(root) {
+  animation: m-vt-pop-new 280ms var(--m-ease-out) both;
+}
+
+/* Chrome stays put: no group morph, no cross-fade, the new snapshot shows immediately. */
+::view-transition-group(m-chrome),
+::view-transition-group(m-chrome-2),
+::view-transition-new(m-chrome),
+::view-transition-new(m-chrome-2) {
+  animation: none;
+}
+::view-transition-old(m-chrome),
+::view-transition-old(m-chrome-2) {
+  display: none;
+}
+
+/* ---- Reduced motion: no movement. Short opacity fades (max 120ms) for things that appear;
+   everything else off. The JS helpers also skip waiting (exit timers, swipe, view transitions). */
+@media (prefers-reduced-motion: reduce) {
+  :where(button, [role='button'], a[href]):active,
+  :where(.m-press):active {
+    scale: none;
+  }
+  .m-backdrop,
+  .m-sheet,
+  .m-dialog,
+  .m-layer,
+  .m-rise,
+  .m-fade,
+  .m-stagger > *,
+  .m-stagger > :nth-child(n) {
+    animation: m-fade-in 120ms linear backwards;
+    animation-delay: 0s;
+  }
+  .m-pop,
+  .m-backdrop[data-closing],
+  .m-fade[data-closing],
+  .m-sheet[data-closing],
+  .m-dialog[data-closing],
+  .m-layer[data-closing],
+  .m-rise[data-closing] {
+    animation: none;
+  }
+  .m-collapse,
+  .m-collapse[data-open]:not([data-open='false']) {
+    transition: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

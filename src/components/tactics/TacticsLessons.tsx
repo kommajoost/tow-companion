@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { TOW, towFont } from '../../design/tow';
 import {
   lesThemas, tijdLabel, type Bron, type BronnenBestand, type Fase, type Kanaal, type Kernpunt, type KernpuntenBestand, type Les,
@@ -87,6 +87,18 @@ export function TacticsLessons({ lessen, vocab, tags, bronnen, principes, kernpu
   const [klap, setKlap] = useState<Map<string, boolean>>(() => new Map());
   const q = query.trim().toLowerCase();
 
+  // Motion only: did the stack last grow (a layer was pushed: it slides in, m-layer) or shrink (back:
+  // the revealed layer fades in, m-fade)? Kept in refs and only updated when the depth changes, so a
+  // re-render at the same depth never swaps the class (which would replay the animation). No view
+  // transitions here: this page covers the tab bar (see TacticsPage).
+  const vorigeDiepte = useRef(lagen.length);
+  const richting = useRef<'in' | 'uit'>('uit');
+  if (lagen.length !== vorigeDiepte.current) {
+    richting.current = lagen.length > vorigeDiepte.current ? 'in' : 'uit';
+    vorigeDiepte.current = lagen.length;
+  }
+  const laagKlasse = richting.current === 'in' ? 'm-layer' : 'm-fade';
+
   const bronIndex = useMemo(() => new Map<string, Bron>((bronnen?.bronnen ?? []).map((b) => [b.id, b])), [bronnen]);
   const kanaalIndex = useMemo(() => new Map<string, Kanaal>((bronnen?.kanalen ?? []).map((k) => [k.id, k])), [bronnen]);
   const themaIndex = useMemo(() => new Map<string, Thema>(vocab.themas.map((t) => [t.id, t])), [vocab]);
@@ -172,7 +184,7 @@ export function TacticsLessons({ lessen, vocab, tags, bronnen, principes, kernpu
     const actief = wide && top?.soort === 'les' && top.id === l.id;
     return (
       <li key={l.id} style={{ ...rowCard, borderColor: actief ? TOW.goldDeep : TOW.line, background: actief ? 'rgba(138,108,48,0.10)' : TOW.panel2 }}>
-        <button type="button" onClick={() => onOpenLes(l.id, vanuitLijst)} style={rowButton} aria-current={actief ? 'true' : undefined}>
+        <button type="button" className="m-nopress" onClick={() => onOpenLes(l.id, vanuitLijst)} style={rowButton} aria-current={actief ? 'true' : undefined}>
           <span style={{ ...titleText, ...clamp2 }}>{l.titel}</span>
           <Meta parts={meta} />
           {(l.markeringen.length > 0 || extra) && (
@@ -196,6 +208,7 @@ export function TacticsLessons({ lessen, vocab, tags, bronnen, principes, kernpu
       <li key={p.id} style={{ ...rowCard, borderColor: actief ? TOW.goldDeep : TOW.line, background: actief ? 'rgba(138,108,48,0.10)' : TOW.panel2 }}>
         <button
           type="button"
+          className="m-nopress"
           onClick={() => onOpenPrincipe(p.id, opties.vanuitLijst)}
           aria-current={actief ? 'true' : undefined}
           style={{ ...rowButton, flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}
@@ -222,6 +235,7 @@ export function TacticsLessons({ lessen, vocab, tags, bronnen, principes, kernpu
       <li key={k.id} style={{ borderTop: nr > 1 ? `1px solid ${TOW.hairline}` : 'none', background: actief ? 'rgba(138,108,48,0.10)' : 'transparent' }}>
         <button
           type="button"
+          className="m-nopress"
           onClick={() => onOpenKernpunt(sub, k.id)}
           aria-current={actief ? 'true' : undefined}
           style={{ ...rowButton, width: '100%', minHeight: 44, flexDirection: 'row', alignItems: 'flex-start', gap: 10, padding: '9px 12px' }}
@@ -336,6 +350,7 @@ export function TacticsLessons({ lessen, vocab, tags, bronnen, principes, kernpu
                 <li key={t.id} style={{ ...rowCard, borderColor: actief ? TOW.goldDeep : TOW.line, background: actief ? 'rgba(138,108,48,0.10)' : TOW.panel2 }}>
                   <button
                     type="button"
+                    className="m-nopress"
                     onClick={() => onOpenThema(t.id)}
                     aria-current={actief ? 'true' : undefined}
                     style={{ ...rowButton, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 50 }}
@@ -495,9 +510,10 @@ export function TacticsLessons({ lessen, vocab, tags, bronnen, principes, kernpu
               )}
               <button type="button" onClick={() => wissel(g.key, i)} aria-expanded={open} style={alleLessenKnop}>
                 <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>All {meervoud(g.lessen.length, 'lesson', 'lessons')}</span>
-                <span aria-hidden style={{ fontSize: 16, lineHeight: 1, width: 12, textAlign: 'center', transform: open ? 'rotate(90deg)' : 'none' }}>›</span>
+                <span aria-hidden style={{ fontSize: 16, lineHeight: 1, width: 12, textAlign: 'center', transform: open ? 'rotate(90deg)' : 'none', transition: 'transform var(--m-base) var(--m-ease-out)' }}>›</span>
               </button>
-              {open && <ul style={{ ...lijstStijl, marginTop: 2 }}>{g.lessen.map((l) => lesRij(l, [faseNaam(l.fase), specifiekLeger(l)], false))}</ul>}
+              {/* Stays conditional (a section can hold dozens of lessons); the list rises in. */}
+              {open && <ul className="m-rise" style={{ ...lijstStijl, marginTop: 2 }}>{g.lessen.map((l) => lesRij(l, [faseNaam(l.fase), specifiekLeger(l)], false))}</ul>}
             </section>
           );
         })}
@@ -604,7 +620,7 @@ export function TacticsLessons({ lessen, vocab, tags, bronnen, principes, kernpu
         <div style={{ width: 380, flexShrink: 0, overflowY: 'auto', padding: '14px 14px 40px', borderRight: `1px solid ${TOW.lineStrong}` }}>
           {lijst}
         </div>
-        <div key={top ? `${lagen.length}-${top.soort}-${top.id}` : 'leeg'} style={{ flex: 1, minWidth: 0, overflowY: 'auto', padding: '14px 24px 40px' }}>
+        <div key={top ? `${lagen.length}-${top.soort}-${top.id}` : 'leeg'} className={laagKlasse} style={{ flex: 1, minWidth: 0, overflowY: 'auto', padding: '14px 24px 40px' }}>
           {top ? (
             <>
               {lagen.length > 1 && <div style={{ margin: '0 0 6px -4px' }}><BackButton onClick={onTerug} label={laagNaam(lagen[lagen.length - 2])} /></div>}
@@ -618,12 +634,16 @@ export function TacticsLessons({ lessen, vocab, tags, bronnen, principes, kernpu
 
   // Telefoon: elke laag blijft gemount (verborgen) zodat de scrollpositie bewaard blijft; terug gaat
   // via de knop in de kop van de pagina of de hardware-Back.
+  // Motion: an animation restarts whenever an element goes from display:none to visible, so the list
+  // (m-fade) fades back in when you return to it, and only the visible top layer gets a class:
+  // m-layer when it was just pushed, m-fade when it was revealed by going back.
   return (
     <>
-      <div style={{ height: '100%', overflowY: 'auto', padding: '12px 12px 40px', display: top ? 'none' : 'block' }}>{lijst}</div>
+      <div className="m-fade" style={{ height: '100%', overflowY: 'auto', padding: '12px 12px 40px', display: top ? 'none' : 'block' }}>{lijst}</div>
       {lagen.map((laag, i) => (
         <div
           key={`${i}-${laag.soort}-${laag.id}`}
+          className={i === lagen.length - 1 ? laagKlasse : undefined}
           style={{ height: '100%', overflowY: 'auto', padding: '14px 12px 40px', display: i === lagen.length - 1 ? 'block' : 'none' }}
         >
           {laagView(laag)}

@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useUI } from '../state';
 import { useBackClose } from '../lib/backStack';
 import { useSwipeToDismiss } from '../lib/useSwipeToDismiss';
+import { useExit } from '../lib/motion';
 import { RuleContent } from './RuleContent';
 
 // One back-stack registrant per stacked rule level, so a hardware Back closes ONE rule at a time
@@ -28,11 +29,22 @@ export function RuleSheet() {
     return () => window.removeEventListener('resize', on);
   }, []);
 
+  // Closing the WHOLE sheet (✕, scrim, or ‹ Back / Esc on the last rule) animates out first:
+  // `closeSheet` plays the exit and then empties the stack. Stepping back inside the sheet
+  // (depth > 1) is instant; only the content fades (keyed on the rule below). Hardware Back
+  // (RuleBackLayer) and the swipe keep calling closeTopRule directly: Back has no exit animation, and
+  // the swipe animates the sheet out itself.
+  const { close: closeSheet, exitProps } = useExit(closeAllRules, { open: depth > 0 });
+  const closeTop = useCallback(() => {
+    if (depth > 1) closeTopRule();
+    else closeSheet();
+  }, [depth, closeTopRule, closeSheet]);
+
   // Lock background scroll + close on Escape while the sheet is open.
   useEffect(() => {
     if (!depth) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeTopRule();
+      if (e.key === 'Escape') closeTop();
     };
     document.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
@@ -41,10 +53,10 @@ export function RuleSheet() {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prev;
     };
-  }, [depth, closeTopRule]);
+  }, [depth, closeTop]);
 
   // Swiping the header down (on phones) closes the top rule, like Back / Esc.
-  const { handleProps, sheetStyle } = useSwipeToDismiss(closeTopRule);
+  const { handleProps, sheetStyle, backdropStyle } = useSwipeToDismiss(closeTopRule);
 
   if (!depth) return null;
 
@@ -63,18 +75,23 @@ export function RuleSheet() {
       {sheetStack.map((slug, i) => (
         <RuleBackLayer key={`${slug}-${i}`} onClose={closeTopRule} />
       ))}
+      {/* Sibling scrim (not a wrapper), so dimming it while the sheet is dragged never fades the sheet. */}
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-[1px]"
-        onClick={closeAllRules}
+        className="m-backdrop absolute inset-0 bg-black/60 backdrop-blur-[1px]"
+        {...exitProps}
+        onClick={closeSheet}
+        style={backdropStyle}
       />
+      {/* Not keyed on the rule any more: navigating inside the sheet keeps the panel in place and
+          only the content below fades. The panel animates in once, when the sheet opens. */}
       <div
-        key={top}
         className={
           wide
-            ? 'relative flex w-full max-w-[560px] max-h-[82vh] flex-col rounded-2xl border border-accent-2 bg-surface shadow-2xl'
-            : 'relative flex max-h-[88vh] flex-col rounded-t-2xl border-t-2 border-accent-2 bg-surface shadow-2xl'
+            ? 'm-dialog relative flex w-full max-w-[560px] max-h-[82vh] flex-col rounded-2xl border border-accent-2 bg-surface shadow-2xl'
+            : 'm-sheet relative flex max-h-[88vh] flex-col rounded-t-2xl border-t-2 border-accent-2 bg-surface shadow-2xl'
         }
-        style={{ animation: wide ? 'sheet-pop 0.18s ease-out' : 'sheet-up 0.22s ease-out', ...sheetStyle }}
+        {...exitProps}
+        style={sheetStyle}
       >
         <div className="flex items-center gap-2 border-b border-border-soft px-2 py-2" {...(wide ? {} : handleProps)} style={wide ? undefined : { touchAction: 'none' }}>
           {depth > 1 ? (
@@ -91,23 +108,19 @@ export function RuleSheet() {
           )}
           {!wide && <div className="mx-auto h-1 w-10 rounded-full bg-border" />}
           <button
-            onClick={closeAllRules}
+            onClick={closeSheet}
             aria-label="Close"
-            className="ml-auto rounded-lg px-3 py-1.5 text-lg text-ink-dim active:bg-surface-2"
+            className="m-press ml-auto rounded-lg px-3 py-1.5 text-lg text-ink-dim active:bg-surface-2"
           >
             ✕
           </button>
         </div>
 
-        <div className="overflow-y-auto px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">
+        {/* Keyed on the rule: a new rule starts at the top of the scroll and fades in. */}
+        <div key={top} className="m-fade overflow-y-auto px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">
           <RuleContent slug={top} />
         </div>
       </div>
-
-      <style>{`
-        @keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
-        @keyframes sheet-pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
-      `}</style>
     </div>
   );
 }

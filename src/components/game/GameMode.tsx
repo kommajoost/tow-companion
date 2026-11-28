@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { TOW, towFont } from '../../design/tow';
 import { usePersistentState } from '../../store';
+import { withViewTransition } from '../../lib/motion';
 import { useGame } from '../../game';
 import { DEFAULT_SHEET, normSheet, type BattleSheet } from '../../lib/battleSheet';
 import { GameStart } from './GameStart';
@@ -81,16 +82,16 @@ export function GameMode() {
         <LobbySheetEditor
           sheet={normSheet(tracker.sheet) ?? DEFAULT_SHEET}
           onSave={(s) => { setSheet(s); setSheetBewerken(false); }}
-          onCancel={() => setSheetBewerken(false)}
+          onCancel={() => withViewTransition(() => setSheetBewerken(false), 'pop')}
         />
       ) : inLobby ? (
-        <GameLobby onEditSheet={() => setSheetBewerken(true)} />
+        <GameLobby onEditSheet={() => withViewTransition(() => setSheetBewerken(true), 'push')} />
       ) : seat ? (
         <GameView />
       ) : nieuw ? (
         <NewBattleWizard onBack={() => setNieuw(false)} />
       ) : (
-        <GameStart onNewBattle={() => setNieuw(true)} />
+        <GameStart onNewBattle={() => withViewTransition(() => setNieuw(true), 'push')} />
       )}
       </div>
     </div>
@@ -122,12 +123,12 @@ function LobbySheetEditor({ sheet, onSave, onCancel }: {
 
         <div style={{ display: 'flex', gap: 8, marginTop: 20, flexWrap: 'wrap' }}>
           <button
-            onClick={() => (stap > 0 ? setStap(stap - 1) : onCancel())}
+            onClick={() => (stap > 0 ? withViewTransition(() => setStap(stap - 1), 'pop') : onCancel())}
             style={{ flex: '0 0 auto', padding: '11px 16px', borderRadius: 11, cursor: 'pointer', border: `1px solid ${TOW.lineStrong}`, background: 'transparent', color: TOW.inkDim, fontFamily: towFont.display, fontWeight: 600, fontSize: 14 }}
           >{stap > 0 ? '‹ Back' : 'Cancel'}</button>
           {stap < BF_STEPS.length - 1 && (
             <button
-              onClick={() => setStap(stap + 1)}
+              onClick={() => withViewTransition(() => setStap(stap + 1), 'push')}
               style={{ flex: '1 1 120px', padding: '11px 16px', borderRadius: 11, cursor: 'pointer', border: `1px solid ${TOW.lineStrong}`, background: 'transparent', color: TOW.inkDim, fontFamily: towFont.display, fontWeight: 600, fontSize: 14 }}
             >Next ›</button>
           )}

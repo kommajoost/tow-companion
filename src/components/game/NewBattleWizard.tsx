@@ -3,6 +3,7 @@ import { TOW, towFont, engraved } from '../../design/tow';
 import { DiceIcon, SoloIcon, HostIcon, JoinIcon, MapIcon, TurnsIcon } from '../../design/icons';
 import { usePersistentState, setPersisted } from '../../store';
 import { useBackClose } from '../../lib/backStack';
+import { withViewTransition } from '../../lib/motion';
 import { useGame } from '../../game';
 import { parseArmyList } from '../../lib/armyParser';
 import { makeTroopTypeLookup, enrichArmyTroopTypes } from '../../lib/troopTypes';
@@ -172,9 +173,10 @@ function Vinkje({ aan, onClick, titel, uitleg }: { aan: boolean; onClick: () => 
       onClick={onClick}
       role="checkbox"
       aria-checked={aan}
-      style={{ width: '100%', display: 'flex', alignItems: 'flex-start', gap: 9, cursor: 'pointer', padding: '10px 12px', borderRadius: 10, textAlign: 'left', border: `1px solid ${aan ? TOW.goldDeep : TOW.line}`, background: aan ? 'rgba(184,134,47,0.10)' : 'transparent' }}
+      className="m-nopress"
+      style={{ width: '100%', display: 'flex', alignItems: 'flex-start', gap: 9, cursor: 'pointer', padding: '10px 12px', borderRadius: 10, textAlign: 'left', border: `1px solid ${aan ? TOW.goldDeep : TOW.line}`, background: aan ? 'rgba(184,134,47,0.10)' : 'transparent', transition: 'background-color var(--m-fast) var(--m-ease-out), border-color var(--m-fast) var(--m-ease-out)' }}
     >
-      <span style={{ width: 18, height: 18, marginTop: 1, flexShrink: 0, borderRadius: 5, border: `1px solid ${aan ? TOW.goldDeep : TOW.lineStrong}`, background: aan ? goldGrad : 'transparent', color: TOW.onGrad, fontSize: 12, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{aan ? '✓' : ''}</span>
+      <span style={{ width: 18, height: 18, marginTop: 1, flexShrink: 0, borderRadius: 5, border: `1px solid ${aan ? TOW.goldDeep : TOW.lineStrong}`, background: aan ? goldGrad : 'transparent', color: TOW.onGrad, fontSize: 12, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', transition: 'border-color var(--m-fast) var(--m-ease-out)' }}>{aan ? '✓' : ''}</span>
       <span style={{ minWidth: 0 }}>
         <span style={{ display: 'block', fontFamily: towFont.display, fontWeight: 600, fontSize: 14, color: aan ? TOW.ink : TOW.parchDim }}>{titel}</span>
         <span style={{ display: 'block', fontFamily: towFont.serif, fontSize: 12, color: TOW.muted, lineHeight: 1.35, marginTop: 2 }}>{uitleg}</span>
@@ -203,9 +205,9 @@ function TweakRij({ label, waarde, onHerrol, onEdit, onUit }: {
         <span style={{ ...eb, fontSize: 8, color: TOW.muted, display: 'block' }}>{label}</span>
         <span style={{ display: 'block', fontFamily: towFont.serif, fontSize: 13, color: TOW.ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{waarde}</span>
       </span>
-      {onHerrol && <button onClick={onHerrol} title={`Re-roll ${label.toLowerCase()}`} aria-label={`Re-roll ${label.toLowerCase()}`} style={knop}><DiceIcon size={16} /></button>}
-      {onEdit && <button onClick={onEdit} title={`Edit ${label.toLowerCase()}`} aria-label={`Edit ${label.toLowerCase()}`} style={knop}>✎</button>}
-      {onUit && <button onClick={onUit} title={`Remove ${label.toLowerCase()}`} aria-label={`Remove ${label.toLowerCase()}`} style={{ ...knop, border: `1px solid ${TOW.line}`, background: 'transparent', color: TOW.muted }}>✕</button>}
+      {onHerrol && <button onClick={onHerrol} title={`Re-roll ${label.toLowerCase()}`} aria-label={`Re-roll ${label.toLowerCase()}`} className="m-press" style={knop}><DiceIcon size={16} /></button>}
+      {onEdit && <button onClick={onEdit} title={`Edit ${label.toLowerCase()}`} aria-label={`Edit ${label.toLowerCase()}`} className="m-press" style={knop}>✎</button>}
+      {onUit && <button onClick={onUit} title={`Remove ${label.toLowerCase()}`} aria-label={`Remove ${label.toLowerCase()}`} className="m-press" style={{ ...knop, border: `1px solid ${TOW.line}`, background: 'transparent', color: TOW.muted }}>✕</button>}
     </div>
   );
 }
@@ -363,7 +365,7 @@ export function NewBattleWizard({ onBack }: { onBack: () => void }) {
     : 'None';
 
   /** Naar de step-by-step-editor springen op een specifieke stap (de ✎-knoppen). */
-  const bewerk = (bfStap: number) => zet({ tak: 'step', bfStap, viaGenerate: true });
+  const bewerk = (bfStap: number) => withViewTransition(() => zet({ tak: 'step', bfStap, viaGenerate: true }), 'push');
 
   // ── Doorgaan-knop: mag het al? ────────────────────────────────────────────────────────────────
   // SOLO HEEFT GEEN NAAM NODIG (Joost 28-10-2026: "bij een solo game hoef ik mijn naam niet in te
@@ -443,7 +445,7 @@ export function NewBattleWizard({ onBack }: { onBack: () => void }) {
       {FORMATS.map((f) => {
         const on = d.sheet.format === f.id;
         return (
-          <button key={f.id} onClick={() => setSheet(wisselFormat(d.sheet, f.id as BattleFormat))} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, textAlign: 'left', padding: '11px 13px', borderRadius: 10, cursor: 'pointer', border: `1px solid ${on ? TOW.goldDeep : TOW.line}`, background: on ? 'rgba(138,108,48,0.10)' : TOW.cardLt }}>
+          <button key={f.id} onClick={() => setSheet(wisselFormat(d.sheet, f.id as BattleFormat))} className="m-nopress" style={{ display: 'flex', alignItems: 'flex-start', gap: 10, textAlign: 'left', padding: '11px 13px', borderRadius: 10, cursor: 'pointer', border: `1px solid ${on ? TOW.goldDeep : TOW.line}`, background: on ? 'rgba(138,108,48,0.10)' : TOW.cardLt, transition: 'background-color var(--m-fast) var(--m-ease-out), border-color var(--m-fast) var(--m-ease-out)' }}>
             <span style={{ width: 18, height: 18, marginTop: 2, flexShrink: 0, borderRadius: 99, border: `1px solid ${on ? TOW.goldDeep : TOW.lineStrong}`, background: on ? goldGrad : 'transparent', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: TOW.onGrad, fontSize: 11, fontWeight: 700 }}>{on ? '✓' : ''}</span>
             <span style={{ minWidth: 0 }}>
               <span style={{ display: 'block', fontFamily: towFont.display, fontWeight: 700, fontSize: 14.5, color: on ? TOW.goldDeep : TOW.ink }}>{f.label}</span>
@@ -456,7 +458,7 @@ export function NewBattleWizard({ onBack }: { onBack: () => void }) {
   );
 
   const wijzigKnop = (
-    <button onClick={() => zet({ stap: STAP.battlefield })} style={{ flexShrink: 0, padding: '6px 12px', borderRadius: 8, border: `1px solid ${TOW.goldDeep}`, background: 'rgba(184,134,47,0.12)', color: TOW.goldDeep, cursor: 'pointer', fontFamily: towFont.display, fontWeight: 600, fontSize: 12.5 }}>✎ Edit</button>
+    <button onClick={() => withViewTransition(() => zet({ stap: STAP.battlefield }), 'pop')} style={{ flexShrink: 0, padding: '6px 12px', borderRadius: 8, border: `1px solid ${TOW.goldDeep}`, background: 'rgba(184,134,47,0.12)', color: TOW.goldDeep, cursor: 'pointer', fontFamily: towFont.display, fontWeight: 600, fontSize: 12.5 }}>✎ Edit</button>
   );
 
   const startLabel = d.modus === 'solo' ? 'Start battle' : d.modus === 'host' ? 'Create game & get code' : 'Join battle';
@@ -465,7 +467,7 @@ export function NewBattleWizard({ onBack }: { onBack: () => void }) {
     <div className="tow-field" style={{ height: '100%', overflowY: 'auto', color: TOW.ink }}>
       <div style={{ maxWidth: 760, margin: '0 auto', padding: '12px 14px 32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-          <button onClick={vorige} aria-label="Back" style={{ height: 32, flexShrink: 0, borderRadius: 8, cursor: 'pointer', border: `1px solid ${TOW.lineStrong}`, background: TOW.cardLt, fontFamily: towFont.display, fontWeight: 600, fontSize: 12.5, color: TOW.inkDim, padding: '0 11px' }}>‹ Back</button>
+          <button onClick={() => (actief.indexOf(d.stap) > 0 ? withViewTransition(vorige, 'pop') : vorige())} aria-label="Back" style={{ height: 32, flexShrink: 0, borderRadius: 8, cursor: 'pointer', border: `1px solid ${TOW.lineStrong}`, background: TOW.cardLt, fontFamily: towFont.display, fontWeight: 600, fontSize: 12.5, color: TOW.inkDim, padding: '0 11px' }}>‹ Back</button>
           <h2 style={{ margin: 0, minWidth: 0, fontFamily: towFont.display, fontWeight: 700, fontSize: 20, color: TOW.ink }}>New battle</h2>
         </div>
 
@@ -504,7 +506,7 @@ export function NewBattleWizard({ onBack }: { onBack: () => void }) {
             ] as const).map(([m, Icon, titel, uitleg]) => {
               const on = d.modus === m;
               return (
-                <button key={m} onClick={() => zet({ modus: m })} style={{ display: 'flex', alignItems: 'flex-start', gap: 11, width: '100%', textAlign: 'left', padding: '13px 15px', borderRadius: 12, cursor: 'pointer', border: `1px solid ${on ? TOW.goldDeep : TOW.line}`, background: on ? 'rgba(184,134,47,0.12)' : TOW.panel2 }}>
+                <button key={m} onClick={() => zet({ modus: m })} className="m-nopress" style={{ display: 'flex', alignItems: 'flex-start', gap: 11, width: '100%', textAlign: 'left', padding: '13px 15px', borderRadius: 12, cursor: 'pointer', border: `1px solid ${on ? TOW.goldDeep : TOW.line}`, background: on ? 'rgba(184,134,47,0.12)' : TOW.panel2, transition: 'background-color var(--m-fast) var(--m-ease-out), border-color var(--m-fast) var(--m-ease-out)' }}>
                   <span aria-hidden style={{ flexShrink: 0, marginTop: 1, color: on ? TOW.goldDeep : TOW.inkDim }}><Icon size={21} /></span>
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{ display: 'block', fontFamily: towFont.display, fontWeight: 700, fontSize: 15, color: on ? TOW.goldDeep : TOW.ink }}>{titel}</span>
@@ -542,14 +544,14 @@ export function NewBattleWizard({ onBack }: { onBack: () => void }) {
           {d.tak === null && (<>
             <div style={{ ...eb, fontSize: 9, color: TOW.muted, marginBottom: 8 }}>How do you want the battlefield?</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <button onClick={() => zet({ tak: 'generate', viaGenerate: false })} style={{ display: 'flex', alignItems: 'flex-start', gap: 11, textAlign: 'left', padding: '15px 16px', borderRadius: 12, cursor: 'pointer', border: `1px solid ${TOW.goldDeep}`, background: 'rgba(184,134,47,0.12)' }}>
+              <button onClick={() => withViewTransition(() => zet({ tak: 'generate', viaGenerate: false }), 'push')} className="m-nopress" style={{ display: 'flex', alignItems: 'flex-start', gap: 11, textAlign: 'left', padding: '15px 16px', borderRadius: 12, cursor: 'pointer', border: `1px solid ${TOW.goldDeep}`, background: 'rgba(184,134,47,0.12)' }}>
                 <span aria-hidden style={{ flexShrink: 0, marginTop: 1, color: TOW.goldDeep }}><DiceIcon size={23} /></span>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <span style={{ display: 'block', fontFamily: towFont.display, fontWeight: 700, fontSize: 16, color: TOW.goldDeep }}>Generate</span>
                   <span style={{ display: 'block', fontFamily: towFont.serif, fontSize: 12.5, color: TOW.muted, lineHeight: 1.35 }}>Roll the scenario, scatter the terrain and lay it all out. Tweak anything afterwards.</span>
                 </span>
               </button>
-              <button onClick={() => zet({ tak: 'step', bfStap: 0, viaGenerate: false })} style={{ display: 'flex', alignItems: 'flex-start', gap: 11, textAlign: 'left', padding: '15px 16px', borderRadius: 12, cursor: 'pointer', border: `1px solid ${TOW.line}`, background: TOW.panel2 }}>
+              <button onClick={() => withViewTransition(() => zet({ tak: 'step', bfStap: 0, viaGenerate: false }), 'push')} className="m-nopress" style={{ display: 'flex', alignItems: 'flex-start', gap: 11, textAlign: 'left', padding: '15px 16px', borderRadius: 12, cursor: 'pointer', border: `1px solid ${TOW.line}`, background: TOW.panel2 }}>
                 <span aria-hidden style={{ flexShrink: 0, marginTop: 1, color: TOW.inkDim }}><MapIcon size={23} /></span>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <span style={{ display: 'block', fontFamily: towFont.display, fontWeight: 700, fontSize: 16, color: TOW.ink }}>Step by step</span>
@@ -558,7 +560,7 @@ export function NewBattleWizard({ onBack }: { onBack: () => void }) {
               </button>
               {/* De derde weg (Joost 28-10-2026), even zwaar als Step by step: geen slagveld, alleen
                   het format. Voor een gewoon potje of een scenario uit het boek dat je al op tafel hebt. */}
-              <button onClick={() => zet({ tak: 'skip', viaGenerate: false })} style={{ display: 'flex', alignItems: 'flex-start', gap: 11, textAlign: 'left', padding: '15px 16px', borderRadius: 12, cursor: 'pointer', border: `1px solid ${TOW.line}`, background: TOW.panel2 }}>
+              <button onClick={() => withViewTransition(() => zet({ tak: 'skip', viaGenerate: false }), 'push')} className="m-nopress" style={{ display: 'flex', alignItems: 'flex-start', gap: 11, textAlign: 'left', padding: '15px 16px', borderRadius: 12, cursor: 'pointer', border: `1px solid ${TOW.line}`, background: TOW.panel2 }}>
                 <span aria-hidden style={{ flexShrink: 0, marginTop: 1, color: TOW.inkDim }}><TurnsIcon size={23} /></span>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <span style={{ display: 'block', fontFamily: towFont.display, fontWeight: 700, fontSize: 16, color: TOW.ink }}>No battlefield — just track the game</span>
@@ -637,7 +639,7 @@ export function NewBattleWizard({ onBack }: { onBack: () => void }) {
 
           {d.tak === 'step' && (<>
             {d.viaGenerate && (
-              <button onClick={() => zet({ tak: 'generate' })} style={{ marginBottom: 8, background: 'none', border: 'none', cursor: 'pointer', padding: 0, fontFamily: towFont.serif, fontSize: 13, color: TOW.goldDeep, textDecoration: 'underline' }}>
+              <button onClick={() => withViewTransition(() => zet({ tak: 'generate' }), 'pop')} style={{ marginBottom: 8, background: 'none', border: 'none', cursor: 'pointer', padding: 0, fontFamily: towFont.serif, fontSize: 13, color: TOW.goldDeep, textDecoration: 'underline' }}>
                 ‹ Back to the generated sheet
               </button>
             )}
@@ -762,10 +764,16 @@ export function NewBattleWizard({ onBack }: { onBack: () => void }) {
             onClick={() => {
               // In de step-by-step-tak loopt Back eerst door de sub-stappen terug, dan naar de
               // tak-keuze (of naar het gegenereerde blad als je daar vandaan kwam).
-              if (d.stap === STAP.battlefield && d.tak === 'step' && d.bfStap > 0) zet({ bfStap: d.bfStap - 1 });
-              else if (d.stap === STAP.battlefield && d.tak === 'step') zet({ tak: d.viaGenerate ? 'generate' : null });
-              else if (d.stap === STAP.battlefield && (d.tak === 'generate' || d.tak === 'skip')) zet({ tak: null });
-              else vorige();
+              const terug = () => {
+                if (d.stap === STAP.battlefield && d.tak === 'step' && d.bfStap > 0) zet({ bfStap: d.bfStap - 1 });
+                else if (d.stap === STAP.battlefield && d.tak === 'step') zet({ tak: d.viaGenerate ? 'generate' : null });
+                else if (d.stap === STAP.battlefield && (d.tak === 'generate' || d.tak === 'skip')) zet({ tak: null });
+                else vorige();
+              };
+              // Leaving the wizard (Cancel → onBack, back-stack code) runs directly; a step back slides.
+              const verlaat = !(d.stap === STAP.battlefield && d.tak !== null) && actief.indexOf(d.stap) <= 0;
+              if (verlaat) terug();
+              else withViewTransition(terug, 'pop');
             }}
             style={{ flex: '0 0 auto', padding: '11px 16px', borderRadius: 11, cursor: 'pointer', border: `1px solid ${TOW.lineStrong}`, background: 'transparent', color: TOW.inkDim, fontFamily: towFont.display, fontWeight: 600, fontSize: 14 }}
           >{d.stap === 0 ? 'Cancel' : '‹ Back'}</button>
@@ -778,11 +786,11 @@ export function NewBattleWizard({ onBack }: { onBack: () => void }) {
             >{busy ? 'Working…' : startLabel}</button>
           ) : (
             <button
-              onClick={() => {
+              onClick={() => withViewTransition(() => {
                 // In de step-by-step-tak loopt Next eerst de vijf sub-stappen af.
                 if (d.stap === STAP.battlefield && d.tak === 'step' && d.bfStap < BF_STEPS.length - 1) zet({ bfStap: d.bfStap + 1 });
                 else volgende();
-              }}
+              }, 'push')}
               disabled={d.stap === STAP.spelers ? !stap1Ok : d.tak === null && d.stap === STAP.battlefield}
               style={{ flex: 1, minWidth: 140, padding: '13px 18px', borderRadius: 11, border: 'none', background: goldGrad, color: TOW.onGrad, fontFamily: towFont.display, fontWeight: 700, fontSize: 15, cursor: 'pointer', opacity: (d.stap === STAP.spelers && !stap1Ok) || (d.stap === STAP.battlefield && d.tak === null) ? 0.5 : 1 }}
             >Next ›</button>

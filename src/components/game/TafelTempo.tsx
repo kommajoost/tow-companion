@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { TOW, towFont, engraved } from '../../design/tow';
+import { useExit } from '../../lib/motion';
 import { useGame } from '../../game';
 import {
   anderTeam, gespeeldeRondes, klok, leegTempo, leesTempo, MAX_RONDES, pasToe, pleinDelta, STANDAARD_INSTELLING,
@@ -114,7 +115,7 @@ export function TafelTempo({ info, onEinde, compact = false, stoelKnop = null }:
 
   if (!open) {
     return (
-      <button data-testid="tempo-ingeklapt" onClick={() => setOpen(true)} style={{ ...kaart, width: '100%', display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', textAlign: 'left' }}>
+      <button data-testid="tempo-ingeklapt" className="m-nopress" onClick={() => setOpen(true)} style={{ ...kaart, width: '100%', display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', textAlign: 'left' }}>
         <span style={{ width: 9, height: 9, borderRadius: 5, background: beeld.gestart && !beeld.klaar ? kleur : TOW.muted, flexShrink: 0 }} />
         <span style={{ flex: 1, fontFamily: display, fontWeight: 700, fontSize: 13, color: TOW.ink }}>
           {!beeld.gestart ? 'Timer: not started' : beeld.klaar ? 'Battle ended' : `Round ${beeld.ronde} · ${teamNaam(beeld.team)} · ${klok(beeld.restMs)}`}
@@ -152,7 +153,7 @@ export function TafelTempo({ info, onEinde, compact = false, stoelKnop = null }:
                 : <>{tempo.huidig.pauzeSinds ? 'Paused · ' : ''}{achter <= 0 ? (achter < 0 ? `${-achter} min ahead` : 'On schedule') : `${achter} min behind`} · end {beeld.verwachtEind ? uurMin(beeld.verwachtEind) : '?'} · to round {beeld.haalbaarTot}</>}
             </div>
             {meer && (
-              <div style={{ display: 'flex', gap: 6, marginTop: 7, flexWrap: 'wrap' }}>
+              <div className="m-rise" style={{ display: 'flex', gap: 6, marginTop: 7, flexWrap: 'wrap' }}>
                 {tempo.huidig.pauzeSinds
                   ? <button data-testid="tempo-hervat" disabled={bezig} onClick={() => voerUit({ soort: 'hervat' })} style={knop}>Resume</button>
                   : <button data-testid="tempo-pauze" disabled={bezig} onClick={() => voerUit({ soort: 'pauze' })} style={knop}>Pause</button>}
@@ -317,10 +318,11 @@ export function TafelTempo({ info, onEinde, compact = false, stoelKnop = null }:
   );
 }
 
-function Venster({ children, onDicht }: { children: React.ReactNode; onDicht: () => void }) {
+/** `onDicht` is the animated close (useExit's `close` in the caller); `exitProps` goes on scrim + panel. */
+function Venster({ children, onDicht, exitProps }: { children: React.ReactNode; onDicht: () => void; exitProps: { 'data-closing'?: '' } }) {
   return (
-    <div onClick={(e) => { if (e.target === e.currentTarget) onDicht(); }} style={{ position: 'fixed', inset: 0, zIndex: 210, background: 'rgba(0,0,0,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
-      <div style={{ width: '100%', maxWidth: 440, background: TOW.panel, border: `1px solid ${TOW.lineStrong}`, borderRadius: 16, padding: 18, boxSizing: 'border-box' }}>{children}</div>
+    <div className="m-backdrop" {...exitProps} onClick={(e) => { if (e.target === e.currentTarget) onDicht(); }} style={{ position: 'fixed', inset: 0, zIndex: 210, background: 'rgba(0,0,0,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
+      <div className="m-dialog" {...exitProps} style={{ width: '100%', maxWidth: 440, background: TOW.panel, border: `1px solid ${TOW.lineStrong}`, borderRadius: 16, padding: 18, boxSizing: 'border-box' }}>{children}</div>
     </div>
   );
 }
@@ -340,9 +342,11 @@ function PleinVraag({ team, ronde, alVoorbij, raiders, bezig, onAnnuleer, onKlaa
   const [houder, setHouder] = useState<PleinHouder | undefined>(undefined);
   const [vink, setVink] = useState<Record<string, boolean>>({});
   const relevant = useMemo(() => raiders.filter((r) => houder && r.team === houder), [raiders, houder]);
+  // Cancel / scrim animate out; "Turn done" keeps its own flow (the parent closes after saving).
+  const { close, exitProps } = useExit(onAnnuleer);
   const knop = (aan: boolean): React.CSSProperties => ({ flex: 1, padding: '12px 6px', borderRadius: 10, cursor: 'pointer', border: `1px solid ${aan ? TOW.goldDeep : TOW.lineStrong}`, background: aan ? TOW.cardLt : 'transparent', color: TOW.ink, fontFamily: display, fontWeight: 700, fontSize: 14 });
   return (
-    <Venster onDicht={onAnnuleer}>
+    <Venster onDicht={close} exitProps={exitProps}>
       <div data-testid="plein-vraag">
         <div style={{ ...eb, fontSize: 9, color: TOW.goldDeep }}>Round {ronde} · end of the {TAFEL_TEAMNAMEN[team]} turn</div>
         <div style={{ fontFamily: display, fontWeight: 700, fontSize: 18, color: TOW.ink, margin: '4px 0 4px' }}>Who holds the plaza?</div>
@@ -362,7 +366,7 @@ function PleinVraag({ team, ronde, alVoorbij, raiders, bezig, onAnnuleer, onKlaa
           <div data-testid="plein-al-voorbij" style={{ marginTop: 10, fontFamily: serif, fontSize: 13, color: TOW.blood }}>Another player already recorded the end of this turn. Close this and look at the timer.</div>
         )}
         <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
-          <button onClick={onAnnuleer} style={{ flex: '0 0 auto', padding: '11px 14px', borderRadius: 10, border: `1px solid ${TOW.lineStrong}`, background: 'transparent', color: TOW.muted, fontFamily: display, fontWeight: 600, fontSize: 13.5, cursor: 'pointer' }}>Cancel</button>
+          <button onClick={close} style={{ flex: '0 0 auto', padding: '11px 14px', borderRadius: 10, border: `1px solid ${TOW.lineStrong}`, background: 'transparent', color: TOW.muted, fontFamily: display, fontWeight: 600, fontSize: 13.5, cursor: 'pointer' }}>Cancel</button>
           <button
             data-testid="plein-bevestig"
             disabled={houder === undefined || bezig || alVoorbij}
@@ -379,8 +383,9 @@ function PleinVraag({ team, ronde, alVoorbij, raiders, bezig, onAnnuleer, onKlaa
 
 function EindeVraag({ voorstel, bezig, onAnnuleer, onKlaar }: { voorstel: EindReden; bezig: boolean; onAnnuleer: () => void; onKlaar: (r: EindReden) => void }) {
   const [reden, setReden] = useState<EindReden>(voorstel);
+  const { close, exitProps } = useExit(onAnnuleer);
   return (
-    <Venster onDicht={onAnnuleer}>
+    <Venster onDicht={close} exitProps={exitProps}>
       <div data-testid="einde-vraag">
         <div style={{ fontFamily: display, fontWeight: 700, fontSize: 18, color: TOW.ink, marginBottom: 6 }}>End the battle?</div>
         <p style={{ margin: '0 0 8px', fontFamily: serif, fontSize: 12.5, color: TOW.parchDim }}>Why did it end? This goes into the table log.</p>
@@ -391,7 +396,7 @@ function EindeVraag({ voorstel, bezig, onAnnuleer, onKlaar }: { voorstel: EindRe
           </label>
         ))}
         <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-          <button onClick={onAnnuleer} style={{ flex: '0 0 auto', padding: '11px 14px', borderRadius: 10, border: `1px solid ${TOW.lineStrong}`, background: 'transparent', color: TOW.muted, fontFamily: display, fontWeight: 600, fontSize: 13.5, cursor: 'pointer' }}>Cancel</button>
+          <button onClick={close} style={{ flex: '0 0 auto', padding: '11px 14px', borderRadius: 10, border: `1px solid ${TOW.lineStrong}`, background: 'transparent', color: TOW.muted, fontFamily: display, fontWeight: 600, fontSize: 13.5, cursor: 'pointer' }}>Cancel</button>
           <button data-testid="einde-bevestig" disabled={bezig} onClick={() => onKlaar(reden)} style={{ flex: 1, padding: '11px 14px', borderRadius: 10, border: 'none', background: goldGrad, color: TOW.onGrad, fontFamily: display, fontWeight: 700, fontSize: 14.5, cursor: 'pointer' }}>Battle ended</button>
         </div>
       </div>

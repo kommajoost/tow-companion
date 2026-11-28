@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { TOW, towFont, engraved } from '../../design/tow';
 import { useGame } from '../../game';
 import { useBackClose } from '../../lib/backStack';
+import { useExit } from '../../lib/motion';
 import { parseArmyList } from '../../lib/armyParser';
 import { makeTroopTypeLookup, enrichArmyTroopTypes } from '../../lib/troopTypes';
 import { unitSize, unitTotalStrength } from '../../lib/armyRules';
@@ -632,6 +633,7 @@ export function GameView() {
         type="button"
         onClick={() => kies(zicht, u.id)}
         aria-pressed={gekozen}
+        className="m-nopress"
         style={{
           width: '100%', display: 'block', boxSizing: 'border-box',
           padding: '5px 9px', margin: '1px 0', borderRadius: 8, cursor: 'pointer', textAlign: 'left',
@@ -889,20 +891,28 @@ export function GameView() {
  *  bovenste laag en verlaat niet het potje eronder. */
 function BattlefieldOverlay({ sheet, onClose }: { sheet: BattleSheet; onClose: () => void }): React.JSX.Element {
   useBackClose(true, onClose);
+  const { close, exitProps } = useExit(onClose);
   return (
     <div
-      onClick={onClose}
-      style={{ position: 'fixed', inset: 0, zIndex: 85, background: 'rgba(30,20,8,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 14 }}
+      style={{ position: 'fixed', inset: 0, zIndex: 85, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 14 }}
     >
       <div
+        className="m-backdrop"
+        {...exitProps}
+        onClick={close}
+        style={{ position: 'absolute', inset: 0, background: 'rgba(30,20,8,0.5)' }}
+      />
+      <div
+        className="m-dialog"
+        {...exitProps}
         onClick={(e) => e.stopPropagation()}
-        style={{ width: '100%', maxWidth: 560, maxHeight: '88vh', display: 'flex', flexDirection: 'column', overflowY: 'auto', background: TOW.panel2, border: `1px solid ${TOW.lineStrong}`, borderRadius: 16, padding: 16 }}
+        style={{ position: 'relative', width: '100%', maxWidth: 560, maxHeight: '88vh', display: 'flex', flexDirection: 'column', overflowY: 'auto', background: TOW.panel2, border: `1px solid ${TOW.lineStrong}`, borderRadius: 16, padding: 16 }}
       >
         <BattleSheetView
           sheet={sheet}
           titel="Battlefield"
           rechts={(
-            <button onClick={onClose} aria-label="Close" style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 22, lineHeight: 1, color: TOW.muted, padding: '0 4px' }}>×</button>
+            <button onClick={close} aria-label="Close" className="m-press" style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 22, lineHeight: 1, color: TOW.muted, padding: '0 4px' }}>×</button>
           )}
         />
       </div>

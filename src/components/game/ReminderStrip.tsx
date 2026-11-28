@@ -105,6 +105,7 @@ export function ReminderStrip({ weer, mij, tegen, wrath = null, eersteBeurt = nu
       type="button"
       onClick={() => setOpen((o) => !o)}
       aria-expanded={open}
+      className="m-nopress"
       style={{
         width: '100%', textAlign: 'left', cursor: 'pointer', boxSizing: 'border-box',
         padding: '6px 10px', borderRadius: 10, border: `1px solid ${TOW.line}`, background: TOW.cardLt,
@@ -154,7 +155,7 @@ export function ReminderStrip({ weer, mij, tegen, wrath = null, eersteBeurt = nu
 
         {/* OPEN: alles volledig, in een eigen scrollvlak zodat de roster eronder zichtbaar blijft. */}
         {open && (
-          <div style={{ maxHeight: '42vh', overflowY: 'auto', paddingRight: 2 }}>
+          <div className="m-rise" style={{ maxHeight: '42vh', overflowY: 'auto', paddingRight: 2 }}>
             {weer && (
               <div>
                 <div style={kop}>Weather{weer.worp ? ` · roll ${weer.worp}` : ''}</div>
@@ -194,7 +195,7 @@ export function ReminderStrip({ weer, mij, tegen, wrath = null, eersteBeurt = nu
           </div>
         )}
       </div>
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={TOW.muted} strokeWidth="2.6" style={{ flexShrink: 0, marginTop: 3, transform: open ? 'rotate(90deg)' : 'none', transition: 'transform .18s ease' }} aria-hidden>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={TOW.muted} strokeWidth="2.6" style={{ flexShrink: 0, marginTop: 3, transform: open ? 'rotate(90deg)' : 'none', transition: 'transform var(--m-base) var(--m-ease-out)' }} aria-hidden>
         <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </button>

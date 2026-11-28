@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { TOW, engraved, towFont } from '../design/tow';
 import { authResetPassword, authSignIn } from '../lib/auth';
 import { LogoMark } from './LogoMark';
+import { useExit } from '../lib/motion';
 
 const eb = engraved as React.CSSProperties;
 const goldGrad = `linear-gradient(180deg, ${TOW.goldBright} 0%, ${TOW.gold} 55%, ${TOW.goldDeep} 100%)`;
@@ -21,6 +22,9 @@ export function CeledonLoginDialog({
    *  staat al in het veld hierboven, dus één tik volstaat en je blijft zien waar je was. */
   const [resetNote, setResetNote] = useState<string | null>(null);
   const emailRef = useRef<HTMLInputElement>(null);
+  // "Continue without campaign" and Escape fade the dialog out first. A successful sign-in is closed
+  // by AppShell (open → false) and simply unmounts.
+  const { close, exitProps } = useExit(onCancel, { open });
 
   useEffect(() => {
     if (!open) return;
@@ -33,11 +37,11 @@ export function CeledonLoginDialog({
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !busy) onCancel();
+      if (event.key === 'Escape' && !busy) close();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, busy, onCancel]);
+  }, [open, busy, close]);
 
   if (!open) return null;
 
@@ -75,8 +79,12 @@ export function CeledonLoginDialog({
   };
 
   return (
+    // Scrim colour stays on the wrapper that contains the dialog: m-backdrop fades the whole layer,
+    // m-dialog adds the scale/rise on the panel.
     <div
       role="presentation"
+      className="m-backdrop"
+      {...exitProps}
       style={{
         position: 'fixed',
         inset: 0,
@@ -95,6 +103,8 @@ export function CeledonLoginDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="celedon-login-title"
+        className="m-dialog"
+        {...exitProps}
         style={{
           width: '100%',
           maxWidth: 450,
@@ -259,7 +269,7 @@ export function CeledonLoginDialog({
 
         <button
           type="button"
-          onClick={onCancel}
+          onClick={close}
           disabled={busy}
           style={{
             display: 'block',

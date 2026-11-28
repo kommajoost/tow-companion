@@ -113,14 +113,15 @@ export function RuleContent({ slug }: { slug: string }) {
               {children.length}
             </span>
             <span
-              className="ml-auto text-ink-faint transition-transform"
-              style={{ transform: showChildren ? 'rotate(90deg)' : 'none' }}
+              className="ml-auto text-ink-faint"
+              style={{ transform: showChildren ? 'rotate(90deg)' : 'none', transition: 'transform var(--m-base) var(--m-ease-out)' }}
             >
               ›
             </span>
           </button>
+          {/* Stays a conditional render (a section can list ~660 children); the list rises in. */}
           {showChildren && (
-            <ul className="mt-2 space-y-1">
+            <ul className="m-rise mt-2 space-y-1">
               {children.map((s) => {
                 const c = getRule(s)!;
                 return (

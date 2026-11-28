@@ -244,7 +244,7 @@ export function CombatStats({ unit, onProfileInfo }: { unit: ArmyUnit; onProfile
                   {modsOpen && (
                     <>
                       <div onClick={() => setModsOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 40 }} />
-                      <div style={{ position: 'absolute', top: 'calc(100% + 4px)', left: 0, zIndex: 41, width: 232, maxWidth: '78vw', background: TOW.panel2, border: `1px solid ${TOW.lineStrong}`, borderRadius: 12, boxShadow: '0 10px 30px rgba(40,24,8,0.22)', padding: 7 }}>
+                      <div className="m-dialog" style={{ position: 'absolute', top: 'calc(100% + 4px)', left: 0, zIndex: 41, transformOrigin: 'top left', width: 232, maxWidth: '78vw', background: TOW.panel2, border: `1px solid ${TOW.lineStrong}`, borderRadius: 12, boxShadow: '0 10px 30px rgba(40,24,8,0.22)', padding: 7 }}>
                         <div style={{ ...eb, fontSize: 8, color: TOW.muted, padding: '2px 8px 6px', display: 'flex', justifyContent: 'space-between' }}>
                           <span>To Hit modifiers</span>
                           <span style={{ color: TOW.goldDeep }}>{hit && !hit.impossible ? `${hit.value}+` : '—'}</span>
@@ -253,7 +253,7 @@ export function CombatStats({ unit, onProfileInfo }: { unit: ArmyUnit; onProfile
                           const checked = !!mods[m.key];
                           return (
                             <button key={m.key} onClick={() => setMods((p) => ({ ...p, [m.key]: !p[m.key] }))} style={{ display: 'flex', alignItems: 'center', gap: 9, width: '100%', padding: '6px 8px', borderRadius: 8, border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left' }}>
-                              <span style={{ width: 16, height: 16, flexShrink: 0, borderRadius: 4, border: `1px solid ${checked ? TOW.goldDeep : TOW.muted}`, background: checked ? TOW.goldDeep : 'transparent', color: '#fff', fontSize: 11, lineHeight: '15px', textAlign: 'center' }}>{checked ? '✓' : ''}</span>
+                              <span style={{ width: 16, height: 16, flexShrink: 0, borderRadius: 4, border: `1px solid ${checked ? TOW.goldDeep : TOW.muted}`, background: checked ? TOW.goldDeep : 'transparent', color: '#fff', fontSize: 11, lineHeight: '15px', textAlign: 'center', transition: 'background-color var(--m-fast) var(--m-ease-out), border-color var(--m-fast) var(--m-ease-out)' }}>{checked ? '✓' : ''}</span>
                               <span style={{ flex: 1, fontFamily: towFont.serif, fontSize: 13, color: TOW.ink }}>{m.label}</span>
                               <span style={{ fontFamily: towFont.serif, fontSize: 12, color: TOW.muted }}>−{m.penalty}</span>
                             </button>

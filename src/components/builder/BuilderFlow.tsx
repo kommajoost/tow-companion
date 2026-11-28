@@ -29,7 +29,7 @@ import {
   findUnit,
 } from '../../lib/owbBuilder';
 import { deriveList, rosterWhisper } from '../../lib/builderDerived';
-import { makeTroopTypeLookup } from '../../lib/troopTypes';
+import { makeTroopTypeLookup, makeUnitStrengthLookup } from '../../lib/troopTypes';
 import { useCampagnes, groeiPlafonds, KRIMP_CAP, isCampagneLijst } from '../../lib/campaign';
 import { NaamDialoog } from '../game/NaamDialoog';
 import { RosterScreen } from './RosterScreen';
@@ -260,7 +260,12 @@ export function BuilderFlow({
     [campaignCtx, list.entries],
   );
 
-  const derived = useMemo(() => deriveList(list, army, itemsData, campaignMods, compRules), [list, army, itemsData, campaignMods, compRules]);
+  // Unit Strength voor optie-notities met een US-grens ("... with a Unit Strength of 10 or less").
+  const usVoor = useMemo(
+    () => makeUnitStrengthLookup((statIdx ?? null) as Parameters<typeof makeUnitStrengthLookup>[0]),
+    [statIdx],
+  );
+  const derived = useMemo(() => deriveList(list, army, itemsData, campaignMods, compRules, usVoor), [list, army, itemsData, campaignMods, compRules, usVoor]);
 
   /** The single mutation path handed to every screen. Always a functional update, and it spreads the
    *  existing list so campaign/group/sync fields we know nothing about survive — dropping them would
@@ -303,7 +308,9 @@ export function BuilderFlow({
     // rules this file has no business knowing about (the Battle March and Grand Melee single-unit caps,
     // `unitAllowedIn`, the campaign's named-unit requirement).
     const issuesByUid = new Map<string, string[]>();
-    for (const w of derived.entryWarnings ?? []) {
+    // Ook de meldingen die NIET blokkeren (`advisories`: optie-beperkingen, detachments). Ze horen
+    // bij de unit op het scherm, maar gaan niet als fout naar de campagne.
+    for (const w of [...(derived.entryWarnings ?? []), ...(derived.advisories ?? [])]) {
       const list0 = issuesByUid.get(w.uid);
       if (list0) list0.push(w.message);
       else issuesByUid.set(w.uid, [w.message]);
@@ -331,7 +338,7 @@ export function BuilderFlow({
       });
     }
     return out;
-  }, [list.entries, list.composition, getUnit, itemsData, armyItemLists, derived.entryWarnings]);
+  }, [list.entries, list.composition, getUnit, itemsData, armyItemLists, derived.entryWarnings, derived.advisories]);
 
   // ── Picker entries ────────────────────────────────────────────────────────────────────────────
   const troopTypeFor = useMemo(() => makeTroopTypeLookup(statIdx ?? null), [statIdx]);
@@ -1007,7 +1014,15 @@ export function BuilderFlow({
           />
         </div>
         <div style={{ flex: 1, minWidth: 0, height: '100%', minHeight: 0, overflow: 'hidden', scrollbarGutter: 'auto' }}>
-          {rechts}
+          {/* Enter-only fade per pane content (motion). Keyed exactly where the content already
+              remounts (picker per category, editor per unit), so nothing remounts extra. */}
+          <div
+            key={screen.kind === 'picker' ? `picker:${screen.category ?? 'all'}` : openUid ?? 'leeg'}
+            className="m-fade"
+            style={{ height: '100%', minHeight: 0 }}
+          >
+            {rechts}
+          </div>
         </div>
       </div>
     );
@@ -1019,7 +1034,15 @@ export function BuilderFlow({
           its document-level keyboard listener cannot exist while the phone flow is up. Belt and
           braces on purpose: a shortcut listener surviving behind a phone layout would eat arrows and
           Backspace with no visible cause. */}
-      {desktop ? desktopShell : gesplitst ? splitShell : shell}
+      {desktop ? desktopShell : gesplitst ? splitShell : (
+        // Phone: roster ⇄ picker ⇄ unit editor. An enter-only fade on the new screen, keyed on the
+        // screen kind (each kind is a different component, so this remounts nothing extra). No view
+        // transition here on purpose: these updates share handlers with hardware Back and with adding
+        // units, and must stay synchronous.
+        <div key={screen.kind} className="m-fade" style={{ height: '100%', minHeight: 0 }}>
+          {shell}
+        </div>
+      )}
       {/* Export — leest de rijen die de roster al toont, dus de export kan nooit iets anders zeggen
           dan het scherm. `statsFor` was tot nu toe een ongebruikte prop; de statline-schakelaar is
           z'n eerste echte afnemer. */}
@@ -1052,6 +1075,7 @@ export function BuilderFlow({
       {pdfFout && (
         <div
           role="alert"
+          className="m-rise"
           style={{
             // Links/rechts 12 mét `margin: 0 auto` en een maximum: op een telefoon vult hij de
             // breedte, op een breed scherm wordt hij niet een meter lange regel van vier woorden.
@@ -1086,7 +1110,8 @@ export function BuilderFlow({
           armySlug={list.army}
           huidig={naamEntry.customName ?? ''}
           register={(campaignCtx?.units ?? []).filter((r) => r.naam && (!r.catalogusId || r.catalogusId === naamUnit.id))}
-          onBewaar={(naam) => { zetNaam(naamEntry.uid, naam); setNaamUid(null); }}
+          // De naam wordt meteen weggeschreven; de dialoog sluit daarna zelf (met exit) via onSluit.
+          onBewaar={(naam) => { zetNaam(naamEntry.uid, naam); }}
           onSluit={() => setNaamUid(null)}
         />
       ) : null}

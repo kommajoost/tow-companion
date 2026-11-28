@@ -160,6 +160,7 @@ function DetailBlock({ slug }: { slug: string }) {
     >
       <button
         onClick={() => setOpen((o: boolean) => !o)}
+        className="m-nopress"
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -178,7 +179,7 @@ function DetailBlock({ slug }: { slug: string }) {
             flexShrink: 0,
             color: TOW.goldDeep,
             fontSize: 13,
-            transition: 'transform 0.12s',
+            transition: 'transform var(--m-base) var(--m-ease-out)',
             transform: open ? 'rotate(90deg)' : 'none',
           }}
         >
@@ -191,8 +192,9 @@ function DetailBlock({ slug }: { slug: string }) {
           <span style={{ fontSize: 11, color: TOW.muted, flexShrink: 0 }}>p.{rule.pageReference}</span>
         )}
       </button>
+      {/* Stays conditional (the full rule text only renders when asked for); it rises in. */}
       {open && (
-        <div style={{ padding: '0 14px 12px 32px' }}>
+        <div className="m-rise" style={{ padding: '0 14px 12px 32px' }}>
           <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 2 }}>
             <FavStar slug={slug} />
           </div>

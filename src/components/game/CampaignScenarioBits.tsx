@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { TOW, towFont, engraved } from '../../design/tow';
 import { usePersistentState } from '../../store';
 import { useBackClose } from '../../lib/backStack';
+import { useExit } from '../../lib/motion';
 import { useLab } from '../lab/labContext';
 import { isClaim, zonderRollen, type CampaignBattle } from '../../lib/campaignBattle';
 import { CampaignBoard, defenderIsTop, parseSheetLayout, parseSheetSecLayout } from './CampaignBoard';
@@ -323,6 +324,7 @@ export function CampaignScenarioOverlay({ battle, code, mySeat, onClose }: {
   onClose: () => void;
 }) {
   useBackClose(true, onClose);
+  const { close, exitProps } = useExit(onClose);
   const sheet = sheetVan(battle);
   const naam = asStr(sheet.scenarioNaam);
   // 25-10-2026 (Joost): claim-battle zonder aanvaller/verdediger -- de teksten van de sheet met namen.
@@ -340,20 +342,27 @@ export function CampaignScenarioOverlay({ battle, code, mySeat, onClose }: {
   const kop = (t: string) => <div style={{ ...eb, fontSize: 8, color: TOW.muted, margin: '12px 0 5px' }}>{t}</div>;
   return (
     <div
-      onClick={onClose}
-      style={{ position: 'fixed', inset: 0, zIndex: 85, background: 'rgba(30,20,8,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 14 }}
+      style={{ position: 'fixed', inset: 0, zIndex: 85, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 14 }}
     >
       <div
+        className="m-backdrop"
+        {...exitProps}
+        onClick={close}
+        style={{ position: 'absolute', inset: 0, background: 'rgba(30,20,8,0.5)' }}
+      />
+      <div
         data-testid="scenario-overlay"
+        className="m-dialog"
+        {...exitProps}
         onClick={(e) => e.stopPropagation()}
-        style={{ width: '100%', maxWidth: 560, maxHeight: '88vh', overflowY: 'auto', background: TOW.panel2, border: `1px solid ${TOW.lineStrong}`, borderRadius: 16, padding: 16, color: TOW.ink, boxSizing: 'border-box' }}
+        style={{ position: 'relative', width: '100%', maxWidth: 560, maxHeight: '88vh', overflowY: 'auto', background: TOW.panel2, border: `1px solid ${TOW.lineStrong}`, borderRadius: 16, padding: 16, color: TOW.ink, boxSizing: 'border-box' }}
       >
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ ...eb, fontSize: 8.5, color: TOW.goldDeep }}>Battlefield · {code}</div>
             {naam && <div style={{ fontFamily: display, fontSize: 20, color: TOW.gold, lineHeight: 1.15 }}>{naam}</div>}
           </div>
-          <button onClick={onClose} aria-label="Close" style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 22, lineHeight: 1, color: TOW.muted, padding: '0 4px' }}>×</button>
+          <button onClick={close} aria-label="Close" className="m-press" style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 22, lineHeight: 1, color: TOW.muted, padding: '0 4px' }}>×</button>
         </div>
         {eerste && <div style={{ marginTop: 8, fontFamily: serif, fontSize: 13, color: TOW.parch, borderLeft: `3px solid ${TOW.goldDeep}`, padding: '2px 0 2px 9px' }}>{eerste}</div>}
 
@@ -381,19 +390,20 @@ export function CampaignScenarioOverlay({ battle, code, mySeat, onClose }: {
             <button
               type="button"
               onClick={() => setOpen((o) => ({ ...o, terrein: !o.terrein }))}
+              className="m-nopress"
               style={{ display: 'flex', alignItems: 'center', gap: 7, width: '100%', background: 'none', border: 'none', padding: '12px 0 4px', cursor: 'pointer', textAlign: 'left' }}
             >
               <span style={{ ...eb, fontSize: 8, color: TOW.muted, flex: 1 }}>Terrain ({terrain.length} pieces)</span>
               <span style={{ fontFamily: serif, fontSize: 13, color: TOW.faint }}>{open.terrein ? '▾' : '▸'}</span>
             </button>
-            {open.terrein && (
-              <>
+            <div className="m-collapse" data-open={open.terrein ? '' : undefined}>
+              <div className="m-collapse-inner">
                 <TerreinLijst terrain={terrain} compact battle={battle} />
                 <div style={{ fontFamily: serif, fontSize: 12, color: TOW.parchDim, lineHeight: 1.45, marginTop: 8 }}>
                   {rol(terrainPlacementShort({ battleMarch: (fase ?? 3) <= 2, building: terrain.some((t) => t.preplaced) }))}
                 </div>
-              </>
-            )}
+              </div>
+            </div>
           </>
         )}
       </div>

@@ -360,6 +360,8 @@ export function RosterTable(props: {
                     // the dense-table variant the ZEBRA token exists for; it is a background only,
                     // so it can never affect the 34px rhythm.
                     background: lifted ? TOW.panel : (i % 2 === 1 ? ZEBRA : 'transparent'),
+                    // Hover / selection lift eases (a colour state, nothing follows the pointer).
+                    transition: 'background-color var(--m-fast) var(--m-ease-out)',
                     boxShadow: isSel || isHl ? SELECTED_RAIL : 'none',
                     opacity: dragging ? 0.45 : 1,
                     cursor: 'pointer',

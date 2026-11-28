@@ -164,7 +164,7 @@ export function ArmyListPicker({ onPick, label, lockedListName = null, campaignP
     // GEEN UNIT-AANTAL MEER (Joost 28-10-2026: "het aantal units is daar niet relevant"). Wel de factie
     // (+ composition, zelfde fluisterregel als op My lists) en de punten.
     return (
-      <button key={l.id} disabled={!ready} onClick={() => { const a = toArmy(l); if (a) { onKiesId?.(l.id); onPick(a); } }}
+      <button key={l.id} className="m-nopress" disabled={!ready} onClick={() => { const a = toArmy(l); if (a) { onKiesId?.(l.id); onPick(a); } }}
         style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '9px 13px', borderRadius: 11, cursor: ready ? 'pointer' : 'default', border: `1px solid ${primary ? TOW.goldDeep : TOW.line}`, background: primary ? 'rgba(184,134,47,0.12)' : TOW.panel2, opacity: ready ? 1 : 0.55 }}>
         <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
           <span style={{ fontFamily: towFont.display, fontWeight: 600, fontSize: 15, color: primary ? TOW.goldDeep : TOW.ink, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{l.name}</span>
@@ -196,14 +196,15 @@ export function ArmyListPicker({ onPick, label, lockedListName = null, campaignP
                 {/* Zelfde anatomie als de mapkop op My lists: chevron + gegraveerde titel, een haarlijn
                     die de ruimte neemt, en het aantal rechts. Een ✓ verraadt in een dichte map waar je
                     gekozen lijst zit. */}
-                <button onClick={() => wissel(sec.key)} aria-expanded={isOpen} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, padding: '9px 2px 7px', border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left' }}>
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke={TOW.goldDeep} strokeWidth="2.8" style={{ flexShrink: 0, transform: isOpen ? 'rotate(90deg)' : 'none', transition: 'transform .15s ease' }} aria-hidden="true"><path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                <button className="m-nopress" onClick={() => wissel(sec.key)} aria-expanded={isOpen} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, padding: '9px 2px 7px', border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left' }}>
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke={TOW.goldDeep} strokeWidth="2.8" style={{ flexShrink: 0, transform: isOpen ? 'rotate(90deg)' : 'none', transition: 'transform var(--m-base) var(--m-ease-out)' }} aria-hidden="true"><path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   <span style={{ ...eb, fontSize: 8.5, color: TOW.goldDeep, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>{sec.titel}</span>
                   {sec.key === gekozenSectie && !isOpen && <span aria-label="contains your current pick" style={{ color: TOW.goldDeep, fontSize: 11, flexShrink: 0 }}>✓</span>}
                   <span style={{ flex: 1, minWidth: 12, height: 1, background: TOW.line }} />
                   <span style={{ fontFamily: towFont.serif, fontSize: 10.5, color: TOW.faint, fontVariantNumeric: 'tabular-nums', flexShrink: 0 }}>{sec.ls.length}</span>
                 </button>
-                {isOpen && <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 8 }}>{sec.ls.map(rij)}</div>}
+                {/* Conditional render kept (each row totals its list); the opened folder rises in. */}
+                {isOpen && <div className="m-rise" style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 8 }}>{sec.ls.map(rij)}</div>}
               </div>
             );
           })}

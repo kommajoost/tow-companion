@@ -189,6 +189,8 @@ function EntryRow({ entry, selected, hovered, onSelect, onHover, onAdd }: {
   return (
     <div
       role="button"
+      // Full-width row: no shrink on press (the ＋ inside keeps its own press, see m-press below).
+      className="m-nopress"
       tabIndex={0}
       aria-pressed={selected}
       onClick={onSelect}
@@ -203,6 +205,7 @@ function EntryRow({ entry, selected, hovered, onSelect, onHover, onAdd }: {
         display: 'flex', alignItems: 'center', gap: 4,
         height: BUILDER.rowH, boxSizing: 'border-box', padding: '7px 0', width: '100%',
         background: active ? TOW.panel : 'transparent',
+        transition: 'background-color var(--m-fast) var(--m-ease-out)',
         borderBottom: `1px solid ${HAIRLINE}`,
         boxShadow: selected ? rail : 'none',
         // Over budget is REPORTED, never enforced — and it no longer LOOKS enforced either. This row
@@ -251,10 +254,13 @@ function EntryRow({ entry, selected, hovered, onSelect, onHover, onAdd }: {
 
       <button
         type="button"
+        className="m-press"
         aria-label={`Add ${name}`}
         title={`Add ${name} at minimum size`}
         onClick={(ev) => { ev.stopPropagation(); onAdd(); }}
         style={{
+          // Inside an m-nopress row the global press easing is off, so the ＋ eases its own scale.
+          transition: 'scale var(--m-fast) var(--m-ease-out)',
           width: PLUS_W, height: PLUS_HIT_H, flexShrink: 0, padding: 0,
           border: 'none', background: 'transparent', cursor: 'pointer',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -436,6 +442,8 @@ export function CataloguePane(props: {
 
   return (
     <div
+      // Fades in where the rail was (opacity only, so the in-flow geometry is untouched).
+      className="m-fade"
       style={{
         // The whole non-overlap guarantee, in three declarations: a fixed width, no shrinking, and no
         // positioning of any kind.
@@ -597,6 +605,7 @@ export function CataloguePane(props: {
                 <button
                   key={b2.uid}
                   type="button"
+                  className="m-nopress"
                   onClick={() => onRestore(b2)}
                   style={{
                     display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
@@ -655,6 +664,7 @@ export function CataloguePane(props: {
       {/* ── footer · only with a pending selection ────────────────────────────────────────────── */}
       {selected ? (
         <div
+          className="m-rise"
           style={{
             flexShrink: 0, height: FOOTER_H, boxSizing: 'border-box',
             padding: `7px ${BUILDER.gutter}px`,
