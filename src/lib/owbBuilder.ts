@@ -60,6 +60,9 @@ export interface OwbOption {
    *  genomen mogen worden. Symmetrisch gelezen: A.notWith B betekent ook B niet met A. Gezet door
    *  `scripts/patch-owb-army-fixes.mjs` (16-10-2026, Skeleton Skirmishers: shields OF warbows). */
   notWith?: string[];
+  /** De beperking die OWB bij DEZE optie zet ("0-1 character per 1000 points", "Only if Ungrim
+   *  Ironfist is not in your list"). Getoond in de editor; de eenduidige vormen toetst validate(). */
+  notes?: { name_en?: string };
 }
 // A unit's magic-item "section" (from the catalogue's per-unit `items[]`). Each section permits a
 // set of item `types` (mapping to the `type` field in magic-items.json) and carries its own
@@ -224,6 +227,23 @@ export interface NoteLimit {
   names: string[] | null;
   /** The clause this came from, verbatim — quoted back in the warning so it can be traced. */
   text: string;
+  // ---- Alleen bij een OPTIE-notitie (`parseCompNote(note, { optie: true })`, 28-11-2026) --------
+  /** Een soortnaam in plaats van unitnamen: "0-1 unit per 1000 points", "0-1 character per 1000
+   *  points", "0-1 war machine per 1000 points". `names` is dan null. */
+  soort?: 'unit' | 'character' | 'war machine';
+  /** "... may purchase a magic standard" / "... may purchase Standard runes": de grens geldt voor het
+   *  KOPEN uit de toelage van de optie, niet voor de optie zelf (de standaarddrager mag gewoon). */
+  aankoop?: boolean;
+  /** "... may take these upgrades": één teller over alle opties met deze notitie op de unit. */
+  dezeOpties?: boolean;
+  /** "A unit may have 0-2 of these options": een grens PER ENTRY, niet over de lijst. */
+  perEntry?: boolean;
+  /** "Only if Ungrim Ironfist is not in your list": de optie mag niet als een van deze units in de
+   *  lijst staat. `max` is dan 0 en zegt verder niets. */
+  alleenZonder?: string[];
+  /** "... with a Unit Strength of 10 or less": getoond, NIET getoetst (validate() heeft geen
+   *  betrouwbare Unit Strength; zie de optie-notities in validate()). */
+  usMax?: number;
 }
 
 // Words that mean "this clause is not a plain 0-N cap on a set of named entries". Deliberately broad:
@@ -273,19 +293,69 @@ function parseNoteClause(clause: string): NoteLimit | null {
   return null;
 }
 
+/** Een OPTIE-notitie (28-11-2026) → een grens, of null. Leest alleen vormen die in de catalogus echt
+ *  voorkomen (inventaris over alle legers + Renegade-packs), en alleen als het HELE zinnetje past.
+ *  Alles met een voorwaarde ("0-1 if Frydaal is in the army", "0-1 unit for each character with ..."),
+ *  een opsomming ("0-1 Close Order and 0-1 Skirmishers") of een plaatsbepaling ("in a City-state of
+ *  Nuln army") valt erbuiten: die notitie wordt getoond, niet getoetst. Joost: "Neem de regels exact
+ *  over. Zet er NOOIT eigen interpretatie rules in de builder." */
+function parseOptionNote(head: string): Omit<NoteLimit, 'text'> | null {
+  let c = head.trim().replace(/\s+/g, ' ');
+  let m: RegExpMatchArray | null;
+  // "Only if Ungrim Ironfist is not in your list"
+  if ((m = c.match(/^only if (.+?) (?:is|are) not in your (?:list|army)$/i))) {
+    const names = noteNames(m[1]);
+    return names ? { max: 0, perPoints: null, names: null, alleenZonder: names } : null;
+  }
+  // "A unit may have 0-2 of these options"
+  if ((m = c.match(/^a unit may have 0-(\d+) of these options$/i))) return { max: +m[1], perPoints: null, names: null, perEntry: true };
+  // Staarten die zeggen WAT er beperkt wordt. Eerst eraf, dan de rest als gewone 0-N-zin lezen.
+  let usMax: number | undefined;
+  if ((m = c.match(/^(.+?) with a unit strength of (\d+) or less$/i))) { c = m[1]; usMax = +m[2]; }
+  let aankoop = false;
+  let dezeOpties = false;
+  if ((m = c.match(/^(.+?) may purchase (?:a magic standard(?: worth up to \d+ points)?|standard runes)$/i))) { c = m[1]; aankoop = true; }
+  else if ((m = c.match(/^(.+?) may take these upgrades$/i))) { c = m[1]; dezeOpties = true; }
+  // "0-1 unit per 1000 points may have the Shieldwall special rule": de optie IS die regel.
+  else if ((m = c.match(/^(.+?) may have the [a-z' -]+ special rule$/i))) { c = m[1]; }
+  const extra = { ...(usMax != null ? { usMax } : {}), ...(aankoop ? { aankoop } : {}), ...(dezeOpties ? { dezeOpties } : {}) };
+  // Een soortnaam: "0-1 unit per 1000 points", "0-1 character per 1000 points", "0-1 unit".
+  if ((m = c.match(/^0-(\d+) (units?|characters?|war machines?)(?: per (\d+) ?(?:points|pts)| per army)?$/i))) {
+    const soort = m[2].toLowerCase().replace(/s$/, '') as 'unit' | 'character' | 'war machine';
+    return { max: +m[1], perPoints: m[3] ? +m[3] : null, names: null, soort, ...extra };
+  }
+  // "0-1 unit of Slayers" -> "0-1 Slayers"; daarna als gewone notitie met namen.
+  c = c.replace(/^0-(\d+) units? of /i, '0-$1 ');
+  const lim = parseNoteClause(c);
+  if (!lim) return null;
+  // Een naam met een cijfer of "and" is geen naam maar een tweede clausule ("0-1 Close Order and 0-1
+  // Skirmishers per 1000 points"): niet raden.
+  if (lim.names?.some((n) => /\d|\band\b/i.test(n))) return null;
+  const { text: _t, ...rest } = lim;
+  void _t;
+  return { ...rest, ...extra };
+}
+
 /** Read a restriction note into the limits it states, plus the clauses we could not read.
  *
  *  `unparsed` is returned rather than swallowed so the gap is inspectable — it is diagnostic only and
  *  no caller may treat it as a violation. Notably, the "1+ X" MINIMUM shapes all land there on
  *  purpose: they sit on the very entry that satisfies them, so a list without the entry never reaches
  *  the note and checking it would only ever fire on lists that are already fine. */
-export function parseCompNote(note?: string): { limits: NoteLimit[]; unparsed: string[] } {
+export function parseCompNote(note?: string, mode?: { optie?: boolean }): { limits: NoteLimit[]; unparsed: string[] } {
   const raw = (note ?? '').trim();
   if (!raw) return { limits: [], unparsed: [] };
   // "1,000 points" → "1000 points" (so the digit-group comma survives the clause split), and drop the
   // explanatory tail some notes hang behind a colon.
   const head = raw.replace(/(\d),(\d{3})\b/g, '$1$2').split(':')[0].trim();
   if (!head) return { limits: [], unparsed: [raw] };
+  // OPTIE-NOTITIES (28-11-2026) lezen een paar vormen meer, maar alleen als het HELE zinnetje past;
+  // anders gaat de tekst ongelezen terug. Bewust een aparte modus: een unit-notitie als "0-1 unit per
+  // 1000 points" bleef tot nu toe ongelezen, en dat gedrag verandert hier niet.
+  if (mode?.optie) {
+    const opt = parseOptionNote(head);
+    return opt ? { limits: [{ ...opt, text: raw }], unparsed: [] } : { limits: [], unparsed: [raw] };
+  }
   // WHOLE FIRST, then per clause: several notes list their shared entries with commas ("0-1 Shugengan
   // Lord, Gate Master, Lord Magistrate or Supreme Astromancer per 1000 points"), which a comma split
   // would tear apart into nonsense.
@@ -756,6 +826,30 @@ export const MERCENARY_PERCENT: Record<string, number> = {
   'heralds-of-darkness': 25,
   'expeditionary-force': 25,
   'troll-horde': 25,
+  'knightly-order-panther': 25,
+};
+
+/** Percentages per ARMY COMPOSITION die RUIMER zijn dan de Grand Army (28-11-2026), letterlijk uit
+ *  OWB's rules.js (public/owb/composition-rules.json). Joost zag het bij de Slayer Host: Core is daar
+ *  minimaal 20%, de builder eiste 25% en weigerde dus lijsten die mogen.
+ *
+ *  ALLEEN DE RUIMERE. De data kent ook STRENGERE waarden (Core minimaal 33% bij tien Armies of Infamy,
+ *  Special maximaal 33% bij drie). Die staan hier bewust nog niet: ze zouden lopende campagnelijsten
+ *  midden in een Act onindienbaar kunnen maken, en dat is een besluit voor Joost. De test
+ *  `option-limits.test.cjs` houdt beide lijsten tegen de data, zodat niets ongemerkt verschuift. */
+export const COMPOSITION_PERCENT: Record<string, Partial<Record<Category, CatLimit>>> = {
+  'slayer-host': { core: { minPercent: 20 } },
+  'errantry-crusades': { rare: { maxPercent: 33 } },
+  'bretonnian-exiles': { rare: { maxPercent: 33 } },
+  'mortuary-cults': { rare: { maxPercent: 33 } },
+  'wolves-of-the-sea': { rare: { maxPercent: 33 } },
+  'hordes-of-chaos': { rare: { maxPercent: 33 } },
+  'minotaur-blood-herd': { rare: { maxPercent: 33 } },
+  'wild-herd': { rare: { maxPercent: 33 } },
+  'expeditionary-force': { rare: { maxPercent: 33 } },
+  'host-of-talsyn': { rare: { maxPercent: 33 } },
+  'the-chracian-warhost': { rare: { maxPercent: 33 } },
+  'sea-guard-garrison': { rare: { maxPercent: 33 } },
 };
 
 export function limitsFor(_rule: string, composition?: string): Record<Category, CatLimit> {
@@ -765,9 +859,13 @@ export function limitsFor(_rule: string, composition?: string): Record<Category,
   //
   // Eén uitzondering, en die hangt aan de ARMY COMPOSITION, niet aan de regel: sommige lijsten mogen
   // meer aan huurlingen uitgeven dan de gebruikelijke 20%.
+  //
+  // En een tweede (28-11-2026): de percentages die een Army of Infamy RUIMER heeft dan de Grand Army,
+  // zie `COMPOSITION_PERCENT`.
   const merc = composition ? MERCENARY_PERCENT[composition] : undefined;
-  if (merc == null) return GRAND_ARMY;
-  return { ...GRAND_ARMY, mercenaries: { maxPercent: merc } };
+  const eigen = composition ? COMPOSITION_PERCENT[composition] : undefined;
+  if (merc == null && !eigen) return GRAND_ARMY;
+  return { ...GRAND_ARMY, ...(eigen ?? {}), ...(merc != null ? { mercenaries: { maxPercent: merc } } : {}) };
 }
 
 /** The renderable options of one group, in the SAME order `entry.opts` indexes them by. Exported so
@@ -846,6 +944,33 @@ export function selectedOptions(unit: OwbUnit, entry: ListEntry): { group: keyof
     if (opt) out.push({ group: g as keyof OwbUnit, opt, key });
   }
   return out;
+}
+
+/** De opties die de speler op deze entry ZELF heeft gekozen (28-11-2026), op elk niveau, voor de
+ *  optie-beperkingen in validate(). Bewust smaller dan "wat staat er aan": een gratis default, vaste
+ *  uitrusting en de impliciete keuze van een radio tellen NIET, ook als ze een notitie dragen. Een
+ *  0-X-grens gaat over keuzes die je maakt; anders zou elke unit met die default meetellen.
+ *  `index` is de index van de optie zelf (bovenste niveau) of van de ouder (sub-optie). */
+export function gekozenOpties(unit: OwbUnit, entry: ListEntry): { opt: OwbOption; group: keyof OwbUnit; index: number; sub: boolean }[] {
+  const uit: { opt: OwbOption; group: keyof OwbUnit; index: number; sub: boolean }[] = [];
+  for (const { key: g } of OPTION_GROUPS) {
+    groupItems(unit, g).forEach((opt, i) => {
+      if (!opt || opt.hidden || opt.active || opt.alwaysActive) return;
+      if (!entry.opts.includes(`${String(g)}/${i}`)) return;
+      if (!optionOn(unit, entry, g, i)) return;
+      uit.push({ opt, group: g, index: i, sub: false });
+    });
+  }
+  for (const sg of subOptionGroups(unit, entry)) {
+    for (const it of sg.items) {
+      if (!it.selected || it.opt.active) continue;
+      // Een exclusieve set kiest zonder opgeslagen sleutel stilzwijgend de eerste: dat is geen keuze.
+      if (sg.exclusive && !entry.opts.includes(it.key)
+        && !(sg.group === 'mounts' && entry.opts.includes(legacyMountKey(sg.parentIndex, it.i)))) continue;
+      uit.push({ opt: it.opt, group: sg.group, index: sg.parentIndex, sub: true });
+    }
+  }
+  return uit;
 }
 
 // ---- Opties die elkaar uitsluiten over groepen heen (`notWith`, 16-10-2026) ---------------------
@@ -1187,6 +1312,10 @@ export function validate(
   /** De 0-X-beperkingen (composition-rules.json). ACHTERAAN op purpose: elke bestaande positionele
    *  aanroep blijft zo werken, en zonder die data wordt er simpelweg niet op getoetst. */
   compRules?: CompositionRules,
+  /** Unit Strength van een unit (`makeUnitStrengthLookup` op de rules-index), voor optie-notities als
+   *  "... with a Unit Strength of 10 or less". Weglaten, of null als antwoord (troop type onbekend) ⇒
+   *  dat deel wordt niet getoetst. Alleen de builder geeft hem mee; de campagne-route niet. */
+  usVoor?: (naam: string, models: number) => number | null,
 ): Validation {
   const limits = limitsFor(list.rule, list.composition);
   // REINFORCEMENT DETACHMENT (23-10-2026): een versterkingslijst draagt zelf de battle-grootte waarop
@@ -1500,6 +1629,149 @@ export function validate(
     }
   }
 
+  // ---- Beperkingen op OPTIE-niveau (28-11-2026) -------------------------------------------------
+  // Een optie kan in de catalogus een eigen notitie dragen: Slayers "Ambushers, Skirmishers" -> "0-1
+  // unit of Slayers with a Unit Strength of 10 or less", Daemon/Dragon Slayer "Scouts" -> "0-1
+  // character per 1000 points", hun "General" -> "Only if Ungrim Ironfist is not in your list". Tot nu
+  // toe werd alleen een gestructureerde `unitLimit` (Renegade-packs) getoetst; de tekst niet. Joost
+  // zag het bij de Slayer Host. `parseOptionNote` leest alleen de vormen die eenduidig zijn.
+  //
+  // WIE DEELT EEN TELLER. Zonder unitnaam ("0-1 unit per 1000 points", "0-1 per army") telt elke unit-
+  // soort apart, per optie: de ruimste lezing, dus een melding hier is er ook onder elke strengere
+  // lezing een. Met unitnamen of een soort ("0-1 Dark Elf Warriors or Repeater Crossbowman per 1000
+  // points", "0-1 character per 1000 points") delen alle units die DEZELFDE optie met DEZELFDE notitie
+  // dragen een teller -- precies de units die de notitie noemt.
+  //
+  // UNIT STRENGTH in "... with a Unit Strength of 10 or less": alleen getoetst als de aanroeper
+  // `usVoor` meegeeft (de builder, met de rules-index). Zonder, of bij een onbekend troop type, wordt
+  // alleen het aantal units geteld. De notitie staat altijd in de editor.
+  //
+  // BATTLE MARCH: het boek ("Mustering a Battle March", 0-X Per 1,000 Points) noemt uitdrukkelijk ook
+  // "an upgrade listed within a unit's options" als die ene toegestane 0-X-keuze. Een optie met "per
+  // 1000 points" telt daarom mee in dezelfde Battle March-telling, per unit die hem neemt, in plaats
+  // van floor(punten / 1000) = 0.
+  //
+  // NIET BLOKKEREND (review 28-11-2026). Alles uit dit blok gaat naar `advisories`, niet naar
+  // `warnings`: `warnings` gaat als `fouten` naar de campagne en de server weigert zo'n lijst. Dit zijn
+  // nieuwe controles op lopende campagnelijsten, en een lijst mag halverwege een Act niet ineens
+  // onindienbaar worden (zelfde afweging als de detachment-koppeling, zie `Validation.advisories`).
+  // Ook de Battle March-telling: een optie telt mee voor de melding, maar hoogt `nul_x_gebruikt` (dat
+  // wel blokkeert) niet op.
+  const optieNulX: { uid: string; text: string }[] = [];
+  {
+    type Teller = { max: number; perPoints: number | null; uids: Set<string>; units: Set<string>; opt: string; text: string };
+    const tellers = new Map<string, Teller>();
+    const lijstNamen = new Set(rows.map((r) => plainName(r.unit.name_en).toLowerCase()));
+    for (const { e, unit } of rows) {
+      const perEntry = new Map<string, { max: number; n: number }>();
+      for (const { opt, group, index, sub } of gekozenOpties(unit, e)) {
+        const note = opt.notes?.name_en?.trim();
+        if (!note) continue;
+        // Al gestructureerd getoetst (Renegade-packs): geen tweede melding.
+        if (opt.unitLimit || opt.magic?.unitLimit || opt.magicAllowances?.some((a) => a.unitLimit)) continue;
+        const optNaam = plainName(opt.name_en);
+        for (const lim of parseCompNote(note, { optie: true }).limits) {
+          if (lim.alleenZonder) {
+            if (lim.alleenZonder.some((n) => lijstNamen.has(plainName(n).toLowerCase()))) advisories.push({ uid: e.uid, message: `${unit.name_en}: ${optNaam} (${note})` });
+            continue;
+          }
+          // "... with a Unit Strength of 10 or less": geldt voor DEZE unit, los van de telling.
+          if (lim.usMax != null && usVoor) {
+            const us = usVoor(unit.bronNaam ?? unit.name_en, e.count);
+            if (us != null && us > lim.usMax) advisories.push({ uid: e.uid, message: `${unit.name_en}: ${optNaam} with Unit Strength ${us} (${note})` });
+          }
+          if (lim.perEntry) {
+            const b = perEntry.get(note) ?? { max: lim.max, n: 0 };
+            b.n += 1;
+            perEntry.set(note, b);
+            continue;
+          }
+          if (lim.aankoop) {
+            // Telt pas als er echt iets uit de toelage van DEZE optie gekocht is (zelfde budgetsleutel
+            // als `magicCategories`). Zonder item-data valt dat niet te zien: dan geen melding.
+            if (sub || !itemsData) continue;
+            const gekocht = selectedMagicItems(unit, e, itemsData).some(({ category }) => category.budgetGroup === `opt:${String(group)}:${index}`);
+            if (!gekocht) continue;
+          }
+          const gedeeld = lim.names != null || lim.soort === 'character' || lim.soort === 'war machine';
+          const key = lim.dezeOpties ? `${unit.id}|${note}` : gedeeld ? `${optNaam}|${note}` : `${unit.id}|${optNaam}|${note}`;
+          const t = tellers.get(key) ?? { max: lim.max, perPoints: lim.perPoints, uids: new Set<string>(), units: new Set<string>(), opt: optNaam, text: note };
+          t.uids.add(e.uid);
+          t.units.add(plainName(unit.name_en));
+          tellers.set(key, t);
+        }
+      }
+      for (const [note, b] of perEntry) {
+        if (b.n > b.max) advisories.push({ uid: e.uid, message: `${unit.name_en}: ${b.n} of these options taken, ${b.max} allowed (${note})` });
+      }
+    }
+    for (const t of tellers.values()) {
+      if (t.perPoints != null) {
+        if (target <= 0 || t.perPoints <= 0) continue;
+        if (isBattleMarch) {
+          if (t.perPoints === 1000) for (const uid of t.uids) optieNulX.push({ uid, text: t.text });
+          continue;
+        }
+      }
+      const allowed = t.perPoints != null ? t.max * Math.floor(target / t.perPoints) : t.max;
+      if (t.uids.size <= allowed) continue;
+      const message = `${t.opt} (${[...t.units].join(', ')}): ${t.uids.size} units taken, ${allowed} allowed (${t.text})`;
+      for (const uid of t.uids) advisories.push({ uid, message });
+    }
+  }
+
+  // ---- Voorwaardelijke composition-rules: hulpjes (28-11-2026) ---------------------------------
+  // OWB's `rules.js` (composition-rules.json) kent `requires`/`perUnit`/`requiresGeneral`/... Die
+  // regels werden hier tot vandaag overgeslagen. De semantiek staat in het blok verderop; dit zijn de
+  // gedeelde stukken, omdat de notitie-check hieronder moet weten welke units al zo getoetst worden.
+  //
+  // BEWIJS UIT DE NOTITIE. Een voorwaardelijke regel wordt alleen getoetst als de eigen notitie van de
+  // unit in deze compositie hem LETTERLIJK noemt: de melding citeert die tekst, en zonder tekst valt
+  // er niets te citeren. Bij `requires` moet de notitie een van de vereiste units bij naam noemen
+  // ("0-2 Dragon Slayers per unit of Slayers taken"), bij `requiresGeneral` het woord General, bij een
+  // minimum een "1+". Waar OWB meer afleidt dan de tekst zegt (de Orc & Goblin Black Orc-regels, de
+  // Heralds "per unit with the same Daemonic Alignment", Waywatchers zonder notitie) blijft het stil.
+  const isVersterking = rfBasis != null;
+  const compRegels = compRules?.[list.composition] ?? {};
+  const naamVanId = (id: string): string | undefined => {
+    const u = getUnit('characters', id);
+    return u ? plainName(u.name_en) : undefined;
+  };
+  /** Noemt de notitie deze naam als heel woord ("King" wel in "per King or Thane", niet in "Kingdom")? */
+  const noemt = (note: string, naam: string): boolean => {
+    const n = note.toLowerCase();
+    const z = naam.toLowerCase();
+    if (!z) return false;
+    for (let i = n.indexOf(z); i >= 0; i = n.indexOf(z, i + 1)) {
+      const voor = i === 0 ? '' : n[i - 1];
+      const na = n[i + z.length] ?? '';
+      if (!/[a-z]/.test(voor) && !/[a-z]/.test(na)) return true;
+    }
+    return false;
+  };
+  /** De eerste notitie onder de units van de regel die `test` doorstaat; units in de lijst eerst. */
+  const notitieVoor = (ids: string[], test: (note: string) => boolean): string | undefined => {
+    const inLijst = ids.filter((id) => rows.some((r) => r.unit.id === id));
+    for (const id of [...inLijst, ...ids.filter((x) => !inLijst.includes(x))]) {
+      const u = getUnit('characters', id);
+      const note = u ? unitNote(u, list.composition) : undefined;
+      if (note && test(note)) return note;
+    }
+    return undefined;
+  };
+  /** Een overlay-plaatsing (`requiresUnitIds`, `maxUnits`, ...) toetst deze units al: niet dubbel. */
+  const plaatsingDekt = (ids: string[]): boolean => ids.some((id) => {
+    const p = getUnit('characters', id)?.armyComposition?.[list.composition];
+    return !!p && (!!p.requiresUnitIds?.length || !!p.perUnitIds?.length || !!p.requiresGeneralIds?.length || p.maxUnits != null);
+  });
+  /** De notitie die een `requires`-regel (zonder requiresGeneral) draagt, of undefined. */
+  const requiresBewijs = (r: CompUnitRule): string | undefined => {
+    if (!r.requires?.length || r.requiresGeneral || !Array.isArray(r.ids) || !r.ids.length) return undefined;
+    if (plaatsingDekt(r.ids)) return undefined;
+    const namen = r.requires.map(naamVanId).filter((n): n is string => !!n);
+    return notitieVoor(r.ids, (note) => namen.some((n) => noemt(note, n)));
+  };
+
   // ---- Restriction notes: het RESTANT dat de gestructureerde regels niet dekken ----------------
   // De hoofdmoot zit in het blok hieronder: OWB's rules.js, 312 max-regels, gestructureerd.
   //
@@ -1536,7 +1808,10 @@ export function validate(
     const structGedekt = new Set<string>();
     for (const b of Object.values(compRules?.[list.composition] ?? {})) {
       for (const u of b?.units ?? []) {
-        if (u.max == null || (u.requires && !u.requiresGeneral)) continue;
+        if (u.max == null) continue;
+        // Een `requires`-regel telt pas als gedekt sinds hij getoetst wordt (28-11-2026), en dan alleen
+        // als zijn notitie hem noemt (`requiresBewijs`); anders blijft de tekst-check van de unit staan.
+        if (u.requires && !u.requiresGeneral && (isVersterking || !requiresBewijs(u))) continue;
         for (const id of u.ids ?? []) structGedekt.add(id);
       }
     }
@@ -1595,9 +1870,9 @@ export function validate(
   // ---- 0-X beperkingen ("0-1 Duke", "0-2 war machines per 1000 points") -------------------------
   // Uit OWB's eigen `rules.js`, met exact hun semantiek (src/utils/validation.js):
   //   • max = points ? floor(listPoints / points) * max : max
-  //   • de check wordt OVERGESLAGEN als de regel `requires` heeft zonder `requiresGeneral` — dat zijn
-  //     voorwaardelijke opties ("0-1 unit of X per Y taken") die pas gelden als aan de voorwaarde is
-  //     voldaan, en die voorwaarde modelleren we (nog) niet. Meewarnen zou dan onterecht zijn.
+  //   • deze GEWONE check wordt overgeslagen als de regel `requires` heeft zonder `requiresGeneral`,
+  //     net als in OWB -- maar OWB toetst die regels wel, in een eigen tak. Sinds 28-11-2026 gebeurt
+  //     dat hier ook: zie "Voorwaardelijke composition-rules" hieronder.
   //   • BATTLE MARCH: daar vervalt de per-punten-max helemaal, want die lijst mag onder de 1.000
   //     punten juist één zo'n optie hebben. In plaats daarvan mag je er maar ÉÉN in je hele lijst.
   if (compRules && target > 0) {
@@ -1619,10 +1894,133 @@ export function validate(
       }
     }
   }
+  // ---- Voorwaardelijke composition-rules (28-11-2026) -------------------------------------------
+  // De oude opmerking hierboven ("de check wordt OVERGESLAGEN als de regel `requires` heeft zonder
+  // `requiresGeneral` -- dat spiegelt OWB") klopte niet: OWB's validation.js slaat alleen de GEWONE
+  // min/max-check over voor zulke regels en toetst ze in een eigen tak ("Requires other unit"). Hier
+  // dezelfde semantiek, regel voor regel naar validation.js (nthiebes/old-world-builder):
+  //   • tellen: de units van de regel in DEZE categorie (bij requiredByType "all": characters, core,
+  //     special en rare); min en max schalen met floor(punten / points) als `points` er staat;
+  //   • minimum (geen requires, of requiresGeneral): minder dan min -> melding;
+  //   • requiresGeneral: staat een van de units in de lijst, dan moet de General een van `requires`
+  //     zijn, en is die General `requiresOption.unit`, dan moet hij die optie hebben;
+  //   • requires zonder requiresGeneral: perUnit met max -> hooguit max per vereiste unit; perUnit
+  //     zonder max -> hooguit vereist + min (en minstens min); zonder perUnit -> niet zonder een
+  //     vereiste unit, en hooguit max (niet onder Battle March met `points`);
+  //   • requiresMagicItem: een General moet dat item dragen.
+  // Afwijkingen, allemaal naar MINDER meldingen: vereiste units tellen in elke categorie (OWB alleen in
+  // `requiresType`); alles alleen met een notitie die het noemt (zie "BEWIJS UIT DE NOTITIE"); niets
+  // bij een REINFORCEMENT DETACHMENT, want de General en de vereiste units staan dan in het hoofdleger;
+  // requiresMounted en een requiresOption buiten de General zijn niet getoetst, omdat geen enkele
+  // notitie ze noemt.
+  if (compRules && !isVersterking) {
+    // Ook een VASTE General telt (Settra, Miao Ying: `alwaysActive`, nooit in `opts` opgeslagen).
+    const generaals = rows.filter((r) => groupItems(r.unit, 'command')
+      .some((o, i) => /^General$/i.test(plainName(o.name_en)) && optionOn(r.unit, r.e, 'command', i)));
+    const optieAan = (r: (typeof rows)[number], slug: string): boolean | null => {
+      let bestaat = false;
+      for (const { key: g } of OPTION_GROUPS) {
+        const items = groupItems(r.unit, g);
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].hidden || plainName(items[i].name_en).toLowerCase().replace(/ /g, '-') !== slug) continue;
+          bestaat = true;
+          if (optionOn(r.unit, r.e, g, i)) return true;
+        }
+      }
+      return bestaat ? false : null;   // null: de catalogus kent die optie niet -> niet te beoordelen
+    };
+    const ALLE: Category[] = ['characters', 'core', 'special', 'rare'];
+    const gezien = new Set<string>();
+    for (const [catId, blok] of Object.entries(compRegels)) {
+      for (const r of blok?.units ?? []) {
+        if (!Array.isArray(r.ids) || !r.ids.length) continue;
+        const sleutel = JSON.stringify({ ...r, cat: r.requiredByType === 'all' ? 'all' : catId });
+        if (gezien.has(sleutel)) continue;
+        gezien.add(sleutel);
+        if (plaatsingDekt(r.ids)) continue;
+        const inCat = rows.filter((x) => r.ids.includes(x.unit.id) && (r.requiredByType === 'all' ? ALLE.includes(x.cat) : x.cat === catId));
+        const n = inCat.length;
+        const namen = [...new Set((inCat.length ? inCat.map((x) => plainName(x.unit.name_en)) : r.ids.map((id) => naamVanId(id) ?? id)))].join(', ');
+        const melding = (tekst: string) => {
+          if (inCat.length) for (const x of inCat) warnEntry(x.e.uid, tekst);
+          else warnings.push(tekst);
+        };
+        const schaal = r.points ? (target > 0 ? Math.floor(target / r.points) : null) : 1;
+        const min = r.min != null && schaal != null ? schaal * r.min : undefined;
+        const max = r.max != null && schaal != null ? schaal * r.max : undefined;
+
+        // Voor een MINIMUM tellen de units in elke categorie: meer meetellen kan alleen een melding
+        // schelen, nooit een valse opleveren (mocht onze categorie ooit van die van OWB afwijken).
+        const nAlle = rows.filter((x) => r.ids.includes(x.unit.id)).length;
+
+        // Minimum. Zonder requires, of met requiresGeneral (precies OWB's voorwaarde).
+        if ((!r.requires || r.requiresGeneral) && min != null && min > 0 && nAlle < min) {
+          const note = notitieVoor(r.ids, (t) => /\d\+/.test(t));
+          if (note) warnings.push(`${namen}: ${nAlle} taken, at least ${min} required (${note})`);
+        }
+
+        // requiresGeneral (+ requiresOption op die General).
+        if (r.requiresGeneral && r.requires?.length && n > 0) {
+          const note = notitieVoor(r.ids, (t) => /\bgeneral\b/i.test(t));
+          if (note) {
+            const passend = generaals.find((g) => r.requires!.includes(g.unit.id));
+            if (!passend) melding(`${namen}: ${note}`);
+            const ro = r.requiresOption as { id?: string; unit?: string } | undefined;
+            if (passend && ro?.id && ro.unit && passend.unit.id === ro.unit) {
+              const met = generaals.filter((g) => g.unit.id === ro.unit).map((g) => optieAan(g, ro.id!));
+              if (!met.includes(true) && !met.includes(null)) melding(`${namen}: ${note}`);
+            }
+          }
+        }
+
+        // requires zonder requiresGeneral: "0-2 Dragon Slayers per unit of Slayers taken".
+        if (r.requires?.length && !r.requiresGeneral) {
+          const note = requiresBewijs(r);
+          if (note) {
+            const vereist = rows.filter((x) => r.requires!.includes(x.unit.id)).length;
+            if (!max && r.perUnit && min != null && nAlle < min) {
+              warnings.push(`${namen}: ${nAlle} taken, at least ${min} required (${note})`);
+            }
+            if (max && r.perUnit && n > vereist * max) {
+              melding(`${namen}: ${n} taken, ${vereist * max} allowed (${note})`);
+            } else if (!max && r.perUnit && min != null && n > vereist + min) {
+              melding(`${namen}: ${n} taken, ${vereist + min} allowed (${note})`);
+            } else if (!r.perUnit && vereist === 0 && n > 0) {
+              melding(`${namen}: ${note}`);
+            }
+            if (!r.perUnit && max != null && n > max && !(isBattleMarch && r.points)) {
+              melding(`${namen}: ${n} taken, ${max} allowed (${note})`);
+            }
+            if (isBattleMarch && r.points === 1000 && (r.max ?? 0) > 0 && n > 0) {
+              nul_x_gebruikt += 1;
+              nul_x_rijen.push(...inCat);
+            }
+          }
+        }
+
+        // requiresMagicItem: "If your General has the Chracian Hunter Elven Honour, ...".
+        if (typeof r.requiresMagicItem === 'string' && n > 0 && itemsData) {
+          const item = r.requiresMagicItem;
+          const note = notitieVoor(r.ids, (t) => /\bgeneral\b/i.test(t) && noemt(t, item.replace(/-/g, ' ')));
+          if (note) {
+            const heeft = generaals.some((g) => selectedMagicItems(g.unit, g.e, itemsData)
+              .some(({ item: it }) => schoneItemNaam(it).replace(/ /g, '-').toLowerCase() === item));
+            if (!heeft) melding(`${namen}: ${note}`);
+          }
+        }
+      }
+    }
+  }
+
   // De Battle March-telling afronden, BUITEN het compRules-blok: ook zonder composition-rules kan de
   // tekst-check twee per-punten-keuzes hebben geteld. Joost 22-09-2026: "ik wil ook dat als je zo'n
   // melding krijgt dat er dan ook een melding komt bij de unit waar het mis gaat." Tim kreeg "teveel
   // 0-1 choices" als losse regel bovenaan en kon nergens zien welke unit het was.
+  // Optie-upgrades met "per 1000 points" (zie de optie-notities hierboven): samen met de overige
+  // 0-X-keuzes meer dan een -> melden bij de unit, niet blokkeren.
+  if (isBattleMarch && optieNulX.length && nul_x_gebruikt + optieNulX.length > 1) {
+    for (const x of optieNulX) advisories.push({ uid: x.uid, message: `One of your "0-X per 1,000 points" options — Battle March allows only one (${x.text})` });
+  }
   if (isBattleMarch && nul_x_gebruikt > 1) {
     const namen = [...new Set(nul_x_rijen.map((x) => x.unit.name_en))];
     const message = `Battle March allows a single "0-X per 1,000 points" option — you have ${nul_x_gebruikt}: ${namen.join(', ')}`;

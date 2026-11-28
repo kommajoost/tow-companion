@@ -623,13 +623,76 @@ function parseNoteClause(clause) {
 	}
 	return null;
 }
+/** Een OPTIE-notitie (28-11-2026) → een grens, of null. Leest alleen vormen die in de catalogus echt
+*  voorkomen (inventaris over alle legers + Renegade-packs), en alleen als het HELE zinnetje past.
+*  Alles met een voorwaarde ("0-1 if Frydaal is in the army", "0-1 unit for each character with ..."),
+*  een opsomming ("0-1 Close Order and 0-1 Skirmishers") of een plaatsbepaling ("in a City-state of
+*  Nuln army") valt erbuiten: die notitie wordt getoond, niet getoetst. Joost: "Neem de regels exact
+*  over. Zet er NOOIT eigen interpretatie rules in de builder." */
+function parseOptionNote(head) {
+	let c = head.trim().replace(/\s+/g, " ");
+	let m;
+	if (m = c.match(/^only if (.+?) (?:is|are) not in your (?:list|army)$/i)) {
+		const names = noteNames(m[1]);
+		return names ? {
+			max: 0,
+			perPoints: null,
+			names: null,
+			alleenZonder: names
+		} : null;
+	}
+	if (m = c.match(/^a unit may have 0-(\d+) of these options$/i)) return {
+		max: +m[1],
+		perPoints: null,
+		names: null,
+		perEntry: true
+	};
+	let usMax;
+	if (m = c.match(/^(.+?) with a unit strength of (\d+) or less$/i)) {
+		c = m[1];
+		usMax = +m[2];
+	}
+	let aankoop = false;
+	let dezeOpties = false;
+	if (m = c.match(/^(.+?) may purchase (?:a magic standard(?: worth up to \d+ points)?|standard runes)$/i)) {
+		c = m[1];
+		aankoop = true;
+	} else if (m = c.match(/^(.+?) may take these upgrades$/i)) {
+		c = m[1];
+		dezeOpties = true;
+	} else if (m = c.match(/^(.+?) may have the [a-z' -]+ special rule$/i)) c = m[1];
+	const extra = {
+		...usMax != null ? { usMax } : {},
+		...aankoop ? { aankoop } : {},
+		...dezeOpties ? { dezeOpties } : {}
+	};
+	if (m = c.match(/^0-(\d+) (units?|characters?|war machines?)(?: per (\d+) ?(?:points|pts)| per army)?$/i)) {
+		const soort = m[2].toLowerCase().replace(/s$/, "");
+		return {
+			max: +m[1],
+			perPoints: m[3] ? +m[3] : null,
+			names: null,
+			soort,
+			...extra
+		};
+	}
+	c = c.replace(/^0-(\d+) units? of /i, "0-$1 ");
+	const lim = parseNoteClause(c);
+	if (!lim) return null;
+	if (lim.names?.some((n) => /\d|\band\b/i.test(n))) return null;
+	const { text: _t, ...rest } = lim;
+	return {
+		...rest,
+		...extra
+	};
+}
 /** Read a restriction note into the limits it states, plus the clauses we could not read.
 *
 *  `unparsed` is returned rather than swallowed so the gap is inspectable — it is diagnostic only and
 *  no caller may treat it as a violation. Notably, the "1+ X" MINIMUM shapes all land there on
 *  purpose: they sit on the very entry that satisfies them, so a list without the entry never reaches
 *  the note and checking it would only ever fire on lists that are already fine. */
-function parseCompNote(note) {
+function parseCompNote(note, mode) {
 	const raw = (note ?? "").trim();
 	if (!raw) return {
 		limits: [],
@@ -640,6 +703,19 @@ function parseCompNote(note) {
 		limits: [],
 		unparsed: [raw]
 	};
+	if (mode?.optie) {
+		const opt = parseOptionNote(head);
+		return opt ? {
+			limits: [{
+				...opt,
+				text: raw
+			}],
+			unparsed: []
+		} : {
+			limits: [],
+			unparsed: [raw]
+		};
+	}
 	const whole = parseNoteClause(head);
 	if (whole) return {
 		limits: [whole],
@@ -987,14 +1063,39 @@ const MERCENARY_PERCENT = {
 	"errantry-crusades": 25,
 	"heralds-of-darkness": 25,
 	"expeditionary-force": 25,
-	"troll-horde": 25
+	"troll-horde": 25,
+	"knightly-order-panther": 25
+};
+/** Percentages per ARMY COMPOSITION die RUIMER zijn dan de Grand Army (28-11-2026), letterlijk uit
+*  OWB's rules.js (public/owb/composition-rules.json). Joost zag het bij de Slayer Host: Core is daar
+*  minimaal 20%, de builder eiste 25% en weigerde dus lijsten die mogen.
+*
+*  ALLEEN DE RUIMERE. De data kent ook STRENGERE waarden (Core minimaal 33% bij tien Armies of Infamy,
+*  Special maximaal 33% bij drie). Die staan hier bewust nog niet: ze zouden lopende campagnelijsten
+*  midden in een Act onindienbaar kunnen maken, en dat is een besluit voor Joost. De test
+*  `option-limits.test.cjs` houdt beide lijsten tegen de data, zodat niets ongemerkt verschuift. */
+const COMPOSITION_PERCENT = {
+	"slayer-host": { core: { minPercent: 20 } },
+	"errantry-crusades": { rare: { maxPercent: 33 } },
+	"bretonnian-exiles": { rare: { maxPercent: 33 } },
+	"mortuary-cults": { rare: { maxPercent: 33 } },
+	"wolves-of-the-sea": { rare: { maxPercent: 33 } },
+	"hordes-of-chaos": { rare: { maxPercent: 33 } },
+	"minotaur-blood-herd": { rare: { maxPercent: 33 } },
+	"wild-herd": { rare: { maxPercent: 33 } },
+	"expeditionary-force": { rare: { maxPercent: 33 } },
+	"host-of-talsyn": { rare: { maxPercent: 33 } },
+	"the-chracian-warhost": { rare: { maxPercent: 33 } },
+	"sea-guard-garrison": { rare: { maxPercent: 33 } }
 };
 function limitsFor(_rule, composition) {
 	const merc = composition ? MERCENARY_PERCENT[composition] : void 0;
-	if (merc == null) return GRAND_ARMY;
+	const eigen = composition ? COMPOSITION_PERCENT[composition] : void 0;
+	if (merc == null && !eigen) return GRAND_ARMY;
 	return {
 		...GRAND_ARMY,
-		mercenaries: { maxPercent: merc }
+		...eigen ?? {},
+		...merc != null ? { mercenaries: { maxPercent: merc } } : {}
 	};
 }
 /** The renderable options of one group, in the SAME order `entry.opts` indexes them by. Exported so
@@ -1041,6 +1142,36 @@ function selectedOptions(unit, entry) {
 		});
 	}
 	return out;
+}
+/** De opties die de speler op deze entry ZELF heeft gekozen (28-11-2026), op elk niveau, voor de
+*  optie-beperkingen in validate(). Bewust smaller dan "wat staat er aan": een gratis default, vaste
+*  uitrusting en de impliciete keuze van een radio tellen NIET, ook als ze een notitie dragen. Een
+*  0-X-grens gaat over keuzes die je maakt; anders zou elke unit met die default meetellen.
+*  `index` is de index van de optie zelf (bovenste niveau) of van de ouder (sub-optie). */
+function gekozenOpties(unit, entry) {
+	const uit = [];
+	for (const { key: g } of OPTION_GROUPS) groupItems(unit, g).forEach((opt, i) => {
+		if (!opt || opt.hidden || opt.active || opt.alwaysActive) return;
+		if (!entry.opts.includes(`${String(g)}/${i}`)) return;
+		if (!optionOn(unit, entry, g, i)) return;
+		uit.push({
+			opt,
+			group: g,
+			index: i,
+			sub: false
+		});
+	});
+	for (const sg of subOptionGroups(unit, entry)) for (const it of sg.items) {
+		if (!it.selected || it.opt.active) continue;
+		if (sg.exclusive && !entry.opts.includes(it.key) && !(sg.group === "mounts" && entry.opts.includes(legacyMountKey(sg.parentIndex, it.i)))) continue;
+		uit.push({
+			opt: it.opt,
+			group: sg.group,
+			index: sg.parentIndex,
+			sub: true
+		});
+	}
+	return uit;
 }
 const schoon = (s) => (s ?? "").replace(/\{[^}]*\}/g, " ").replace(/\*/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 /** Staat optie `<group>/<i>` op deze entry AAN? Radio: de gekozen (of default) keuze; toggle: opgeslagen
@@ -1203,7 +1334,7 @@ function itemNameFor(itemId, itemsData) {
 	if (!itemsData) return void 0;
 	for (const arr of Object.values(itemsData)) for (const it of arr ?? []) if (it && it.type && magicItemId(it) === itemId) return (it.name_en || it.name || "").replace(/\{[^}]*\}/g, " ").replace(/\*/g, "").replace(/\s+/g, " ").trim();
 }
-function validate(list, getUnit, itemsData, campaignMods, compRules) {
+function validate(list, getUnit, itemsData, campaignMods, compRules, usVoor) {
 	const limits = limitsFor(list.rule, list.composition);
 	const rfBasis = list.versterking && typeof list.versterking.basis === "number" && list.versterking.basis > 0 ? list.versterking.basis : null;
 	const target = campaignMods?.pointsCap ?? rfBasis ?? (list.points || 0);
@@ -1457,6 +1588,124 @@ function validate(list, getUnit, itemsData, campaignMods, compRules) {
 		const uids = [...group.uids];
 		if (uids.length > group.max) for (const uid of uids) warnEntry(uid, `Shared choice limit: ${uids.length} units taken, ${group.max} allowed`);
 	}
+	const optieNulX = [];
+	{
+		const tellers = /* @__PURE__ */ new Map();
+		const lijstNamen = new Set(rows.map((r) => plainName(r.unit.name_en).toLowerCase()));
+		for (const { e, unit } of rows) {
+			const perEntry = /* @__PURE__ */ new Map();
+			for (const { opt, group, index, sub } of gekozenOpties(unit, e)) {
+				const note = opt.notes?.name_en?.trim();
+				if (!note) continue;
+				if (opt.unitLimit || opt.magic?.unitLimit || opt.magicAllowances?.some((a) => a.unitLimit)) continue;
+				const optNaam = plainName(opt.name_en);
+				for (const lim of parseCompNote(note, { optie: true }).limits) {
+					if (lim.alleenZonder) {
+						if (lim.alleenZonder.some((n) => lijstNamen.has(plainName(n).toLowerCase()))) advisories.push({
+							uid: e.uid,
+							message: `${unit.name_en}: ${optNaam} (${note})`
+						});
+						continue;
+					}
+					if (lim.usMax != null && usVoor) {
+						const us = usVoor(unit.bronNaam ?? unit.name_en, e.count);
+						if (us != null && us > lim.usMax) advisories.push({
+							uid: e.uid,
+							message: `${unit.name_en}: ${optNaam} with Unit Strength ${us} (${note})`
+						});
+					}
+					if (lim.perEntry) {
+						const b = perEntry.get(note) ?? {
+							max: lim.max,
+							n: 0
+						};
+						b.n += 1;
+						perEntry.set(note, b);
+						continue;
+					}
+					if (lim.aankoop) {
+						if (sub || !itemsData) continue;
+						if (!selectedMagicItems(unit, e, itemsData).some(({ category }) => category.budgetGroup === `opt:${String(group)}:${index}`)) continue;
+					}
+					const gedeeld = lim.names != null || lim.soort === "character" || lim.soort === "war machine";
+					const key = lim.dezeOpties ? `${unit.id}|${note}` : gedeeld ? `${optNaam}|${note}` : `${unit.id}|${optNaam}|${note}`;
+					const t = tellers.get(key) ?? {
+						max: lim.max,
+						perPoints: lim.perPoints,
+						uids: /* @__PURE__ */ new Set(),
+						units: /* @__PURE__ */ new Set(),
+						opt: optNaam,
+						text: note
+					};
+					t.uids.add(e.uid);
+					t.units.add(plainName(unit.name_en));
+					tellers.set(key, t);
+				}
+			}
+			for (const [note, b] of perEntry) if (b.n > b.max) advisories.push({
+				uid: e.uid,
+				message: `${unit.name_en}: ${b.n} of these options taken, ${b.max} allowed (${note})`
+			});
+		}
+		for (const t of tellers.values()) {
+			if (t.perPoints != null) {
+				if (target <= 0 || t.perPoints <= 0) continue;
+				if (isBattleMarch) {
+					if (t.perPoints === 1e3) for (const uid of t.uids) optieNulX.push({
+						uid,
+						text: t.text
+					});
+					continue;
+				}
+			}
+			const allowed = t.perPoints != null ? t.max * Math.floor(target / t.perPoints) : t.max;
+			if (t.uids.size <= allowed) continue;
+			const message = `${t.opt} (${[...t.units].join(", ")}): ${t.uids.size} units taken, ${allowed} allowed (${t.text})`;
+			for (const uid of t.uids) advisories.push({
+				uid,
+				message
+			});
+		}
+	}
+	const isVersterking = rfBasis != null;
+	const compRegels = compRules?.[list.composition] ?? {};
+	const naamVanId = (id) => {
+		const u = getUnit("characters", id);
+		return u ? plainName(u.name_en) : void 0;
+	};
+	/** Noemt de notitie deze naam als heel woord ("King" wel in "per King or Thane", niet in "Kingdom")? */
+	const noemt = (note, naam) => {
+		const n = note.toLowerCase();
+		const z = naam.toLowerCase();
+		if (!z) return false;
+		for (let i = n.indexOf(z); i >= 0; i = n.indexOf(z, i + 1)) {
+			const voor = i === 0 ? "" : n[i - 1];
+			const na = n[i + z.length] ?? "";
+			if (!/[a-z]/.test(voor) && !/[a-z]/.test(na)) return true;
+		}
+		return false;
+	};
+	/** De eerste notitie onder de units van de regel die `test` doorstaat; units in de lijst eerst. */
+	const notitieVoor = (ids, test) => {
+		const inLijst = ids.filter((id) => rows.some((r) => r.unit.id === id));
+		for (const id of [...inLijst, ...ids.filter((x) => !inLijst.includes(x))]) {
+			const u = getUnit("characters", id);
+			const note = u ? unitNote(u, list.composition) : void 0;
+			if (note && test(note)) return note;
+		}
+	};
+	/** Een overlay-plaatsing (`requiresUnitIds`, `maxUnits`, ...) toetst deze units al: niet dubbel. */
+	const plaatsingDekt = (ids) => ids.some((id) => {
+		const p = getUnit("characters", id)?.armyComposition?.[list.composition];
+		return !!p && (!!p.requiresUnitIds?.length || !!p.perUnitIds?.length || !!p.requiresGeneralIds?.length || p.maxUnits != null);
+	});
+	/** De notitie die een `requires`-regel (zonder requiresGeneral) draagt, of undefined. */
+	const requiresBewijs = (r) => {
+		if (!r.requires?.length || r.requiresGeneral || !Array.isArray(r.ids) || !r.ids.length) return void 0;
+		if (plaatsingDekt(r.ids)) return void 0;
+		const namen = r.requires.map(naamVanId).filter((n) => !!n);
+		return notitieVoor(r.ids, (note) => namen.some((n) => noemt(note, n)));
+	};
 	{
 		const byName = /* @__PURE__ */ new Map();
 		for (const r of rows) byName.set(plainName(r.unit.name_en).toLowerCase(), r.unit.id);
@@ -1469,7 +1718,8 @@ function validate(list, getUnit, itemsData, campaignMods, compRules) {
 		};
 		const structGedekt = /* @__PURE__ */ new Set();
 		for (const b of Object.values(compRules?.[list.composition] ?? {})) for (const u of b?.units ?? []) {
-			if (u.max == null || u.requires && !u.requiresGeneral) continue;
+			if (u.max == null) continue;
+			if (u.requires && !u.requiresGeneral && (isVersterking || !requiresBewijs(u))) continue;
 			for (const id of u.ids ?? []) structGedekt.add(id);
 		}
 		const seen = /* @__PURE__ */ new Set();
@@ -1523,6 +1773,91 @@ function validate(list, getUnit, itemsData, campaignMods, compRules) {
 			}
 		}
 	}
+	if (compRules && !isVersterking) {
+		const generaals = rows.filter((r) => groupItems(r.unit, "command").some((o, i) => /^General$/i.test(plainName(o.name_en)) && optionOn(r.unit, r.e, "command", i)));
+		const optieAan = (r, slug) => {
+			let bestaat = false;
+			for (const { key: g } of OPTION_GROUPS) {
+				const items = groupItems(r.unit, g);
+				for (let i = 0; i < items.length; i++) {
+					if (items[i].hidden || plainName(items[i].name_en).toLowerCase().replace(/ /g, "-") !== slug) continue;
+					bestaat = true;
+					if (optionOn(r.unit, r.e, g, i)) return true;
+				}
+			}
+			return bestaat ? false : null;
+		};
+		const ALLE = [
+			"characters",
+			"core",
+			"special",
+			"rare"
+		];
+		const gezien = /* @__PURE__ */ new Set();
+		for (const [catId, blok] of Object.entries(compRegels)) for (const r of blok?.units ?? []) {
+			if (!Array.isArray(r.ids) || !r.ids.length) continue;
+			const sleutel = JSON.stringify({
+				...r,
+				cat: r.requiredByType === "all" ? "all" : catId
+			});
+			if (gezien.has(sleutel)) continue;
+			gezien.add(sleutel);
+			if (plaatsingDekt(r.ids)) continue;
+			const inCat = rows.filter((x) => r.ids.includes(x.unit.id) && (r.requiredByType === "all" ? ALLE.includes(x.cat) : x.cat === catId));
+			const n = inCat.length;
+			const namen = [...new Set(inCat.length ? inCat.map((x) => plainName(x.unit.name_en)) : r.ids.map((id) => naamVanId(id) ?? id))].join(", ");
+			const melding = (tekst) => {
+				if (inCat.length) for (const x of inCat) warnEntry(x.e.uid, tekst);
+				else warnings.push(tekst);
+			};
+			const schaal = r.points ? target > 0 ? Math.floor(target / r.points) : null : 1;
+			const min = r.min != null && schaal != null ? schaal * r.min : void 0;
+			const max = r.max != null && schaal != null ? schaal * r.max : void 0;
+			const nAlle = rows.filter((x) => r.ids.includes(x.unit.id)).length;
+			if ((!r.requires || r.requiresGeneral) && min != null && min > 0 && nAlle < min) {
+				const note = notitieVoor(r.ids, (t) => /\d\+/.test(t));
+				if (note) warnings.push(`${namen}: ${nAlle} taken, at least ${min} required (${note})`);
+			}
+			if (r.requiresGeneral && r.requires?.length && n > 0) {
+				const note = notitieVoor(r.ids, (t) => /\bgeneral\b/i.test(t));
+				if (note) {
+					const passend = generaals.find((g) => r.requires.includes(g.unit.id));
+					if (!passend) melding(`${namen}: ${note}`);
+					const ro = r.requiresOption;
+					if (passend && ro?.id && ro.unit && passend.unit.id === ro.unit) {
+						const met = generaals.filter((g) => g.unit.id === ro.unit).map((g) => optieAan(g, ro.id));
+						if (!met.includes(true) && !met.includes(null)) melding(`${namen}: ${note}`);
+					}
+				}
+			}
+			if (r.requires?.length && !r.requiresGeneral) {
+				const note = requiresBewijs(r);
+				if (note) {
+					const vereist = rows.filter((x) => r.requires.includes(x.unit.id)).length;
+					if (!max && r.perUnit && min != null && nAlle < min) warnings.push(`${namen}: ${nAlle} taken, at least ${min} required (${note})`);
+					if (max && r.perUnit && n > vereist * max) melding(`${namen}: ${n} taken, ${vereist * max} allowed (${note})`);
+					else if (!max && r.perUnit && min != null && n > vereist + min) melding(`${namen}: ${n} taken, ${vereist + min} allowed (${note})`);
+					else if (!r.perUnit && vereist === 0 && n > 0) melding(`${namen}: ${note}`);
+					if (!r.perUnit && max != null && n > max && !(isBattleMarch && r.points)) melding(`${namen}: ${n} taken, ${max} allowed (${note})`);
+					if (isBattleMarch && r.points === 1e3 && (r.max ?? 0) > 0 && n > 0) {
+						nul_x_gebruikt += 1;
+						nul_x_rijen.push(...inCat);
+					}
+				}
+			}
+			if (typeof r.requiresMagicItem === "string" && n > 0 && itemsData) {
+				const item = r.requiresMagicItem;
+				const note = notitieVoor(r.ids, (t) => /\bgeneral\b/i.test(t) && noemt(t, item.replace(/-/g, " ")));
+				if (note) {
+					if (!generaals.some((g) => selectedMagicItems(g.unit, g.e, itemsData).some(({ item: it }) => schoneItemNaam(it).replace(/ /g, "-").toLowerCase() === item))) melding(`${namen}: ${note}`);
+				}
+			}
+		}
+	}
+	if (isBattleMarch && optieNulX.length && nul_x_gebruikt + optieNulX.length > 1) for (const x of optieNulX) advisories.push({
+		uid: x.uid,
+		message: `One of your "0-X per 1,000 points" options — Battle March allows only one (${x.text})`
+	});
 	if (isBattleMarch && nul_x_gebruikt > 1) {
 		const namen = [...new Set(nul_x_rijen.map((x) => x.unit.name_en))];
 		const message = `Battle March allows a single "0-X per 1,000 points" option — you have ${nul_x_gebruikt}: ${namen.join(", ")}`;
