@@ -34,6 +34,7 @@ import { allowedLores, getRuleIndex, resolveOptionSlug, resolveRuleSlug, splitCo
 import { unitWeapons, type WeaponProfile } from './weaponStats';
 import { magicItemIdFromName } from './owbBuilder';
 import { richToHtml } from './richHtml';
+import { parseNotitieLijst } from './notitieLijst';
 
 // ══════════════════════════════════════════════════════════════════════════════════════════════
 // Instellingen
@@ -129,6 +130,15 @@ const PLAATSHOUDERS = [/^on foot$/i, /^wizard$/i];
  *  regel en geen effect — op papier hoort hij nergens. */
 const MARKERING = /^\*?\s*(extremely\s+)?common\s*$/i;
 const isMarkering = (s: string): boolean => MARKERING.test((s || '').trim());
+
+/** De effecttekst op papier. Een opsomming (de New Recruit-items) wordt een lijst met inspringing;
+ *  al het andere blijft de alinea die het was. */
+const effectHtml = (effect: string): string => {
+  const lijst = parseNotitieLijst(effect);
+  if (!lijst) return `<div class="ie">${esc(effect)}</div>`;
+  return `<ul class="ie il">${lijst.map((r) => `<li class="n${r.niveau}">`
+    + (r.label ? `<b>${esc(r.label)}:</b> ` : '') + `${esc(r.tekst)}</li>`).join('')}</ul>`;
+};
 
 /** De effecttekst van een magic item zonder de markering-regel(s). Blijft er niets over, dan was de
  *  body ALLEEN de markering (Sword of Might) en zit het echte effect in het profiel. */
@@ -403,7 +413,7 @@ function unitBlok(unit: ArmyUnit, input: PrintInput, ctx: Ctx): string {
       const profiel = tekst?.profiel?.length && !o.weapons ? itemProfielTabel(tekst.profiel) : '';
       return `<div class="item"><div class="in">${esc(clean(item.name))}</div>`
         + (flavour ? `<div class="if">${esc(flavour)}</div>` : '')
-        + (effect ? `<div class="ie">${esc(effect)}</div>` : '')
+        + (effect ? effectHtml(effect) : '')
         + profiel
         + '</div>';
     });
@@ -601,6 +611,9 @@ export function armyToPrintHtml(input: PrintInput, opts: PrintOptions): string {
   .in { font-weight: 700; font-size: 8.8pt; }
   .if { font-style: italic; color: #5c5342; font-size: 8.2pt; }
   .ie { font-size: 8.6pt; color: #241f16; }
+  ul.il { list-style: none; margin: 0; padding: 0; }
+  ul.il li.n1 { padding-left: 4mm; }
+  ul.il li.n2 { padding-left: 8mm; }
 
   .lores { margin-top: 1.2mm; }
   /* Een lore krijgt zijn eigen blok met de spreuken in twee kolommen. De kop blijft bij zijn

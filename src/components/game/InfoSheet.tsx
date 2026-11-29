@@ -8,6 +8,7 @@ import { useExit } from '../../lib/motion';
 import { TOW, towFont, engraved } from '../../design/tow';
 import type { UnitProfile } from '../../types';
 import { splitsBoundSpell } from '../../lib/spreukInfo';
+import { parseNotitieLijst } from '../../lib/notitieLijst';
 
 const eb = engraved as React.CSSProperties;
 
@@ -263,6 +264,46 @@ export function InfoSheet({ info, onClose }: { info: InfoSheetData | null; onClo
           const p: React.CSSProperties = { margin: '8px 0 0', fontFamily: towFont.serif, fontSize: 13, color: TOW.ink, lineHeight: 1.5 };
           // Een Bound spell (Hand of Dust, Storm Daemon…): de tekst ervoor, Type/Casting Value/Range als
           // tabelletje, en het effect erna — zie splitsBoundSpell.
+          // Een opsomming (de New Recruit-items: Restriction / Limits / Result, met ingesprongen
+          // onderdelen) als echte lijst. De tekst blijft letterlijk; alleen het kopje vóór de dubbele
+          // punt is gezet als label, en de regels achter "Special Rules" zijn aantikbaar waar ze een
+          // pagina hebben.
+          const lijst = parseNotitieLijst(label);
+          if (lijst) {
+            return (
+              <ul key={i} style={{ listStyle: 'none', margin: '10px 0 0', padding: 0, display: 'grid', gap: 7 }}>
+                {lijst.map((r, j) => {
+                  const namen = r.label && /^special rules$/i.test(r.label) ? r.tekst.split(',').map((s) => s.trim()).filter(Boolean) : null;
+                  return (
+                    <li
+                      key={j}
+                      style={{
+                        display: 'grid', gridTemplateColumns: r.niveau ? '10px 1fr' : '1fr', columnGap: 8,
+                        marginLeft: r.niveau ? 2 + (r.niveau - 1) * 16 : 0,
+                        fontFamily: towFont.serif, fontSize: 13, color: TOW.ink, lineHeight: 1.45,
+                      }}
+                    >
+                      {r.niveau > 0 && <span aria-hidden style={{ color: TOW.goldDeep }}>–</span>}
+                      <div style={{ minWidth: 0 }}>
+                        {r.label && (
+                          <span style={{ ...eb, fontSize: 8, color: TOW.goldDeep, marginRight: 7, whiteSpace: 'nowrap' }}>{r.label}</span>
+                        )}
+                        {namen ? namen.map((n, k) => {
+                          const slug = resolveRuleSlug(n, idx) ?? resolveOptionSlug(n, idx);
+                          return (
+                            <span key={k}>
+                              {k > 0 && ', '}
+                              {slug ? <button type="button" onClick={() => openRule(slug)} style={linkStijl}>{n}</button> : n}
+                            </span>
+                          );
+                        }) : r.tekst}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            );
+          }
           const sp = splitsBoundSpell(label);
           if (!sp) return <p key={i} style={p}>{label}</p>;
           return (

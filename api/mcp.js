@@ -2674,6 +2674,45 @@ function applyMountStatModifiers(rows, modifiers) {
 	});
 }
 //#endregion
+//#region src/lib/notitieLijst.ts
+const KOP = /^notes:\s*/i;
+const PUNT = /^(\s*)- (.*)$/;
+const LABEL = /^([A-Z][A-Za-z' -]{1,23}):(?:\s+(.*))?$/;
+function regel(inhoud, niveau) {
+	const m = LABEL.exec(inhoud);
+	return m ? {
+		niveau,
+		label: m[1],
+		tekst: m[2] ?? ""
+	} : {
+		niveau,
+		tekst: inhoud
+	};
+}
+/** De opsomming in een regeltekst, of `null` als de tekst geen opsomming is (dan blijft het proza).
+*  Kent ook de PLATTE vorm ("Notes: - A - B - C" op één regel): zo staat de tekst in spellen die al
+*  liepen voordat de regels bewaard bleven. Daar is de inspringing verloren, dus alles op niveau 0. */
+function parseNotitieLijst(tekst) {
+	const t = (tekst || "").replace(/\r\n?/g, "\n").trim();
+	if (!KOP.test(t)) return null;
+	const rest = t.replace(KOP, "");
+	if (!rest.startsWith("- ")) return null;
+	if (!rest.includes("\n")) {
+		const delen = rest.slice(2).split(" - ").map((d) => d.trim()).filter(Boolean);
+		return delen.length > 1 ? delen.map((d) => regel(d, 0)) : null;
+	}
+	const uit = [];
+	for (const r of rest.split("\n")) {
+		if (!r.trim()) continue;
+		const m = PUNT.exec(r);
+		if (!m) return null;
+		uit.push(regel(m[2].trim(), Math.min(2, Math.floor(m[1].length / 2))));
+	}
+	return uit.length > 1 ? uit : null;
+}
+/** Is deze regeltekst een opsomming met regelovergangen (de vorm uit de databron)? */
+const isNotitieLijst = (tekst) => /\n/.test((tekst || "").trim()) && parseNotitieLijst(tekst) !== null;
+//#endregion
 //#region src/lib/builderToArmy.ts
 const normMount = (s) => (s || "").toLowerCase().replace(/ *\([^)]*\) */g, "").replace(/[{}[\]*]/g, "").replace(/^[0-9]+x /g, "").trim();
 const normMountProfile = (s) => (s || "").toLowerCase().replace(/\{[^}]*\}/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
@@ -2684,6 +2723,7 @@ function metEigenArmourValue(options, armourValue) {
 }
 const RANGED_WEAPON = /\bbow\b|crossbow|handbow|pistol|\bsling\b|throwing|thrown|shooting|\brange\b/i;
 function magicItemRules(body) {
+	if (isNotitieLijst(body)) return [(body || "").replace(/\r\n?/g, "\n").trim()];
 	const t = (body || "").replace(/\s+/g, " ").trim();
 	if (!t) return [];
 	if (/^notes\b/i.test(t) || /\.\s/.test(t)) return [t];

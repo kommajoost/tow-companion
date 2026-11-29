@@ -7,6 +7,7 @@ import type { Army, ArmyUnit, UnitProfile } from '../types';
 import { CATEGORIES, campaignUnitId, detachmentLabel, findUnit, entryPoints, loadoutLabels, withDetachmentLabel, magicItemId, selectedMagicItems, selectedMountIndex, selectedOptions, validate, type BuilderList, type Category, type OwbArmy, type OwbUnit, type MagicItemsData } from './owbBuilder';
 import { applyMountStatModifiers, mountStatModifiers } from './mountModifiers';
 import { extraMountSleutels } from './statSleutel';
+import { isNotitieLijst } from './notitieLijst';
 
 /** Per-item flavour + rules text snapshot (public/owb/magic-item-text.json), keyed by item slug. */
 export type MagicText = Record<string, {
@@ -47,6 +48,9 @@ function metEigenArmourValue(options: string[], armourValue: string | undefined)
 // as a single line rather than chopped into fake rule chips.
 const RANGED_WEAPON = /\bbow\b|crossbow|handbow|pistol|\bsling\b|throwing|thrown|shooting|\brange\b/i;
 export function magicItemRules(body?: string): string[] {
+  // Een opsomming (de New Recruit-items) houdt haar regels en inspringing: plat is ze een brij van
+  // streepjes (Joost, 29-11-2026). De sheet maakt er via parseNotitieLijst een lijst van.
+  if (isNotitieLijst(body)) return [(body || '').replace(/\r\n?/g, '\n').trim()];
   const t = (body || '').replace(/\s+/g, ' ').trim();
   if (!t) return [];
   if (/^notes\b/i.test(t) || /\.\s/.test(t)) return [t];
