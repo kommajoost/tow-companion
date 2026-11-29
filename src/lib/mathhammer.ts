@@ -541,7 +541,7 @@ function instanties(u: ArmyUnit, rows: Rij[], rules: Record<string, Rule>, metIt
     for (const it of u.magicItems ?? []) {
       if (uitsluitItems.has(it.name)) continue;
       for (const l of it.specialRules ?? []) {
-        if (/\.\s|^notes\b/i.test(l) || l.length > 60) proza.push({ label: l, item: it.name });
+        if (/\.\s|^notes\b/i.test(l) || /[.!?:]$/.test(l.trim()) || l.length > 60) proza.push({ label: l, item: it.name });
         else add(l, 'item', null);
       }
       if (!(it.specialRules ?? []).length) proza.push({ label: '', item: it.name });

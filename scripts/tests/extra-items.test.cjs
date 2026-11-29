@@ -125,3 +125,36 @@ test('list parser: prose stays prose, and a flattened list from a running game s
   assert.ok(lijst.every((r) => r.niveau === 0));
   assert.equal(lijst[4].tekst, 'R: N/A, S: 3, AP: -3');
 });
+
+// 29-11-2026 (Joost bij Hydra's Tooth: "Hier gaat ook iets mis met de uitleg"): een itemtekst van één
+// zin werd op komma's geknipt, en het brokstuk "such as a champion or a character." stond als knop
+// tussen de echte regels. Een zin blijft één geheel; alleen een echte regellijst wordt gesplitst.
+test('Hydra\'s Tooth: its text stays one piece, with the source line break', () => {
+  const regels = BT.magicItemRules(TEXT['hydra-s-tooth'].body);
+  assert.deepEqual(regels, [
+    'A Hydra\'s Tooth is a missile weapon with the following profile:\n'
+    + 'Notes: This weapon can target a specific model within the target unit, such as a champion or a character.',
+  ]);
+  assert.equal(BT.isItemProza(regels[0]), true);
+});
+
+test('item texts: a sentence is never chopped on commas, a rule list still is', () => {
+  let lijsten = 0;
+  for (const [id, tx] of Object.entries(O.mergeExtraMagicText(TEXT, EXTRA_TEXT))) {
+    if (!tx.body || !tx.body.trim()) continue;
+    const regels = BT.magicItemRules(tx.body);
+    const plat = tx.body.replace(/\s+/g, ' ').trim();
+    if (regels.length === 1 && BT.isItemProza(regels[0])) {
+      assert.equal(regels[0].replace(/\s+/g, ' '), plat, `${id}: prose is the whole text, verbatim`);
+      continue;
+    }
+    lijsten++;
+    for (const r of regels) {
+      assert.ok(r.length <= 45 && !/[.!?:]$/.test(r), `${id}: "${r}" is a rule name, not a piece of a sentence`);
+      assert.equal(BT.isItemProza(r), false);
+    }
+  }
+  assert.ok(lijsten >= 20, `rule lists still exist (${lijsten})`);
+  assert.deepEqual(BT.magicItemRules('Armour Bane (1), Magical Attacks'), ['Armour Bane (1)', 'Magical Attacks']);
+  assert.deepEqual(BT.magicItemRules('This Vampire gains the Terror special rule.'), ['This Vampire gains the Terror special rule.']);
+});

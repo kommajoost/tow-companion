@@ -2722,11 +2722,26 @@ function metEigenArmourValue(options, armourValue) {
 	return [...options, av];
 }
 const RANGED_WEAPON = /\bbow\b|crossbow|handbow|pistol|\bsling\b|throwing|thrown|shooting|\brange\b/i;
+/** Is deze itemtekst PROZA (een zin of alinea) en dus geen opsomming van regelnamen?
+*
+*  29-11-2026 (Joost bij Hydra's Tooth: "Hier gaat ook iets mis met de uitleg"). De oude toets kende
+*  proza alleen aan "Notes" vooraan of een punt midden in de tekst. Een tekst van één zin heeft geen
+*  van beide, werd dus op komma's geknipt, en een brokstuk dat toevallig op een regelpagina leek kwam
+*  als knop in beeld ("such as a champion or a character."). Dat trof 216 van de 736 itemteksten.
+*  Een echte regellijst heeft geen leesteken aan het eind, geen "Notes:" en alleen korte onderdelen;
+*  de langste in de data is "Hatred (Warriors of Chaos)". Al het andere is proza. */
+function isItemProza(tekst) {
+	const t = (tekst || "").replace(/\s+/g, " ").trim();
+	if (!t) return false;
+	if (/^notes\b/i.test(t) || /\bnotes?:/i.test(t) || /\.\s/.test(t) || /[.!?:]$/.test(t)) return true;
+	return t.split(",").some((deel) => deel.trim().length > 45);
+}
 function magicItemRules(body) {
 	if (isNotitieLijst(body)) return [(body || "").replace(/\r\n?/g, "\n").trim()];
-	const t = (body || "").replace(/\s+/g, " ").trim();
+	const regels = (body || "").split(/\r?\n/).map((r) => r.replace(/\s+/g, " ").trim()).filter(Boolean);
+	const t = regels.join(" ");
 	if (!t) return [];
-	if (/^notes\b/i.test(t) || /\.\s/.test(t)) return [t];
+	if (isItemProza(t)) return [regels.join("\n")];
 	return t.split(",").map((s) => s.trim()).filter(Boolean);
 }
 const CAT_LABEL$1 = {
@@ -5711,7 +5726,7 @@ function instanties(u, rows, rules, metItems, uitsluitItems) {
 	});
 	if (metItems) for (const it of u.magicItems ?? []) {
 		if (uitsluitItems.has(it.name)) continue;
-		for (const l of it.specialRules ?? []) if (/\.\s|^notes\b/i.test(l) || l.length > 60) proza.push({
+		for (const l of it.specialRules ?? []) if (/\.\s|^notes\b/i.test(l) || /[.!?:]$/.test(l.trim()) || l.length > 60) proza.push({
 			label: l,
 			item: it.name
 		});

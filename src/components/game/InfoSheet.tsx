@@ -9,6 +9,7 @@ import { TOW, towFont, engraved } from '../../design/tow';
 import type { UnitProfile } from '../../types';
 import { splitsBoundSpell } from '../../lib/spreukInfo';
 import { parseNotitieLijst } from '../../lib/notitieLijst';
+import { isItemProza } from '../../lib/builderToArmy';
 
 const eb = engraved as React.CSSProperties;
 
@@ -81,8 +82,12 @@ export function InfoSheet({ info, onClose }: { info: InfoSheetData | null; onClo
   const slugOf = (r: string | { label: string; slug: string }) => (typeof r === 'string'
     ? resolveRuleSlug(r, idx) ?? resolveOptionSlug(r, idx)
     : r.slug);
-  const chips = info.rules.filter((r) => slugOf(r));
-  const prose = info.rules.filter((r) => !slugOf(r)).map(labelOf);
+  // Een ZIN wordt nooit een knop, ook niet als de opzoeker er achteraan een woord met een pagina in
+  // vindt (Hydra's Tooth, 29-11-2026: "such as a champion or a character." stond als knop tussen de
+  // echte regels). Een regel die de bron met een eigen pagina meegeeft blijft altijd een knop.
+  const isKnop = (r: string | { label: string; slug: string }) => (typeof r === 'string' ? !isItemProza(r) && !!slugOf(r) : !!r.slug);
+  const chips = info.rules.filter(isKnop);
+  const prose = info.rules.filter((r) => !isKnop(r)).map(labelOf);
 
   // Een equipment-regel verbatim, met de woorden die op de wiki een link zijn als aantikbare link
   // ("Hand weapons, cavalry spears and repeater crossbows" → drie links). Een woord zonder pagina
@@ -261,7 +266,9 @@ export function InfoSheet({ info, onClose }: { info: InfoSheetData | null; onClo
         )}
 
         {prose.map((label, i) => {
-          const p: React.CSSProperties = { margin: '8px 0 0', fontFamily: towFont.serif, fontSize: 13, color: TOW.ink, lineHeight: 1.5 };
+          // pre-line: de regelovergangen van de bron blijven staan ("…the following profile:" en
+          // daaronder "Notes: …"), in plaats van één doorlopende alinea.
+          const p: React.CSSProperties = { margin: '8px 0 0', fontFamily: towFont.serif, fontSize: 13, color: TOW.ink, lineHeight: 1.5, whiteSpace: 'pre-line' };
           // Een Bound spell (Hand of Dust, Storm Daemon…): de tekst ervoor, Type/Casting Value/Range als
           // tabelletje, en het effect erna — zie splitsBoundSpell.
           // Een opsomming (de New Recruit-items: Restriction / Limits / Result, met ingesprongen
