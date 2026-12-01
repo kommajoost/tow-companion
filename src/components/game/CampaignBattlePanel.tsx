@@ -63,7 +63,8 @@ const vetRijen = (vets: VetUnit[] | undefined): VetUnit[] =>
  * Ivory-skin heeft maar één accent-tint (gold = blood = karmijn), dus het onderscheid zit in een mix
  * van accent, neutraal (muted/ink), tint en een gestippelde rand — niet in kleur alleen.
  */
-function Sectie({ nr, titel, onder, accent, tint = false, gestippeld = false, children }: {
+export function Sectie({ nr, titel, onder, accent, tint = false, gestippeld = false, inklapbaar = false, children }: {
+  /** 0 = geen nummer (de briefing op het tafelscherm, waar de stappen hun eigen nummers hebben). */
   nr: number;
   titel: string;
   onder?: string;
@@ -73,8 +74,45 @@ function Sectie({ nr, titel, onder, accent, tint = false, gestippeld = false, ch
   /** Gestippelde bovenrand (Reminders): in de Ivory-skin zijn gold en blood dezelfde kleur, dus
    *  kleur alleen onderscheidt Battle en Reminders daar niet. */
   gestippeld?: boolean;
+  /** UITKLAPBAAR (01-12-2026, Joost): op het tafelscherm staat de hele briefing vóór de stoelkeuze, elk
+   *  blok dicht met een duidelijke pijl en "Tap to open", zodat je ziet dat er iets achter zit. */
+  inklapbaar?: boolean;
   children: React.ReactNode;
 }) {
+  const [open, setOpen] = useState(false);
+  if (inklapbaar) {
+    return (
+      <section
+        data-testid={`briefing-${titel.toLowerCase().replace(/[^a-z]+/g, '-')}`}
+        style={{
+          border: `1px solid ${TOW.line}`, borderTop: `3px ${gestippeld ? 'dashed' : 'solid'} ${accent}`, borderRadius: 12,
+          background: tint ? `linear-gradient(rgba(184,134,47,0.07), rgba(184,134,47,0.07)), ${TOW.panel2}` : TOW.panel2,
+          marginBottom: 10,
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className="m-nopress"
+          style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '11px 14px', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left' }}
+        >
+          <span style={{ flex: 1, minWidth: 0 }}>
+            <span style={{ display: 'block', fontFamily: display, fontWeight: 700, fontSize: 17, color: TOW.ink }}>
+              {nr > 0 && <span style={{ ...eb, fontSize: 10, color: accent, marginRight: 8 }}>{nr} ·</span>}
+              {titel}
+            </span>
+            {onder && <span style={{ display: 'block', fontFamily: serif, fontStyle: 'italic', fontSize: 12.5, color: TOW.muted, marginTop: 1 }}>{onder}</span>}
+          </span>
+          <span style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: 6, ...eb, fontSize: 8.5, color: TOW.goldDeep }}>
+            {open ? 'Close' : 'Tap to open'}
+            <span aria-hidden style={{ display: 'inline-block', fontSize: 15, lineHeight: 1, transform: open ? 'rotate(90deg)' : 'none', transition: 'transform var(--m-fast) var(--m-ease-out)' }}>›</span>
+          </span>
+        </button>
+        {open && <div style={{ padding: '0 15px 15px' }}>{children}</div>}
+      </section>
+    );
+  }
   return (
     <section
       style={{
@@ -84,7 +122,7 @@ function Sectie({ nr, titel, onder, accent, tint = false, gestippeld = false, ch
       }}
     >
       <h2 style={{ display: 'flex', alignItems: 'baseline', gap: 8, margin: 0 }}>
-        <span style={{ ...eb, fontSize: 10, color: accent }}>{nr} ·</span>
+        {nr > 0 && <span style={{ ...eb, fontSize: 10, color: accent }}>{nr} ·</span>}
         <span style={{ fontFamily: display, fontWeight: 700, fontSize: 18, color: TOW.ink }}>{titel}</span>
       </h2>
       {onder && <div style={{ fontFamily: serif, fontStyle: 'italic', fontSize: 12.5, color: TOW.muted, margin: '1px 0 10px' }}>{onder}</div>}
@@ -209,12 +247,19 @@ function LijstBlok({ lijst, heading, open: openInit = true }: {
 // player is on (attacker → host, defender → guest), and lets the player load ONE of their own
 // Companion builder lists into their seat — then opens the shared realtime game on that code. From
 // there the normal Game-mode tracker takes over. Non-participants get a read-only notice.
-export function CampaignBattlePanel({ code, onDismiss }: { code: string; onDismiss: () => void }) {
+export function CampaignBattlePanel({ code, onDismiss, voorafBattle, alleenBriefing = false }: {
+  code: string;
+  onDismiss: () => void;
+  /** Een al opgebouwde battle (de Act 4-tafel via tafelAlsBattle): dan wordt er niets opgehaald. */
+  voorafBattle?: CampaignBattle;
+  /** Alleen de briefing-blokken, uitklapbaar, zonder kop en zonder startknoppen (het tafelscherm). */
+  alleenBriefing?: boolean;
+}) {
   const { openCampaignBattle, startSolo, busy, error } = useGame();
-  const [battle, setBattle] = useState<CampaignBattle | null>(null);
+  const [battle, setBattle] = useState<CampaignBattle | null>(voorafBattle ?? null);
   // Statline-index (gedeeld, één fetch per sessie): voor de basiswaarde onder een veteraan-bonus.
   const statIdx = useStatIndex();
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!voorafBattle);
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [name, setName] = useState('');
   // The army waiting to go into the battle. Held here rather than opened straight away: the pre-game
@@ -255,6 +300,7 @@ export function CampaignBattlePanel({ code, onDismiss }: { code: string; onDismi
   const linked = lokaal || (!!getCampaignCode() && !!myPlayerId);
 
   const load = useCallback(async () => {
+    if (voorafBattle) { setBattle(voorafBattle); setLoading(false); return; }
     setLoading(true);
     setLoadErr(null);
     try {
@@ -270,7 +316,7 @@ export function CampaignBattlePanel({ code, onDismiss }: { code: string; onDismi
     } finally {
       setLoading(false);
     }
-  }, [code]);
+  }, [code, voorafBattle]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -772,36 +818,17 @@ export function CampaignBattlePanel({ code, onDismiss }: { code: string; onDismi
   // Secties nummeren we doorlopend: valt Objectives weg (challenge, of geen secondaries), dan volgt
   // er geen gat tussen 2 en 4.
   let sectieNr = 0;
-  const volgende = () => ++sectieNr;
+  const volgende = () => (alleenBriefing ? 0 : ++sectieNr);
+  const inklap = alleenBriefing;
 
   // ── De briefing: kop + vijf secties (05-10-2026) ───────────────────────────────────────────────
   // Joost: "maak een duidelijker onderscheid tussen battle info, battlefield setup, de armies en de
   // reminders." Alles stond in één kaart; nu vijf kaarten in de volgorde waarin je ze aan tafel nodig
   // hebt, elk met een eigen accentkleur zodat je op een telefoon ziet in welk deel je zit.
-  const header = (
+  const secties = (
     <>
-      <div style={{ border: `1px solid ${TOW.line}`, borderRadius: 12, background: TOW.panel2, padding: '14px 15px', marginBottom: 14 }}>
-        <div style={{ ...eb, fontSize: 8.5, color: TOW.goldDeep, marginBottom: 8 }}>Campaign battle{typeLabel ? ` · ${typeLabel}` : ''} · {battle.code}</div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ flex: 1, minWidth: 0 }}><SideChip side={battle.aanvaller} label={kantLabel(battle.type, 'aanvaller')} /></div>
-          <span style={{ fontFamily: serif, fontStyle: 'italic', fontSize: 13, color: TOW.faint, flexShrink: 0 }}>vs</span>
-          <div style={{ flex: 1, minWidth: 0 }}><SideChip side={battle.verdediger} label={kantLabel(battle.type, 'verdediger')} /></div>
-        </div>
-        {/* CALL TO ARMS (23-10-2026): de Champion speelt onder andere regels dan de oproeper. */}
-        {isChampion(battle.type, 'verdediger') && (
-          <div data-testid="champion-regel" style={{ fontFamily: serif, fontSize: 12.5, color: TOW.parch, marginTop: 9, borderLeft: `3px solid ${TOW.goldDeep}`, padding: '2px 0 2px 9px' }}>
-            {battle.verdediger.naam || 'The Champion'} answered the call. {CHAMPION_REGEL}.
-          </div>
-        )}
-        {!battle.beideGelockt && (
-          <div style={{ fontFamily: serif, fontStyle: 'italic', fontSize: 13, color: TOW.muted, marginTop: 10 }}>
-            Waiting for both players to lock their armies in the campaign app…
-          </div>
-        )}
-      </div>
-
       {/* ── 1 · BATTLE ── wat je speelt: scenario, soort, grootte, rondes, weer. */}
-      <Sectie nr={volgende()} titel="Battle" onder="What you are playing" accent={TOW.gold}>
+      <Sectie inklapbaar={inklap} nr={volgende()} titel="Battle" onder="What you are playing" accent={TOW.gold}>
         {/* DE BATTLE ZELF: naam als kop, de campagne-zin eronder als ondertitel (Joost 14-08).
             `reason` is de zin van de campagne, niet een parafrase. */}
         {scenarioName && (
@@ -863,7 +890,7 @@ export function CampaignBattlePanel({ code, onDismiss }: { code: string; onDismi
 
       {/* ── 2 · BATTLEFIELD SETUP ── wat je nodig hebt en hoe je het neerzet. */}
       {heeftSetup && (
-      <Sectie nr={volgende()} titel="Battlefield setup" onder="What goes on the table, in this order" accent={TOW.muted}>
+      <Sectie inklapbaar={inklap} nr={volgende()} titel="Battlefield setup" onder="What goes on the table, in this order" accent={TOW.muted}>
         {setupZinnen.length > 1 && (
           <ol style={{ margin: 0, paddingLeft: 20, listStyleType: 'decimal', display: 'flex', flexDirection: 'column', gap: 3 }}>
             {setupZinnen.map((s) => (
@@ -938,7 +965,7 @@ export function CampaignBattlePanel({ code, onDismiss }: { code: string; onDismi
 
       {/* ── 3 · OBJECTIVES ── wat je wilt veroveren, waar het ligt, en de letterlijke regel. */}
       {(briefings.length > 0 || !!scenarioDef) && (
-        <Sectie nr={volgende()} titel="Objectives" onder="What you fight over, and where it goes" accent={TOW.goldBright} tint>
+        <Sectie inklapbaar={inklap} nr={volgende()} titel="Objectives" onder="What you fight over, and where it goes" accent={TOW.goldBright} tint>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {briefings.map((b) => {
               // "Zoals genummerd op de kaart" alleen als die kaart er ook echt staat en er nummers op zijn.
@@ -1012,7 +1039,7 @@ export function CampaignBattlePanel({ code, onDismiss }: { code: string; onDismi
           phase (was 22-10: zelf gooien en aanvinken). Hier staan de twee vast; tijdens het spel staan ze
           in de reminders. Het lab en de scenario-test gooien lokaal (zie useWrath). */}
       {wrath && (
-        <Sectie nr={volgende()} titel="Wrath Triggers" onder="Ash'Moduhr's presence grows: these two wake in this battle" accent={TOW.blood}>
+        <Sectie inklapbaar={inklap} nr={volgende()} titel="Wrath Triggers" onder="Ash'Moduhr's presence grows: these wake in this battle" accent={TOW.blood}>
           <WrathVoorBattle battle={battle} code={code} />
         </Sectie>
       )}
@@ -1021,7 +1048,7 @@ export function CampaignBattlePanel({ code, onDismiss }: { code: string; onDismi
           tegenstander: wat er tegenover je staat wil je zien vóór je opstelt, en de campagne heeft
           het al gelockt. */}
       {heeftLegers && (
-        <Sectie nr={volgende()} titel="Armies" onder="Who brings what" accent={TOW.ink}>
+        <Sectie inklapbaar={inklap} nr={volgende()} titel="Armies" onder="Who brings what" accent={TOW.ink}>
           {kanten.map((k, i) => (
             <div key={k.kant} style={{ marginTop: i ? 16 : 0, paddingTop: i ? 12 : 0, borderTop: i ? `1px solid ${TOW.line}` : 'none' }}>
               {kantKop(k.side, k.rol)}
@@ -1036,7 +1063,7 @@ export function CampaignBattlePanel({ code, onDismiss }: { code: string; onDismi
           beurt, de perks (ook die van outposts) en de magic items van beide kanten. Die van de
           tegenstander zijn de helft die je nergens anders kunt opzoeken. */}
       {heeftReminders && (
-        <Sectie nr={volgende()} titel="Reminders" onder="Keep these in mind during the game" accent={TOW.blood} gestippeld>
+        <Sectie inklapbaar={inklap} nr={volgende()} titel="Reminders" onder="Keep these in mind during the game" accent={TOW.blood} gestippeld>
           {eersteZin && (
             <div style={{ border: `1px solid ${TOW.line}`, borderRadius: 10, padding: '9px 11px', background: TOW.bg, marginBottom: 12 }}>
               <div style={{ ...eb, fontSize: 8, color: TOW.muted, marginBottom: 5 }}>First turn</div>
@@ -1071,6 +1098,35 @@ export function CampaignBattlePanel({ code, onDismiss }: { code: string; onDismi
           ))}
         </Sectie>
       )}
+    </>
+  );
+
+  // HET TAFELSCHERM (01-12-2026): alleen de briefing, uitklapbaar, zonder kop en knoppen.
+  if (alleenBriefing) return <>{secties}</>;
+
+  const header = (
+    <>
+      <div style={{ border: `1px solid ${TOW.line}`, borderRadius: 12, background: TOW.panel2, padding: '14px 15px', marginBottom: 14 }}>
+        <div style={{ ...eb, fontSize: 8.5, color: TOW.goldDeep, marginBottom: 8 }}>Campaign battle{typeLabel ? ` · ${typeLabel}` : ''} · {battle.code}</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ flex: 1, minWidth: 0 }}><SideChip side={battle.aanvaller} label={kantLabel(battle.type, 'aanvaller')} /></div>
+          <span style={{ fontFamily: serif, fontStyle: 'italic', fontSize: 13, color: TOW.faint, flexShrink: 0 }}>vs</span>
+          <div style={{ flex: 1, minWidth: 0 }}><SideChip side={battle.verdediger} label={kantLabel(battle.type, 'verdediger')} /></div>
+        </div>
+        {/* CALL TO ARMS (23-10-2026): de Champion speelt onder andere regels dan de oproeper. */}
+        {isChampion(battle.type, 'verdediger') && (
+          <div data-testid="champion-regel" style={{ fontFamily: serif, fontSize: 12.5, color: TOW.parch, marginTop: 9, borderLeft: `3px solid ${TOW.goldDeep}`, padding: '2px 0 2px 9px' }}>
+            {battle.verdediger.naam || 'The Champion'} answered the call. {CHAMPION_REGEL}.
+          </div>
+        )}
+        {!battle.beideGelockt && (
+          <div style={{ fontFamily: serif, fontStyle: 'italic', fontSize: 13, color: TOW.muted, marginTop: 10 }}>
+            Waiting for both players to lock their armies in the campaign app…
+          </div>
+        )}
+      </div>
+
+      {secties}
     </>
   );
 

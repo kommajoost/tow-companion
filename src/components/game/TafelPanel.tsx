@@ -10,7 +10,7 @@ import {
   type TafelGeneral, type TafelInfo, type TafelKantSleutel,
 } from '../../lib/tafel';
 import { ArmyListPicker } from './ArmyListPicker';
-import { CampaignBattlePanel } from './CampaignBattlePanel';
+import { CampaignBattlePanel, Sectie } from './CampaignBattlePanel';
 import { ScenarioKaart } from './CampaignScenarioBits';
 import type { Army, TeamStoel } from '../../types';
 
@@ -160,9 +160,12 @@ export function TafelStoelKiezer() {
 
       <ScenarioKaart battle={battle} mySeat={kant === 'wardens' ? 'host' : kant === 'unchained' ? 'guest' : null} />
 
-      {/* EERST DE TAFEL, DAN DE STOEL (01-12-2026, Joost): wie first general wordt, kies je pas als je
-          de perks, items en first-turn-bonussen van beide kanten hebt gezien. */}
+      {/* EERST DE TAFEL, DAN DE STOEL (01-12-2026, Joost): "dan heb je eerst dat allemaal en dan kun je
+          daarna beginnen met wie ben je en stoelkeuze". De hele briefing (dezelfde blokken als bij een
+          1-tegen-1-battle) plus wat elke general meebrengt, elk blok uitklapbaar. */}
+      <Kop>Before you sit down · tap a block to open it</Kop>
       <TafelOverzicht info={info} />
+      <CampaignBattlePanel code={code} onDismiss={() => {}} voorafBattle={battle} alleenBriefing />
 
       <Kop>1 · Who are you?</Kop>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -274,8 +277,7 @@ function TafelOverzicht({ info }: { info: TafelInfo }) {
   const kanten = ['wardens', 'unchained'] as const;
   const onthuld = kanten.every((k) => info.kanten[k].rollOff != null);
   return (
-    <>
-      <Kop>The table · perks, items and the first turn</Kop>
+    <Sectie nr={0} inklapbaar titel="Perks and items" onder="What every general brings, and the bonus for the first turn" accent={TOW.blood} gestippeld>
       {!onthuld ? (
         <p data-testid="tafel-overzicht-dicht" style={{ margin: 0, fontFamily: serif, fontSize: 13, color: TOW.parchDim, lineHeight: 1.45 }}>
           Perks, magic items and the bonuses for the first turn are shown once every general at this table has confirmed his choice in the campaign app.
@@ -328,6 +330,6 @@ function TafelOverzicht({ info }: { info: TafelInfo }) {
           })}
         </div>
       )}
-    </>
+    </Sectie>
   );
 }
