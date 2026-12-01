@@ -5,7 +5,7 @@ import { getCachedCampaign, getCampaignCode } from '../../lib/campaign';
 import { CHAMPION_REGEL, isChampion, kantLabel, isClaim, zonderRollen, perksVoorKant, rollOffVoorKant } from '../../lib/campaignBattle';
 import { versterkingVoorKant, voegVersterkingToe } from '../../lib/versterking';
 import { VersterkingKiezer } from './VersterkingKiezer';
-import { battleByCode, battleHandZet, battleTypeLabel, battleTypeNote, abilityLabel, abilityEffect, scarLabel, weerVanBattle, type CampaignBattle, type BattleSide, type Perk, type FoundItem, type BattleLijstSamenvatting, type VetUnit } from '../../lib/campaignBattle';
+import { battleByCode, battleHandZet, battleTypeLabel, battleTypeNote, abilityLabel, abilityEffect, weerVanBattle, type CampaignBattle, type BattleSide, type Perk, type FoundItem, type BattleLijstSamenvatting, type VetUnit } from '../../lib/campaignBattle';
 import { ArmyListPicker } from './ArmyListPicker';
 import { parseSheetLayout, parseSheetSecLayout } from './CampaignBoard';
 import { ScenarioKaart, TerreinLijst, ScenarioVpLijst, WrathVoorBattle, eersteBeurtZin } from './CampaignScenarioBits';
@@ -17,7 +17,7 @@ import { eersteBeurtVast, scenarioBonusVan } from '../../lib/campaignScenario';
 import { wrathGeldt } from '../../lib/wrathTriggers';
 import { useStatIndex } from '../../lib/useStatIndex';
 import { overlayStatsFor } from '../../lib/overlays';
-import { pasVeteraanToe, veteraanBonussen, celDelta, BETER_KLEUR, BETER_ACHTERGROND, type StatCel } from '../../lib/veteraanStats';
+import { pasVeteraanToe, veteraanBonussen, celDelta, BETER_KLEUR, type StatCel } from '../../lib/veteraanStats';
 import { isVrijPotjeCode } from '../../lib/battleCode';
 import { terrainPlacementShort, terrainPlacementSteps } from '../../lib/terrainPlacement';
 import { parseSheetTerrain, terrainName, terrainPlural } from '../../lib/campaignTerrain';
@@ -52,8 +52,9 @@ const terreinMeervoud = terrainPlural;
 const metTeken = (n: number): string => (n < 0 ? `−${Math.abs(n)}` : `+${n}`);
 
 /** Veteranen die iets te melden hebben: XP, abilities of scars. Een verse unit valt weg. */
+// 01-12-2026 (Joost): scars zijn hier niet interessant; een unit met alleen scars komt niet in de lijst.
 const vetRijen = (vets: VetUnit[] | undefined): VetUnit[] =>
-  (vets ?? []).filter((v) => v.xp > 0 || v.abilities.length > 0 || v.littekens > 0);
+  (vets ?? []).filter((v) => v.xp > 0 || v.abilities.length > 0);
 
 /**
  * Eén sectie van de briefing (05-10-2026): genummerde kop, korte ondertitel, eigen accentkleur.
@@ -688,58 +689,35 @@ export function CampaignBattlePanel({ code, onDismiss, voorafBattle, alleenBrief
     });
   };
 
+  // COMPACT (01-12-2026, Joost): "veel compacter, niet met knopjes of tags". Eén regel per unit, gewone
+  // tekst: de unit, zijn XP, de abilities en wat die aan de statline veranderen. Geen scars. De uitleg van
+  // een ability blijft als tooltip op de naam staan.
   const renderVets = (vets: VetUnit[] | undefined, heading: string, lijst?: BattleLijstSamenvatting | null) => {
     const rijen = vetRijen(vets);
     if (rijen.length === 0) return null;
     return (
-      <div style={{ marginTop: 12 }}>
-        <div style={{ ...eb, fontSize: 8, color: TOW.muted, marginBottom: 5 }}>{heading}</div>
-        <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
-          {rijen.map((v) => (
-            <li key={v.unitId} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '0 3px' }}>
-              <span style={{ fontFamily: serif, fontSize: 12.5, color: TOW.parchDim }}>
-                {v.naam}
-                {v.cat ? <span style={{ color: TOW.faint }}> · {pretty(v.cat)}</span> : null}
-              </span>
-              {v.xp > 0 && (
-                <span
-                  title={`${v.xp} campaign XP — rolls D6+${v.xp} on the veteran table after the battle`}
-                  style={{ fontFamily: serif, fontSize: 11.5, padding: '2px 8px', borderRadius: 999, border: `1px solid ${TOW.goldDeep}`, background: 'rgba(184,134,47,0.18)', color: TOW.gold, fontVariantNumeric: 'tabular-nums', cursor: 'help' }}
-                >
-                  {v.xp} XP
-                </span>
-              )}
-              {v.abilities.map((a, i) => {
-                const eff = abilityEffect(a.t);
-                return (
-                  <span
-                    key={i}
-                    title={eff || undefined}
-                    style={{ fontFamily: serif, fontSize: 11.5, padding: '2px 8px', borderRadius: 999, border: `1px solid ${TOW.goldDeep}`, background: 'rgba(184,134,47,0.10)', color: TOW.goldDeep, cursor: eff ? 'help' : 'default' }}
-                  >
-                    {abilityLabel(a.t)}{a.keuze ? ` · ${a.keuze.toUpperCase()}` : ''}
+      <div style={{ marginTop: 10 }}>
+        <div style={{ ...eb, fontSize: 8, color: TOW.muted, marginBottom: 4 }}>{heading}</div>
+        <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
+          {rijen.map((v) => {
+            const stats = vetStats(v, lijst);
+            return (
+              <li key={v.unitId} style={{ fontFamily: serif, fontSize: 12.5, lineHeight: 1.4, color: TOW.parchDim }}>
+                <span style={{ color: TOW.ink, fontWeight: 600 }}>{v.naam}</span>
+                {v.xp > 0 && <span style={{ fontVariantNumeric: 'tabular-nums' }}> · {v.xp} XP</span>}
+                {v.abilities.map((a, i) => (
+                  <span key={i} title={abilityEffect(a.t) || undefined} style={{ color: TOW.goldDeep }}>
+                    {' · '}{abilityLabel(a.t)}{a.keuze ? ` (${a.keuze.toUpperCase()})` : ''}
                   </span>
-                );
-              })}
-              {vetStats(v, lijst).map((c) => (
-                <span
-                  key={c.k}
-                  title={c.titel}
-                  style={{ fontFamily: serif, fontSize: 11.5, fontWeight: 700, padding: '2px 8px', borderRadius: 999, border: `1px solid ${BETER_KLEUR}`, background: BETER_ACHTERGROND, color: BETER_KLEUR, fontVariantNumeric: 'tabular-nums', cursor: 'help' }}
-                >
-                  {c.tekst}
-                </span>
-              ))}
-              {v.littekens > 0 && (
-                <span
-                  title="Battle scars carried from earlier Acts"
-                  style={{ fontFamily: serif, fontSize: 11.5, padding: '2px 8px', borderRadius: 999, border: `1px solid ${TOW.blood}`, background: 'transparent', color: TOW.blood, cursor: 'help' }}
-                >
-                  {scarLabel(v.littekens)}
-                </span>
-              )}
-            </li>
-          ))}
+                ))}
+                {stats.length > 0 && (
+                  <span title={stats.map((c) => c.titel).join(' · ')} style={{ color: BETER_KLEUR, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
+                    {' · '}{stats.map((c) => c.tekst).join(', ')}
+                  </span>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
     );

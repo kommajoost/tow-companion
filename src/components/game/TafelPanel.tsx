@@ -147,6 +147,10 @@ export function TafelStoelKiezer() {
   };
 
   const battle = tafelAlsBattle(info, code);
+  // In de briefing per veteraan de general erbij (01-12-2026): een kant heeft er twee, en anders weet je
+  // niet van wie de unit is. Alleen voor dit scherm; het spel zelf gebruikt `battle` zoals hij is.
+  const metGeneral = (k: TafelKantSleutel) => info.kanten[k].generals.flatMap((gen) => gen.veteranen.map((v) => ({ ...v, naam: `${gen.naam}: ${v.naam}` })));
+  const briefingBattle = { ...battle, veteranen: { aanvaller: metGeneral('wardens'), verdediger: metGeneral('unchained') } };
   const meerDanTwee = (['wardens', 'unchained'] as const).filter((k) => info.kanten[k].generals.length > 2);
 
   return (
@@ -165,7 +169,7 @@ export function TafelStoelKiezer() {
           1-tegen-1-battle) plus wat elke general meebrengt, elk blok uitklapbaar. */}
       <Kop>Before you sit down · tap a block to open it</Kop>
       <TafelOverzicht info={info} />
-      <CampaignBattlePanel code={code} onDismiss={() => {}} voorafBattle={battle} alleenBriefing />
+      <CampaignBattlePanel code={code} onDismiss={() => {}} voorafBattle={briefingBattle} alleenBriefing />
 
       <Kop>1 · Who are you?</Kop>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
