@@ -160,6 +160,10 @@ export function TafelStoelKiezer() {
 
       <ScenarioKaart battle={battle} mySeat={kant === 'wardens' ? 'host' : kant === 'unchained' ? 'guest' : null} />
 
+      {/* EERST DE TAFEL, DAN DE STOEL (01-12-2026, Joost): wie first general wordt, kies je pas als je
+          de perks, items en first-turn-bonussen van beide kanten hebt gezien. */}
+      <TafelOverzicht info={info} />
+
       <Kop>1 · Who are you?</Kop>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
         {(['wardens', 'unchained'] as const).map((k) => (
@@ -256,5 +260,74 @@ function Wrap({ children }: { children: React.ReactNode }) {
     <div className="tow-field" style={{ height: '100%', overflowY: 'auto', color: TOW.ink }}>
       <div style={{ maxWidth: 620, margin: '0 auto', padding: '18px 16px 40px' }}>{children}</div>
     </div>
+  );
+}
+
+/**
+ * WAT ELKE GENERAL MEEBRENGT (01-12-2026, Joost: "eigenlijk wil je eerst alle andere informatie zien,
+ * voordat je moet kiezen. Zoals perks en dat soort dingen."). Per kant de roll-off voor de eerste beurt en
+ * per general zijn perks en magic items met het effect. De campagne geeft perks, items en de roll-off pas
+ * als alle generals aan de tafel hun keuze hebben bevestigd (towc_tafel_keuze_onthuld); daarvoor is
+ * `rollOff` null en zeggen we dat.
+ */
+function TafelOverzicht({ info }: { info: TafelInfo }) {
+  const kanten = ['wardens', 'unchained'] as const;
+  const onthuld = kanten.every((k) => info.kanten[k].rollOff != null);
+  return (
+    <>
+      <Kop>The table · perks, items and the first turn</Kop>
+      {!onthuld ? (
+        <p data-testid="tafel-overzicht-dicht" style={{ margin: 0, fontFamily: serif, fontSize: 13, color: TOW.parchDim, lineHeight: 1.45 }}>
+          Perks, magic items and the bonuses for the first turn are shown once every general at this table has confirmed his choice in the campaign app.
+        </p>
+      ) : (
+        <div data-testid="tafel-overzicht" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          {kanten.map((k) => {
+            const kantInfo = info.kanten[k];
+            const roll = kantInfo.rollOff ?? [];
+            const totaal = roll.reduce((n, r) => n + r.waarde, 0);
+            return (
+              <div key={k} style={{ flex: '1 1 260px', minWidth: 0, border: `1px solid ${TOW.line}`, borderRadius: 12, padding: '10px 12px' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
+                  <span style={{ ...eb, fontSize: 9, color: TOW.goldDeep }}>{KANT_NAAM[k]}</span>
+                  <span style={{ fontFamily: display, fontWeight: 700, fontSize: 14, color: TOW.ink }}>First turn +{totaal}</span>
+                </div>
+                <div style={{ fontFamily: serif, fontSize: 12, color: TOW.muted, margin: '2px 0 6px' }}>
+                  {roll.length ? roll.map((r) => `${r.label} +${r.waarde}`).join(' · ') : 'No modifiers'}
+                </div>
+                {kantInfo.generals.map((gen) => (
+                  <div key={gen.id} style={{ borderTop: `1px solid ${TOW.line}`, paddingTop: 7, marginTop: 7 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                      <span style={{ width: 9, height: 9, borderRadius: 5, background: gen.kleur, flexShrink: 0 }} />
+                      <span style={{ fontFamily: display, fontWeight: 700, fontSize: 14, color: TOW.ink }}>{gen.naam}{gen.raider ? ' · raider' : ''}</span>
+                    </div>
+                    {gen.perks.length === 0 && gen.items.length === 0 && (
+                      <div style={{ fontFamily: serif, fontStyle: 'italic', fontSize: 12.5, color: TOW.muted, marginTop: 3 }}>No perks or magic items.</div>
+                    )}
+                    {gen.perks.map((p, i) => (
+                      <div key={`p-${p.perk}-${i}`} style={{ marginTop: 5 }}>
+                        <div style={{ fontFamily: display, fontWeight: 700, fontSize: 13, color: TOW.goldDeep }}>{p.label}</div>
+                        {p.effect && <div style={{ fontFamily: serif, fontSize: 12.5, color: TOW.parch, lineHeight: 1.45 }}>{p.effect}</div>}
+                      </div>
+                    ))}
+                    {gen.items.map((it, i) => (
+                      <div key={`i-${it.naam}-${i}`} style={{ marginTop: 5 }}>
+                        <div style={{ fontFamily: display, fontWeight: 700, fontSize: 13, color: TOW.goldDeep }}>
+                          {it.naam}
+                          <span style={{ fontFamily: serif, fontWeight: 400, fontSize: 12, color: TOW.muted }}>
+                            {it.punten ? ` · ${it.punten} pts` : ''}{it.soort === 'consumable' ? ' · single use' : ''}
+                          </span>
+                        </div>
+                        {it.effect && <div style={{ fontFamily: serif, fontSize: 12.5, color: TOW.parch, lineHeight: 1.45 }}>{it.effect}</div>}
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </>
   );
 }
