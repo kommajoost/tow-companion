@@ -158,3 +158,28 @@ test('item texts: a sentence is never chopped on commas, a rule list still is', 
   assert.deepEqual(BT.magicItemRules('Armour Bane (1), Magical Attacks'), ['Armour Bane (1)', 'Magical Attacks']);
   assert.deepEqual(BT.magicItemRules('This Vampire gains the Terror special rule.'), ['This Vampire gains the Terror special rule.']);
 });
+
+// 08-12-2026 (Joost, Black Dragon Egg): een wapen dat het item GEEFT krijgt z'n regelpagina eronder.
+test('item gives a weapon: Black Dragon Egg -> Noxious Breath, a mention alone is not enough', () => {
+  const W = require(path.join(root, 'src/lib/itemWapens.ts'));
+  const RULES = json('rules.json').rules;
+  const RENEGADE = json('renegade/de-renegade-v2.json').magicItemText;
+  assert.deepEqual(W.itemWapens(TEXT['black-dragon-egg'].body, RULES), ['noxious-breath']);
+  assert.deepEqual(W.itemWapens(RENEGADE['black-dragon-egg'].body, RULES), ['noxious-breath']);
+  assert.deepEqual(W.itemWapens(TEXT['loremaster'].body, RULES), ['sword-of-hoeth']);
+  assert.deepEqual(W.itemWapens(TEXT['chracian-hunter'].body, RULES), ['chracian-great-blade']);
+  // Noemen is geen geven, en "gains the Armour Bane" is geen Armour.
+  for (const k of ['master-rune-of-breaking', 'razor-standard', 'aspect-of-the-cat', 'banner-of-the-bastion', 'ogre-blade']) {
+    assert.deepEqual(W.itemWapens(TEXT[k].body, RULES), [], k);
+  }
+  // Over alle teksten: elk gevonden wapen is een Weapons of War-pagina met een wapenprofiel.
+  let n = 0;
+  for (const v of Object.values(TEXT)) {
+    for (const s of W.itemWapens(v.body, RULES)) {
+      n++;
+      assert.equal(RULES[s].parentSlug, 'weapons-of-war', s);
+      assert.match(JSON.stringify(RULES[s].body), /weaponProfile/, s);
+    }
+  }
+  assert.ok(n >= 7 && n <= 12, `${n} weapons found across all item texts`);
+});

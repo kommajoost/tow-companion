@@ -10,6 +10,8 @@ import type { UnitProfile } from '../../types';
 import { splitsBoundSpell } from '../../lib/spreukInfo';
 import { parseNotitieLijst } from '../../lib/notitieLijst';
 import { isItemProza } from '../../lib/builderToArmy';
+import { itemWapens } from '../../lib/itemWapens';
+import { RichText } from '../../lib/RichText';
 
 const eb = engraved as React.CSSProperties;
 
@@ -49,7 +51,7 @@ export interface InfoSheetData {
 // (profile + rules). On phones it's a bottom sheet (matching the rule sheet); on wide screens a small
 // centred dialog. Shared by the unit card so every "tap a magic item / mount" looks the same.
 export function InfoSheet({ info, onClose }: { info: InfoSheetData | null; onClose: () => void }) {
-  const { rules } = useData();
+  const { rules, getRule } = useData();
   const { openRule } = useUI();
   const idx = useMemo(() => getRuleIndex(rules), [rules]);
   const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 800);
@@ -88,6 +90,9 @@ export function InfoSheet({ info, onClose }: { info: InfoSheetData | null; onClo
   const isKnop = (r: string | { label: string; slug: string }) => (typeof r === 'string' ? !isItemProza(r) && !!slugOf(r) : !!r.slug);
   const chips = info.rules.filter(isKnop);
   const prose = info.rules.filter((r) => !isKnop(r)).map(labelOf);
+  // Een wapen dat het item geeft ("gains noxious breath"): de regelpagina van dat wapen, met profiel
+  // en Notes, komt onder de itemtekst. Letterlijk de regel, niets samengevat (Joost, 08-12-2026).
+  const wapenSlugs = prose.flatMap((t) => itemWapens(t, rules)).filter((s, i, a) => a.indexOf(s) === i && !!getRule(s)?.body);
 
   // Een equipment-regel verbatim, met de woorden die op de wiki een link zijn als aantikbare link
   // ("Hand weapons, cavalry spears and repeater crossbows" → drie links). Een woord zonder pagina
@@ -321,6 +326,22 @@ export function InfoSheet({ info, onClose }: { info: InfoSheetData | null; onClo
                 <tbody><tr><td style={td}>{sp.type}</td><td style={td}>{sp.cv}</td><td style={td}>{sp.range}</td></tr></tbody>
               </table>
               {sp.na && <p style={p}>{sp.na}</p>}
+            </div>
+          );
+        })}
+
+        {wapenSlugs.map((s) => {
+          const r = getRule(s)!;
+          return (
+            <div key={s} className="item-wapen" style={{ marginTop: 12, paddingTop: 10, borderTop: `1px solid ${TOW.line}` }}>
+              <button
+                type="button"
+                onClick={() => openRule(s)}
+                style={{ ...linkStijl, borderBottom: 'none', fontFamily: towFont.display, fontWeight: 700, fontSize: 14, color: TOW.goldDeep, marginBottom: 4 }}
+              >
+                {r.name}
+              </button>
+              <RichText doc={r.body} />
             </div>
           );
         })}

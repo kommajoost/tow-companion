@@ -215,6 +215,11 @@
   line-height: 1.6;
   color: var(--color-ink);
 }
+/* Een wapenregel onder een itemtekst (InfoSheet): even groot als de itemtekst erboven. */
+.item-wapen .richtext {
+  font-size: 13px;
+  line-height: 1.5;
+}
 .richtext > *:first-child {
   margin-top: 0;
 }
