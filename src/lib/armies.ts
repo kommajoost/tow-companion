@@ -18,7 +18,9 @@ export function titleCase(slug: string): string {
  *  - any "*-renegade-v2" comp is "Renegade V2" — the community Renegade Legacy Pack, which is a
  *    DIFFERENT thing from the older Renegade Crowns list and must not read as it;
  *  - "renegade-crowns" and any "*-renegade" comp are "Renegade Crowns";
- *  - everything else is its title-cased slug (e.g. "royal-clan" → "Royal Clan").
+ *  - everything else is its title-cased slug (e.g. "royal-clan" → "Royal Clan"). That includes an
+ *    OFFICIAL composition that ships as an overlay ("barrow-kingdoms" → "Barrow Kingdoms"): only the
+ *    "-renegade-v2" ids are the community pack, so an overlay alone never makes a "Renegade" label.
  *  (e.g. dark-elves→"Grand Army", de-renegade→"Renegade Crowns", ok-renegade-v2→"Renegade V2".)
  *  Order matters: the v2 test comes first, or the title-cased fallback would print "Ok Renegade V2". */
 export function compName(comp: string, army: string): string {

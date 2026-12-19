@@ -23,7 +23,7 @@ import { useBackClose } from '../../lib/backStack';
 import { useData } from '../../data';
 import { getRuleIndex, resolveOptionSlug, resolveRuleSlug, splitCompoundLabel } from '../../lib/armyRules';
 import { useUI } from '../../state';
-import { mergeMountDetails, mergeExtraItems, mergeExtraMagicText, itemsFor, catalogueFor, applyOverlayMagicText, applyOverlayMountText, applyOverlayStatIndex, hasOverlay, isOverlay, mercenarySources, overlayCompsFor, overlayStatsFor, OVERLAY_FILES, type CompositionOverlay, type MountProfileText } from '../../lib/overlays';
+import { mergeMountDetails, mergeExtraItems, mergeExtraMagicText, itemsFor, catalogueFor, compRulesFor, applyOverlayMagicText, applyOverlayMountText, applyOverlayStatIndex, hasOverlay, isOverlay, mercenarySources, overlayCompsFor, overlayStatsFor, OVERLAY_FILES, type CompositionOverlay, type MountProfileText } from '../../lib/overlays';
 import { InfoSheet, type InfoSheetData } from './InfoSheet';
 import type { MagicText } from '../../lib/builderToArmy';
 import { magicItemRules } from '../../lib/builderToArmy';
@@ -633,6 +633,12 @@ export function ListBuilder() {
     // Royal Mantle van de Nehekharan Royal Hosts niet meer aangeboden.
     return activeComp ? itemsFor(itemsData, activeComp, bruikbaar) : itemsData;
   }, [itemsData, activeOverlay, activeArmySlug, activeComp]);
+  // De 0-X/1+-beperkingen: composition-rules.json plus die van een overlay-compositie die OWB kent maar
+  // onze bevroren snapshot niet (Barrow Kingdoms, 19-12-2026). Voor elke andere compositie dezelfde tabel.
+  const activeCompRules = useMemo(() => {
+    const bruikbaar = activeOverlay && activeOverlay.baseArmy === activeArmySlug ? activeOverlay : null;
+    return compRulesFor(compRules, bruikbaar);
+  }, [compRules, activeOverlay, activeArmySlug]);
   const activeStatIdx = useMemo(
     () => statIdx ? applyOverlayStatIndex(statIdx, activeOverlay) : statIdx,
     [statIdx, activeOverlay],
@@ -945,7 +951,7 @@ export function ListBuilder() {
         // Delen: het OPGESLAGEN lijst-object, want `id` is de sleutel waarop een share hangt. De
         // share-sheet knipt er zelf de velden uit die de ontvanger niet aangaan (zie listShare).
         deelLijst={active}
-      compRules={compRules ?? undefined}
+      compRules={activeCompRules}
         statIdx={activeStatIdx}
         // PDF: vier gegevens die het PDF-blad nodig heeft om het SPELMODEL van deze lijst
         // te bouwen (zie `bouwPrintInput` in BuilderFlow). Ze komen hiervandaan omdat dit scherm ze al

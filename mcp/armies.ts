@@ -8,7 +8,7 @@
 
 import type { ArmyUnit } from '../src/types';
 import {
-  applyOverlayMountText, applyOverlayStatIndex, catalogueFor, isOverlay, mergeMountDetails, overlayCompsFor,
+  applyOverlayMountText, applyOverlayStatIndex, catalogueFor, isOverlay, isRenegadePack, mergeMountDetails, overlayCompsFor,
   overlayStatsFor, OVERLAY_BASE_ARMY, OVERLAY_FILES, unitPointsProvenance, type CompositionOverlay, type MountDetailsFile,
 } from '../src/lib/overlays';
 import {
@@ -56,9 +56,12 @@ const ALIASES: Record<string, string[]> = {
   'wood-elf-realms': ['wood elves', 'wood elf', 'we', 'asrai', 'bos elfen', 'boself'],
 };
 
-/** Legacy armies that have a Renegade V2 overlay in the Companion. */
-export const RENEGADE_ARMIES = new Set(Object.values(OVERLAY_BASE_ARMY));
-export const RENEGADE_OF: Record<string, string> = Object.fromEntries(Object.entries(OVERLAY_BASE_ARMY).map(([id, army]) => [army, id]));
+/** Legacy armies that have a Renegade V2 overlay in the Companion. Alleen de "-renegade-v2"-overlays:
+ *  Barrow Kingdoms is ook een overlay (een officiele Army of Infamy die onze OWB-snapshot nog niet had),
+ *  maar Tomb Kings is geen Legacy-leger en krijgt dus geen Renegade-default. */
+const RENEGADE_PACKS = Object.entries(OVERLAY_BASE_ARMY).filter(([id]) => isRenegadePack(id));
+export const RENEGADE_ARMIES = new Set(RENEGADE_PACKS.map(([, army]) => army));
+export const RENEGADE_OF: Record<string, string> = Object.fromEntries(RENEGADE_PACKS.map(([id, army]) => [army, id]));
 
 export const armyName = (slug: string): string => ARMY_NAMES[slug] ?? slug;
 
@@ -312,18 +315,27 @@ export async function getUnit(a: { name?: string; army?: string; composition?: s
   if (tt) out.push(`Troop type: ${tt}`);
 
   // Renegade provenance and the official numbers, so a lesson about the official list can be compared.
+  // Een officiele compositie-overlay (Barrow Kingdoms) is geen herbalancering: daar heet het verschil
+  // gewoon "vs Grand Army".
+  const pack = isRenegadePack(ctx.overlay?.id);
+  const vsLabel = pack ? 'Renegade V2 vs official' : `${ctx.compLabel} vs Grand Army`;
   if (ctx.overlay) {
     const patch = ctx.overlay.units[u.id];
     const prov = unitPointsProvenance(ctx.overlay, u.id);
     const added = Object.values(ctx.overlay.addedUnits ?? {}).some((list) => (list ?? []).some((x) => x.id === u.id));
     const official = CATEGORIES.flatMap((c) => ctx.raw[c] ?? []).find((x) => x.id === u.id);
     const changes: string[] = [];
-    if (added) changes.push('unit added by the Renegade pack (not in the official list)');
+    if (added) changes.push(pack ? 'unit added by the Renegade pack (not in the official list)' : 'unit added by this composition');
     if (prov) changes.push(`points ${prov.was} → ${prov.now}`);
     if (patch?._changed?.length) changes.push(`changed: ${patch._changed.join(', ')}`);
+    // De Barrow Kingdoms-overlay is met de hand geschreven en draagt geen `_changed`-administratie.
+    else if (!pack && patch) {
+      const wat = [patch.specialRules && 'special rules', patch.options?.length && 'options', patch.replace?.lores && 'lores'].filter(Boolean);
+      if (wat.length) changes.push(`changed: ${wat.join(', ')}`);
+    }
     if (!added && official && typeof official.points === 'number' && official.points !== u.points && !prov) changes.push(`official points ${official.points}`);
-    out.push(`Renegade V2 vs official: ${changes.length ? changes.join('; ') : 'no unit-level change recorded (options, items or rules may still differ)'}.`);
-    if (official && !added && patch?.specialRules && official.specialRules?.name_en !== patch.specialRules) out.push(`Official special rules: ${official.specialRules?.name_en ?? '-'}`);
+    out.push(`${vsLabel}: ${changes.length ? changes.join('; ') : 'no unit-level change recorded (options, items or rules may still differ)'}.`);
+    if (official && !added && patch?.specialRules && official.specialRules?.name_en !== patch.specialRules) out.push(`${pack ? 'Official' : 'Grand Army'} special rules: ${official.specialRules?.name_en ?? '-'}`);
   }
 
   const rows = ctx.statsFor(u.bronNaam ?? u.name_en);
@@ -336,7 +348,7 @@ export async function getUnit(a: { name?: string; army?: string; composition?: s
 
   const details = await loadJson<UnitDetailsFile>('unit-details.json');
   const eq: EquipmentLine[] | null = details ? equipmentVoor({ name: u.name_en, datasheet: u.name_en, statNaam: u.bronNaam ?? u.name_en }, details.units, ctx.name) : null;
-  if (eq?.length) out.push('', `Equipment per model (official datasheet, tow.whfb.app${ctx.overlay ? '; the Renegade options below win where they differ' : ''}):`, ...eq.map((e) => `  ${e.model ? `${e.model}: ` : ''}${e.line}`));
+  if (eq?.length) out.push('', `Equipment per model (official datasheet, tow.whfb.app${ctx.overlay ? `; the ${pack ? 'Renegade' : ctx.compLabel} options below win where they differ` : ''}):`, ...eq.map((e) => `  ${e.model ? `${e.model}: ` : ''}${e.line}`));
 
   out.push('', 'Options (Companion list builder):');
   for (const g of GROUPS) {
@@ -363,7 +375,8 @@ export async function getUnit(a: { name?: string; army?: string; composition?: s
     const packed = Object.values(ctx.overlay.rules);
     const key = (s: string) => norm(s.replace(/\(.*?\)/g, ''));
     const hits = sr.filter((x) => packed.some((p) => key(p.name_en) === key(x)));
-    if (hits.length) out.push(`Renegade wording exists for: ${hits.join(', ')} (get_rule with army="${ctx.slug}" shows it).`);
+    // Renegade is de default van een Legacy-leger; een andere compositie moet get_rule expliciet krijgen.
+    if (hits.length) out.push(`${pack ? 'Renegade' : ctx.compLabel} wording exists for: ${hits.join(', ')} (get_rule with army="${ctx.slug}"${pack ? '' : ` composition="${ctx.comp}"`} shows it).`);
   }
   const ds = datasheet(ctx, u);
   out.push('', `Datasheet: ${ds.url ?? 'not linked'}${ds.page ? ` (${ds.page})` : ''}`);

@@ -3,7 +3,7 @@
 // and plain-text `bodyIndex`; rich text is kept only for tables, which the calculator reads).
 
 import type { RichNode, Rule } from '../src/types';
-import { applyOverlayRules, type CompositionOverlay } from '../src/lib/overlays';
+import { applyOverlayRules, overlayRuleSlug, type CompositionOverlay } from '../src/lib/overlays';
 import { getRuleIndex, resolveRuleSlug } from '../src/lib/armyRules';
 import { derived, need } from './data';
 import { bag, norm, snippet, tokens, trunc } from './text';
@@ -175,7 +175,7 @@ export async function searchRules(a: { query?: string; army?: string; compositio
   const rules = await rulesWith([ov.overlay]);
   const hits = rank(rules, file, q, a.include_faq !== false);
   const terms = tokens(q, true).map((t) => t.slice(0, Math.max(3, t.length - 1)));
-  const out = [`Rules search "${q}" — verbatim rules from tow.whfb.app${ov.label ? `, with the ${ov.label} wording where the pack replaces a rule` : ''}.`];
+  const out = [`Rules search "${q}" — verbatim rules from tow.whfb.app${ov.label ? (ov.overlay?.source.official ? `, including the ${ov.label} rules` : `, with the ${ov.label} wording where the pack replaces a rule`) : ''}.`];
   if (ov.note) out.push(ov.note);
   if (!hits.length) return [...out, 'No rule matches. Try the rule\'s exact name or other words. Do not state the rule from memory.'].join('\n');
   out.push(`Showing ${offset + 1}–${Math.min(hits.length, offset + limit)} of ${hits.length}. Use get_rule with the slug for the full text.`, '');
@@ -183,7 +183,8 @@ export async function searchRules(a: { query?: string; army?: string; compositio
     if (d.kind === 'rule') {
       const r = rules[d.slug];
       const parent = r.parentSlug ? rules[r.parentSlug]?.name ?? r.parentSlug : null;
-      const url = ruleUrl(file, r) ?? (/-renegade-v2$/.test(r.slug) || ov.overlay?.rules && Object.values(ov.overlay.rules).some((x) => x.overrides === r.slug) ? ov.overlay?.source.url ?? null : null);
+      const eigen = ov.overlay ? Object.entries(ov.overlay.rules ?? {}).find(([k, x]) => overlayRuleSlug(ov.overlay!, k, x) === r.slug)?.[1] : undefined;
+      const url = ruleUrl(file, r) ?? (eigen ? eigen.url ?? ov.overlay?.source.url ?? null : null);
       out.push(`- ${r.name} [slug: ${r.slug}]${parent ? ` · ${parent}` : ''}${url ? ` · ${url}` : ''}`);
       out.push(`  ${snippet(r.bodyIndex || '(table only; see get_rule)', terms, 200)}`);
     } else {
@@ -224,15 +225,19 @@ export async function getRule(a: { slug?: string; name?: string; army?: string; 
       ...loreHit.spells.map((s) => `- ${s.name} [${s.slug}]${s.signature ? ' (signature)' : ''}`)].join('\n');
   }
   const r = rules[slug!];
-  const packed = Object.entries(ov.overlay?.rules ?? {}).find(([k, x]) => (x.overrides ?? `${k}-renegade-v2`) === r.slug)?.[1];
+  // Zelfde slug-regel als de app (overlayRuleSlug): een Renegade-regel heet "<slug>-renegade-v2", een
+  // officiele compositie-regel (Barrow Kingdoms) houdt de slug van tow.whfb.app.
+  const packed = ov.overlay ? Object.entries(ov.overlay.rules ?? {}).find(([k, x]) => overlayRuleSlug(ov.overlay!, k, x) === r.slug)?.[1] : undefined;
   const isPack = !!packed;
   const parent = r.parentSlug ? rules[r.parentSlug]?.name ?? r.parentSlug : null;
   const c = file.rules[r.slug];
-  const url = isPack ? ov.overlay!.source.url : ruleUrl(file, r);
+  const url = isPack ? packed!.url ?? ov.overlay!.source.url : ruleUrl(file, r);
   const out: string[] = [];
   out.push(`${r.name} [slug: ${r.slug}]${parent ? ` — section: ${parent}` : ''}${c?.association?.length ? ` · ${c.association.join(', ')}` : ''}${r.pageReference ? ` · p. ${r.pageReference}` : ''}`);
   out.push(isPack
-    ? `Source: ${ov.overlay!.label}, ${ov.overlay!.source.name} (${ov.overlay!.source.author}) — ${url}. Community rebalance, not Games Workshop. ${packed!.overrides ? 'Replaces the rulebook wording for this army composition.' : 'New rule in the pack.'}`
+    ? (ov.overlay!.source.official
+      ? `Source: ${ov.overlay!.source.name} (${ov.overlay!.source.author}) — ${url}. Official; verbatim from tow.whfb.app. Applies with the ${ov.overlay!.label} army composition.`
+      : `Source: ${ov.overlay!.label}, ${ov.overlay!.source.name} (${ov.overlay!.source.author}) — ${url}. Community rebalance, not Games Workshop. ${packed!.overrides ? 'Replaces the rulebook wording for this army composition.' : 'New rule in the pack.'}`)
     : `Source: ${url ?? `${SITE}/ (page path not recorded; search the site for "${r.name}")`} — verbatim from tow.whfb.app (scraped ${file.scrapedAt?.slice(0, 10) ?? '?'}).`);
   out.push(...notes, '');
   const text = r.bodyIndex || '';

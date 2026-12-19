@@ -1,0 +1,3068 @@
+{
+  "id": "barrow-kingdoms",
+  "label": "Barrow Kingdoms",
+  "baseArmy": "tomb-kings-of-khemri",
+  "packVersion": null,
+  "source": {
+    "name": "Arcane Journal: The River of Bones",
+    "author": "Games Workshop",
+    "url": "https://tow.whfb.app/warhammer-armies/barrow-kingdoms",
+    "official": true,
+    "terms": "Official Army of Infamy. Rules text verbatim from tow.whfb.app; composition data cross-checked against Old World Builder (nthiebes/old-world-builder, CC BY 4.0, composition id barrow-kingdoms)."
+  },
+  "status": "stable",
+  "scope": "points-and-rules",
+  "inheritsComposition": "tomb-kings-of-khemri",
+  "notes": [
+    "Army of Infamy composition list for the Tomb Kings of Khemri army list (Ravening Hordes). Percentages as the Grand Army: Characters up to 50%, Core at least 25%, Special up to 50%, Rare up to 25%.",
+    "inheritsComposition = tomb-kings-of-khemri: only for OPTION and magic-item visibility. Upstream Old World Builder tags every Grand Army option (General, the Magic Items sections) for barrow-kingdoms too; inheriting the Grand Army tag reproduces exactly that, and hides the Nehekharan Royal Hosts / Mortuary Cults variants. Unit availability is NOT inherited: every Tomb Kings unit is listed below, the ones the composition list does not name with allowed:false."
+  ],
+  "units": {
+    "royal-herald": {
+      "specialRules": "Banner of the King, Dry as Dust, Flammable, Indomitable (1), Khopesh, Nehekharan Undead, Regeneration (5+), Sworn Protector, Honour Thy King",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Battle Standard Bearer",
+          "option": {
+            "notes": {
+              "name_en": "A single Royal Herald in your army may be upgraded to be your Battle Standard Bearer for +25 points."
+            },
+            "unitLimit": {
+              "group": "barrow-kingdoms-bsb",
+              "max": 1
+            }
+          }
+        },
+        {
+          "group": "mounts",
+          "action": "upsert",
+          "name_en": "Necrolith Bone Dragon",
+          "points": 195,
+          "option": {
+            "name_en": "Necrolith Bone Dragon",
+            "points": 195,
+            "armyComposition": "barrow-kingdoms",
+            "notes": {
+              "name_en": "Only available to General"
+            }
+          }
+        }
+      ]
+    },
+    "tomb-prince": {
+      "options": [
+        {
+          "group": "mounts",
+          "action": "upsert",
+          "name_en": "Necrolith Bone Dragon",
+          "points": 195,
+          "option": {
+            "name_en": "Necrolith Bone Dragon",
+            "points": 195,
+            "armyComposition": "barrow-kingdoms",
+            "notes": {
+              "name_en": "Only available to General"
+            }
+          }
+        }
+      ]
+    },
+    "mortuary-priest": {
+      "replace": {
+        "lores": [
+          "battle-magic",
+          "dark-magic",
+          "elementalism",
+          "illusion",
+          "necromancy"
+        ]
+      },
+      "options": [
+        {
+          "group": "mounts",
+          "action": "upsert",
+          "name_en": "Necrolith Bone Dragon",
+          "points": 195,
+          "option": {
+            "name_en": "Necrolith Bone Dragon",
+            "points": 195,
+            "armyComposition": "barrow-kingdoms",
+            "notes": {
+              "name_en": "Only available to General"
+            }
+          }
+        }
+      ]
+    },
+    "high-priest": {
+      "replace": {
+        "lores": [
+          "battle-magic",
+          "dark-magic",
+          "elementalism",
+          "illusion",
+          "necromancy"
+        ]
+      }
+    },
+    "necrotect": {
+      "options": [
+        {
+          "group": "mounts",
+          "action": "upsert",
+          "name_en": "Necrolith Bone Dragon",
+          "points": 195,
+          "option": {
+            "name_en": "Necrolith Bone Dragon",
+            "points": 195,
+            "armyComposition": "barrow-kingdoms",
+            "notes": {
+              "name_en": "Only available to General"
+            }
+          }
+        }
+      ]
+    },
+    "skeleton-skirmishers": {
+      "options": [
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Shades of Death",
+          "points": 3,
+          "perModel": true,
+          "option": {
+            "name_en": "Shades of Death",
+            "points": 3,
+            "perModel": true,
+            "armyComposition": "barrow-kingdoms",
+            "notes": {
+              "name_en": "0-2 per army"
+            }
+          }
+        }
+      ]
+    },
+    "skeleton-chariots": {
+      "options": [
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Finest Charioteers",
+          "points": 6,
+          "perModel": true,
+          "option": {
+            "name_en": "Finest Charioteers",
+            "points": 6,
+            "perModel": true,
+            "armyComposition": "barrow-kingdoms",
+            "notes": {
+              "name_en": "0-2 per army"
+            }
+          }
+        }
+      ]
+    },
+    "skeleton-horsemen": {
+      "options": [
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Noble Cavalry",
+          "points": 3,
+          "perModel": true,
+          "option": {
+            "name_en": "Noble Cavalry",
+            "points": 3,
+            "perModel": true,
+            "armyComposition": "barrow-kingdoms",
+            "notes": {
+              "name_en": "0-2 per army"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "magicItems": {},
+  "composition": {
+    "includeOnly": true,
+    "units": {
+      "tomb-king": {
+        "category": "characters",
+        "notes": "0-1 Tomb King or High Priest"
+      },
+      "tomb-prince": {
+        "category": "characters",
+        "notes": "1+ Tomb Prince or Royal Herald"
+      },
+      "royal-herald": {
+        "category": "characters",
+        "notes": "1+ Tomb Prince or Royal Herald"
+      },
+      "high-priest": {
+        "category": "characters",
+        "notes": "1+ High Priest or Mortuary Priest, 0-1 Tomb King or High Priest"
+      },
+      "mortuary-priest": {
+        "category": "characters",
+        "notes": "1+ High Priest or Mortuary Priest"
+      },
+      "necrotect": {
+        "category": "characters",
+        "notes": ""
+      },
+      "arch-necrotect": {
+        "allowed": false
+      },
+      "settra-the-imperishable-the-great-king-of-nehekhara": {
+        "allowed": false
+      },
+      "prince-apophas-the-cursed-scarab-lord": {
+        "allowed": false
+      },
+      "nekaph-emissary-of-settra": {
+        "allowed": false
+      },
+      "skeleton-warriors": {
+        "category": "core",
+        "notes": "1+ unit of Skeleton Warriors and/or Skeleton Archers"
+      },
+      "skeleton-archers": {
+        "category": "core",
+        "notes": "1+ unit of Skeleton Warriors and/or Skeleton Archers"
+      },
+      "skeleton-skirmishers": {
+        "category": "core",
+        "notes": ""
+      },
+      "skeleton-horsemen": {
+        "category": "core",
+        "notes": ""
+      },
+      "skeleton-horse-archers": {
+        "category": "core",
+        "notes": ""
+      },
+      "skeleton-chariots": {
+        "category": "core",
+        "notes": ""
+      },
+      "tomb-guard-core": {
+        "category": "core",
+        "notes": "0-1 unit of Tomb Guard may be taken as a Core choice"
+      },
+      "sepulchral-stalkers-core": {
+        "allowed": false
+      },
+      "tomb-swarms": {
+        "allowed": false
+      },
+      "skeleton-infantry-cohorts": {
+        "allowed": false
+      },
+      "skeleton-cavalry-cohort": {
+        "allowed": false
+      },
+      "necroserpents": {
+        "allowed": false
+      },
+      "tomb-guard-chariots-core": {
+        "allowed": false
+      },
+      "ushabti": {
+        "allowed": false
+      },
+      "tomb-guard": {
+        "category": "special",
+        "notes": ""
+      },
+      "sepulchral-stalkers": {
+        "category": "special",
+        "notes": ""
+      },
+      "necropolis-knights": {
+        "category": "special",
+        "notes": ""
+      },
+      "necroserpents-special": {
+        "category": "special",
+        "notes": ""
+      },
+      "khemrian-warsphinx": {
+        "category": "special",
+        "notes": "0-2 Khemrian Warsphinx or Tomb Scorpion per 1,000 points"
+      },
+      "tomb-scorpion": {
+        "category": "special",
+        "notes": "0-2 Khemrian Warsphinx or Tomb Scorpion per 1,000 points"
+      },
+      "ushabti-special": {
+        "allowed": false
+      },
+      "venerable-ushabti": {
+        "allowed": false
+      },
+      "tomb-swarms-special": {
+        "allowed": false
+      },
+      "carrion": {
+        "allowed": false
+      },
+      "tomb-guard-chariots": {
+        "allowed": false
+      },
+      "winged-warsphinx": {
+        "category": "rare",
+        "notes": "0-1 Necrolith Colossus, Necrosphinx or Winged Warsphinx per 1,000 points"
+      },
+      "necrolith-colossus": {
+        "byCategory": {
+          "special": {
+            "allowed": false
+          },
+          "rare": {
+            "category": "rare",
+            "notes": "0-1 Necrolith Colossus, Necrosphinx or Winged Warsphinx per 1,000 points"
+          }
+        }
+      },
+      "necrosphinx": {
+        "byCategory": {
+          "special": {
+            "allowed": false
+          },
+          "rare": {
+            "category": "rare",
+            "notes": "0-1 Necrolith Colossus, Necrosphinx or Winged Warsphinx per 1,000 points"
+          }
+        }
+      },
+      "screaming-skull-catapult": {
+        "category": "rare",
+        "notes": "0-2 Screaming Skull Catapults per 1,000 points"
+      },
+      "casket-of-souls": {
+        "allowed": false
+      }
+    },
+    "compositionRules": {
+      "characters": {
+        "maxPercent": 50,
+        "units": [
+          {
+            "ids": [
+              "tomb-prince",
+              "royal-herald"
+            ],
+            "min": 1
+          },
+          {
+            "ids": [
+              "high-priest",
+              "mortuary-priest"
+            ],
+            "min": 1
+          },
+          {
+            "ids": [
+              "tomb-king",
+              "high-priest"
+            ],
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      "core": {
+        "minPercent": 25,
+        "units": [
+          {
+            "ids": [
+              "skeleton-warriors",
+              "skeleton-archers"
+            ],
+            "min": 1
+          },
+          {
+            "ids": [
+              "tomb-guard-core"
+            ],
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      "special": {
+        "maxPercent": 50,
+        "units": [
+          {
+            "ids": [
+              "tomb-scorpion",
+              "khemrian-warsphinx"
+            ],
+            "min": 0,
+            "max": 2,
+            "points": 1000
+          }
+        ]
+      },
+      "rare": {
+        "maxPercent": 25,
+        "units": [
+          {
+            "ids": [
+              "necrolith-colossus",
+              "necrosphinx",
+              "winged-warsphinx"
+            ],
+            "min": 0,
+            "max": 1,
+            "points": 1000
+          },
+          {
+            "ids": [
+              "screaming-skull-catapult"
+            ],
+            "min": 0,
+            "max": 2,
+            "points": 1000
+          }
+        ]
+      }
+    },
+    "sourceRules": {
+      "Characters": [
+        "Up to 50% of your army's points value may be spent on:",
+        "1+ Tomb Prince or Royal Herald",
+        "1+ High Priest or Mortuary Priest",
+        "0-1 Tomb King or High Priest",
+        "Necrotects"
+      ],
+      "Core": [
+        "At least 25% of your army's points value must be spent on:",
+        "1+ unit of Skeleton Warriors and/or Skeleton Archers",
+        "Skeleton Skirmishers, Skeleton Horsemen, Skeleton Horse Archers and Skeleton Chariots",
+        "0-1 unit of Tomb Guard may be taken as a Core choice"
+      ],
+      "Special": [
+        "Up to 50% of your army's points value may be spent on:",
+        "Tomb Guard, Sepulchral Stalkers, Necropolis Knights and Necroserpents",
+        "0-2 Khemrian Warsphinx or Tomb Scorpion per 1,000 points"
+      ],
+      "Rare": [
+        "Up to 25% of your army's points value may be spent on:",
+        "0-1 Necrolith Colossus, Necrosphinx or Winged Warsphinx per 1,000 points",
+        "0-2 Screaming Skull Catapults per 1,000 points"
+      ],
+      "Battle Standard Bearer": [
+        "A single Royal Herald in your army may be upgraded to be your Battle Standard Bearer for +25 points. In addition to their usual allowance of points to spend on magic items, a Battle Standard Bearer can purchase a single magic standard with no points limit."
+      ],
+      "Magic Items": [
+        "Any models that have the option to purchase magic items may purchase Common or Tomb Kings of Khemri magic items."
+      ]
+    }
+  },
+  "rules": {
+    "barrow-kingdoms": {
+      "name_en": "Barrow Kingdoms",
+      "body": [
+        "This Army of Infamy composition list is designed to be used with the Tomb Kings of Khemri army list found in Ravening Hordes, and alongside the Forming Units and Warhammer Armies sections of the Warhammer: the Old World rulebook.",
+        "If you wish to field an army of the Barrow Kingdoms in your games of Warhammer: the Old World, you may write your muster list using the Army of Infamy composition list below instead of the Grand Army composition list found in Ravening Hordes.",
+        {
+          "kop": "Army of Infamy Composition List"
+        },
+        {
+          "kop": "Characters"
+        },
+        "Up to 50% of your army's points value may be spent on:",
+        {
+          "lijst": [
+            "1+ Tomb Prince or Royal Herald",
+            "1+ High Priest or Mortuary Priest",
+            "0-1 Tomb King or High Priest",
+            "Necrotects"
+          ]
+        },
+        {
+          "kop": "Core"
+        },
+        "At least 25% of your army's points value must be spent on:",
+        "1+ unit of Skeleton Warriors and/or Skeleton Archers",
+        "Skeleton Skirmishers, Skeleton Horsemen, Skeleton Horse Archers and Skeleton Chariots",
+        "0-1 unit of Tomb Guard may be taken as a Core choice",
+        {
+          "kop": "Special"
+        },
+        "Up to 50% of your army's points value may be spent on:",
+        {
+          "lijst": [
+            "Tomb Guard, Sepulchral Stalkers, Necropolis Knights and Necroserpents",
+            "0-2 Khemrian Warsphinx or Tomb Scorpion per 1,000 points"
+          ]
+        },
+        {
+          "kop": "Rare"
+        },
+        {
+          "lijst": [
+            "Up to 25% of your army's points value may be spent on:",
+            "0-1 Necrolith Colossus, Necrosphinx or Winged Warsphinx per 1,000 points",
+            "0-2 Screaming Skull Catapults per 1,000 points"
+          ]
+        },
+        {
+          "kop": "Battle Standard Bearer"
+        },
+        "A single Royal Herald in your army may be upgraded to be your Battle Standard Bearer for +25 points. In addition to their usual allowance of points to spend on magic items, a Battle Standard Bearer can purchase a single magic standard with no points limit.",
+        {
+          "kop": "Magic Items"
+        },
+        "Any models that have the option to purchase magic items may purchase Common or Tomb Kings of Khemri magic items."
+      ],
+      "richBody": {
+        "nodeType": "document",
+        "data": {},
+        "content": [
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "This Army of Infamy composition list is designed to be used with the Tomb Kings of Khemri army list found in ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "text",
+                "value": "Ravening Hordes",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "data": {}
+              },
+              {
+                "nodeType": "text",
+                "value": ", and alongside the ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "Ii9Vt6t98YMgem3FuH0kUs",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "forming-units",
+                      "name": "Forming Units"
+                    },
+                    "kind": "ruleType"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Forming Units",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " and ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "jjWdc16cputnm2olB3dH3o",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "warhammer-armies",
+                      "name": "Warhammer Armies"
+                    },
+                    "kind": "ruleType"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Warhammer Armies",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " sections of the ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "text",
+                "value": "Warhammer: the Old World",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "data": {}
+              },
+              {
+                "nodeType": "text",
+                "value": " rulebook.",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "If you wish to field an army of the Barrow Kingdoms in your games of ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "text",
+                "value": "Warhammer: the Old World",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "data": {}
+              },
+              {
+                "nodeType": "text",
+                "value": ", you may write your muster list using the Army of Infamy composition list below instead of the Grand Army composition list found in ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "text",
+                "value": "Ravening Hordes",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "data": {}
+              },
+              {
+                "nodeType": "text",
+                "value": ".",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "heading-2",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "Army of Infamy Composition List",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "heading-3",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "Characters",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "Up to 50% of your army's points value may be spent on:",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "unordered-list",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "list-item",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "paragraph",
+                    "data": {},
+                    "content": [
+                      {
+                        "nodeType": "text",
+                        "value": "1+ ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "4dbkkrsvXW32GjnqF1V4m8",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "tomb-prince",
+                              "name": "Tomb Prince"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Tomb Prince",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": " or ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "2pSlGIkafjjPfJuqcBRj6R",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "royal-herald",
+                              "name": "Royal Herald"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Royal Herald",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": "",
+                        "marks": [],
+                        "data": {}
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "nodeType": "list-item",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "paragraph",
+                    "data": {},
+                    "content": [
+                      {
+                        "nodeType": "text",
+                        "value": "1+ ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "24FDPQMKf2Dsu63TeXlpci",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "high-priest",
+                              "name": "High Priest"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "High Priest",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": " or ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "3gfPgDmyBflbK1EnJDM0Rn",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "mortuary-priest",
+                              "name": "Mortuary Priest"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Mortuary Priest",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": "",
+                        "marks": [],
+                        "data": {}
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "nodeType": "list-item",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "paragraph",
+                    "data": {},
+                    "content": [
+                      {
+                        "nodeType": "text",
+                        "value": "0-1 ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "WxubrlW9j6id3FcA5z9Sc",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "tomb-king",
+                              "name": "Tomb King"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Tomb King",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": " or ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "24FDPQMKf2Dsu63TeXlpci",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "high-priest",
+                              "name": "High Priest"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "High Priest",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": "",
+                        "marks": [],
+                        "data": {}
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "nodeType": "list-item",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "paragraph",
+                    "data": {},
+                    "content": [
+                      {
+                        "nodeType": "text",
+                        "value": "",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "6Malua6VTC3PBQPiqlUxHr",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "necrotect",
+                              "name": "Necrotect"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Necrotects",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": "",
+                        "marks": [],
+                        "data": {}
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodeType": "heading-3",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "Core",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "At least 25% of your army's points value must be spent on:",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "1+ unit of ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "6lsoJwRT9PdqCnesGMByhO",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "skeleton-warriors-tomb-kings",
+                      "name": "Skeleton Warriors (Tomb Kings)"
+                    },
+                    "kind": "armyListEntry"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Skeleton Warriors",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " and/or ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "4XH0L90ysSTvqFFCqlEKY9",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "skeleton-archers",
+                      "name": "Skeleton Archers"
+                    },
+                    "kind": "armyListEntry"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Skeleton Archers",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": "",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "eaDjyV67GGePJaeeHfkri",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "skeleton-skirmishers",
+                      "name": "Skeleton Skirmishers"
+                    },
+                    "kind": "armyListEntry"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Skeleton Skirmishers",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": ", ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "7CBeIx3hX3cYVpxhrpzbzq",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "skeleton-horsemen",
+                      "name": "Skeleton Horsemen"
+                    },
+                    "kind": "armyListEntry"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Skeleton Horsemen",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": ", ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "6qOukX0sz4HjLq930O9uEA",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "skeleton-horse-archers",
+                      "name": "Skeleton Horse Archers"
+                    },
+                    "kind": "armyListEntry"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Skeleton Horse Archers",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " and ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "325VV0zhPvJNldNYsuIiPN",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "skeleton-chariots",
+                      "name": "Skeleton Chariots"
+                    },
+                    "kind": "armyListEntry"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Skeleton Chariots",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": "",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "0-1 unit of ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "53NOvcbgKFLx4crtv2nqlq",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "tomb-guard",
+                      "name": "Tomb Guard"
+                    },
+                    "kind": "armyListEntry"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Tomb Guard",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " may be taken as a Core choice",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "heading-3",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "Special",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "Up to 50% of your army's points value may be spent on:",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "unordered-list",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "list-item",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "paragraph",
+                    "data": {},
+                    "content": [
+                      {
+                        "nodeType": "text",
+                        "value": "",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "53NOvcbgKFLx4crtv2nqlq",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "tomb-guard",
+                              "name": "Tomb Guard"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Tomb Guard",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": ", ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "2D1iuNVlZKeezAGN93BQ5M",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "sepulchral-stalkers",
+                              "name": "Sepulchral Stalkers"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Sepulchral Stalkers",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": ", ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "6DC48vs50XBW7IJLBNfec8",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "necropolis-knights",
+                              "name": "Necropolis Knights"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Necropolis Knights",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": " and ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "3zX2zCmszhHtzftXW7N88G",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "necroserpents",
+                              "name": "Necroserpents"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Necroserpents",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": "",
+                        "marks": [],
+                        "data": {}
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "nodeType": "list-item",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "paragraph",
+                    "data": {},
+                    "content": [
+                      {
+                        "nodeType": "text",
+                        "value": "0-2 ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "3TpDAGNEDrwbLg6O9ZfItJ",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "khemrian-warsphinx",
+                              "name": "Khemrian Warsphinx"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Khemrian Warsphinx",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": " or ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "3HzDKWeRNAYbp9IuYRyUfg",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "tomb-scorpion",
+                              "name": "Tomb Scorpion"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Tomb Scorpion",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": " per 1,000 points",
+                        "marks": [],
+                        "data": {}
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodeType": "heading-3",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "Rare",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "unordered-list",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "list-item",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "paragraph",
+                    "data": {},
+                    "content": [
+                      {
+                        "nodeType": "text",
+                        "value": "Up to 25% of your army's points value may be spent on:",
+                        "marks": [],
+                        "data": {}
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "nodeType": "list-item",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "paragraph",
+                    "data": {},
+                    "content": [
+                      {
+                        "nodeType": "text",
+                        "value": "0-1 ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "6oVygQ50n8RbtJ0e0pP6Dp",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "necrolith-colossus",
+                              "name": "Necrolith Colossus"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Necrolith Colossus",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": ", ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "6p0z4niQsD6CG4t6ESD7LP",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "necrosphinx",
+                              "name": "Necrosphinx"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Necrosphinx",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": " or ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "6zaQN2LEqEyYBdccZzhDwC",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "winged-warsphinx",
+                              "name": "Winged Warsphinx"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Winged Warsphinx",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": " per 1,000 points",
+                        "marks": [],
+                        "data": {}
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "nodeType": "list-item",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "paragraph",
+                    "data": {},
+                    "content": [
+                      {
+                        "nodeType": "text",
+                        "value": "0-2 ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "2SxhTOqsSgQJAN4Cj4Fbv",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "screaming-skull-catapult",
+                              "name": "Screaming Skull Catapult"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Screaming Skull Catapults",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": " per 1,000 points",
+                        "marks": [],
+                        "data": {}
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodeType": "heading-3",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "Battle Standard Bearer",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "A single Royal Herald in your army may be upgraded to be your ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "1420qya929xcfArlmfX80y",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "the-battle-standard",
+                      "name": "The Battle Standard"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Battle Standard Bearer",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " for +25 points. In addition to their usual allowance of points to spend on magic items, a Battle Standard Bearer can purchase a single magic standard with no points limit.",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "heading-3",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "Magic Items",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "Any models that have the option to purchase magic items may purchase Common or Tomb Kings of Khemri magic items.",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          }
+        ]
+      },
+      "overrides": null,
+      "url": "https://tow.whfb.app/warhammer-armies/barrow-kingdoms",
+      "parentSlug": "warhammer-armies",
+      "pageReference": 36,
+      "association": [
+        "Arcane Journal: The River of Bones",
+        "Tomb Kings of Khemri"
+      ],
+      "updatedAt": "2026-11-28T22:19:28.964Z"
+    },
+    "vassals-of-the-great-land": {
+      "name_en": "Vassals of the Great Land",
+      "body": [
+        "All Royal Heralds in a Barrow Kingdoms Army of Infamy gain the Honour Thy King special rule, regardless of the game type or the army's size, and even if they are not the army's General.",
+        "In addition, whichever model you choose to be the General of your Barrow Kingdoms army, they may be mounted on a Necrolith Bone Dragon for +195 points."
+      ],
+      "richBody": {
+        "nodeType": "document",
+        "data": {},
+        "content": [
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "All ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "2pSlGIkafjjPfJuqcBRj6R",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "royal-herald",
+                      "name": "Royal Herald"
+                    },
+                    "kind": "armyListEntry"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Royal Heralds",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " in a ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "3C3VYxMz3J9ksAOvKK5Km1",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "barrow-kingdoms",
+                      "name": "Barrow Kingdoms"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Barrow Kingdoms",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " Army of Infamy gain the ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "1SlM6V7krdEFyiu0RshECf",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "honour-thy-king",
+                      "name": "Honour Thy King"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Honour Thy King",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " special rule, regardless of the game type or the army's size, and even if they are not the army's ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "jYz2p38wDgwWXBlu0I1W3w",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "the-general-characters",
+                      "name": "The General (Characters)"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "General",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": ".",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "In addition, whichever model you choose to be the General of your Barrow Kingdoms army, they may be mounted on a ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "586eRjPMvwMA4vZMPwrX9m",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "necrolith-bone-dragon",
+                      "name": "Necrolith Bone Dragon"
+                    },
+                    "kind": "armyListEntry"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Necrolith Bone Dragon",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " for +195 points.",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          }
+        ]
+      },
+      "overrides": null,
+      "url": "https://tow.whfb.app/special-rules/vassals-of-the-great-land",
+      "parentSlug": "special-rules",
+      "pageReference": 37,
+      "association": [
+        "Arcane Journal: The River of Bones",
+        "Tomb Kings of Khemri"
+      ],
+      "updatedAt": "2026-11-28T01:38:05.624Z"
+    },
+    "battle-wizards": {
+      "name_en": "Battle Wizards",
+      "body": [
+        "In addition to the Lores of Magic they may normally know spells from, Liche Priests in a Barrow Kingdoms army may know spells from the Battle Magic and Dark Magic Lores of Magic."
+      ],
+      "richBody": {
+        "nodeType": "document",
+        "data": {},
+        "content": [
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "In addition to the Lores of Magic they may normally know spells from, Liche Priests in a ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "3C3VYxMz3J9ksAOvKK5Km1",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "barrow-kingdoms",
+                      "name": "Barrow Kingdoms"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Barrow Kingdoms",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " army may know spells from the ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "KWD9fFbsQh8ISdP4Cd1kgd",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "battle-magic",
+                      "name": "Battle Magic"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Battle Magic",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " and ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "6JYX6V5L401tfD62giasv6",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "dark-magic",
+                      "name": "Dark Magic"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Dark Magic",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " Lores of Magic.",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          }
+        ]
+      },
+      "overrides": null,
+      "url": "https://tow.whfb.app/special-rules/battle-wizards",
+      "parentSlug": "special-rules",
+      "pageReference": 37,
+      "association": [
+        "Arcane Journal: The River of Bones",
+        "Tomb Kings of Khemri"
+      ],
+      "updatedAt": "2026-11-28T01:28:47.047Z"
+    },
+    "finest-charioteers": {
+      "name_en": "Finest Charioteers",
+      "body": [
+        {
+          "lijst": [
+            "0-2 units of Skeleton Chariots may be upgraded to 'Finest Charioteers' (+6 points per model)"
+          ]
+        },
+        "Finest Charioteers have an Initiative characteristic of 3, improve their Regeneration value from 6+ to 5+, and gain both the First Charge and Khopesh special rules."
+      ],
+      "richBody": {
+        "nodeType": "document",
+        "data": {},
+        "content": [
+          {
+            "nodeType": "unordered-list",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "list-item",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "paragraph",
+                    "data": {},
+                    "content": [
+                      {
+                        "nodeType": "text",
+                        "value": "0-2 units of ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "325VV0zhPvJNldNYsuIiPN",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "skeleton-chariots",
+                              "name": "Skeleton Chariots"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Skeleton Chariots",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": " may be upgraded to 'Finest Charioteers' (+6 points per model)",
+                        "marks": [],
+                        "data": {}
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "Finest Charioteers have an Initiative characteristic of 3, improve their ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "LmY7zFtKix5Xf3yWX7519R",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "regeneration",
+                      "name": "Regeneration (X+)"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Regeneration",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " value from 6+ to 5+, and gain both the ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "ImXUYb68j6Mt04biFKDQxh",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "first-charge",
+                      "name": "First Charge"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "First Charge",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " and ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "424SbmJOJMLRQ61H5Hr5Mc",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "khopesh",
+                      "name": "Khopesh"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Khopesh",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " special rules.",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          },
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          }
+        ]
+      },
+      "overrides": null,
+      "url": "https://tow.whfb.app/special-rules/finest-charioteers",
+      "parentSlug": "special-rules",
+      "pageReference": 37,
+      "association": [
+        "Arcane Journal: The River of Bones",
+        "Tomb Kings of Khemri"
+      ],
+      "updatedAt": "2026-11-28T01:30:37.771Z"
+    },
+    "noble-cavalry": {
+      "name_en": "Noble Cavalry",
+      "body": [
+        {
+          "lijst": [
+            "0-2 units of Skeleton Horsemen may be upgraded to 'Noble Cavalry' (+3 points per model)"
+          ]
+        },
+        "Noble Cavalry have a Weapon Skill characteristic of 3, improve their Regeneration value from 6+ to 5+, and gain the Khopesh special rule."
+      ],
+      "richBody": {
+        "nodeType": "document",
+        "data": {},
+        "content": [
+          {
+            "nodeType": "unordered-list",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "list-item",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "paragraph",
+                    "data": {},
+                    "content": [
+                      {
+                        "nodeType": "text",
+                        "value": "0-2 units of ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "7CBeIx3hX3cYVpxhrpzbzq",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "skeleton-horsemen",
+                              "name": "Skeleton Horsemen"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Skeleton Horsemen",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": " may be upgraded to 'Noble Cavalry' (+3 points per model)",
+                        "marks": [],
+                        "data": {}
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "Noble Cavalry have a Weapon Skill characteristic of 3, improve their ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "LmY7zFtKix5Xf3yWX7519R",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "regeneration",
+                      "name": "Regeneration (X+)"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Regeneration",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " value from 6+ to 5+, and gain the ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "424SbmJOJMLRQ61H5Hr5Mc",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "khopesh",
+                      "name": "Khopesh"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Khopesh",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " special rule.",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          }
+        ]
+      },
+      "overrides": null,
+      "url": "https://tow.whfb.app/special-rules/noble-cavalry",
+      "parentSlug": "special-rules",
+      "pageReference": 37,
+      "association": [
+        "Arcane Journal: The River of Bones",
+        "Tomb Kings of Khemri"
+      ],
+      "updatedAt": "2026-11-28T01:32:50.366Z"
+    },
+    "shades-of-death": {
+      "name_en": "Shades of Death",
+      "body": [
+        {
+          "lijst": [
+            "0-2 units of Skeleton Skirmishers may be upgraded to 'Shades of Death' (+3 points per model)"
+          ]
+        },
+        "Shades of Death gain the Ethereal and Magical Attacks special rules."
+      ],
+      "richBody": {
+        "nodeType": "document",
+        "data": {},
+        "content": [
+          {
+            "nodeType": "unordered-list",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "list-item",
+                "data": {},
+                "content": [
+                  {
+                    "nodeType": "paragraph",
+                    "data": {},
+                    "content": [
+                      {
+                        "nodeType": "text",
+                        "value": "0-2 units of ",
+                        "marks": [],
+                        "data": {}
+                      },
+                      {
+                        "nodeType": "entry-hyperlink",
+                        "data": {
+                          "target": {
+                            "sys": {
+                              "id": "eaDjyV67GGePJaeeHfkri",
+                              "type": "Link",
+                              "linkType": "Entry"
+                            },
+                            "fields": {
+                              "slug": "skeleton-skirmishers",
+                              "name": "Skeleton Skirmishers"
+                            },
+                            "kind": "armyListEntry"
+                          }
+                        },
+                        "content": [
+                          {
+                            "nodeType": "text",
+                            "value": "Skeleton Skirmishers",
+                            "marks": [],
+                            "data": {}
+                          }
+                        ]
+                      },
+                      {
+                        "nodeType": "text",
+                        "value": " may be upgraded to 'Shades of Death' (+3 points per model)",
+                        "marks": [],
+                        "data": {}
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodeType": "paragraph",
+            "data": {},
+            "content": [
+              {
+                "nodeType": "text",
+                "value": "Shades of Death gain the ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "HNWpehF1E3KmXWOZ7M6kDC",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "ethereal",
+                      "name": "Ethereal"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Ethereal",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " and ",
+                "marks": [],
+                "data": {}
+              },
+              {
+                "nodeType": "entry-hyperlink",
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "5S15w2c45fDuU1eOZIE5wH",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "magical-attacks",
+                      "name": "Magical Attacks"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "nodeType": "text",
+                    "value": "Magical Attacks",
+                    "marks": [],
+                    "data": {}
+                  }
+                ]
+              },
+              {
+                "nodeType": "text",
+                "value": " special rules.",
+                "marks": [],
+                "data": {}
+              }
+            ]
+          }
+        ]
+      },
+      "overrides": null,
+      "url": "https://tow.whfb.app/special-rules/shades-of-death",
+      "parentSlug": "special-rules",
+      "pageReference": 37,
+      "association": [
+        "Arcane Journal: The River of Bones",
+        "Tomb Kings of Khemri"
+      ],
+      "updatedAt": "2026-11-28T01:33:42.920Z"
+    },
+    "honour-thy-king": {
+      "name_en": "Honour Thy King",
+      "body": [
+        "If the General of your Battle March army is a Royal Herald, they gain this special rule.",
+        "During the Command sub-phase of their turn, this character may attempt to exert their will upon those around them by making a Leadership test (using their own Leadership).",
+        "If this test is passed, choose one of the following bonuses. Until your next Start of Turn sub-phase this character, their mount and any unit they have joined gain that bonus:",
+        {
+          "lijst": [
+            "Hasty Advance: The affected models gain a +1 modifier to their Movement characteristic (to a maximum of 10).",
+            "Finest Warriors: During the Combat phase of their turn, the affected models may re-roll any rolls To Hit of a natural 1.",
+            "Swiftest Swords: The affected models gain a +D3 modifier to their Initiative characteristic (to a maximum of 10)."
+          ]
+        },
+        "Note that a Royal Herald cannot be the General of an army that also includes a Tomb Prince, because Tomb Princes have the higher Leadership. However, should it ever occur, a unit cannot be affected by both the My Will be Done and Honour Thy King special rules at the same time."
+      ],
+      "richBody": {
+        "data": {},
+        "content": [
+          {
+            "data": {},
+            "content": [
+              {
+                "data": {},
+                "marks": [],
+                "value": "If the ",
+                "nodeType": "text"
+              },
+              {
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "jYz2p38wDgwWXBlu0I1W3w",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "the-general-characters",
+                      "name": "The General (Characters)"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "data": {},
+                    "marks": [],
+                    "value": "General",
+                    "nodeType": "text"
+                  }
+                ],
+                "nodeType": "entry-hyperlink"
+              },
+              {
+                "data": {},
+                "marks": [],
+                "value": " of your Battle March army is a ",
+                "nodeType": "text"
+              },
+              {
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "2pSlGIkafjjPfJuqcBRj6R",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "royal-herald",
+                      "name": "Royal Herald"
+                    },
+                    "kind": "armyListEntry"
+                  }
+                },
+                "content": [
+                  {
+                    "data": {},
+                    "marks": [],
+                    "value": "Royal Herald",
+                    "nodeType": "text"
+                  }
+                ],
+                "nodeType": "entry-hyperlink"
+              },
+              {
+                "data": {},
+                "marks": [],
+                "value": ", they gain this special rule.",
+                "nodeType": "text"
+              }
+            ],
+            "nodeType": "paragraph"
+          },
+          {
+            "data": {},
+            "content": [
+              {
+                "data": {},
+                "marks": [],
+                "value": "During the ",
+                "nodeType": "text"
+              },
+              {
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "m6wgR52CLD6lTBc0ASPU0V",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "command",
+                      "name": "Command"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "data": {},
+                    "marks": [],
+                    "value": "Command",
+                    "nodeType": "text"
+                  }
+                ],
+                "nodeType": "entry-hyperlink"
+              },
+              {
+                "data": {},
+                "marks": [],
+                "value": " sub-phase of their turn, this character may attempt to exert their will upon those around them by making a ",
+                "nodeType": "text"
+              },
+              {
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "5a2R4D3R7L9Y9U973lTL3u",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "leadership-tests",
+                      "name": "Leadership Tests"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "data": {},
+                    "marks": [],
+                    "value": "Leadership test",
+                    "nodeType": "text"
+                  }
+                ],
+                "nodeType": "entry-hyperlink"
+              },
+              {
+                "data": {},
+                "marks": [],
+                "value": " (using their own Leadership).",
+                "nodeType": "text"
+              }
+            ],
+            "nodeType": "paragraph"
+          },
+          {
+            "data": {},
+            "content": [
+              {
+                "data": {},
+                "marks": [],
+                "value": "If this test is passed, choose one of the following bonuses. Until your next ",
+                "nodeType": "text"
+              },
+              {
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "r2zUvw83m221WQmA9pNw4H",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "start-of-turn",
+                      "name": "Start of Turn"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "data": {},
+                    "marks": [],
+                    "value": "Start of Turn",
+                    "nodeType": "text"
+                  }
+                ],
+                "nodeType": "entry-hyperlink"
+              },
+              {
+                "data": {},
+                "marks": [],
+                "value": " sub-phase this character, their mount and any unit they have joined gain that bonus:",
+                "nodeType": "text"
+              }
+            ],
+            "nodeType": "paragraph"
+          },
+          {
+            "data": {},
+            "content": [
+              {
+                "data": {},
+                "content": [
+                  {
+                    "data": {},
+                    "content": [
+                      {
+                        "data": {},
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ],
+                        "value": "Hasty Advance: ",
+                        "nodeType": "text"
+                      },
+                      {
+                        "data": {},
+                        "marks": [],
+                        "value": "The affected models gain a +1 modifier to their Movement characteristic (to a maximum of 10).",
+                        "nodeType": "text"
+                      }
+                    ],
+                    "nodeType": "paragraph"
+                  }
+                ],
+                "nodeType": "list-item"
+              },
+              {
+                "data": {},
+                "content": [
+                  {
+                    "data": {},
+                    "content": [
+                      {
+                        "data": {},
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ],
+                        "value": "Finest Warriors:",
+                        "nodeType": "text"
+                      },
+                      {
+                        "data": {},
+                        "marks": [],
+                        "value": " During the Combat phase of their turn, the affected models may re-roll any rolls To Hit of a natural 1.",
+                        "nodeType": "text"
+                      }
+                    ],
+                    "nodeType": "paragraph"
+                  }
+                ],
+                "nodeType": "list-item"
+              },
+              {
+                "data": {},
+                "content": [
+                  {
+                    "data": {},
+                    "content": [
+                      {
+                        "data": {},
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ],
+                        "value": "Swiftest Swords:",
+                        "nodeType": "text"
+                      },
+                      {
+                        "data": {},
+                        "marks": [],
+                        "value": " The affected models gain a +D3 modifier to their Initiative characteristic (to a maximum of 10).",
+                        "nodeType": "text"
+                      }
+                    ],
+                    "nodeType": "paragraph"
+                  }
+                ],
+                "nodeType": "list-item"
+              }
+            ],
+            "nodeType": "unordered-list"
+          },
+          {
+            "data": {},
+            "content": [
+              {
+                "data": {},
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "value": "Note that a Royal Herald cannot be the General of an army that also includes a ",
+                "nodeType": "text"
+              },
+              {
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "4dbkkrsvXW32GjnqF1V4m8",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "tomb-prince",
+                      "name": "Tomb Prince"
+                    },
+                    "kind": "armyListEntry"
+                  }
+                },
+                "content": [
+                  {
+                    "data": {},
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "value": "Tomb Prince",
+                    "nodeType": "text"
+                  }
+                ],
+                "nodeType": "entry-hyperlink"
+              },
+              {
+                "data": {},
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "value": ", because Tomb Princes have the higher Leadership. However, should it ever occur, a unit cannot be affected by both the ",
+                "nodeType": "text"
+              },
+              {
+                "data": {
+                  "target": {
+                    "sys": {
+                      "id": "6i4DJr1Ra3c56hRmEqtmKL",
+                      "type": "Link",
+                      "linkType": "Entry"
+                    },
+                    "fields": {
+                      "slug": "my-will-be-done",
+                      "name": "My Will Be Done"
+                    },
+                    "kind": "rule"
+                  }
+                },
+                "content": [
+                  {
+                    "data": {},
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "value": "My Will be Done",
+                    "nodeType": "text"
+                  }
+                ],
+                "nodeType": "entry-hyperlink"
+              },
+              {
+                "data": {},
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "value": " and Honour Thy King special rules at the same time.",
+                "nodeType": "text"
+              }
+            ],
+            "nodeType": "paragraph"
+          }
+        ],
+        "nodeType": "document"
+      },
+      "overrides": null,
+      "url": "https://tow.whfb.app/special-rules/honour-thy-king",
+      "parentSlug": "special-rules",
+      "pageReference": 37,
+      "association": [
+        "Arcane Journal: The River of Bones",
+        "Tomb Kings of Khemri"
+      ],
+      "updatedAt": "2026-11-28T22:04:50.640Z"
+    }
+  }
+}

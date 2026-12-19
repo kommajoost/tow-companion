@@ -25,8 +25,10 @@ export interface OwbOption {
   alwaysActive?: boolean; exclusive?: boolean; minimum?: number; maximum?: number;
   /** Optional one-of group among top-level toggles; indices stay stable for saved lists. */
   exclusiveGroup?: string;
-  /** Cap the number of UNITS taking any upgrade in this shared group. */
-  unitLimit?: { group: string; max: number; perPoints: number };
+  /** Cap the number of UNITS taking any upgrade in this shared group. Zonder `perPoints` een VASTE
+   *  grens voor de hele lijst (19-12-2026, Barrow Kingdoms: "A single Royal Herald in your army may be
+   *  upgraded to be your Battle Standard Bearer"); met `perPoints` max × floor(punten / perPoints). */
+  unitLimit?: { group: string; max: number; perPoints?: number };
   /** VERPLICHTE BETAALDE KEUZE (29-10-2026). Een radio-default telt normaal pas mee als hij in `opts`
    *  staat; bij een gratis default ("Hand weapon", "On foot") klopt dat. Maar "A Corpse Cart must take
    *  one of the following: Balefire Brazier +10 / Warped Tintinnabulation +15" (VC Renegade V2) heeft
@@ -1592,7 +1594,8 @@ export function validate(
       }
       if (opt.unitLimit && target > 0) {
         const { group: key, max, perPoints } = opt.unitLimit;
-        const group = upgradeGroups.get(key) ?? { max: max * Math.floor(target / perPoints), uids: new Set<string>() };
+        // Zonder perPoints een vaste grens (zie OwbOption.unitLimit); elke bestaande pack zet hem wel.
+        const group = upgradeGroups.get(key) ?? { max: perPoints ? max * Math.floor(target / perPoints) : max, uids: new Set<string>() };
         group.uids.add(e.uid);
         upgradeGroups.set(key, group);
       }

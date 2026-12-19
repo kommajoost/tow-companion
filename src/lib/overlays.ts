@@ -15,8 +15,14 @@
 // builder cannot enforce mechanically remain structured as composition rules, profile notes or pack
 // notes rather than being discarded or guessed.
 
-import type { Lore, Rule } from '../types';
-import { CATEGORIES, magicItemId, type Category, type MagicItem, type MagicItemsData, type OwbArmy, type OwbOption, type OwbUnit } from './owbBuilder';
+// NIET ALLEEN RENEGADE (19-12-2026). Hetzelfde mechanisme draagt sindsdien ook een OFFICIELE Army of
+// Infamy die Old World Builder al kent maar onze bevroren snapshot (public/owb/) nog niet: Barrow
+// Kingdoms (Arcane Journal: The River of Bones). Een volledige `npm run sync-owb` is verboden (die brak
+// de Renegade-lijsten), dus komt zo'n compositie als overlay binnen. Wat een Renegade-pack is, beslist
+// `isRenegadePack` op het id, niet "er is een overlay".
+
+import type { Lore, RichNode, Rule } from '../types';
+import { CATEGORIES, magicItemId, type Category, type CompositionRules, type MagicItem, type MagicItemsData, type OwbArmy, type OwbOption, type OwbUnit } from './owbBuilder';
 import { statSleutels } from './statSleutel';
 
 /** Where a pack came from, so the UI can credit it and link out. */
@@ -112,6 +118,14 @@ export interface OverlayComposition {
    *  OWB-composities kent: Vampire Counts Renegade V2 bood daardoor geen "Free Company Militia and
    *  Empire Archers" aan, de Legacy-compositie wel (29-10-2026). */
   mercenaries?: { army: string; units: string[] }[];
+  /** De 0-X- en 1+-beperkingen van deze compositie in de vorm van OWB's `rules.js` (= het blok dat
+   *  public/owb/composition-rules.json per compositie heeft). Nodig voor een compositie die OWB kent
+   *  maar onze bevroren snapshot nog niet (Barrow Kingdoms, 19-12-2026): validate() toetst min/max dan
+   *  met precies de code die de andere composities toetst. `compRulesFor` legt hem erbij. Bewust niet
+   *  via `units[id].maxUnits`: een plaatsing met maxUnits schakelt de gestructureerde regels voor die
+   *  ids uit (`plaatsingDekt`), en dan viel de "1+ High Priest or Mortuary Priest" weg zodra de High
+   *  Priest ook in "0-1 Tomb King or High Priest" zat. */
+  compositionRules?: CompositionRules[string];
 }
 
 /** One special rule as the pack words it. `body` is paragraphs, in order. */
@@ -127,7 +141,20 @@ export interface OverlayRule {
    *
    *  `tables` hierónder blijft bestaan voor het andere geval — tabellen die vóór de tekst horen,
    *  zoals een wapenprofiel. Deze inline vorm is voor tabellen die ergens MIDDENIN staan. */
-  body: (string | { kop: string } | { tabel: { headers: string[]; rows: string[][] } })[];
+  body: (string | { kop: string } | { tabel: { headers: string[]; rows: string[][] } } | { lijst: string[] })[];
+  /** De rich text ZOALS DE WIKI HEM HEEFT (Contentful `body`, links slank gemaakt zoals scrape.mjs).
+   *  Alleen bij een officiele bron (Barrow Kingdoms): dan toont het regelblad de links en de cursief
+   *  van tow.whfb.app, en is `body` de platte tekst ervan (zoekindex, test). Een Renegade-regel heeft
+   *  hem niet; die wordt uit `body` opgebouwd. */
+  richBody?: RichNode;
+  /** Bronpagina van deze ene regel (tow.whfb.app); anders geldt `source.url` van de overlay. */
+  url?: string;
+  /** Alleen voor een officiele bron: waar de regel op tow.whfb.app hangt, op welke pagina van welk
+   *  boek, en wanneer de wiki hem bijwerkte. Een pack-regel laat ze weg (zie applyOverlayRules). */
+  parentSlug?: string;
+  pageReference?: number | null;
+  association?: string[];
+  updatedAt?: string | null;
   /** Tabellen die bij deze regel horen, als tabel bewaard in plaats van platgeslagen tot tekst.
    *
    *  Nodig omdat de bron ze wél als tabel zet maar een blok-tekst er één regel van maakt: de
@@ -194,7 +221,14 @@ export const OVERLAY_FILES: Record<string, string> = {
   'doc-renegade-v2': 'doc-renegade-v2.json',
   'lm-renegade-v2': 'lm-renegade-v2.json',
   'vc-renegade-v2': 'vc-renegade-v2.json',
+  // Officiele Army of Infamy (Arcane Journal: The River of Bones), geen Renegade-pack. Zelfde id als in
+  // Old World Builder, zodat OWB- en New Recruit-lijsten met deze compositie op elkaar aansluiten.
+  'barrow-kingdoms': 'tk-barrow-kingdoms.json',
 };
+
+/** Is deze overlay een Renegade Legacy Pack (community)? Alleen dan horen "Renegade V2"-labels,
+ *  -slugs en -teksten erbij; een officiele Army of Infamy als Barrow Kingdoms is gewoon een compositie. */
+export const isRenegadePack = (id?: string | null): boolean => !!id && id.endsWith('-renegade-v2');
 
 export const hasOverlay = (composition: string): boolean => composition in OVERLAY_FILES;
 
@@ -218,18 +252,36 @@ export const OVERLAY_BASE_ARMY: Record<string, string> = {
   'doc-renegade-v2': 'daemons-of-chaos',
   'lm-renegade-v2': 'lizardmen',
   'vc-renegade-v2': 'vampire-counts',
+  'barrow-kingdoms': 'tomb-kings-of-khemri',
 };
 
 /** Backwards-compatible recovery for armies saved before `Army.overlayId` existed, and for pasted
  *  OWB exports. Their composition contains the display label ("Renegade V2") rather than our stable
- *  overlay id, so combine it with the faction name to find the matching registered pack. */
+ *  overlay id, so combine it with the faction name to find the matching registered pack.
+ *
+ *  Een officiele compositie-overlay (Barrow Kingdoms) heeft geen "Renegade V2" in zijn label; die
+ *  wordt herkend aan zijn eigen naam binnen hetzelfde leger: "Barrow Kingdoms" (onze compName, OWB)
+ *  of "Barrow Kingdom" (New Recruit, enkelvoud). Vandaar het meervoud-s-loze vergelijken. */
 export function inferOverlayId(composition?: string, faction?: string): string | undefined {
   if (composition && hasOverlay(composition)) return composition;
-  if (!/\brenegade\s+v2\b/i.test(composition ?? '')) return undefined;
   const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const factionKey = normalise(faction ?? '');
-  return Object.entries(OVERLAY_BASE_ARMY)
-    .find(([, armySlug]) => normalise(armySlug) === factionKey)?.[0];
+  const vanLeger = Object.entries(OVERLAY_BASE_ARMY).filter(([, armySlug]) => normalise(armySlug) === factionKey).map(([id]) => id);
+  if (/\brenegade\s+v2\b/i.test(composition ?? '')) return vanLeger.find(isRenegadePack);
+  const zonderMeervoud = (value: string) => normalise(value).replace(/\b(\w+?)s\b/g, '$1');
+  const compKey = zonderMeervoud(composition ?? '');
+  if (!compKey) return undefined;
+  return vanLeger.find((id) => !isRenegadePack(id) && zonderMeervoud(id) === compKey);
+}
+
+/** De regels-tabel voor validate() met de 0-X/1+-beperkingen van een overlay-compositie erbij
+ *  (`composition.compositionRules`). Zonder overlay of zonder dat blok: de tabel ongewijzigd, ook als
+ *  hij nog niet geladen is (null blijft null). Is de overlay er wel en de tabel nog niet, dan alleen
+ *  de overlay-regels: beter de beperkingen van deze compositie dan geen. Puur, muteert niets. */
+export function compRulesFor(compRules: CompositionRules | null | undefined, overlay?: CompositionOverlay | null): CompositionRules | undefined {
+  const eigen = overlay?.composition?.compositionRules;
+  if (!overlay || !eigen) return compRules ?? undefined;
+  return { ...(compRules ?? {}), [overlay.id]: eigen };
 }
 
 /** Shallow structural check. An overlay arrives over the network and may be stale or half-written; a
@@ -696,6 +748,17 @@ const richText = (paras: OverlayRule['body']): Rule['body'] => ({
   nodeType: 'document',
   content: paras.map((p) => {
     if (typeof p !== 'string' && 'tabel' in p) return richTable(p.tabel.headers, p.tabel.rows);
+    // Een opsomming blijft een opsomming (19-12-2026, Barrow Kingdoms: "0-2 units of Skeleton
+    // Chariots may be upgraded ..."), in de vorm die de wiki zelf gebruikt.
+    if (typeof p !== 'string' && 'lijst' in p) return {
+      nodeType: 'unordered-list',
+      data: {},
+      content: p.lijst.map((item) => ({
+        nodeType: 'list-item',
+        data: {},
+        content: [{ nodeType: 'paragraph', data: {}, content: [{ nodeType: 'text', value: item, marks: [], data: {} }] }],
+      })),
+    };
     if (typeof p !== 'string' && 'kop' in p) return {
       nodeType: 'heading-3',
       data: {},
@@ -778,41 +841,78 @@ const richRuleBody = (rule: OverlayRule, paras: OverlayRule['body']): Rule['body
  *
  * A NEW rule gets its own `-renegade-v2` slug — no base entry is displaced — and resolves by name as
  * usual, because no base rule answers to that name.
+ *
+ * Een OFFICIELE overlay (Barrow Kingdoms, 19-12-2026) houdt de slug van tow.whfb.app zelf
+ * ("vassals-of-the-great-land"): het is geen pack-variant van iets, het is de regel. Die tekst komt
+ * letterlijk als rich text mee (`richBody`), met pagina en boek; de herkomstregel eronder zegt uit welk
+ * Arcane Journal hij komt in plaats van "community pack".
  */
+export function overlayRuleSlug(overlay: Pick<CompositionOverlay, 'id'>, key: string, rule: Pick<OverlayRule, 'overrides'>): string {
+  return rule.overrides ?? (isRenegadePack(overlay.id) ? `${key}-renegade-v2` : key);
+}
+
+const tekstVan = (n: RichNode | null | undefined): string[] => {
+  if (!n || typeof n !== 'object') return [];
+  return n.nodeType === 'text' ? [n.value ?? ''] : (n.content ?? []).flatMap(tekstVan);
+};
+const linkSlugs = (n: RichNode | null | undefined, uit = new Set<string>()): Set<string> => {
+  const slug = n?.data?.target?.fields?.slug;
+  if (slug) uit.add(slug);
+  for (const c of n?.content ?? []) linkSlugs(c, uit);
+  return uit;
+};
+
 export function applyOverlayRules(rules: Record<string, Rule>, overlay: CompositionOverlay): Record<string, Rule> {
   const packed = overlay.rules;
   if (!packed || Object.keys(packed).length === 0) return rules;
   const out = { ...rules };
+  const officieel = overlay.source?.official === true;
   for (const [slug, r] of Object.entries(packed)) {
     const base = r.overrides ? rules[r.overrides] : undefined;
-    const targetSlug = r.overrides ?? `${slug}-renegade-v2`;
+    const targetSlug = overlayRuleSlug(overlay, slug, r);
     // The reader has to be able to tell which wording they are looking at — the pack's version of a
     // rule can be materially different from the one in the book.
-    const paras = [...r.body, `— ${overlay.label}, ${overlay.source.name} (${overlay.source.author}). ${base ? 'Replaces the standard rule' : 'New rule'} for this army composition.`];
+    const herkomst = officieel
+      ? `— ${overlay.source.name} (${overlay.source.author}), verbatim from tow.whfb.app. Active with the ${overlay.label} army composition.`
+      : `— ${overlay.label}, ${overlay.source.name} (${overlay.source.author}). ${base ? 'Replaces the standard rule' : 'New rule'} for this army composition.`;
+    const paras = [...r.body, herkomst];
+    // Officieel en letterlijk: de rich text van de wiki zelf, met de herkomstregel als laatste alinea.
+    const body = r.richBody
+      ? { ...r.richBody, content: [...(r.richBody.content ?? []), richText([herkomst])!.content![0]] } as Rule['body']
+      : richRuleBody(r, paras);
     out[targetSlug] = {
       slug: targetSlug,
       name: base?.name ?? r.name_en,
       order: base?.order ?? null,
       // NOT inherited from the base rule: this is the pack's wording, and citing the rulebook page it
-      // replaced would send the reader to a page that says something else.
-      pageReference: null,
-      parentSlug: base?.parentSlug ?? 'special-rules',
-      body: richRuleBody(r, paras),
+      // replaced would send the reader to a page that says something else. Een officiele regel draagt
+      // zijn EIGEN pagina en boek (Arcane Journal: The River of Bones, p. 36/37).
+      pageReference: officieel ? r.pageReference ?? null : null,
+      parentSlug: (officieel ? r.parentSlug : undefined) ?? base?.parentSlug ?? 'special-rules',
+      ...(officieel && r.association?.length ? { association: r.association } : {}),
+      ...(officieel && r.updatedAt ? { updatedAt: r.updatedAt } : {}),
+      body,
       // De zoekindex moet ALLE tekst dragen, ook die uit koppen en tabelcellen — een spreuk is
       // anders niet meer op naam te vinden zodra hij netjes is opgemaakt.
       bodyIndex: r.body.map((deel) => (typeof deel === 'string' ? deel
         : 'kop' in deel ? deel.kop
-          : [...deel.tabel.headers, ...deel.tabel.rows.flat()].join(' '))).join(' '),
+          : 'lijst' in deel ? deel.lijst.join(' ')
+            : [...deel.tabel.headers, ...deel.tabel.rows.flat()].join(' '))).join(' '),
       childSlugs: [],
       prevSlug: null,
       nextSlug: null,
       crossRefSlugs: [],
-      // No inline links are reconstructed from plain prose, so nothing is claimed here.
-      refSlugs: [],
+      // No inline links are reconstructed from plain prose, so nothing is claimed here. De rich text
+      // van de wiki heeft ze wel: die links tellen dan gewoon mee.
+      refSlugs: r.richBody ? [...linkSlugs(r.richBody)] : [],
     };
   }
   return out;
 }
+
+/** Alle tekst van een rich-text-body achter elkaar — voor de test die de overlay naast tow.whfb.app
+ *  legt (letterlijk dezelfde woorden, ongeacht opmaak). */
+export const richPlainText = (n: RichNode | null | undefined): string => tekstVan(n).join('');
 
 export function applyOverlayLores(lores: Record<string, Lore>, overlay?: CompositionOverlay | null): Record<string, Lore> {
   if (!overlay?.lores || !Object.keys(overlay.lores).length) return lores;
