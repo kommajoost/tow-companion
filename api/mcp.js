@@ -1929,8 +1929,18 @@ const magicTypeLabel = (type) => MAGIC_TYPE_LABEL[type] ?? type.replace(/-/g, " 
 *  single Vampire may take, so the section's points allowance (100 for a Vampire Count, 75 for a
 *  Strigoi Ghoul King, 50 for a Vampire Thrall) is the only ceiling on one model. */
 const TYPES_LIMITED_PER_ARMY = new Set(["vampiric-power"]);
+const poolCache = /* @__PURE__ */ new WeakMap();
 function itemPool(armyItemLists, itemsData) {
+	let perSelectie = poolCache.get(itemsData);
+	if (!perSelectie) {
+		perSelectie = /* @__PURE__ */ new Map();
+		poolCache.set(itemsData, perSelectie);
+	}
+	const sleutel = armyItemLists.join("|");
+	const bekend = perSelectie.get(sleutel);
+	if (bekend) return bekend;
 	const pool = [];
+	perSelectie.set(sleutel, pool);
 	for (const listId of armyItemLists) for (const it of itemsData[listId] ?? []) if (it && it.type) pool.push({
 		...it,
 		common: !!it.stackable
@@ -2345,6 +2355,27 @@ function hideForeignOptions(unit, composition, inherits) {
 	});
 	return next;
 }
+const GEEN_OVERLAY = {};
+const catalogusCache = /* @__PURE__ */ new WeakMap();
+function onthoud(cache, bron, overlay, composition, reken) {
+	let perOverlay = cache.get(bron);
+	if (!perOverlay) {
+		perOverlay = /* @__PURE__ */ new WeakMap();
+		cache.set(bron, perOverlay);
+	}
+	const o = overlay ?? GEEN_OVERLAY;
+	let perCompositie = perOverlay.get(o);
+	if (!perCompositie) {
+		perCompositie = /* @__PURE__ */ new Map();
+		perOverlay.set(o, perCompositie);
+	}
+	let uit = perCompositie.get(composition);
+	if (uit === void 0) {
+		uit = reken();
+		perCompositie.set(composition, uit);
+	}
+	return uit;
+}
 /** The catalogue as it stands for ONE chosen composition: the pack's patches when there is an
 *  overlay, and in every case only the options that belong to that composition. Everything that
 *  builds a list goes through here, so an ordinary army gets the same treatment as a Renegade one. */
@@ -2373,6 +2404,9 @@ const zonderTag = (unit) => ({
 	name_en: striptag(unit.name_en)
 });
 function catalogueFor(base, composition, overlay) {
+	return onthoud(catalogusCache, base, overlay, composition, () => rekenCatalogus(base, composition, overlay));
+}
+function rekenCatalogus(base, composition, overlay) {
 	const gepatcht = overlay ? applyOverlay(base, overlay) : null;
 	const out = { ...gepatcht ?? base };
 	for (const [cat, arr] of Object.entries(out)) {

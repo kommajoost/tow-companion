@@ -2182,8 +2182,19 @@ const TYPES_LIMITED_PER_ARMY = new Set(['vampiric-power']);
 // than one model may carry it (OWB marks these with a '*'; the data flags them `stackable: true`).
 // Unique items (one per army / one per category) are NOT common, even when they sit in the universal
 // "general" list (e.g. Lore Familiar, Ogre Blade, Wand of Jet are all one-per-army, not common).
+//
+// ONTHOUDEN (25-12-2026): deze voorraad werd per unit, per lijst en per schermverversing opnieuw gekopieerd,
+// en dat was driekwart van de opstarttijd. De items-data wordt nooit ter plekke gewijzigd (elke overlay levert
+// een nieuw object), dus per object en legerselectie is de uitkomst altijd dezelfde.
+const poolCache = new WeakMap<MagicItemsData, Map<string, MagicItem[]>>();
 function itemPool(armyItemLists: string[], itemsData: MagicItemsData): MagicItem[] {
+  let perSelectie = poolCache.get(itemsData);
+  if (!perSelectie) { perSelectie = new Map(); poolCache.set(itemsData, perSelectie); }
+  const sleutel = armyItemLists.join('|');
+  const bekend = perSelectie.get(sleutel);
+  if (bekend) return bekend;
   const pool: MagicItem[] = [];
+  perSelectie.set(sleutel, pool);
   for (const listId of armyItemLists) {
     for (const it of (itemsData[listId] ?? [])) if (it && it.type) pool.push({ ...it, common: !!it.stackable });
   }

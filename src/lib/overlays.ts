@@ -420,7 +420,27 @@ export function itemsFor(
   composition: string,
   overlay?: CompositionOverlay | null,
 ): MagicItemsData {
-  return itemsForComposition(overlay ? applyOverlayItems(items, overlay) : items, composition, overlay);
+  return onthoud(itemsCache, items, overlay, composition,
+    () => itemsForComposition(overlay ? applyOverlayItems(items, overlay) : items, composition, overlay));
+}
+
+/** ONTHOUDEN (25-12-2026). Het lijstenoverzicht en de sync vroegen dit per lijst en per schermverversing
+ *  opnieuw, terwijl er per compositie maar een antwoord is. De sleutels zijn de bronobjecten zelf: andere
+ *  data of een andere overlay is een ander object en dus een nieuwe berekening. De uitkomst wordt gedeeld;
+ *  wijzig hem nooit ter plekke, maar maak een kopie. */
+type PerOverlay<T> = WeakMap<object, WeakMap<object, Map<string, T>>>;
+const GEEN_OVERLAY = {};
+const itemsCache: PerOverlay<MagicItemsData> = new WeakMap();
+const catalogusCache: PerOverlay<OwbArmy> = new WeakMap();
+function onthoud<T>(cache: PerOverlay<T>, bron: object, overlay: CompositionOverlay | null | undefined, composition: string, reken: () => T): T {
+  let perOverlay = cache.get(bron);
+  if (!perOverlay) { perOverlay = new WeakMap(); cache.set(bron, perOverlay); }
+  const o = overlay ?? GEEN_OVERLAY;
+  let perCompositie = perOverlay.get(o);
+  if (!perCompositie) { perCompositie = new Map(); perOverlay.set(o, perCompositie); }
+  let uit = perCompositie.get(composition);
+  if (uit === undefined) { uit = reken(); perCompositie.set(composition, uit); }
+  return uit;
 }
 
 /** The catalogue as it stands for ONE chosen composition: the pack's patches when there is an
@@ -452,6 +472,10 @@ export function catalogueFor(
   composition: string,
   overlay?: CompositionOverlay | null,
 ): OwbArmy {
+  return onthoud(catalogusCache, base, overlay, composition, () => rekenCatalogus(base, composition, overlay));
+}
+
+function rekenCatalogus(base: OwbArmy, composition: string, overlay?: CompositionOverlay | null): OwbArmy {
   const gepatcht = overlay ? applyOverlay(base, overlay) : null;
   const out = { ...(gepatcht ?? base) } as OwbArmy & Record<string, unknown>;
   for (const [cat, arr] of Object.entries(out as Record<string, unknown>)) {

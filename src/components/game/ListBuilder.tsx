@@ -359,6 +359,10 @@ export function ListBuilder() {
   /** De puntensom van een lijst zoals de BUILDER hem berekent — inclusief de herprijzing van een
    *  Renegade-compositie. `null` = nog niet te bepalen (catalogus of overlay nog niet binnen); dan
    *  schrijven we liever niets dan een verkeerd getal. */
+  // Onthouden per lijst (25-12-2026): elke kaart vroeg dit bij elke schermverversing opnieuw. Een bewerkte
+  // lijst is altijd een nieuw object, dus het oude getal kan niet blijven hangen; komt er andere data of een
+  // andere overlay binnen, dan telt hij opnieuw.
+  const puntenCache = useRef(new WeakMap<SavedList, { cat: OwbArmy; itemsData: MagicItemsData; ov: CompositionOverlay | null; total: number }>());
   const puntenVan = (l: SavedList): number | null => {
     const cat = catalogues[l.army];
     if (!cat || !itemsData) return null;
@@ -369,6 +373,8 @@ export function ListBuilder() {
       ov = overlays[l.composition] ?? null;
       if (!ov || ov.baseArmy !== l.army) return null; // overlay nodig maar (nog) niet bruikbaar
     }
+    const bekend = puntenCache.current.get(l);
+    if (bekend && bekend.cat === cat && bekend.itemsData === itemsData && bekend.ov === ov) return bekend.total;
     // itemsFor (16-10-2026): overlay plus de compositie-tag van de items -- dit getal gaat als
     // computedPoints naar de campagne en moet dus exact de builder volgen.
     items = itemsFor(itemsData, l.composition, ov);
@@ -379,7 +385,9 @@ export function ListBuilder() {
     // -- na een catalogus-verschuiving, zie findUnit -- dan viel die unit hier stil weg en schreef dit
     // scherm een te laag totaal naar de cloud, terwijl de builder zelf al het juiste getal toonde.
     // Tim zag 648/750 in het overzicht en 750/750 in de lijst; de server geloofde de 648.
-    return validate(l, (k, id) => findUnit(c, k, id), items).total;
+    const total = validate(l, (k, id) => findUnit(c, k, id), items).total;
+    puntenCache.current.set(l, { cat, itemsData, ov, total });
+    return total;
   };
 
   // ── Campagne: de ECHTE puntensom meeschrijven (`computedPoints`) ────────────────────────────────
