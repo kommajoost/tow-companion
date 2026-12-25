@@ -17,7 +17,7 @@ import {
 } from '../src/lib/owbBuilder';
 import { builderListToArmy, type MountText, type StatRow } from '../src/lib/builderToArmy';
 import { makeTroopTypeLookup } from '../src/lib/troopTypes';
-import { compName } from '../src/lib/armies';
+import { compName, renegadeEdition } from '../src/lib/armies';
 import { statSleutels } from '../src/lib/statSleutel';
 import { detailsMetPack, equipmentVoor, type EquipmentLine, type UnitDetailsFile } from '../src/lib/unitDetails';
 import { loadJson, need } from './data';
@@ -59,7 +59,10 @@ const ALIASES: Record<string, string[]> = {
 /** Legacy armies that have a Renegade V2 overlay in the Companion. Alleen de "-renegade-v2"-overlays:
  *  Barrow Kingdoms is ook een overlay (een officiele Army of Infamy die onze OWB-snapshot nog niet had),
  *  maar Tomb Kings is geen Legacy-leger en krijgt dus geen Renegade-default. */
-const RENEGADE_PACKS = Object.entries(OVERLAY_BASE_ARMY).filter(([id]) => isRenegadePack(id));
+const ALL_RENEGADE_PACKS = Object.entries(OVERLAY_BASE_ARMY).filter(([id]) => isRenegadePack(id));
+/** The default pack per army is V2 itself; a later edition ("Dec 2026") is chosen by name. */
+const RENEGADE_PACKS = ALL_RENEGADE_PACKS.filter(([id]) => renegadeEdition(id) === '');
+const LATER_PACKS = ALL_RENEGADE_PACKS.filter(([id]) => renegadeEdition(id));
 export const RENEGADE_ARMIES = new Set(RENEGADE_PACKS.map(([, army]) => army));
 export const RENEGADE_OF: Record<string, string> = Object.fromEntries(RENEGADE_PACKS.map(([id, army]) => [army, id]));
 
@@ -129,7 +132,7 @@ export async function compositionsFor(slug: string): Promise<{ comps: string[]; 
 }
 
 export function compLabel(comp: string, slug: string): string {
-  if (comp.endsWith('-renegade-v2')) return 'Renegade V2 (Renegade Legacy Pack, community rebalance)';
+  if (isRenegadePack(comp)) return `${compName(comp, slug)} (Renegade Legacy Pack, community rebalance)`;
   if (comp === slug) return 'Grand Army (official)';
   return compName(comp, slug);
 }
@@ -137,15 +140,17 @@ export function compLabel(comp: string, slug: string): string {
 /** Composition id from user input: undefined → default (Renegade V2 for a Legacy army that has it). */
 export function pickComposition(slug: string, comps: string[], input?: string): { comp: string; note: string } | { error: string } {
   const renegade = RENEGADE_OF[slug];
+  const later = LATER_PACKS.filter(([, army]) => army === slug).map(([id]) => id).sort().pop();
   if (!input || !String(input).trim()) {
     return renegade
-      ? { comp: renegade, note: `Renegade V2 is the default for this Legacy army (it takes precedence where it exists). Pass composition "official" for the Grand Army list.` }
+      ? { comp: renegade, note: `Renegade V2 is the default for this Legacy army (it takes precedence where it exists). Pass composition "official" for the Grand Army list.${later ? ` A newer edition exists beside it: pass composition "${later}" for ${compName(later, slug)}.` : ''}` }
       : { comp: slug, note: '' };
   }
   const n = norm(input);
   if (/^(renegade|renegade v2|rv2|renegade legacy|renegade legacy pack|legacy pack)$/.test(n)) {
     return renegade ? { comp: renegade, note: '' } : { error: `${armyName(slug)} has no Renegade V2 list in the Companion. Compositions: ${comps.join(', ')}.` };
   }
+  if (later && /^(latest|newest|new) renegade|^renegade (latest|newest|new)$/.test(n)) return { comp: later, note: '' };
   if (/^(official|grand army|standard|default official|gw|base)$/.test(n)) return { comp: slug, note: '' };
   const hit = comps.find((c) => norm(c) === n) ?? comps.find((c) => norm(compName(c, slug)) === n) ?? comps.find((c) => norm(c).includes(n) || norm(compName(c, slug)).includes(n));
   return hit ? { comp: hit, note: '' } : { error: `Unknown composition "${input}" for ${armyName(slug)}. Compositions: ${comps.map((c) => `${c} (${compName(c, slug)})`).join(', ')}.` };
@@ -318,7 +323,7 @@ export async function getUnit(a: { name?: string; army?: string; composition?: s
   // Een officiele compositie-overlay (Barrow Kingdoms) is geen herbalancering: daar heet het verschil
   // gewoon "vs Grand Army".
   const pack = isRenegadePack(ctx.overlay?.id);
-  const vsLabel = pack ? 'Renegade V2 vs official' : `${ctx.compLabel} vs Grand Army`;
+  const vsLabel = pack ? `${compName(ctx.comp, ctx.slug)} vs official` : `${ctx.compLabel} vs Grand Army`;
   if (ctx.overlay) {
     const patch = ctx.overlay.units[u.id];
     const prov = unitPointsProvenance(ctx.overlay, u.id);
@@ -376,7 +381,7 @@ export async function getUnit(a: { name?: string; army?: string; composition?: s
     const key = (s: string) => norm(s.replace(/\(.*?\)/g, ''));
     const hits = sr.filter((x) => packed.some((p) => key(p.name_en) === key(x)));
     // Renegade is de default van een Legacy-leger; een andere compositie moet get_rule expliciet krijgen.
-    if (hits.length) out.push(`${pack ? 'Renegade' : ctx.compLabel} wording exists for: ${hits.join(', ')} (get_rule with army="${ctx.slug}"${pack ? '' : ` composition="${ctx.comp}"`} shows it).`);
+    if (hits.length) out.push(`${pack ? 'Renegade' : ctx.compLabel} wording exists for: ${hits.join(', ')} (get_rule with army="${ctx.slug}"${pack && !renegadeEdition(ctx.comp) ? '' : ` composition="${ctx.comp}"`} shows it).`);
   }
   const ds = datasheet(ctx, u);
   out.push('', `Datasheet: ${ds.url ?? 'not linked'}${ds.page ? ` (${ds.page})` : ''}`);

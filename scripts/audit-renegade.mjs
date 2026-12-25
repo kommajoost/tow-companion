@@ -16,6 +16,7 @@
 // Doorgestreepte tekst telt niet mee: de importer heeft die al uit `text` gehouden en apart in
 // `struckText` gezet.
 import { readFileSync } from 'node:fs';
+import { packFile } from './renegade-edition.mjs';
 
 const REN = new URL('../public/renegade/', import.meta.url);
 const OWB = new URL('../public/owb/', import.meta.url);
@@ -50,8 +51,8 @@ const norm = (v) => String(v ?? '').toLowerCase().replace(/\{[^}]*\}/g, '')
   .replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/[^a-z0-9 ()+/'-]/g, ' ').replace(/\s+/g, ' ').trim();
 const tekstVan = (b) => (Array.isArray(b.text) ? b.text.join(' ') : String(b.text ?? '')).replace(/\s+/g, ' ').trim();
 
-const overlay = JSON.parse(readFileSync(new URL(`${pack}-renegade-v2.json`, REN), 'utf8'));
-const reference = JSON.parse(readFileSync(new URL(`${pack}-renegade-v2-reference.json`, REN), 'utf8'));
+const overlay = JSON.parse(readFileSync(new URL(packFile(pack), REN), 'utf8'));
+const reference = JSON.parse(readFileSync(new URL(packFile(pack, 'reference'), REN), 'utf8'));
 const basis = JSON.parse(readFileSync(new URL(`${overlay.baseArmy}.json`, OWB), 'utf8'));
 const magicItems = JSON.parse(readFileSync(new URL('magic-items.json', OWB), 'utf8'));
 const magicText = JSON.parse(readFileSync(new URL('magic-item-text.json', OWB), 'utf8'));

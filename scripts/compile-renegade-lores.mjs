@@ -21,6 +21,7 @@
 // layout (one puts Type/Casting Value/Range on a single line, another on three) and every attempt to
 // normalise that is an opportunity to invent a rule the author did not write.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { hasPack, packFile } from './renegade-edition.mjs';
 
 const REN = new URL('../public/renegade/', import.meta.url);
 const PACKS = ['de', 'sk', 'ok', 'cd', 'doc', 'lm', 'vc'];
@@ -40,11 +41,12 @@ const regels = (block) => (block.type === 'table'
 let gewijzigd = 0;
 for (const key of PACKS) {
   if (only.length && !only.includes(key)) continue;
-  const overlayUrl = new URL(`${key}-renegade-v2.json`, REN);
+  if (!hasPack(key)) continue;
+  const overlayUrl = new URL(packFile(key), REN);
   const overlay = JSON.parse(readFileSync(overlayUrl, 'utf8'));
   const lores = Object.keys(overlay.lores ?? {});
   if (!lores.length) continue;
-  const blocks = JSON.parse(readFileSync(new URL(`${key}-renegade-v2-reference.json`, REN), 'utf8')).blocks;
+  const blocks = JSON.parse(readFileSync(new URL(packFile(key, 'reference'), REN), 'utf8')).blocks;
 
   let schreef = false;
   for (const loreSlug of lores) {

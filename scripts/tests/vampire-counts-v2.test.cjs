@@ -421,7 +421,7 @@ test('Real compiler retains reviewed corrections after reimport', () => {
   const scratch = fs.mkdtempSync(path.join(tempRoot, 'tow-vc-v2-test-'));
   try {
     for (const file of [
-      'scripts/compile-renegade-v2.mjs', 'scripts/patch-dark-elves-v2.mjs', 'scripts/patch-vampire-counts-v2.mjs',
+      'scripts/compile-renegade-v2.mjs', 'scripts/renegade-edition.mjs', 'scripts/patch-dark-elves-v2-2026-12.mjs', 'scripts/patch-dark-elves-v2.mjs', 'scripts/patch-vampire-counts-v2.mjs',
       'public/rules.json', 'public/owb/magic-items.json', 'public/owb/vampire-counts.json',
       'public/renegade/vc-renegade-v2.json', 'public/renegade/vc-renegade-v2-reference.json',
     ]) {

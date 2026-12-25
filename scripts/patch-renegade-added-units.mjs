@@ -11,6 +11,7 @@
 //
 // Every unit quotes the draft blocks it is built from. Verify against the draft, never against memory.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { hasPack, packFile } from './renegade-edition.mjs';
 
 const REN = new URL('../public/renegade/', import.meta.url);
 
@@ -131,7 +132,8 @@ const ADDED = [
 ];
 
 for (const spec of ADDED) {
-  const url = new URL(`${spec.pack}-renegade-v2.json`, REN);
+  if (!hasPack(spec.pack)) continue;
+  const url = new URL(packFile(spec.pack), REN);
   const overlay = JSON.parse(readFileSync(url, 'utf8'));
   overlay.addedUnits = overlay.addedUnits ?? {};
   const list = overlay.addedUnits[spec.category] ?? [];

@@ -24,6 +24,7 @@
 import type { Lore, RichNode, Rule } from '../types';
 import { CATEGORIES, magicItemId, type Category, type CompositionRules, type MagicItem, type MagicItemsData, type OwbArmy, type OwbOption, type OwbUnit } from './owbBuilder';
 import { statSleutels } from './statSleutel';
+import { renegadeEdition } from './armies';
 
 /** Where a pack came from, so the UI can credit it and link out. */
 export interface OverlaySource {
@@ -227,6 +228,8 @@ export interface CompositionOverlay {
 export const OVERLAY_FILES: Record<string, string> = {
   'ok-renegade-v2': 'ok-renegade-v2.json',
   'de-renegade-v2': 'de-renegade-v2.json',
+  // De december-2026-versie (V1.5.3.2.1) NAAST V2, als eigen keuze: bestaande lijsten houden hun versie en punten.
+  'de-renegade-v2-2026-12': 'de-renegade-v2-2026-12.json',
   'sk-renegade-v2': 'sk-renegade-v2.json',
   'cd-renegade-v2': 'cd-renegade-v2.json',
   'doc-renegade-v2': 'doc-renegade-v2.json',
@@ -239,7 +242,7 @@ export const OVERLAY_FILES: Record<string, string> = {
 
 /** Is deze overlay een Renegade Legacy Pack (community)? Alleen dan horen "Renegade V2"-labels,
  *  -slugs en -teksten erbij; een officiele Army of Infamy als Barrow Kingdoms is gewoon een compositie. */
-export const isRenegadePack = (id?: string | null): boolean => !!id && id.endsWith('-renegade-v2');
+export const isRenegadePack = (id?: string | null): boolean => !!id && renegadeEdition(id) !== null;
 
 export const hasOverlay = (composition: string): boolean => composition in OVERLAY_FILES;
 
@@ -258,6 +261,7 @@ export function overlayCompsFor(armySlug: string, base: CompositionOverlay['base
 export const OVERLAY_BASE_ARMY: Record<string, string> = {
   'ok-renegade-v2': 'ogre-kingdoms',
   'de-renegade-v2': 'dark-elves',
+  'de-renegade-v2-2026-12': 'dark-elves',
   'sk-renegade-v2': 'skaven',
   'cd-renegade-v2': 'chaos-dwarfs',
   'doc-renegade-v2': 'daemons-of-chaos',
@@ -278,7 +282,13 @@ export function inferOverlayId(composition?: string, faction?: string): string |
   const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const factionKey = normalise(faction ?? '');
   const vanLeger = Object.entries(OVERLAY_BASE_ARMY).filter(([, armySlug]) => normalise(armySlug) === factionKey).map(([id]) => id);
-  if (/\brenegade\s+v2\b/i.test(composition ?? '')) return vanLeger.find(isRenegadePack);
+  if (/\brenegade\s+v2\b/i.test(composition ?? '')) {
+    // "Renegade V2 (Dec 2026)" is de latere versie, "Renegade V2" zonder maand altijd de eerste.
+    const packs = vanLeger.filter(isRenegadePack);
+    const tekst = normalise(composition ?? '');
+    return packs.find((id) => { const e = renegadeEdition(id); return !!e && tekst.includes(normalise(e)); })
+      ?? packs.find((id) => renegadeEdition(id) === '');
+  }
   const zonderMeervoud = (value: string) => normalise(value).replace(/\b(\w+?)s\b/g, '$1');
   const compKey = zonderMeervoud(composition ?? '');
   if (!compKey) return undefined;

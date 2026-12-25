@@ -13,10 +13,23 @@ export function titleCase(slug: string): string {
     .join(' ');
 }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** Which edition of the Renegade Legacy Pack a composition is: "" for the first V2 pack
+ *  (`de-renegade-v2`), "Dec 2026" for the later document beside it (`de-renegade-v2-2026-12`, the month of
+ *  its own change log), null for anything that is not a Renegade V2 pack. A new document never replaces
+ *  the old one: a list keeps its version until the player picks another (Joost 25-12-2026). */
+export function renegadeEdition(comp: string): string | null {
+  const m = /-renegade-v2(?:-(\d{4})-(\d{2}))?$/.exec(comp || '');
+  if (!m) return null;
+  return m[1] ? `${MONTHS[Number(m[2]) - 1] ?? m[2]} ${m[1]}` : '';
+}
+
 /** The composition's display name within an army:
  *  - the comp whose id equals the army id is the army's own "Grand Army";
  *  - any "*-renegade-v2" comp is "Renegade V2" — the community Renegade Legacy Pack, which is a
- *    DIFFERENT thing from the older Renegade Crowns list and must not read as it;
+ *    DIFFERENT thing from the older Renegade Crowns list and must not read as it; a later edition of
+ *    the pack adds its month ("de-renegade-v2-2026-12" → "Renegade V2 (Dec 2026)");
  *  - "renegade-crowns" and any "*-renegade" comp are "Renegade Crowns";
  *  - everything else is its title-cased slug (e.g. "royal-clan" → "Royal Clan"). That includes an
  *    OFFICIAL composition that ships as an overlay ("barrow-kingdoms" → "Barrow Kingdoms"): only the
@@ -25,7 +38,8 @@ export function titleCase(slug: string): string {
  *  Order matters: the v2 test comes first, or the title-cased fallback would print "Ok Renegade V2". */
 export function compName(comp: string, army: string): string {
   if (comp === army) return 'Grand Army';
-  if (comp.endsWith('-renegade-v2')) return 'Renegade V2';
+  const pack = renegadeEdition(comp);
+  if (pack !== null) return pack ? `Renegade V2 (${pack})` : 'Renegade V2';
   if (comp === 'renegade-crowns' || comp.endsWith('-renegade')) return 'Renegade Crowns';
   return titleCase(comp);
 }

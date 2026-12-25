@@ -18,6 +18,7 @@
 //
 // Every entry quotes the source line it comes from. Verify against the draft, never against memory.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { EDITION, hasPack, packFile } from './renegade-edition.mjs';
 
 const REN = new URL('../public/renegade/', import.meta.url);
 
@@ -88,9 +89,9 @@ const PATCHES = [
   {
     pack: 'de',
     why: 'notitie staat geel, maar hoort bij het wapen dat de speler kiest',
-    bron: 'Notes: A Lash & Buckler counts as both a hand weapon and shield and allows the use of the Parry special rule.',
+    bron: `Notes: A Lash & Buckler counts as both a ${EDITION ? 'hand weapon' : 'handweapon'} and shield and allows the use of the Parry special rule.`,
     profiel: 'sisters of slaughter',
-    notitie: 'Notes: A Lash & Buckler counts as both a hand weapon and shield and allows the use of the Parry special rule.',
+    notitie: `Notes: A Lash & Buckler counts as both a ${EDITION ? 'hand weapon' : 'handweapon'} and shield and allows the use of the Parry special rule.`,
     zoek: /Lash & Buckler/,
     doelen: ['profiles.sisters of slaughter.notes'],
     status: 'captured',
@@ -104,11 +105,12 @@ for (const p of PATCHES) {
 }
 
 for (const [pack, lijst] of perPack) {
-  const overlayUrl = new URL(`${pack}-renegade-v2.json`, REN);
-  const coverageUrl = new URL(`${pack}-renegade-v2-coverage.json`, REN);
+  if (!hasPack(pack)) continue;
+  const overlayUrl = new URL(packFile(pack), REN);
+  const coverageUrl = new URL(packFile(pack, 'coverage'), REN);
   const overlay = JSON.parse(readFileSync(overlayUrl, 'utf8'));
   const coverage = JSON.parse(readFileSync(coverageUrl, 'utf8'));
-  const reference = JSON.parse(readFileSync(new URL(`${pack}-renegade-v2-reference.json`, REN), 'utf8'));
+  const reference = JSON.parse(readFileSync(new URL(packFile(pack, 'reference'), REN), 'utf8'));
   const tekstVan = new Map(reference.blocks.map((b) => [b.id,
     (Array.isArray(b.text) ? b.text.join(' ') : String(b.text ?? '')).replace(/\s+/g, ' ')]));
 

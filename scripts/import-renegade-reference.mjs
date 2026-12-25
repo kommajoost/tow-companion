@@ -20,6 +20,7 @@
 // the reference is the lossless input for that later implementation step.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { EDITION } from './renegade-edition.mjs';
 
 const sourceDir = process.argv[2];
 if (!sourceDir) {
@@ -28,12 +29,28 @@ if (!sourceDir) {
 }
 const onlySlugs = new Set(process.argv.slice(3));
 
-const PACKS = [
+// RENEGADE_EDITION=2026-12: the December 2026 documents, imported beside the V2 ones.
+const DEC_2026 = [
+  {
+    slug: 'dark-elves',
+    comp: 'de-renegade-v2-2026-12',
+    label: 'Dark Elves',
+    docId: '1bBIh_5iF_xPgQOMYukj0gz_Q5OaLf7I5NpWYoYnoQtQ',
+  },
+  {
+    slug: 'ogre-kingdoms',
+    comp: 'ok-renegade-v2-2026-12',
+    label: 'Ogre Kingdoms',
+    docId: '1VgWX6gYlYBYgSPPPWsuJrGVhPPCT2FqZ7_JO_UxYsjs',
+  },
+];
+
+const PACKS = EDITION === '2026-12' ? DEC_2026 : [
   {
     slug: 'dark-elves',
     comp: 'de-renegade-v2',
     label: 'Dark Elves',
-    docId: '1bBIh_5iF_xPgQOMYukj0gz_Q5OaLf7I5NpWYoYnoQtQ',
+    docId: '1DxVMfxgaDnemxkmqxatHZwGNv0i1rRoekbsmVKgmRmA',
   },
   {
     slug: 'skaven',

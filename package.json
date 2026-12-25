@@ -20,6 +20,7 @@
     "renegade": "npm run patch-renegade-added-units && npm run compile-renegade-v2 && npm run compile-renegade-lores && npm run patch-renegade-spell-layout && npm run patch-renegade-yellow && npm run patch-renegade-equipment && npm run patch-dark-elves-v2 && npm run patch-vampire-counts-v2 && npm run validate-renegade-v2 && npm run test:dark-elves-v2 && npm run test:vampire-counts-v2",
     "patch-dark-elves-v2": "node scripts/patch-dark-elves-v2.mjs",
     "test:dark-elves-v2": "node --test scripts/tests/dark-elves-v2.test.cjs",
+    "test:dark-elves-v2-2026-12": "node --test scripts/tests/dark-elves-v2-2026-12.test.cjs",
     "patch-vampire-counts-v2": "node scripts/patch-vampire-counts-v2.mjs",
     "test:vampire-counts-v2": "node --test scripts/tests/vampire-counts-v2.test.cjs",
     "test:veteraan-rapport": "node --test scripts/tests/veteraan-rapport.test.cjs",

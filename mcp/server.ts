@@ -44,7 +44,7 @@ const bool = (v: unknown): boolean | undefined => (typeof v === 'boolean' ? v : 
 const strArr = (v: unknown): string[] | undefined => (Array.isArray(v) ? v.map(String) : typeof v === 'string' && v.trim() ? v.split(',').map((x) => x.trim()) : undefined);
 
 const ARMY = s('Army: name, slug or common short name, e.g. "Dark Elves", "dark-elves", "DE".');
-const COMP = s('Composition: omit for the default (Renegade V2 for Legacy armies that have it, else the Grand Army). "official" = Grand Army; "renegade" = Renegade V2; or a composition id from list_armies.');
+const COMP = s('Composition: omit for the default (Renegade V2 for Legacy armies that have it, else the Grand Army). "official" = Grand Army; "renegade" = Renegade V2; "newest renegade" = its latest edition where one exists; or a composition id from list_armies.');
 
 export const TOOLS: Tool[] = [
   {

@@ -26,6 +26,7 @@
 // intact; the builder filters hidden entries out of the picker and re-points a stored selection that
 // lands on one (see `owbBuilder.ts`).
 import { readFileSync, writeFileSync } from 'node:fs';
+import { hasPack, packFile } from './renegade-edition.mjs';
 
 const REN = new URL('../public/renegade/', import.meta.url);
 
@@ -98,7 +99,8 @@ for (const p of PATCHES) {
 
 let n = 0;
 for (const [pack, lijst] of perPack) {
-  const overlayUrl = new URL(`${pack}-renegade-v2.json`, REN);
+  if (!hasPack(pack)) continue;
+  const overlayUrl = new URL(packFile(pack), REN);
   const overlay = JSON.parse(readFileSync(overlayUrl, 'utf8'));
   const catalogus = JSON.parse(readFileSync(new URL(`${overlay.baseArmy}.json`, new URL('../public/owb/', import.meta.url)), 'utf8'));
   const units = [];

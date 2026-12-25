@@ -1,0 +1,4579 @@
+{
+  "id": "de-renegade-v2-2026-12",
+  "label": "Renegade V2 (Dec 2026)",
+  "baseArmy": "dark-elves",
+  "packVersion": "1.5.3.2.1",
+  "source": {
+    "name": "Renegade Legacy Pack",
+    "author": "Square Based",
+    "url": "https://squarebased.com/",
+    "official": false,
+    "terms": "Free to use in whole or in part (squarebased.com)"
+  },
+  "status": "stable",
+  "scope": "points-and-rules",
+  "inheritsComposition": "de-renegade",
+  "units": {
+    "dark-elf-dreadlord": {
+      "points": 130,
+      "specialRules": "Eternal Hatred, Hatred (all enemies)*, Strike First*",
+      "options": [
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Additional hand weapon",
+          "points": 3
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Great weapon",
+          "points": 4
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Halberd",
+          "points": 3
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Lance",
+          "points": 4,
+          "renameTo": "Lance (if appropriately mounted)"
+        },
+        {
+          "group": "armor",
+          "action": "patch",
+          "name_en": "Heavy armour",
+          "points": 3
+        },
+        {
+          "group": "armor",
+          "action": "patch",
+          "name_en": "Full plate armour",
+          "points": 6
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Shield",
+          "points": 2
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Repeater crossbow",
+          "points": 6,
+          "option": {
+            "exclusiveGroup": "noble-missile-weapon"
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Repeater handbow",
+          "points": 5,
+          "option": {
+            "exclusiveGroup": "noble-missile-weapon"
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Brace of Repeater handbows",
+          "points": 10,
+          "option": {
+            "exclusiveGroup": "noble-missile-weapon"
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Sea Dragon Cloak",
+          "points": 4
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Dark Steed",
+          "points": 14
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Cold One {dark elves}",
+          "points": 18
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Dark Pegasus",
+          "points": 35
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Cold One Chariot",
+          "points": 115
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Black Dragon",
+          "points": 280
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Manticore {renegade}",
+          "points": 120
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Venomous tail",
+          "points": 15
+        }
+      ],
+      "_changed": [
+        "special-rules",
+        "equipment",
+        "options"
+      ]
+    },
+    "dark-elf-master": {
+      "points": 70,
+      "specialRules": "Eternal Hatred, Hatred (all enemies)*, Strike First*",
+      "options": [
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Additional hand weapon",
+          "points": 3
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Great weapon",
+          "points": 4
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Halberd",
+          "points": 3
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Lance",
+          "points": 4,
+          "renameTo": "Lance (if appropriately mounted)"
+        },
+        {
+          "group": "armor",
+          "action": "patch",
+          "name_en": "Heavy armour",
+          "points": 3
+        },
+        {
+          "group": "armor",
+          "action": "patch",
+          "name_en": "Full plate armour",
+          "points": 6
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Shield",
+          "points": 2
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Repeater crossbow",
+          "points": 6,
+          "option": {
+            "exclusiveGroup": "noble-missile-weapon"
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Repeater handbow",
+          "points": 5,
+          "option": {
+            "exclusiveGroup": "noble-missile-weapon"
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Brace of Repeater handbows",
+          "points": 10,
+          "option": {
+            "exclusiveGroup": "noble-missile-weapon"
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Sea Dragon Cloak",
+          "points": 4
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Dark Steed",
+          "points": 14
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Cold One {dark elves}",
+          "points": 18
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Dark Pegasus",
+          "points": 35
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Cold One Chariot",
+          "points": 115
+        },
+        {
+          "group": "mounts",
+          "action": "upsert",
+          "name_en": "Manticore {renegade}",
+          "points": 120,
+          "option": {
+            "options": [
+              {
+                "name_en": "Venomous tail",
+                "points": 15
+              }
+            ]
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Battle Standard Bearer",
+          "points": 25,
+          "option": {
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 0
+            },
+            "unitLimit": {
+              "group": "de-v2-battle-standard-bearer",
+              "max": 1
+            }
+          }
+        }
+      ],
+      "_changed": [
+        "special-rules",
+        "equipment",
+        "options"
+      ]
+    },
+    "supreme-sorceress": {
+      "_was": 150,
+      "points": 155,
+      "specialRules": "Elven Reflexes, Eternal Hatred, Hatred (High Elves), Hekarti’s Blessing, Lore of Naggaroth",
+      "options": [
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Dark Steed",
+          "points": 14
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Cold One {dark elves}",
+          "points": 18
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Dark Pegasus",
+          "points": 35
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Level 4 Wizard",
+          "points": 30
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Black Dragon",
+          "points": 280
+        }
+      ],
+      "_changed": [
+        "points",
+        "special-rules"
+      ]
+    },
+    "sorceress": {
+      "_was": 75,
+      "points": 80,
+      "specialRules": "Elven Reflexes, Eternal Hatred, Hatred (High Elves), Hekarti’s Blessing, Lore of Naggaroth",
+      "options": [
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Dark Steed",
+          "points": 14
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Cold One {dark elves}",
+          "points": 18
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Dark Pegasus",
+          "points": 35
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Level 2 Wizard",
+          "points": 30
+        }
+      ],
+      "_changed": [
+        "points",
+        "special-rules"
+      ]
+    },
+    "high-beastmaster": {
+      "points": 75,
+      "minimum": 1,
+      "maximum": 1,
+      "specialRules": "Eternal Hatred, Goad Beast, Hatred (all enemies)*, Strike First*",
+      "options": [
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Hand weapon, Whip, Cavalry spear",
+          "points": 2
+        },
+        {
+          "group": "armor",
+          "action": "patch",
+          "name_en": "Heavy armour",
+          "points": 3
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Repeater crossbow",
+          "points": 6
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Shield",
+          "points": 2
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Sea Dragon Cloak",
+          "points": 4
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Scourgerunner Chariot",
+          "points": 85
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Manticore {renegade}",
+          "points": 120
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Venomous tail",
+          "points": 15
+        }
+      ],
+      "_changed": [
+        "unit-size",
+        "special-rules",
+        "options"
+      ]
+    },
+    "death-hag": {
+      "points": 70,
+      "minimum": 1,
+      "maximum": 1,
+      "specialRules": "Eternal Hatred, Frenzy, Hatred (all enemies), Khainite, Murderous, Poisoned Attacks, Strike First, Warband",
+      "options": [
+        {
+          "group": "command",
+          "action": "upsert",
+          "name_en": "General",
+          "points": 0
+        },
+        {
+          "group": "command",
+          "action": "upsert",
+          "name_en": "Battle Standard Bearer",
+          "points": 25,
+          "option": {
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 0
+            },
+            "unitLimit": {
+              "group": "de-v2-battle-standard-bearer",
+              "max": 1
+            }
+          }
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Cauldron of Blood {renegade}",
+          "points": 150,
+          "option": {
+            "notes": {
+              "name_en": "0-1 Cauldron of Blood per 1,000 points (taken as a mount for a Death Hag)"
+            },
+            "unitLimit": {
+              "group": "de-v2-cauldron",
+              "max": 1,
+              "perPoints": 1000
+            }
+          }
+        }
+      ],
+      "_changed": [
+        "unit-size",
+        "special-rules",
+        "options"
+      ]
+    },
+    "khainite-assassin": {
+      "points": 80,
+      "minimum": 1,
+      "maximum": 1,
+      "specialRules": "Ambushers, Eternal Hatred, Feint, Hatred (all enemies), Hidden, Immune to Psychology, Khainite, Murderous, Scouts, Strike First, Poisoned Attacks",
+      "options": [
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Hand weapon, Throwing weapons, Additional hand weapon",
+          "points": 3
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Hand weapon, Throwing weapons, Repeater handbow",
+          "points": 5
+        }
+      ],
+      "_changed": [
+        "unit-size",
+        "special-rules"
+      ]
+    },
+    "dark-elf-warriors": {
+      "_was": 8,
+      "points": 7,
+      "minimum": 5,
+      "specialRules": "Close Order, Elven Reflexes, Hatred (High Elves), Martial Prowess",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Lordling (champion)",
+          "points": 5
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Standard bearer",
+          "points": 5,
+          "option": {
+            "notes": {
+              "name_en": "Dark Elf City Guard: 0-1 unit per 1,000 points may purchase a magic standard worth up to 50 points"
+            },
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 50,
+              "unitLimit": {
+                "group": "de-v2-city-guard-upgrades",
+                "max": 1,
+                "perPoints": 1000
+              }
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Musician",
+          "points": 5
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Veteran",
+          "points": 1,
+          "perModel": true,
+          "option": {
+            "notes": {
+              "name_en": "Dark Elf City Guard: 0-1 unit per 1,000 points"
+            },
+            "unitLimit": {
+              "group": "de-v2-city-guard-upgrades",
+              "max": 1,
+              "perPoints": 1000
+            }
+          }
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Thrusting spears",
+          "points": 1,
+          "perModel": true
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Shieldwall",
+          "points": 10,
+          "perModel": false
+        }
+      ],
+      "_changed": [
+        "points",
+        "unit-size",
+        "options"
+      ]
+    },
+    "repeater-crossbowmen": {
+      "_was": 11,
+      "points": 9,
+      "minimum": 5,
+      "specialRules": "Close Order, Elven Reflexes, Hatred (High Elves), Martial Prowess",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Lordling (champion)",
+          "points": 5
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Standard bearer",
+          "points": 5,
+          "option": {
+            "notes": {
+              "name_en": "Dark Elf City Guard: 0-1 unit per 1,000 points may purchase a magic standard worth up to 50 points"
+            },
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 50,
+              "unitLimit": {
+                "group": "de-v2-city-guard-upgrades",
+                "max": 1,
+                "perPoints": 1000
+              }
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Musician",
+          "points": 5
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Veteran",
+          "points": 1,
+          "perModel": true,
+          "option": {
+            "notes": {
+              "name_en": "Dark Elf City Guard: 0-1 unit per 1,000 points"
+            },
+            "unitLimit": {
+              "group": "de-v2-city-guard-upgrades",
+              "max": 1,
+              "perPoints": 1000
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Shields",
+          "points": 1,
+          "perModel": true
+        }
+      ],
+      "_changed": [
+        "points",
+        "unit-size",
+        "options"
+      ]
+    },
+    "black-ark-corsairs": {
+      "_was": 11,
+      "points": 9,
+      "minimum": 5,
+      "specialRules": "Elven Reflexes, Hatred (High Elves), Move through Cover, Open Order, Sea Dragon Cloak, Vanguard",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Reaver (champion)",
+          "points": 7,
+          "option": {
+            "magic": {
+              "types": [
+                "weapon",
+                "armor",
+                "talisman",
+                "enchanted-item"
+              ],
+              "maxPoints": 25,
+              "multipleItems": true
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Standard bearer",
+          "points": 5,
+          "option": {
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points may purchase a magic standard worth up to 50 points"
+            },
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 50,
+              "unitLimit": {
+                "group": "de-v2-corsair-upgrades",
+                "max": 1,
+                "perPoints": 1000
+              }
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Musician",
+          "points": 5
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Hand weapons, Additional hand weapon",
+          "points": 0,
+          "renameTo": "Hand weapons, Additional hand weapons"
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Hand weapons, Repeater handbows",
+          "points": 0
+        },
+        {
+          "group": "equipment",
+          "action": "upsert",
+          "name_en": "Hand weapons, Additional hand weapons, Repeater handbows",
+          "points": 1,
+          "perModel": true
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Veteran",
+          "points": 1,
+          "perModel": true,
+          "option": {
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points"
+            },
+            "unitLimit": {
+              "group": "de-v2-corsair-upgrades",
+              "max": 1,
+              "perPoints": 1000
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Ambushers",
+          "points": 1,
+          "perModel": true,
+          "option": {
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points"
+            },
+            "unitLimit": {
+              "group": "de-v2-corsair-upgrades",
+              "max": 1,
+              "perPoints": 1000
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Skirmishers",
+          "points": 1,
+          "perModel": true,
+          "option": {
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points: Replace the Open Order special rule with Skirmishers"
+            },
+            "unitLimit": {
+              "group": "de-v2-corsair-upgrades",
+              "max": 1,
+              "perPoints": 1000
+            }
+          }
+        }
+      ],
+      "_changed": [
+        "points",
+        "unit-size",
+        "special-rules",
+        "equipment",
+        "options"
+      ]
+    },
+    "dark-riders": {
+      "_was": 16,
+      "points": 15,
+      "minimum": 4,
+      "specialRules": "Elven Reflexes, Fast Cavalry, Hatred (High Elves), Open Order, Skirmishers, Swiftstride",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Herald (champion)",
+          "points": 6,
+          "option": {
+            "magic": {
+              "types": [
+                "weapon",
+                "armor",
+                "talisman",
+                "enchanted-item"
+              ],
+              "maxPoints": 25,
+              "multipleItems": true
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Standard bearer",
+          "points": 6
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Musician",
+          "points": 6
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Hand weapons, Cavalry spears, Repeater crossbows",
+          "points": 2,
+          "perModel": true
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Shields",
+          "points": 1,
+          "perModel": true
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Fire & Flee",
+          "points": 1,
+          "perModel": true,
+          "option": {
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points"
+            },
+            "unitLimit": {
+              "group": "de-v2-dark-rider-upgrades",
+              "max": 1,
+              "perPoints": 1000
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Scouts",
+          "points": 1,
+          "perModel": true,
+          "option": {
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points"
+            },
+            "unitLimit": {
+              "group": "de-v2-dark-rider-upgrades",
+              "max": 1,
+              "perPoints": 1000
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Reserve Move",
+          "points": 1,
+          "perModel": true,
+          "option": {
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points"
+            },
+            "unitLimit": {
+              "group": "de-v2-dark-rider-upgrades",
+              "max": 1,
+              "perPoints": 1000
+            }
+          }
+        }
+      ],
+      "_changed": [
+        "points",
+        "unit-size",
+        "options"
+      ]
+    },
+    "black-guard-of-naggarond": {
+      "points": 15,
+      "minimum": 5,
+      "specialRules": "Close Order, Drilled, Elven Reflexes, Eternal Hatred, Hatred (all enemies), Immune to Psychology, Martial Prowess, Stubborn",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Tower Master (champion)",
+          "points": 7,
+          "option": {
+            "magic": {
+              "types": [
+                "weapon",
+                "armor",
+                "talisman",
+                "enchanted-item"
+              ],
+              "maxPoints": 50,
+              "multipleItems": true
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Standard bearer",
+          "points": 7,
+          "option": {
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 100
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Musician",
+          "points": 7
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Drilled",
+          "points": 0,
+          "option": {
+            "hidden": true
+          }
+        }
+      ],
+      "_changed": [
+        "unit-size",
+        "special-rules",
+        "options"
+      ]
+    },
+    "har-ganeth-executioners": {
+      "_was": 15,
+      "points": 14,
+      "minimum": 5,
+      "specialRules": "Close Order, Elven Reflexes, Furious Charge, Hatred (High Elves), Khainite, Murderous, Veteran",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Draich Master (champion)",
+          "points": 6,
+          "option": {
+            "magic": {
+              "types": [
+                "weapon",
+                "armor",
+                "talisman",
+                "enchanted-item"
+              ],
+              "maxPoints": 50,
+              "multipleItems": true
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Standard bearer",
+          "points": 6,
+          "option": {
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 50
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Musician",
+          "points": 6
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Drilled",
+          "points": 1,
+          "perModel": true
+        }
+      ],
+      "_changed": [
+        "points",
+        "unit-size",
+        "special-rules",
+        "options"
+      ]
+    },
+    "dark-elf-shades": {
+      "points": 15,
+      "minimum": 5,
+      "specialRules": "Elven Reflexes, Evasive, Hatred (High Elves), Move through Cover, Scouts, Skirmishers, Fire & Flee",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Bloodshade (champion)",
+          "points": 6,
+          "option": {
+            "magic": {
+              "types": [
+                "weapon",
+                "armor",
+                "talisman",
+                "enchanted-item"
+              ],
+              "maxPoints": 50,
+              "multipleItems": true
+            }
+          }
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Hand weapons, Repeater crossbows, Additional hand weapons",
+          "points": 1,
+          "perModel": true
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Hand weapons, Repeater crossbows, Great weapons",
+          "points": 2,
+          "perModel": true
+        },
+        {
+          "group": "armor",
+          "action": "patch",
+          "name_en": "Light armour",
+          "points": 0,
+          "option": {
+            "active": true
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Ambushers",
+          "points": 1,
+          "perModel": true,
+          "option": {
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points"
+            },
+            "unitLimit": {
+              "group": "de-v2-shades-upgrades",
+              "max": 1,
+              "perPoints": 1000
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Chariot Runners",
+          "points": 1,
+          "perModel": true,
+          "option": {
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points"
+            },
+            "unitLimit": {
+              "group": "de-v2-shades-upgrades",
+              "max": 1,
+              "perPoints": 1000
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Veteran",
+          "points": 1,
+          "perModel": true,
+          "option": {
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points"
+            },
+            "unitLimit": {
+              "group": "de-v2-shades-upgrades",
+              "max": 1,
+              "perPoints": 1000
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Feigned Flight",
+          "points": 1,
+          "perModel": true,
+          "option": {
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points"
+            },
+            "unitLimit": {
+              "group": "de-v2-shades-upgrades",
+              "max": 1,
+              "perPoints": 1000
+            }
+          }
+        }
+      ],
+      "_changed": [
+        "special-rules",
+        "equipment",
+        "options"
+      ]
+    },
+    "witch-elves": {
+      "points": 11,
+      "minimum": 5,
+      "specialRules": "Close Order, Elven Reflexes, Frenzy, Furious Charge, Hatred (High Elves), Horde, Khainite, Martial Prowess, Murderous, Poisoned Attacks, Warband",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Hag (champion)",
+          "points": 6,
+          "option": {
+            "magic": {
+              "types": [
+                "weapon",
+                "armor",
+                "talisman",
+                "enchanted-item"
+              ],
+              "maxPoints": 25,
+              "multipleItems": true
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Standard bearer",
+          "points": 5,
+          "option": {
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 50
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Musician",
+          "points": 5
+        }
+      ],
+      "_changed": [
+        "unit-size",
+        "special-rules",
+        "options"
+      ]
+    },
+    "harpies": {
+      "points": 11,
+      "minimum": 5,
+      "specialRules": "Fly (10), Move through Cover, Scouts, Skirmishers, Swiftstride",
+      "_changed": [
+        "special-rules"
+      ]
+    },
+    "cold-one-knights": {
+      "_was": 31,
+      "points": 27,
+      "minimum": 3,
+      "specialRules": "Armour Bane (1, Cold One only), Armoured Hide (1), Close Order, Elven Reflexes, Fear, First Charge, Hatred (High Elves), Stupidity, Swiftstride, Counter Charge",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Dread Knight (champion)",
+          "points": 7,
+          "option": {
+            "magic": {
+              "types": [
+                "weapon",
+                "armor",
+                "talisman",
+                "enchanted-item"
+              ],
+              "maxPoints": 50,
+              "multipleItems": true
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Standard bearer",
+          "points": 7,
+          "option": {
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 50
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Musician",
+          "points": 7
+        },
+        {
+          "group": "armor",
+          "action": "patch",
+          "name_en": "Full plate armour",
+          "points": 4,
+          "perModel": true
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Drilled",
+          "points": 2,
+          "perModel": true
+        }
+      ],
+      "_changed": [
+        "points",
+        "unit-size",
+        "special-rules",
+        "options"
+      ]
+    },
+    "scourgerunner-chariots": {
+      "points": 85,
+      "minimum": 1,
+      "maximum": 3,
+      "specialRules": "Elven Reflexes, Hatred (High Elves), Impact Hits (D6), Open Order, Sea Dragon Cloak, Swiftstride",
+      "options": [
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Ravager harpoon*, Hand weapons, Cavalry spears, Repeater crossbows",
+          "renameTo": "Ravager harpoon, Hand weapons, Cavalry spears, Repeater crossbows"
+        }
+      ],
+      "_changed": [
+        "equipment"
+      ]
+    },
+    "cold-one-chariots": {
+      "_was": 125,
+      "points": 115,
+      "minimum": 1,
+      "maximum": 1,
+      "specialRules": "Armour Bane (1, Cold One only), Close Order, Elven Reflexes, Fear, First Charge, Hatred (High Elves), Impact Hits (D6+1), Stupidity",
+      "options": [
+        {
+          "group": "armor",
+          "action": "patch",
+          "name_en": "4+",
+          "renameTo": "3+"
+        }
+      ],
+      "_changed": [
+        "points",
+        "unit-size",
+        "special-rules",
+        "equipment"
+      ]
+    },
+    "sisters-of-slaughter": {
+      "_was": 17,
+      "points": 15,
+      "minimum": 5,
+      "specialRules": "Dance of Death, Elven Reflexes, Hatred (High Elves), Martial Prowess, Open Order, Skirmishers, Warband, First Charge, First to the Fray",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Hag (champion)",
+          "points": 7,
+          "renameTo": "Handmaiden of Shards (champion)",
+          "option": {
+            "magic": {
+              "types": [
+                "weapon",
+                "armor",
+                "talisman",
+                "enchanted-item"
+              ],
+              "maxPoints": 50,
+              "multipleItems": true
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Standard bearer",
+          "points": 7,
+          "option": {
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 50
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Musician",
+          "points": 7
+        }
+      ],
+      "_changed": [
+        "points",
+        "unit-size",
+        "special-rules",
+        "options"
+      ]
+    },
+    "bloodwrack-shrines": {
+      "_was": 175,
+      "points": 150,
+      "minimum": 1,
+      "maximum": 1,
+      "specialRules": "Aura of Agony, Close Order, Elven Reflexes, Furious Charge (Bloodwrack Medusa only), Hatred (all enemies, Bloodwrack Medusa only), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Poisoned Attacks, Terror, Impetuous",
+      "options": [
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Cavalry spears, Petrifying gaze",
+          "renameTo": "Cavalry spears, Halberd, Bloodwrack Stare"
+        }
+      ],
+      "_changed": [
+        "points",
+        "unit-size",
+        "special-rules",
+        "equipment"
+      ]
+    },
+    "bloodwrack-medusas": {
+      "points": 85,
+      "minimum": 1,
+      "maximum": 1,
+      "specialRules": "Close Order, Elven Reflexes, Fear, Furious Charge, Hatred (All Enemies), Magic Resistance (-1), Poisoned Attacks, Impetuous",
+      "options": [
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Hand weapon, Petrifying gaze",
+          "renameTo": "Hand weapon, Halberd, Bloodwrack Stare"
+        }
+      ],
+      "_changed": [
+        "unit-size",
+        "special-rules",
+        "equipment"
+      ]
+    },
+    "war-hydra": {
+      "_was": 200,
+      "points": 175,
+      "minimum": 1,
+      "maximum": 1,
+      "specialRules": "Close Order, Extra Attacks (+remaining Wounds), Immune to Psychology, Large Target, Monster Handlers, Regeneration (4+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place",
+      "options": [
+        {
+          "group": "armor",
+          "action": "patch",
+          "name_en": "5+",
+          "renameTo": "5+"
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Wicked claws, Serrated maws {renegade}, Fiery breath {dark elves}, Hand weapons, Whips",
+          "renameTo": "Wicked claws, Serrated maws, Fiery breath {dark elves}, Hand weapons, Whips"
+        }
+      ],
+      "_changed": [
+        "points",
+        "unit-size",
+        "special-rules",
+        "equipment"
+      ]
+    },
+    "kharibdyss": {
+      "_was": 195,
+      "points": 165,
+      "minimum": 1,
+      "maximum": 1,
+      "specialRules": "Abyssal Howl, Close Order, Immune to Psychology, Large Target, Monster Handlers, Stomp Attacks (D3+1), Terror",
+      "options": [
+        {
+          "group": "armor",
+          "action": "patch",
+          "name_en": "5+",
+          "renameTo": "4+"
+        }
+      ],
+      "_changed": [
+        "points",
+        "unit-size",
+        "equipment"
+      ]
+    },
+    "doomfire-warlocks": {
+      "points": 22,
+      "minimum": 4,
+      "specialRules": "Cursed Coven, Dark Runes, Elven Reflexes, Fast Cavalry, Hatred (High Elves), Open Order, Poisoned Attacks (Doomfire Warlocks and Master only), Swiftstride",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Master (champion)",
+          "points": 6,
+          "option": {
+            "magic": {
+              "types": [
+                "weapon",
+                "armor",
+                "talisman",
+                "enchanted-item"
+              ],
+              "maxPoints": 25,
+              "multipleItems": true
+            }
+          }
+        }
+      ],
+      "_changed": [
+        "unit-size",
+        "options"
+      ]
+    },
+    "reaper-bolt-throwers": {
+      "_was": 80,
+      "points": 70,
+      "minimum": 1,
+      "maximum": 1,
+      "specialRules": "Elven Reflexes, Hatred (High Elves), Skirmishers",
+      "_changed": [
+        "points",
+        "unit-size"
+      ]
+    }
+  },
+  "magicItems": {
+    "dark-elves": [
+      {
+        "name": "executioner's axe",
+        "name_en": "Executioner's Axe",
+        "points": 70,
+        "type": "weapon"
+      },
+      {
+        "name": "sword of ruin",
+        "name_en": "Sword of Ruin",
+        "points": 65,
+        "type": "weapon"
+      },
+      {
+        "name": "lifetaker",
+        "name_en": "Lifetaker",
+        "points": 35,
+        "type": "weapon"
+      },
+      {
+        "name": "whip of agony",
+        "name_en": "Whip of Agony",
+        "points": 20,
+        "type": "weapon",
+        "_was": 30
+      },
+      {
+        "name": "shield of ghrond",
+        "name_en": "Shield of Ghrond",
+        "points": 40,
+        "type": "armor"
+      },
+      {
+        "name": "blood armour",
+        "name_en": "Blood Armour",
+        "points": 30,
+        "type": "armor"
+      },
+      {
+        "name": "pendant of khaeleth",
+        "name_en": "Pendant of Khaeleth",
+        "points": 40,
+        "type": "talisman"
+      },
+      {
+        "name": "pearl of infinite bleakness",
+        "name_en": "Pearl of Infinite Bleakness",
+        "points": 15,
+        "type": "talisman"
+      },
+      {
+        "name": "banner of nagarythe",
+        "name_en": "Banner of Nagarythe",
+        "points": 50,
+        "type": "banner",
+        "_was": 65
+      },
+      {
+        "name": "standard of slaughter",
+        "name_en": "Standard of Slaughter",
+        "points": 40,
+        "type": "banner"
+      },
+      {
+        "name": "banner of har ganeth",
+        "name_en": "Banner of Har Ganeth",
+        "points": 25,
+        "type": "banner"
+      },
+      {
+        "name": "cold-blooded banner",
+        "name_en": "Cold-Blooded Banner",
+        "points": 20,
+        "type": "banner"
+      },
+      {
+        "name": "black dragon egg",
+        "name_en": "Black Dragon Egg",
+        "points": 35,
+        "type": "enchanted-item"
+      },
+      {
+        "name": "hydra's tooth",
+        "name_en": "Hydra's Tooth",
+        "points": 30,
+        "type": "enchanted-item"
+      },
+      {
+        "name": "the guiding eye",
+        "name_en": "The Guiding Eye",
+        "points": 25,
+        "type": "enchanted-item"
+      },
+      {
+        "name": "black staff",
+        "name_en": "Black Staff",
+        "points": 55,
+        "type": "arcane-item"
+      },
+      {
+        "name": "focus familiar",
+        "name_en": "Focus Familiar*",
+        "points": 10,
+        "type": "arcane-item"
+      },
+      {
+        "name": "tome of furion",
+        "name_en": "Tome of Furion*",
+        "points": 15,
+        "type": "arcane-item",
+        "onePerArmy": false,
+        "stackable": true
+      }
+    ],
+    "gifts-of-khaine": [
+      {
+        "name": "cry of war",
+        "name_en": "Cry of War",
+        "points": 15,
+        "type": "gift-of-khaine"
+      },
+      {
+        "name": "rune of khaine",
+        "name_en": "Rune of Khaine",
+        "points": 10,
+        "type": "gift-of-khaine"
+      },
+      {
+        "name": "witchbrew",
+        "name_en": "Witchbrew",
+        "points": 20,
+        "type": "gift-of-khaine"
+      }
+    ],
+    "forbidden-poisons": [
+      {
+        "name": "black lotus",
+        "name_en": "Black Lotus",
+        "points": 5,
+        "type": "forbidden-poison"
+      },
+      {
+        "name": "dark venom",
+        "name_en": "Dark Venom",
+        "points": 15,
+        "type": "forbidden-poison"
+      },
+      {
+        "name": "manbane",
+        "name_en": "Manbane",
+        "points": 15,
+        "type": "forbidden-poison"
+      }
+    ]
+  },
+  "rules": {
+    "cleaving-blow": {
+      "name_en": "Cleaving Blow",
+      "body": [
+        "If a model with this special rule rolls a natural 6 when making a roll To Wound for an attack made in combat, it has struck a ‘Cleaving Blow.’ Enemy models whose troop type is ‘regular infantry,’ ‘heavy infantry,’ ‘light cavalry,’ ‘heavy cavalry’ or ‘war beasts’ are not permitted an armour or Regeneration save against a Cleaving Blow (Ward saves can be attempted as normal).",
+        "Note that if an attack wounds automatically, this special rule cannot be used."
+      ],
+      "overrides": "cleaving-blow"
+    },
+    "elven-reflexes": {
+      "name_en": "Elven Reflexes",
+      "body": [
+        "A model with this special rule (but not its mount) has a +1 modifier to its Initiative characteristic (to a maximum of 10) during the first round of any combat."
+      ],
+      "overrides": "elven-reflexes"
+    },
+    "eternal-hatred": {
+      "name_en": "Eternal Hatred",
+      "body": [
+        "Against High Elves, this model’s Hatred applies in every round of close combat, not just the first.",
+        "Note that this special rule does not apply to this model’s mount (should it have one)."
+      ],
+      "overrides": "eternal-hatred"
+    },
+    "will-of-the-gods": {
+      "name_en": "Will of the Gods",
+      "body": [
+        "If this model is a character’s mount, it may join a unit of Close Order infantry, despite being a Heavy Chariot. It must always be placed in the centre of the front rank and, for as long as it remains with the unit, it loses the Lumbering special rule and cannot refuse a challenge. Only one model with this special rule may join each unit."
+      ],
+      "overrides": null
+    },
+    "hekartis-blessing": {
+      "name_en": "Hekarti’s Blessing",
+      "body": [
+        "When casting a spell from the Lore of Naggaroth or Dark Magic, a Wizard with this special rule may apply a +1 modifier to its Casting roll."
+      ],
+      "overrides": "hekartis-blessing"
+    },
+    "khainite": {
+      "name_en": "Khainite",
+      "body": [
+        "A unit with this special rule cannot be joined by a character without this special rule."
+      ],
+      "overrides": null
+    },
+    "martial-prowess": {
+      "name_en": "Martial Prowess",
+      "body": [
+        "During the first round of combat, a unit with this special rule gains a +1 modifier to its Weapon Skill characteristic. In addition, a unit with this special rule can make supporting attacks to its flank or rear, as well as to its front."
+      ],
+      "overrides": "martial-prowess"
+    },
+    "murderous": {
+      "name_en": "Murderous",
+      "body": [
+        "When engaged in combat, a model with this special rule may re-roll any rolls To Wound of a natural 1. In addition, any rolls To Wound of a natural 6 made by a model with this special rule benefit from the Armour Bane (1) special rule.",
+        "Note that this special rule only applies to mundane weapons and does not apply to a model’s mount (should it have one). If the model is using a magic weapon this special rule ceases to apply."
+      ],
+      "overrides": "murderous"
+    },
+    "murderous-renegade": {
+      "name_en": "Murderous",
+      "body": [
+        "When engaged in combat, a model with this special rule may re-roll any rolls To Wound of a natural 1. In addition, any rolls To Wound of a natural 6 made by a model with this special rule benefit from the Armour Bane (1) special rule.",
+        "Note that this special rule only applies to mundane weapons and does not apply to a model’s mount (should it have one). If the model is using a magic weapon this special rule ceases to apply."
+      ],
+      "overrides": "murderous-renegade"
+    },
+    "sea-dragon-cloak": {
+      "name_en": "Sea Dragon Cloak",
+      "body": [
+        "A model with this special rule improves its armour value by 1 (to a maximum of 2+) against non-magical shooting attacks."
+      ],
+      "overrides": "sea-dragon-cloak"
+    },
+    "goad-beast": {
+      "name_en": "Goad Beast",
+      "body": [
+        "During the Command sub-phase of their turn, this character may goad a single friendly model whose troop type is ‘monster’ and that is within their Command range (including their own mount). Until the end of this turn, that model gains a +D3 modifier to its Attacks characteristic (to a maximum of 10)."
+      ],
+      "overrides": "goad-beast"
+    },
+    "gifts-of-khaine": {
+      "name_en": "Gifts of Khaine",
+      "body": [
+        "As described above, a Death Hag may take one of the following gifts of Khaine:",
+        {
+          "lijst": [
+            "Cry of War: Enemy units suffer a -1 modifier to their Leadership characteristic (to a minimum of 2) whilst within the Command range of one or more Death Hags that have this special rule and that are not fleeing.",
+            "Rune of Khaine: This character has the Extra Attacks (+D3) special rule.",
+            "Witchbrew: This character, their mount and any unit they have joined cannot lose the Frenzy special rule. In addition, enemy units cannot claim any bonus combat result points for being engaged with the flank arc of a unit of Witch Elves that this character has joined."
+          ]
+        }
+      ],
+      "overrides": "gifts-of-khaine"
+    },
+    "cry-of-war": {
+      "name_en": "Cry of War",
+      "body": [
+        "Enemy units suffer a -1 modifier to their Leadership characteristic (to a minimum of 2) whilst within the Command range of one or more Death Hags that have this special rule and that are not fleeing."
+      ],
+      "overrides": "cry-of-war"
+    },
+    "rune-of-khaine": {
+      "name_en": "Rune of Khaine",
+      "body": [
+        "This character has the Extra Attacks (+D3) special rule."
+      ],
+      "overrides": "rune-of-khaine"
+    },
+    "witchbrew": {
+      "name_en": "Witchbrew",
+      "body": [
+        "This character, their mount and any unit they have joined cannot lose the Frenzy special rule. In addition, enemy units cannot claim any bonus combat result points for being engaged with the flank arc of a unit of Witch Elves that this character has joined."
+      ],
+      "overrides": "witchbrew"
+    },
+    "feint": {
+      "name_en": "Feint",
+      "body": [
+        "A model with this special rule has a 6+ Ward save against any wounds suffered."
+      ],
+      "overrides": null
+    },
+    "hidden": {
+      "name_en": "Hidden",
+      "body": [
+        "Before deployment begins, you may choose for a Khainite Assassin to begin the game ‘hidden’. A hidden Assassin is not placed on the battlefield at the start of the game. Instead, they are ‘hidden’ within a friendly Dark Elf unit whose troop type is ‘infantry’ and that has a Unit Strength of five or more (excluding Harpies, including units with the Khainite special rule). Make a note of which unit each hidden Assassin is hiding within. A hidden Assassin cannot use any of their special rules or magic items until they are revealed. A hidden Assassin may be revealed during any Start of Turn sub-phase or at the start of any Combat phase. Position the revealed Assassin as you would a character that has joined the unit.",
+        "If a unit in which a Khainite Assassin is hiding is destroyed or flees the battlefield before the Assassin is revealed, the Assassin is removed as a casualty. A Khainite Assassin that does not begin the game hidden is deployed as normal. A Khainite Assassin cannot be your army General."
+      ],
+      "overrides": null
+    },
+    "hidden-dark-elves": {
+      "name_en": "Hidden",
+      "body": [
+        "Before deployment begins, you may choose for a Khainite Assassin to begin the game ‘hidden’. A hidden Assassin is not placed on the battlefield at the start of the game. Instead, they are ‘hidden’ within a friendly Dark Elf unit whose troop type is ‘infantry’ and that has a Unit Strength of five or more (excluding Harpies, including units with the Khainite special rule). Make a note of which unit each hidden Assassin is hiding within. A hidden Assassin cannot use any of their special rules or magic items until they are revealed. A hidden Assassin may be revealed during any Start of Turn sub-phase or at the start of any Combat phase. Position the revealed Assassin as you would a character that has joined the unit.",
+        "If a unit in which a Khainite Assassin is hiding is destroyed or flees the battlefield before the Assassin is revealed, the Assassin is removed as a casualty. A Khainite Assassin that does not begin the game hidden is deployed as normal. A Khainite Assassin cannot be your army General."
+      ],
+      "overrides": "hidden-dark-elves"
+    },
+    "forbidden-poisons": {
+      "name_en": "Forbidden Poisons",
+      "body": [
+        "As described above, a Khainite Assassin may take one of the following forbidden poisons:",
+        {
+          "lijst": [
+            "Black Lotus: For each unsaved Wound inflicted upon them by this character, enemy characters suffer a -1 modifier to their Leadership characteristic, to a minimum of 2, for the remainder of the game.",
+            "Dark Venom: This character has the Killing Blow special rule.",
+            "Manbane: When this character makes a roll To Wound, a roll of 4+ is always a success, regardless of the target’s Toughness."
+          ]
+        }
+      ],
+      "overrides": "forbidden-poisons"
+    },
+    "black-lotus": {
+      "name_en": "Black Lotus",
+      "body": [
+        "For each unsaved Wound inflicted upon them by this character, enemy characters suffer a -1 modifier to their Leadership characteristic, to a minimum of 2, for the remainder of the game."
+      ],
+      "overrides": "black-lotus"
+    },
+    "dark-venom": {
+      "name_en": "Dark Venom",
+      "body": [
+        "This character has the Killing Blow special rule."
+      ],
+      "overrides": "dark-venom"
+    },
+    "manbane": {
+      "name_en": "Manbane",
+      "body": [
+        "When this character makes a roll To Wound, a roll of 4+ is always a success, regardless of the target’s Toughness."
+      ],
+      "overrides": "manbane"
+    },
+    "dance-of-death": {
+      "name_en": "Dance of Death",
+      "body": [
+        "Models with this special rule have a 6+ Ward save against any wounds suffered, and a 5+ Ward save against any wounds suffered during the Combat phase."
+      ],
+      "overrides": "dance-of-death"
+    },
+    "first-to-the-fray": {
+      "name_en": "First to the Fray",
+      "body": [
+        "This model increases its maximum possible charge range by 3\" and, when it makes a Charge roll, may apply a +D3 modifier to the result."
+      ],
+      "overrides": "first-to-the-fray"
+    },
+    "cursed-coven": {
+      "name_en": "Cursed Coven",
+      "body": [
+        "A unit of Doomfire Warlocks knows a single, randomly generated spell from either the Dark Magic or Daemonology Lore of Magic. If you wish, this spell may be discarded and the unit may instead select the signature spell of its chosen Lore of Magic. The unit may cast this spell as a Bound spell:",
+        {
+          "lijst": [
+            "If the unit has a Master, it may cast this Bound spell with a Power Level of 1.",
+            "If the unit includes a Master and has a Unit Strength of 5 or more, it may cast this Bound spell with a Power Level of 2.",
+            "Otherwise, the unit may cast this Bound spell with a Power Level of 0."
+          ]
+        }
+      ],
+      "overrides": "cursed-coven"
+    },
+    "dark-runes": {
+      "name_en": "Dark Runes",
+      "body": [
+        "Models with this special rule have a 4+ Ward save against any wounds suffered."
+      ],
+      "overrides": "dark-runes"
+    },
+    "altar-of-khaine": {
+      "name_en": "Altar of Khaine",
+      "body": [
+        "This model has a 5+ Ward save against any wounds suffered. In addition, any Khainite unit joined by this model gains a 6+ Ward save against any wounds suffered."
+      ],
+      "overrides": null
+    },
+    "blessings-of-khaine": {
+      "name_en": "Blessings Of Khaine",
+      "body": [
+        "During the Command sub-phase of their turn, this model may attempt to gain Khaine’s Blessings by making a Leadership test (using its own unmodified Leadership). If this test is passed, until your next Start of Turn sub-phase, this model and a single friendly character or unit that has the Khainite special rule and that is within 12\" of it gains one of the following:",
+        {
+          "lijst": [
+            "Fury of Khaine: The Extra Attacks (+1) special rule",
+            "Strength of Khaine: the Cleaving Blow special rule",
+            "Bloodshield of Khaine: a 5+ Ward save against any wounds suffered"
+          ]
+        },
+        "*Note that, if there is more than one eligible unit within 12\" of this model when this Blessing is given, you must tell your opponent which unit is affected.",
+        "Note also that this model and any eligible unit may only be affected by a single Blessing per turn even if you have multiple Cauldrons of Blood in your army."
+      ],
+      "overrides": "blessings-of-khaine"
+    },
+    "blessings-of-khaine-renegade": {
+      "name_en": "Blessings Of Khaine",
+      "body": [
+        "During the Command sub-phase of their turn, this model may attempt to gain Khaine’s Blessings by making a Leadership test (using its own unmodified Leadership). If this test is passed, until your next Start of Turn sub-phase, this model and a single friendly character or unit that has the Khainite special rule and that is within 12\" of it gains one of the following:",
+        {
+          "lijst": [
+            "Fury of Khaine: The Extra Attacks (+1) special rule",
+            "Strength of Khaine: the Cleaving Blow special rule",
+            "Bloodshield of Khaine: a 5+ Ward save against any wounds suffered"
+          ]
+        },
+        "*Note that, if there is more than one eligible unit within 12\" of this model when this Blessing is given, you must tell your opponent which unit is affected.",
+        "Note also that this model and any eligible unit may only be affected by a single Blessing per turn even if you have multiple Cauldrons of Blood in your army."
+      ],
+      "overrides": "blessings-of-khaine-renegade"
+    },
+    "aura-of-agony": {
+      "name_en": "Aura of Agony",
+      "body": [
+        "Whilst within 12\" of one or more models with this special rule, enemy units suffer a -1 modifier to their Initiative characteristic (to a minimum of 1)."
+      ],
+      "overrides": null
+    },
+    "avert-your-gaze": {
+      "name_en": "Avert Your Gaze!",
+      "body": [
+        "If one or more rolls To Wound made with this weapon are successful, the target unit suffers a -1 modifier to its Movement characteristic (to a minimum of 1, and this modifier is not cumulative) and cannot use the Swiftstride special rule until your next Start of Turn sub-phase."
+      ],
+      "overrides": null
+    },
+    "wilful-beast": {
+      "name_en": "Wilful Beast",
+      "body": [
+        "During the Start of Turn sub-phase of each of their turns, this model must make a Leadership test (using its own unmodified Leadership). If this test is passed, the rider is able to keep control of their mount. If, however, this test is failed, the rider has lost control and their mount becomes subject to the Frenzy special rule until their next Start of Turn sub-phase.",
+        "Note that the rider does not gain a +1 modifier to their Attacks characteristic."
+      ],
+      "overrides": "wilful-beast"
+    },
+    "if-one-head-is-severed-another-takes-its-place": {
+      "name_en": "If One Head is Severed…Another Takes Its Place",
+      "body": [
+        "During your Command sub-phase, roll a D6 for each Wound the War Hydra is currently below its starting number of Wounds. On each roll of a 6+, the War Hydra immediately recovers a single lost Wound."
+      ],
+      "overrides": null
+    },
+    "abyssal-howl": {
+      "name_en": "Abyssal Howl",
+      "body": [
+        "Whilst within 6\" of one or more models with this special rule, enemy units suffer a -1 modifier to their Leadership characteristic (to a minimum of 2)."
+      ],
+      "overrides": "abyssal-howl"
+    },
+    "dread-halberd": {
+      "name_en": "Dread Halberd",
+      "overrides": "dread-halberd",
+      "body": [
+        "Notes: A dread halberd has an AP of -2 against enemy models the wielder charged this turn. A model wielding a dread halberd cannot make a supporting attack during a turn in which it charged."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S+1",
+        "ap": "-1 (-2)",
+        "specialRules": "Armour Bane (1), Fight in Extra Rank, Requires Two Hands"
+      }
+    },
+    "dread-halberd-profile": {
+      "name_en": "Dread Halberd (Profile)",
+      "overrides": "dread-halberd-profile",
+      "body": [
+        "Notes: A dread halberd has an AP of -2 against enemy models the wielder charged this turn. A model wielding a dread halberd cannot make a supporting attack during a turn in which it charged."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S+1",
+        "ap": "-1 (-2)",
+        "specialRules": "Armour Bane (1), Fight in Extra Rank, Requires Two Hands"
+      }
+    },
+    "har-ganeth-greatsword": {
+      "name_en": "Har Ganeth Greatsword",
+      "overrides": "har-ganeth-greatsword",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S+2",
+        "ap": "-2",
+        "specialRules": "Cleaving Blow, Requires Two Hands"
+      }
+    },
+    "har-ganeth-greatsword-profile": {
+      "name_en": "Har Ganeth Greatsword (Profile)",
+      "overrides": "har-ganeth-greatsword-profile",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S+2",
+        "ap": "-2",
+        "specialRules": "Cleaving Blow, Requires Two Hands"
+      }
+    },
+    "lash-and-buckler": {
+      "name_en": "Lash & Buckler",
+      "overrides": "lash-and-buckler",
+      "body": [
+        "Notes: A Lash & Buckler counts as both a hand weapon and shield and allows the use of the Parry special rule."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-1",
+        "specialRules": "Armour Bane (1), Fight in Extra Rank"
+      }
+    },
+    "lash-and-buckler-profile": {
+      "name_en": "Lash & Buckler (Profile)",
+      "overrides": "lash-and-buckler-profile",
+      "body": [
+        "Notes: A Lash & Buckler counts as both a hand weapon and shield and allows the use of the Parry special rule."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-1",
+        "specialRules": "Armour Bane (1), Fight in Extra Rank"
+      }
+    },
+    "ravager-harpoon": {
+      "name_en": "Ravager Harpoon",
+      "overrides": "ravager-harpoon",
+      "body": [
+        "Notes: During the Shooting phase, one of the Beastmaster Crew may fire this weapon instead of their repeater crossbow."
+      ],
+      "weaponProfile": {
+        "range": "24\"",
+        "strength": "6",
+        "ap": "-3",
+        "specialRules": "Cumbersome, Move & Shoot, Multiple Wounds (D3)"
+      }
+    },
+    "ravager-harpoon-profile": {
+      "name_en": "Ravager Harpoon (Profile)",
+      "overrides": "ravager-harpoon-profile",
+      "body": [
+        "Notes: During the Shooting phase, one of the Beastmaster Crew may fire this weapon instead of their repeater crossbow."
+      ],
+      "weaponProfile": {
+        "range": "24\"",
+        "strength": "6",
+        "ap": "-3",
+        "specialRules": "Cumbersome, Move & Shoot, Multiple Wounds (D3)"
+      }
+    },
+    "wicked-claws": {
+      "name_en": "Wicked Claws",
+      "overrides": "wicked-claws",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-2",
+        "specialRules": "-"
+      }
+    },
+    "wicked-claws-profile": {
+      "name_en": "Wicked Claws (Profile)",
+      "overrides": "wicked-claws-profile",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-2",
+        "specialRules": "-"
+      }
+    },
+    "serrated-maw": {
+      "name_en": "Serrated Maw",
+      "overrides": "serrated-maw",
+      "body": [
+        "Notes: In combat, this model must make one of its attacks each turn with this weapon."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-",
+        "specialRules": "Armour Bane (2), Multiple Wounds (2)"
+      }
+    },
+    "serrated-maw-profile": {
+      "name_en": "Serrated Maw (Profile)",
+      "overrides": "serrated-maw-profile",
+      "body": [
+        "Notes: In combat, this model must make one of its attacks each turn with this weapon."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-",
+        "specialRules": "Armour Bane (2), Multiple Wounds (2)"
+      }
+    },
+    "venomous-tail": {
+      "name_en": "Venomous Tail",
+      "overrides": "venomous-tail",
+      "body": [
+        "Notes: In combat, this model must make one of its attacks each turn with this weapon."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-",
+        "specialRules": "Poisoned Attacks, Strike First"
+      }
+    },
+    "venomous-tail-profile": {
+      "name_en": "Venomous Tail (Profile)",
+      "overrides": "venomous-tail-profile",
+      "body": [
+        "Notes: In combat, this model must make one of its attacks each turn with this weapon."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-",
+        "specialRules": "Poisoned Attacks, Strike First"
+      }
+    },
+    "serrated-maws": {
+      "name_en": "Serrated Maws",
+      "overrides": "serrated-maws",
+      "body": [
+        "Notes: In combat, this model must make each attack granted by the Extra Attacks (+remaining Wounds) special rule with this weapon."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-",
+        "specialRules": "Armour Bane (2), Multiple Wounds (2)"
+      }
+    },
+    "serrated-maws-renegade": {
+      "name_en": "Serrated Maws",
+      "overrides": "serrated-maws-renegade",
+      "body": [
+        "Notes: In combat, this model must make each attack granted by the Extra Attacks (+remaining Wounds) special rule with this weapon."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-",
+        "specialRules": "Armour Bane (2), Multiple Wounds (2)"
+      }
+    },
+    "serrated-maws-profile": {
+      "name_en": "Serrated Maws (Profile)",
+      "overrides": "serrated-maws-profile",
+      "body": [
+        "Notes: In combat, this model must make each attack granted by the Extra Attacks (+remaining Wounds) special rule with this weapon."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-",
+        "specialRules": "Armour Bane (2), Multiple Wounds (2)"
+      }
+    },
+    "serrated-maws-renegade-profile": {
+      "name_en": "Serrated Maws (Profile)",
+      "overrides": "serrated-maws-renegade-profile",
+      "body": [
+        "Notes: In combat, this model must make each attack granted by the Extra Attacks (+remaining Wounds) special rule with this weapon."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-",
+        "specialRules": "Armour Bane (2), Multiple Wounds (2)"
+      }
+    },
+    "fiery-breath-dark-elves": {
+      "name_en": "Fiery Breath",
+      "overrides": "fiery-breath-dark-elves",
+      "body": [
+        "Notes: The Strength characteristic of this weapon is equal to this model’s remaining Wounds."
+      ],
+      "weaponProfile": {
+        "range": "N/A",
+        "strength": "*",
+        "ap": "-1",
+        "specialRules": "Breath Weapon, Flaming Attacks"
+      }
+    },
+    "fiery-breath-dark-elves-profile": {
+      "name_en": "Fiery Breath (Profile)",
+      "overrides": "fiery-breath-dark-elves-profile",
+      "body": [
+        "Notes: The Strength characteristic of this weapon is equal to this model’s remaining Wounds."
+      ],
+      "weaponProfile": {
+        "range": "N/A",
+        "strength": "*",
+        "ap": "-1",
+        "specialRules": "Breath Weapon, Flaming Attacks"
+      }
+    },
+    "fiery-breath-profile": {
+      "name_en": "Fiery Breath (Profile)",
+      "overrides": "fiery-breath-profile",
+      "body": [
+        "Notes: The Strength characteristic of this weapon is equal to this model’s remaining Wounds."
+      ],
+      "weaponProfile": {
+        "range": "N/A",
+        "strength": "*",
+        "ap": "-1",
+        "specialRules": "Breath Weapon, Flaming Attacks"
+      }
+    },
+    "cavernous-maw": {
+      "name_en": "Cavernous Maw",
+      "overrides": "cavernous-maw",
+      "body": [
+        "Notes: In combat, this model must make one of its attacks each turn with this weapon."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-2",
+        "specialRules": "Armour Bane (1), Killing Blow, Monster Slayer"
+      }
+    },
+    "cavernous-maw-profile": {
+      "name_en": "Cavernous Maw (Profile)",
+      "overrides": "cavernous-maw-profile",
+      "body": [
+        "Notes: In combat, this model must make one of its attacks each turn with this weapon."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-2",
+        "specialRules": "Armour Bane (1), Killing Blow, Monster Slayer"
+      }
+    },
+    "writhing-tentacles-dark-elves": {
+      "name_en": "Writhing Tentacles",
+      "overrides": "writhing-tentacles-dark-elves",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-2",
+        "specialRules": "Poisoned Attacks"
+      }
+    },
+    "writhing-tentacles-dark-elves-profile": {
+      "name_en": "Writhing Tentacles (Profile)",
+      "overrides": "writhing-tentacles-dark-elves-profile",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-2",
+        "specialRules": "Poisoned Attacks"
+      }
+    },
+    "writhing-tentacles-profile": {
+      "name_en": "Writhing Tentacles (Profile)",
+      "overrides": "writhing-tentacles-profile",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-2",
+        "specialRules": "Poisoned Attacks"
+      }
+    },
+    "bloodwrack-stare": {
+      "name_en": "Bloodwrack Stare",
+      "overrides": "bloodwrack-stare",
+      "body": [
+        "Notes: A Bloodwrack Stare has two profiles, one for ranged use and one for combat. When making a roll To Wound for an attack made with this weapon, substitute the target’s Toughness with its Initiative. No armour save is permitted against wounds caused by this weapon (Ward and Regeneration saves can be attempted as normal). In combat, a Bloodwrack Medusa may make an additional D3 attacks each turn, each of which must be made with this weapon."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "",
+            "R",
+            "S",
+            "AP",
+            "Special Rules"
+          ],
+          "rows": [
+            [
+              "Bloodwrack Stare (ranged)",
+              "18\"",
+              "2",
+              "N/A",
+              "Avert Your Gaze!, Magical Attacks, Move & Shoot, Multiple Shots (D3), Quick Shot"
+            ],
+            [
+              "Bloodwrack Stare (combat)",
+              "Combat",
+              "2",
+              "N/A",
+              "Avert Your Gaze!, Magical Attacks"
+            ]
+          ]
+        }
+      ]
+    },
+    "bloodwrack-stare-ranged-profile": {
+      "name_en": "Bloodwrack Stare (ranged) (Profile)",
+      "overrides": "bloodwrack-stare-ranged-profile",
+      "body": [
+        "Notes: A Bloodwrack Stare has two profiles, one for ranged use and one for combat. When making a roll To Wound for an attack made with this weapon, substitute the target’s Toughness with its Initiative. No armour save is permitted against wounds caused by this weapon (Ward and Regeneration saves can be attempted as normal). In combat, a Bloodwrack Medusa may make an additional D3 attacks each turn, each of which must be made with this weapon."
+      ],
+      "weaponProfile": {
+        "range": "18\"",
+        "strength": "2",
+        "ap": "N/A",
+        "specialRules": "Avert Your Gaze!, Magical Attacks, Move & Shoot, Multiple Shots (D3), Quick Shot"
+      }
+    },
+    "bloodwrack-stare-combat-profile": {
+      "name_en": "Bloodwrack Stare (combat) (Profile)",
+      "overrides": "bloodwrack-stare-combat-profile",
+      "body": [
+        "Notes: A Bloodwrack Stare has two profiles, one for ranged use and one for combat. When making a roll To Wound for an attack made with this weapon, substitute the target’s Toughness with its Initiative. No armour save is permitted against wounds caused by this weapon (Ward and Regeneration saves can be attempted as normal). In combat, a Bloodwrack Medusa may make an additional D3 attacks each turn, each of which must be made with this weapon."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "2",
+        "ap": "N/A",
+        "specialRules": "Avert Your Gaze!, Magical Attacks"
+      }
+    },
+    "lore-of-naggaroth": {
+      "name_en": "Lore of Naggaroth",
+      "body": [
+        "A Wizard with the ‘Lore of Naggaroth’ special rule may discard one of their randomly generated spells as normal. When they do so, they may select instead either the signature spell of their chosen Lore of Magic, or one of the spells listed below.",
+        {
+          "kop": "Cursing Word"
+        },
+        {
+          "tabel": {
+            "headers": [],
+            "rows": [
+              [
+                "Type",
+                "Hex"
+              ],
+              [
+                "Casting Value",
+                "9+"
+              ],
+              [
+                "Range",
+                "18\""
+              ]
+            ]
+          }
+        },
+        "Effect: Whilst this spell is in play, the target enemy unit suffers a -2 modifier to either its Weapon Skill characteristic or its Ballistic Skill characteristic (chosen by the casting Wizard’s controlling player, to a minimum of 1). If this spell is cast, the effects of any other Hex previously cast on the target unit immediately expire. This spell lasts until the beginning of your next Start of Turn sub-phase.",
+        {
+          "kop": "Black Horror"
+        },
+        {
+          "tabel": {
+            "headers": [],
+            "rows": [
+              [
+                "Type",
+                "Magical Vortex"
+              ],
+              [
+                "Casting Value",
+                "9+"
+              ],
+              [
+                "Range",
+                "18\""
+              ]
+            ]
+          }
+        },
+        "Effect: Remains in play. Place a large (5\") blast template so that its central hole is within 18\" of the caster. Whilst in play, the template is treated as difficult terrain. The template scatters D6\" during every Start of Turn sub-phase (see page 95). Any enemy unit that moves through the template, or that the template moves over, must immediately make D3+3 Strength tests. For each test that is failed, the unit loses a single Wound."
+      ],
+      "overrides": "lore-of-naggaroth"
+    },
+    "lore-of-naggaroth-renegade": {
+      "name_en": "Lore of Naggaroth",
+      "body": [
+        "A Wizard with the ‘Lore of Naggaroth’ special rule may discard one of their randomly generated spells as normal. When they do so, they may select instead either the signature spell of their chosen Lore of Magic, or one of the spells listed below.",
+        {
+          "kop": "Cursing Word"
+        },
+        {
+          "tabel": {
+            "headers": [],
+            "rows": [
+              [
+                "Type",
+                "Hex"
+              ],
+              [
+                "Casting Value",
+                "9+"
+              ],
+              [
+                "Range",
+                "18\""
+              ]
+            ]
+          }
+        },
+        "Effect: Whilst this spell is in play, the target enemy unit suffers a -2 modifier to either its Weapon Skill characteristic or its Ballistic Skill characteristic (chosen by the casting Wizard’s controlling player, to a minimum of 1). If this spell is cast, the effects of any other Hex previously cast on the target unit immediately expire. This spell lasts until the beginning of your next Start of Turn sub-phase.",
+        {
+          "kop": "Black Horror"
+        },
+        {
+          "tabel": {
+            "headers": [],
+            "rows": [
+              [
+                "Type",
+                "Magical Vortex"
+              ],
+              [
+                "Casting Value",
+                "9+"
+              ],
+              [
+                "Range",
+                "18\""
+              ]
+            ]
+          }
+        },
+        "Effect: Remains in play. Place a large (5\") blast template so that its central hole is within 18\" of the caster. Whilst in play, the template is treated as difficult terrain. The template scatters D6\" during every Start of Turn sub-phase (see page 95). Any enemy unit that moves through the template, or that the template moves over, must immediately make D3+3 Strength tests. For each test that is failed, the unit loses a single Wound."
+      ],
+      "overrides": "lore-of-naggaroth-renegade"
+    },
+    "spell-cursing-word": {
+      "name_en": "Cursing Word",
+      "body": [
+        {
+          "tabel": {
+            "headers": [],
+            "rows": [
+              [
+                "Type",
+                "Hex"
+              ],
+              [
+                "Casting Value",
+                "9+"
+              ],
+              [
+                "Range",
+                "18\""
+              ]
+            ]
+          }
+        },
+        "Effect: Whilst this spell is in play, the target enemy unit suffers a -2 modifier to either its Weapon Skill characteristic or its Ballistic Skill characteristic (chosen by the casting Wizard’s controlling player, to a minimum of 1). If this spell is cast, the effects of any other Hex previously cast on the target unit immediately expire. This spell lasts until the beginning of your next Start of Turn sub-phase."
+      ],
+      "overrides": "spell-cursing-word"
+    },
+    "spell-black-horror": {
+      "name_en": "Black Horror",
+      "body": [
+        {
+          "tabel": {
+            "headers": [],
+            "rows": [
+              [
+                "Type",
+                "Magical Vortex"
+              ],
+              [
+                "Casting Value",
+                "9+"
+              ],
+              [
+                "Range",
+                "18\""
+              ]
+            ]
+          }
+        },
+        "Effect: Remains in play. Place a large (5\") blast template so that its central hole is within 18\" of the caster. Whilst in play, the template is treated as difficult terrain. The template scatters D6\" during every Start of Turn sub-phase (see page 95). Any enemy unit that moves through the template, or that the template moves over, must immediately make D3+3 Strength tests. For each test that is failed, the unit loses a single Wound."
+      ],
+      "overrides": "spell-black-horror"
+    }
+  },
+  "lores": {
+    "lore-of-naggaroth": {
+      "name": "Lore of Naggaroth",
+      "spells": [
+        {
+          "slug": "spell-cursing-word",
+          "name": "Cursing Word",
+          "number": null,
+          "signature": true
+        },
+        {
+          "slug": "spell-black-horror",
+          "name": "Black Horror",
+          "number": null,
+          "signature": true
+        }
+      ]
+    }
+  },
+  "composition": {
+    "includeOnly": true,
+    "units": {
+      "dark-elf-dreadlord": {
+        "category": "characters",
+        "notes": "0-1 Dark Elf Dreadlord or Supreme Sorceress per 1,000 points: *Note that these special rules do not apply to this model’s mount (should it have one)."
+      },
+      "dark-elf-master": {
+        "category": "characters",
+        "notes": "*Note that these special rules do not apply to this model’s mount (should it have one)."
+      },
+      "supreme-sorceress": {
+        "category": "characters",
+        "notes": "0-1 Dark Elf Dreadlord or Supreme Sorceress per 1,000 points"
+      },
+      "sorceress": {
+        "category": "characters",
+        "notes": ""
+      },
+      "high-beastmaster": {
+        "category": "characters",
+        "notes": "*Note that these special rules do not apply to this model’s mount."
+      },
+      "death-hag": {
+        "category": "characters",
+        "notes": ""
+      },
+      "khainite-assassin": {
+        "category": "characters",
+        "notes": ""
+      },
+      "dark-elf-warriors": {
+        "category": "core",
+        "notes": ""
+      },
+      "repeater-crossbowmen": {
+        "category": "core",
+        "notes": ""
+      },
+      "black-ark-corsairs": {
+        "category": "core",
+        "notes": ""
+      },
+      "dark-riders": {
+        "category": "core",
+        "notes": ""
+      },
+      "witch-elves": {
+        "category": "special",
+        "notes": "",
+        "byCategory": {
+          "core": {
+            "category": "core",
+            "requiresUnitIds": [
+              "death-hag"
+            ],
+            "maxUnits": 1,
+            "limitGroup": "de-v2-core-witches",
+            "notes": "If your army includes one or more Death Hags, 0-1 unit of Witch Elves may be taken as a Core choice"
+          }
+        }
+      },
+      "black-guard-of-naggarond": {
+        "category": "special",
+        "notes": ""
+      },
+      "cold-one-chariots": {
+        "category": "special",
+        "notes": ""
+      },
+      "cold-one-knights": {
+        "category": "special",
+        "notes": ""
+      },
+      "dark-elf-shades": {
+        "category": "special",
+        "notes": ""
+      },
+      "har-ganeth-executioners": {
+        "category": "special",
+        "notes": ""
+      },
+      "harpies": {
+        "category": "special",
+        "notes": ""
+      },
+      "scourgerunner-chariots": {
+        "category": "special",
+        "notes": ""
+      },
+      "war-hydra": {
+        "category": "rare",
+        "notes": "",
+        "byCategory": {
+          "special": {
+            "category": "special",
+            "requiresUnitIds": [
+              "high-beastmaster"
+            ],
+            "maxUnits": 1,
+            "limitGroup": "de-v2-special-monster",
+            "notes": "If your army includes a High Beastmaster, 0-1 War Hydra or Kharibdyss may be taken as a Special choice"
+          }
+        }
+      },
+      "kharibdyss": {
+        "category": "rare",
+        "notes": "",
+        "byCategory": {
+          "special": {
+            "category": "special",
+            "requiresUnitIds": [
+              "high-beastmaster"
+            ],
+            "maxUnits": 1,
+            "limitGroup": "de-v2-special-monster",
+            "notes": "If your army includes a High Beastmaster, 0-1 War Hydra or Kharibdyss may be taken as a Special choice"
+          }
+        }
+      },
+      "sisters-of-slaughter": {
+        "category": "rare",
+        "notes": ""
+      },
+      "bloodwrack-shrines": {
+        "category": "rare",
+        "notes": ""
+      },
+      "bloodwrack-medusas": {
+        "category": "rare",
+        "notes": ""
+      },
+      "doomfire-warlocks": {
+        "category": "rare",
+        "notes": "0-1 unit of Doomfire Warlocks per 1,000 points",
+        "maxUnits": 1,
+        "perPoints": 1000,
+        "limitGroup": "de-v2-warlocks"
+      },
+      "reaper-bolt-throwers": {
+        "category": "rare",
+        "notes": "0-2 Reaper Bolt Throwers per 1,000 points",
+        "maxUnits": 2,
+        "perPoints": 1000,
+        "limitGroup": "de-v2-reapers"
+      }
+    },
+    "mercenaries": [
+      {
+        "army": "orc-and-goblin-tribes",
+        "units": [
+          "badland-ogre-bulls"
+        ]
+      }
+    ],
+    "sourceRules": {
+      "Characters": [
+        "Up to 50% of your army’s points value may be spent on:",
+        "0-1 Dark Elf Dreadlord or Supreme Sorceress per 1,000 points",
+        "Dark Elf Masters, Sorceresses, High Beastmasters, Death Hags and Khainite Assassins",
+        "0-1 Cauldron of Blood per 1,000 points (taken as a mount for a Death Hag)"
+      ],
+      "Core": [
+        "At least 25% of your army’s points value must be spent on:",
+        "Dark Elf Warriors, Repeater Crossbowmen, Black Ark Corsairs and Dark Riders",
+        "If your army includes one or more Death Hags, 0-1 unit of Witch Elves may be taken as a Core choice",
+        "If your General is a Dark Elf Dreadlord, 0-1 unit of Black Guard of Naggarond may be taken as a Core choice"
+      ],
+      "Special": [
+        "Up to 50% of your army’s points value may be spent on:",
+        "Black Guard of Naggarond, Cold One Chariots, Cold One Knights, Dark Elf Shades, Har Ganeth Executioners, Harpies, Scourgerunner Chariots and Witch Elves",
+        "If your army includes a High Beastmaster, 0-1 War Hydra or Kharibdyss may be taken as a Special choice"
+      ],
+      "Rare": [
+        "Up to 25% of your army’s points value may be spent on:",
+        "Sisters of Slaughter, Bloodwrack Shrines, War Hydras, Kharibdyss, Merwyrms (See page 45 of Arcane Journal: High Elf Realms) and Bloodwrack Medusas",
+        "0-1 Cauldron of Blood (including character mounts) per 1,000 points",
+        "0-1 unit of Doomfire Warlocks per 1,000 points",
+        "0-2 Reaper Bolt Throwers per 1,000 points"
+      ],
+      "Mercenaries": [
+        "Up to 20% of your army’s points value may be spent on mercenaries, including:",
+        "Badlands Ogre Bulls"
+      ],
+      "Allies": [
+        "Up to 25% of your army’s points value may be spent on a single allied contingent drawn from one of the following Grand Army composition lists:",
+        "Chaos Dwarfs (Suspicious)",
+        "Daemons of Chaos (may only include models with the Daemon of Slaanesh special rule.)",
+        "Warriors of Chaos (Uneasy)"
+      ],
+      "Dark Elves Allies": [
+        "In addition to the Allies listed in their own Grand Army composition lists, armies made using the Warriors of Chaos Grand Army composition list may include an Allied Contingent drawn from the Dark Elves Grand Army composition list as 'Uneasy' allies."
+      ],
+      "Battle Standard Bearer": [
+        "A single Dark Elf Master or Death Hag in your army may be upgraded to be your Battle Standard Bearer for +25 points. In addition to their usual allowance of points to spend on magic items, a Battle Standard Bearer can purchase a single magic standard with no points limit."
+      ]
+    }
+  },
+  "profiles": {
+    "dark elf dreadlord": {
+      "stats": [
+        {
+          "Name": "Dark Elf Dreadlord",
+          "M": "5",
+          "WS": "7",
+          "BS": "7",
+          "S": "4",
+          "T": "3",
+          "W": "3",
+          "I": "6",
+          "A": "4",
+          "Ld": "10"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry (character)",
+      "baseSize": "25 x 25 mm"
+    },
+    "dark elf master": {
+      "stats": [
+        {
+          "Name": "Dark Elf Master",
+          "M": "5",
+          "WS": "6",
+          "BS": "6",
+          "S": "4",
+          "T": "3",
+          "W": "2",
+          "I": "5",
+          "A": "3",
+          "Ld": "9"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry (character)",
+      "baseSize": "25 x 25 mm"
+    },
+    "supreme sorceress": {
+      "stats": [
+        {
+          "Name": "Supreme Sorceress",
+          "M": "5",
+          "WS": "4",
+          "BS": "4",
+          "S": "3",
+          "T": "3",
+          "W": "3",
+          "I": "5",
+          "A": "2",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry (character)",
+      "baseSize": "25 x 25 mm"
+    },
+    "sorceress": {
+      "stats": [
+        {
+          "Name": "Sorceress",
+          "M": "5",
+          "WS": "4",
+          "BS": "4",
+          "S": "3",
+          "T": "3",
+          "W": "2",
+          "I": "4",
+          "A": "1",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry (character)",
+      "baseSize": "25 x 25 mm"
+    },
+    "high beastmaster": {
+      "stats": [
+        {
+          "Name": "High Beastmaster",
+          "M": "-",
+          "WS": "7",
+          "BS": "7",
+          "S": "4",
+          "T": "3",
+          "W": "3",
+          "I": "5",
+          "A": "3",
+          "Ld": "9"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry (character)",
+      "baseSize": "(as mount)"
+    },
+    "death hag": {
+      "stats": [
+        {
+          "Name": "Death Hag",
+          "M": "5",
+          "WS": "6",
+          "BS": "6",
+          "S": "4",
+          "T": "3",
+          "W": "2",
+          "I": "7",
+          "A": "3",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry (character)",
+      "baseSize": "25 x 25 mm"
+    },
+    "khainite assassin": {
+      "stats": [
+        {
+          "Name": "Khainite Assassin",
+          "M": "5",
+          "WS": "8",
+          "BS": "7",
+          "S": "4",
+          "T": "3",
+          "W": "2",
+          "I": "7",
+          "A": "3",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry (character)",
+      "baseSize": "25 x 25 mm"
+    },
+    "dark steed": {
+      "stats": [
+        {
+          "Name": "Dark Steed",
+          "M": "9",
+          "WS": "3",
+          "BS": "-",
+          "S": "3",
+          "T": "-",
+          "W": "-",
+          "I": "4",
+          "A": "1",
+          "Ld": "-"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Light cavalry",
+      "baseSize": "30 x 60 mm",
+      "equipment": [
+        "Hooves (counts as a hand weapon)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "hand weapon",
+            "rule": "Hand Weapon"
+          }
+        ]
+      ],
+      "specialRules": [
+        "Fast Cavalry",
+        "Swiftstride"
+      ]
+    },
+    "cold one": {
+      "stats": [
+        {
+          "Name": "Cold One",
+          "M": "7",
+          "WS": "3",
+          "BS": "-",
+          "S": "4",
+          "T": "(+1)",
+          "W": "-",
+          "I": "2",
+          "A": "2",
+          "Ld": "-"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Heavy cavalry",
+      "baseSize": "30 x 60 mm",
+      "equipment": [
+        "Claws and teeth (counts as a hand weapon)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "hand weapon",
+            "rule": "Hand Weapon"
+          }
+        ]
+      ],
+      "specialRules": [
+        "Armour Bane (1, Cold One only)",
+        "Armoured Hide (1)",
+        "Fear",
+        "First Charge",
+        "Stupidity",
+        "Swiftstride",
+        "Counter Charge"
+      ],
+      "notes": [
+        "Note: A character mounted on a Cold One has +1 Toughness."
+      ]
+    },
+    "dark pegasus": {
+      "stats": [
+        {
+          "Name": "Dark Pegasus",
+          "M": "8",
+          "WS": "3",
+          "BS": "-",
+          "S": "4",
+          "T": "-",
+          "W": "(+1)",
+          "I": "4",
+          "A": "3",
+          "Ld": "-"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous cavalry",
+      "baseSize": "40 x 60 mm",
+      "equipment": [
+        "Hooves (counts as a hand weapon)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "hand weapon",
+            "rule": "Hand Weapon"
+          }
+        ]
+      ],
+      "specialRules": [
+        "Armour Bane (1, Dark Pegasus only)",
+        "Counter Charge",
+        "First Charge",
+        "Fly (10)",
+        "Swiftstride"
+      ],
+      "notes": [
+        "Note: A character mounted on a Dark Pegasus has +1 Wound.",
+        "Note that, unlike most Skirmishers, this model does not have a 360° vision arc; they instead have a 90° vision arc, corresponding to their front arc."
+      ]
+    },
+    "black dragon": {
+      "stats": [
+        {
+          "Name": "Black Dragon",
+          "M": "6",
+          "WS": "6",
+          "BS": "-",
+          "S": "7",
+          "T": "(+3)",
+          "W": "(+6)",
+          "I": "4",
+          "A": "6",
+          "Ld": "-"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Behemoth",
+      "baseSize": "60 x 100 mm",
+      "equipment": [
+        "Wicked claws (see below), serrated maw (see below), noxious breath (see below) and draconic scales (counts as full plate armour)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Wicked claws",
+            "rule": "Wicked Claws"
+          },
+          {
+            "text": "serrated maw",
+            "rule": "Serrated Maw"
+          },
+          {
+            "text": "noxious breath",
+            "rule": "Noxious Breath"
+          },
+          {
+            "text": "full plate armour",
+            "rule": "Full Plate Armour"
+          }
+        ]
+      ],
+      "specialRules": [
+        "Close Order",
+        "Fly (10)",
+        "Hatred (High Elves)",
+        "Large Target",
+        "Stomp Attacks (D6)",
+        "Swiftstride",
+        "Terror"
+      ],
+      "notes": [
+        "Note: A character mounted on a Black Dragon has +3 Toughness and +6 Wounds.",
+        "Character Mount: A Black Dragon may only be included in your army as a character’s mount. Its points are added to that of its rider."
+      ]
+    },
+    "manticore": {
+      "stats": [
+        {
+          "Name": "Manticore",
+          "M": "6",
+          "WS": "5",
+          "BS": "-",
+          "S": "5",
+          "T": "(+2)",
+          "W": "(+4)",
+          "I": "5",
+          "A": "4",
+          "Ld": "-"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous creature",
+      "baseSize": "60 x 100 mm",
+      "equipment": [
+        "Wicked claws (see below) and scaly skin (counts as heavy armour)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Wicked claws",
+            "rule": "Wicked Claws"
+          },
+          {
+            "text": "heavy armour",
+            "rule": "Heavy Armour"
+          }
+        ]
+      ],
+      "specialRules": [
+        "Close Order",
+        "Fly (9)",
+        "Large Target",
+        "Stomp Attacks (D3)",
+        "Swiftstride",
+        "Terror",
+        "Wilful Beast"
+      ],
+      "notes": [
+        "Note: A character mounted on a Manticore has +2 Toughness and +4 Wounds.",
+        "Character Mount: A Manticore may only be included in your army as a character’s mount. Its points are added to that of its rider."
+      ]
+    },
+    "dark elf warriors": {
+      "stats": [
+        {
+          "Name": "Dark Elf Warrior",
+          "M": "5",
+          "WS": "4",
+          "BS": "4",
+          "S": "3",
+          "T": "3",
+          "W": "1",
+          "I": "4",
+          "A": "1",
+          "Ld": "8"
+        },
+        {
+          "Name": "Lordling",
+          "M": "5",
+          "WS": "4",
+          "BS": "4",
+          "S": "3",
+          "T": "3",
+          "W": "1",
+          "I": "4",
+          "A": "2",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry",
+      "baseSize": "25 x 25 mm"
+    },
+    "repeater crossbowmen": {
+      "stats": [
+        {
+          "Name": "Repeater Crossbowman",
+          "M": "5",
+          "WS": "4",
+          "BS": "4",
+          "S": "3",
+          "T": "3",
+          "W": "1",
+          "I": "4",
+          "A": "1",
+          "Ld": "8"
+        },
+        {
+          "Name": "Lordling",
+          "M": "5",
+          "WS": "4",
+          "BS": "5",
+          "S": "3",
+          "T": "3",
+          "W": "1",
+          "I": "4",
+          "A": "1",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry",
+      "baseSize": "25 x 25 mm"
+    },
+    "black ark corsairs": {
+      "stats": [
+        {
+          "Name": "Corsair",
+          "M": "5",
+          "WS": "4",
+          "BS": "4",
+          "S": "3",
+          "T": "3",
+          "W": "1",
+          "I": "4",
+          "A": "1",
+          "Ld": "8"
+        },
+        {
+          "Name": "Reaver",
+          "M": "5",
+          "WS": "4",
+          "BS": "5",
+          "S": "3",
+          "T": "3",
+          "W": "1",
+          "I": "4",
+          "A": "2",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry",
+      "baseSize": "25 x 25 mm"
+    },
+    "black guard of naggarond": {
+      "stats": [
+        {
+          "Name": "Black Guard",
+          "M": "5",
+          "WS": "5",
+          "BS": "4",
+          "S": "3",
+          "T": "3",
+          "W": "1",
+          "I": "5",
+          "A": "1",
+          "Ld": "9"
+        },
+        {
+          "Name": "Tower Master",
+          "M": "5",
+          "WS": "5",
+          "BS": "4",
+          "S": "3",
+          "T": "3",
+          "W": "1",
+          "I": "5",
+          "A": "2",
+          "Ld": "9"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Heavy infantry",
+      "baseSize": "25 x 25 mm"
+    },
+    "har ganeth executioners": {
+      "stats": [
+        {
+          "Name": "Executioner",
+          "M": "5",
+          "WS": "5",
+          "BS": "4",
+          "S": "4",
+          "T": "3",
+          "W": "1",
+          "I": "5",
+          "A": "1",
+          "Ld": "9"
+        },
+        {
+          "Name": "Draich Master",
+          "M": "5",
+          "WS": "5",
+          "BS": "4",
+          "S": "4",
+          "T": "3",
+          "W": "1",
+          "I": "5",
+          "A": "2",
+          "Ld": "9"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry",
+      "baseSize": "25 x 25 mm"
+    },
+    "dark elf shades": {
+      "stats": [
+        {
+          "Name": "Shade",
+          "M": "5",
+          "WS": "5",
+          "BS": "5",
+          "S": "3",
+          "T": "3",
+          "W": "1",
+          "I": "5",
+          "A": "1",
+          "Ld": "8"
+        },
+        {
+          "Name": "Bloodshade",
+          "M": "5",
+          "WS": "5",
+          "BS": "6",
+          "S": "3",
+          "T": "3",
+          "W": "1",
+          "I": "5",
+          "A": "1",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry",
+      "baseSize": "25 x 25 mm",
+      "equipment": [
+        "Hand weapons, repeater crossbows, and light armour"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "repeater crossbows",
+            "rule": "Repeater Crossbow"
+          },
+          {
+            "text": "light armour",
+            "rule": "Light Armour"
+          }
+        ]
+      ]
+    },
+    "witch elves": {
+      "stats": [
+        {
+          "Name": "Witch Elf",
+          "M": "5",
+          "WS": "4",
+          "BS": "4",
+          "S": "3",
+          "T": "3",
+          "W": "1",
+          "I": "5",
+          "A": "1",
+          "Ld": "8"
+        },
+        {
+          "Name": "Hag",
+          "M": "5",
+          "WS": "4",
+          "BS": "4",
+          "S": "3",
+          "T": "3",
+          "W": "1",
+          "I": "5",
+          "A": "2",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry",
+      "baseSize": "25 x 25 mm"
+    },
+    "harpies": {
+      "stats": [
+        {
+          "Name": "Harpy",
+          "M": "5",
+          "WS": "3",
+          "BS": "0",
+          "S": "3",
+          "T": "3",
+          "W": "1",
+          "I": "5",
+          "A": "2",
+          "Ld": "6"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry",
+      "baseSize": "25 x 25 mm",
+      "equipment": [
+        "Claws (counts as hand weapons)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "hand weapons",
+            "rule": "Hand Weapon"
+          }
+        ]
+      ]
+    },
+    "sisters of slaughter": {
+      "stats": [
+        {
+          "Name": "Sister of Slaughter",
+          "M": "5",
+          "WS": "6",
+          "BS": "4",
+          "S": "4",
+          "T": "3",
+          "W": "1",
+          "I": "6",
+          "A": "2",
+          "Ld": "9"
+        },
+        {
+          "Name": "Handmaiden of Shards",
+          "M": "5",
+          "WS": "6",
+          "BS": "4",
+          "S": "4",
+          "T": "3",
+          "W": "1",
+          "I": "6",
+          "A": "3",
+          "Ld": "9"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry",
+      "baseSize": "25 x 25 mm",
+      "notes": [
+        "Notes: A Lash & Buckler counts as both a hand weapon and shield and allows the use of the Parry special rule."
+      ]
+    },
+    "cold one knights": {
+      "stats": [
+        {
+          "Name": "Cold One Knight",
+          "M": "-",
+          "WS": "5",
+          "BS": "4",
+          "S": "4",
+          "T": "4",
+          "W": "1",
+          "I": "5",
+          "A": "1",
+          "Ld": "9"
+        },
+        {
+          "Name": "Dread Knight",
+          "M": "-",
+          "WS": "5",
+          "BS": "4",
+          "S": "4",
+          "T": "4",
+          "W": "1",
+          "I": "5",
+          "A": "2",
+          "Ld": "9"
+        },
+        {
+          "Name": "Cold One",
+          "M": "7",
+          "WS": "3",
+          "BS": "-",
+          "S": "4",
+          "T": "-",
+          "W": "-",
+          "I": "2",
+          "A": "2",
+          "Ld": "-"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Heavy cavalry",
+      "baseSize": "30 x 60 mm",
+      "equipment": [
+        "Cold One Knights: Hand weapons, lances, heavy armour and shields",
+        "Cold Ones: Claws and teeth (counts as hand weapons)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "lances",
+            "rule": "Lance"
+          },
+          {
+            "text": "heavy armour",
+            "rule": "Heavy Armour"
+          },
+          {
+            "text": "shields",
+            "rule": "Shield"
+          }
+        ],
+        [
+          {
+            "text": "hand weapons",
+            "rule": "Hand Weapon"
+          }
+        ]
+      ]
+    },
+    "dark riders": {
+      "stats": [
+        {
+          "Name": "Dark Rider",
+          "M": "-",
+          "WS": "4",
+          "BS": "4",
+          "S": "3",
+          "T": "3",
+          "W": "1",
+          "I": "4",
+          "A": "1",
+          "Ld": "8"
+        },
+        {
+          "Name": "Herald",
+          "M": "-",
+          "WS": "4",
+          "BS": "4",
+          "S": "3",
+          "T": "3",
+          "W": "1",
+          "I": "4",
+          "A": "2",
+          "Ld": "8"
+        },
+        {
+          "Name": "Dark Steed",
+          "M": "9",
+          "WS": "3",
+          "BS": "-",
+          "S": "3",
+          "T": "-",
+          "W": "-",
+          "I": "4",
+          "A": "1",
+          "Ld": "-"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Light cavalry",
+      "baseSize": "30 x 60 mm",
+      "equipment": [
+        "Dark Riders: Hand weapons, cavalry spears and light armour",
+        "Dark Steeds: Hooves (counts as hand weapons)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "cavalry spears",
+            "rule": "Cavalry Spear"
+          },
+          {
+            "text": "light armour",
+            "rule": "Light Armour"
+          }
+        ],
+        [
+          {
+            "text": "hand weapons",
+            "rule": "Hand Weapon"
+          }
+        ]
+      ]
+    },
+    "doomfire warlocks": {
+      "stats": [
+        {
+          "Name": "Doomfire Warlock",
+          "M": "-",
+          "WS": "4",
+          "BS": "4",
+          "S": "4",
+          "T": "3",
+          "W": "1",
+          "I": "5",
+          "A": "1",
+          "Ld": "8"
+        },
+        {
+          "Name": "Master",
+          "M": "-",
+          "WS": "4",
+          "BS": "4",
+          "S": "4",
+          "T": "3",
+          "W": "1",
+          "I": "5",
+          "A": "2",
+          "Ld": "8"
+        },
+        {
+          "Name": "Dark Steed",
+          "M": "9",
+          "WS": "3",
+          "BS": "-",
+          "S": "3",
+          "T": "-",
+          "W": "-",
+          "I": "4",
+          "A": "1",
+          "Ld": "-"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Light cavalry",
+      "baseSize": "30 x 60 mm",
+      "equipment": [
+        "Doomfire Warlocks: Hand weapons",
+        "Dark Steeds: Hooves (counts as hand weapons)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapons",
+            "rule": "Hand Weapon"
+          }
+        ],
+        [
+          {
+            "text": "hand weapons",
+            "rule": "Hand Weapon"
+          }
+        ]
+      ]
+    },
+    "cauldron of blood": {
+      "stats": [
+        {
+          "Name": "Cauldron of Blood",
+          "M": "5",
+          "WS": "-",
+          "BS": "-",
+          "S": "5",
+          "T": "5",
+          "W": "5",
+          "I": "-",
+          "A": "-",
+          "Ld": "-"
+        },
+        {
+          "Name": "Witch Elf Crew (x2)",
+          "M": "-",
+          "WS": "4",
+          "BS": "4",
+          "S": "3",
+          "T": "-",
+          "W": "-",
+          "I": "5",
+          "A": "1",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Heavy Chariot",
+      "baseSize": "Min 60 x 100 mm, max 75x100",
+      "armourValue": "4+",
+      "equipment": [
+        "Witch Elf Crew: Two hand weapons"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "hand weapons",
+            "rule": "Hand Weapon"
+          }
+        ]
+      ],
+      "specialRules": [
+        "Close Order",
+        "Will of the Gods",
+        "Elven Reflexes",
+        "Frenzy",
+        "Hatred (High Elves)",
+        "Impact Hits (D6+1)",
+        "Large Target",
+        "Magic Resistance (-1)",
+        "Terror",
+        "Blessings Of Khaine",
+        "Altar of Khaine",
+        "Furious Charge (Witch Elf Crew only)",
+        "Murderous (Witch Elf Crew only)",
+        "Poisoned Attacks (Witch Elf Crew only)"
+      ],
+      "notes": [
+        "Character Mount: A Cauldron of Blood may be included in your army as a character’s mount. If so, its points are added to that of its rider."
+      ]
+    },
+    "scourgerunner chariots": {
+      "stats": [
+        {
+          "Name": "Chariot",
+          "M": "-",
+          "WS": "-",
+          "BS": "-",
+          "S": "4",
+          "T": "4",
+          "W": "4",
+          "I": "-",
+          "A": "-",
+          "Ld": "-"
+        },
+        {
+          "Name": "Beastmaster Crew (x2)",
+          "M": "-",
+          "WS": "4",
+          "BS": "4",
+          "S": "3",
+          "T": "-",
+          "W": "-",
+          "I": "4",
+          "A": "1",
+          "Ld": "8"
+        },
+        {
+          "Name": "Dark Steed (x2)",
+          "M": "9",
+          "WS": "3",
+          "BS": "-",
+          "S": "3",
+          "T": "-",
+          "W": "-",
+          "I": "4",
+          "A": "1",
+          "Ld": "-"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Light chariot",
+      "baseSize": "50 x 100 mm",
+      "armourValue": "5+",
+      "equipment": [
+        "Chariot: Ravager harpoon (see below)",
+        "Beastmaster Crew: Hand weapons, cavalry spears and repeater crossbows",
+        "Dark Steeds: Hooves (counts as hand weapons)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Ravager harpoon",
+            "rule": "Ravager Harpoon"
+          }
+        ],
+        [
+          {
+            "text": "Hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "cavalry spears",
+            "rule": "Cavalry Spear"
+          },
+          {
+            "text": "repeater crossbows",
+            "rule": "Repeater Crossbow"
+          }
+        ],
+        [
+          {
+            "text": "hand weapons",
+            "rule": "Hand Weapon"
+          }
+        ]
+      ],
+      "specialRules": [
+        "Elven Reflexes",
+        "Hatred (High Elves)",
+        "Impact Hits (D6)",
+        "Open Order",
+        "Sea Dragon Cloak",
+        "Swiftstride"
+      ],
+      "notes": [
+        "Character Mount: A Scourgerunner Chariot or Cold One Chariot may be included in your army as a character’s mount. If so, its points are added to that of its rider."
+      ]
+    },
+    "scourgerunner chariot": {
+      "stats": [
+        {
+          "Name": "Chariot",
+          "M": "-",
+          "WS": "-",
+          "BS": "-",
+          "S": "4",
+          "T": "4",
+          "W": "4",
+          "I": "-",
+          "A": "-",
+          "Ld": "-"
+        },
+        {
+          "Name": "Beastmaster Crew (x2)",
+          "M": "-",
+          "WS": "4",
+          "BS": "4",
+          "S": "3",
+          "T": "-",
+          "W": "-",
+          "I": "4",
+          "A": "1",
+          "Ld": "8"
+        },
+        {
+          "Name": "Dark Steed (x2)",
+          "M": "9",
+          "WS": "3",
+          "BS": "-",
+          "S": "3",
+          "T": "-",
+          "W": "-",
+          "I": "4",
+          "A": "1",
+          "Ld": "-"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Light chariot",
+      "baseSize": "50 x 100 mm",
+      "armourValue": "5+",
+      "equipment": [
+        "Chariot: Ravager harpoon (see below)",
+        "Beastmaster Crew: Hand weapons, cavalry spears and repeater crossbows",
+        "Dark Steeds: Hooves (counts as hand weapons)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Ravager harpoon",
+            "rule": "Ravager Harpoon"
+          }
+        ],
+        [
+          {
+            "text": "Hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "cavalry spears",
+            "rule": "Cavalry Spear"
+          },
+          {
+            "text": "repeater crossbows",
+            "rule": "Repeater Crossbow"
+          }
+        ],
+        [
+          {
+            "text": "hand weapons",
+            "rule": "Hand Weapon"
+          }
+        ]
+      ],
+      "specialRules": [
+        "Elven Reflexes",
+        "Hatred (High Elves)",
+        "Impact Hits (D6)",
+        "Open Order",
+        "Sea Dragon Cloak",
+        "Swiftstride"
+      ],
+      "notes": [
+        "Character Mount: A Scourgerunner Chariot or Cold One Chariot may be included in your army as a character’s mount. If so, its points are added to that of its rider."
+      ]
+    },
+    "cold one chariot": {
+      "stats": [
+        {
+          "Name": "Chariot",
+          "M": "-",
+          "WS": "-",
+          "BS": "-",
+          "S": "5",
+          "T": "5",
+          "W": "4",
+          "I": "-",
+          "A": "-",
+          "Ld": "-"
+        },
+        {
+          "Name": "Knight Charioteer (x2)",
+          "M": "-",
+          "WS": "5",
+          "BS": "4",
+          "S": "4",
+          "T": "-",
+          "W": "-",
+          "I": "5",
+          "A": "1",
+          "Ld": "9"
+        },
+        {
+          "Name": "Cold One (x2)",
+          "M": "7",
+          "WS": "3",
+          "BS": "-",
+          "S": "4",
+          "T": "-",
+          "W": "-",
+          "I": "2",
+          "A": "2",
+          "Ld": "-"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Heavy chariot",
+      "baseSize": "50 x 100 mm",
+      "armourValue": "3+",
+      "equipment": [
+        "Knight Charioteers: Hand weapons, cavalry spears and repeater crossbows",
+        "Cold Ones: Claws and teeth (counts as hand weapons)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "cavalry spears",
+            "rule": "Cavalry Spear"
+          },
+          {
+            "text": "repeater crossbows",
+            "rule": "Repeater Crossbow"
+          }
+        ],
+        [
+          {
+            "text": "hand weapons",
+            "rule": "Hand Weapon"
+          }
+        ]
+      ],
+      "specialRules": [
+        "Armour Bane (1, Cold One only)",
+        "Close Order",
+        "Elven Reflexes",
+        "Fear",
+        "First Charge",
+        "Hatred (High Elves)",
+        "Impact Hits (D6+1)",
+        "Stupidity"
+      ],
+      "notes": [
+        "Character Mount: A Scourgerunner Chariot or Cold One Chariot may be included in your army as a character’s mount. If so, its points are added to that of its rider."
+      ]
+    },
+    "bloodwrack shrines": {
+      "stats": [
+        {
+          "Name": "Bloodwrack Shrine",
+          "M": "7",
+          "WS": "-",
+          "BS": "-",
+          "S": "5",
+          "T": "5",
+          "W": "5",
+          "I": "-",
+          "A": "-",
+          "Ld": "-"
+        },
+        {
+          "Name": "Shrinekeeper (x2)",
+          "M": "-",
+          "WS": "4",
+          "BS": "4",
+          "S": "3",
+          "T": "-",
+          "W": "-",
+          "I": "5",
+          "A": "1",
+          "Ld": "8"
+        },
+        {
+          "Name": "Bloodwrack Medusa",
+          "M": "-",
+          "WS": "5",
+          "BS": "5",
+          "S": "4",
+          "T": "-",
+          "W": "-",
+          "I": "5",
+          "A": "3",
+          "Ld": "-"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Heavy chariot",
+      "baseSize": "60 x 100 mm",
+      "armourValue": "4+",
+      "equipment": [
+        "Shrinekeepers: Cavalry spears",
+        "Bloodwrack Medusa: Halberd and Bloodwrack Stare (see below)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Cavalry spears",
+            "rule": "Cavalry Spear"
+          }
+        ],
+        [
+          {
+            "text": "Halberd",
+            "rule": "Halberd"
+          },
+          {
+            "text": "Bloodwrack Stare",
+            "rule": "Bloodwrack Stare"
+          }
+        ]
+      ],
+      "equipmentPerModel": [
+        {
+          "model": "Shrinekeepers",
+          "line": "Cavalry spears"
+        },
+        {
+          "model": "Bloodwrack Medusa",
+          "line": "Halberd and Bloodwrack Stare (see below)"
+        }
+      ],
+      "specialRules": [
+        "Aura of Agony",
+        "Close Order",
+        "Elven Reflexes",
+        "Furious Charge (Bloodwrack Medusa only)",
+        "Hatred (all enemies, Bloodwrack Medusa only)",
+        "Impact Hits (D6+1)",
+        "Large Target",
+        "Magic Resistance (-1)",
+        "Poisoned Attacks",
+        "Terror",
+        "Impetuous"
+      ]
+    },
+    "bloodwrack shrine": {
+      "stats": [
+        {
+          "Name": "Bloodwrack Shrine",
+          "M": "7",
+          "WS": "-",
+          "BS": "-",
+          "S": "5",
+          "T": "5",
+          "W": "5",
+          "I": "-",
+          "A": "-",
+          "Ld": "-"
+        },
+        {
+          "Name": "Shrinekeeper (x2)",
+          "M": "-",
+          "WS": "4",
+          "BS": "4",
+          "S": "3",
+          "T": "-",
+          "W": "-",
+          "I": "5",
+          "A": "1",
+          "Ld": "8"
+        },
+        {
+          "Name": "Bloodwrack Medusa",
+          "M": "-",
+          "WS": "5",
+          "BS": "5",
+          "S": "4",
+          "T": "-",
+          "W": "-",
+          "I": "5",
+          "A": "3",
+          "Ld": "-"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Heavy chariot",
+      "baseSize": "60 x 100 mm",
+      "armourValue": "4+",
+      "equipment": [
+        "Shrinekeepers: Cavalry spears",
+        "Bloodwrack Medusa: Halberd and Bloodwrack Stare (see below)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Cavalry spears",
+            "rule": "Cavalry Spear"
+          }
+        ],
+        [
+          {
+            "text": "Halberd",
+            "rule": "Halberd"
+          },
+          {
+            "text": "Bloodwrack Stare",
+            "rule": "Bloodwrack Stare"
+          }
+        ]
+      ],
+      "equipmentPerModel": [
+        {
+          "model": "Shrinekeepers",
+          "line": "Cavalry spears"
+        },
+        {
+          "model": "Bloodwrack Medusa",
+          "line": "Halberd and Bloodwrack Stare (see below)"
+        }
+      ],
+      "specialRules": [
+        "Aura of Agony",
+        "Close Order",
+        "Elven Reflexes",
+        "Furious Charge (Bloodwrack Medusa only)",
+        "Hatred (all enemies, Bloodwrack Medusa only)",
+        "Impact Hits (D6+1)",
+        "Large Target",
+        "Magic Resistance (-1)",
+        "Poisoned Attacks",
+        "Terror",
+        "Impetuous"
+      ]
+    },
+    "bloodwrack medusa": {
+      "stats": [
+        {
+          "Name": "Bloodwrack Medusa",
+          "M": "7",
+          "WS": "5",
+          "BS": "5",
+          "S": "4",
+          "T": "4",
+          "W": "4",
+          "I": "5",
+          "A": "3",
+          "Ld": "7"
+        }
+      ],
+      "replaceStats": true
+    },
+    "bloodwrack medusas": {
+      "stats": [
+        {
+          "Name": "Bloodwrack Medusa",
+          "M": "7",
+          "WS": "5",
+          "BS": "5",
+          "S": "4",
+          "T": "4",
+          "W": "4",
+          "I": "5",
+          "A": "3",
+          "Ld": "7"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous Creature",
+      "baseSize": "40 x 40 mm",
+      "equipment": [
+        "Hand weapon, Halberd, Bloodwrack Stare (see below) and light armour"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapon",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "Halberd",
+            "rule": "Halberd"
+          },
+          {
+            "text": "Bloodwrack Stare",
+            "rule": "Bloodwrack Stare"
+          },
+          {
+            "text": "light armour",
+            "rule": "Light Armour"
+          }
+        ]
+      ],
+      "equipmentPerModel": [
+        {
+          "model": null,
+          "line": "Hand weapon, Halberd, Bloodwrack Stare (see below) and light armour"
+        }
+      ]
+    },
+    "war hydra": {
+      "stats": [
+        {
+          "Name": "War Hydra",
+          "M": "6",
+          "WS": "4",
+          "BS": "0",
+          "S": "5",
+          "T": "5",
+          "W": "5",
+          "I": "3",
+          "A": "2",
+          "Ld": "6"
+        },
+        {
+          "Name": "Beastmaster Handlers (x2)",
+          "M": "6",
+          "WS": "4",
+          "BS": "-",
+          "S": "3",
+          "T": "-",
+          "W": "-",
+          "I": "4",
+          "A": "1",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Behemoth",
+      "baseSize": "60 x 100 mm (War Hydra), 25 x 25 mm (Beastmaster Handlers)",
+      "armourValue": "5+",
+      "equipment": [
+        "War Hydra: Wicked claws, serrated maws and fiery breath (see below), and scaly skin (counts as heavy armour)",
+        "Beastmaster Handlers: Hand weapons and whips"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Wicked claws",
+            "rule": "Wicked Claws"
+          },
+          {
+            "text": "serrated maws",
+            "rule": "Serrated Maws"
+          },
+          {
+            "text": "fiery breath",
+            "rule": "Fiery Breath (Dark Elves)"
+          },
+          {
+            "text": "heavy armour",
+            "rule": "Heavy Armour"
+          }
+        ],
+        [
+          {
+            "text": "Hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "whips",
+            "rule": "Whip"
+          }
+        ]
+      ]
+    },
+    "kharibdyss": {
+      "stats": [
+        {
+          "Name": "Kharibdyss",
+          "M": "6",
+          "WS": "5",
+          "BS": "0",
+          "S": "7",
+          "T": "6",
+          "W": "5",
+          "I": "4",
+          "A": "5",
+          "Ld": "6"
+        },
+        {
+          "Name": "Beastmaster Handlers (x2)",
+          "M": "6",
+          "WS": "4",
+          "BS": "-",
+          "S": "3",
+          "T": "-",
+          "W": "-",
+          "I": "4",
+          "A": "1",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Behemoth",
+      "baseSize": "60 x 100 mm (Kharibdyss), 25 x 25 mm (Beastmaster Handlers)",
+      "armourValue": "4+",
+      "equipment": [
+        "Kharibdyss: Cavernous maw (see below) and writhing tentacles (see below)",
+        "Beastmaster Handlers: Hand weapons and whips"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Cavernous maw",
+            "rule": "Cavernous Maw"
+          },
+          {
+            "text": "writhing tentacles",
+            "rule": "Writhing Tentacles (Dark Elves)"
+          }
+        ],
+        [
+          {
+            "text": "Hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "whips",
+            "rule": "Whip"
+          }
+        ]
+      ]
+    },
+    "reaper bolt thrower": {
+      "stats": [
+        {
+          "Name": "Reaper Bolt Thrower",
+          "M": "-",
+          "WS": "-",
+          "BS": "-",
+          "S": "-",
+          "T": "6",
+          "W": "2",
+          "I": "-",
+          "A": "-",
+          "Ld": "-"
+        },
+        {
+          "Name": "Dark Elf Crew",
+          "M": "5",
+          "WS": "4",
+          "BS": "4",
+          "S": "3",
+          "T": "3",
+          "W": "2",
+          "I": "4",
+          "A": "2",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "War machine",
+      "baseSize": "50 x 50 (war machine), 25 x 25 (crew)",
+      "equipment": [
+        "Repeater bolt thrower, hand weapons and light armour"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Repeater bolt thrower",
+            "rule": "Repeater Bolt Thrower (Profile)"
+          },
+          {
+            "text": "hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "light armour",
+            "rule": "Light Armour"
+          }
+        ]
+      ]
+    }
+  },
+  "notes": [],
+  "magicItemText": {
+    "executioner-s-axe": {
+      "body": "Notes: When making a roll To Wound for a hit caused with the Executioner’s Axe, a roll of 2+ is always a success, regardless of the target’s Toughness. In addition, a model wielding the Executioner’s Axe gains the Murderous special rule, which applies to this weapon even though it is a magic weapon.",
+      "profiel": [
+        {
+          "naam": "Executioner's Axe (Profile)",
+          "range": "Combat",
+          "strength": "S",
+          "ap": "-2",
+          "specialRules": "Killing Blow, Magical Attacks, Strike Last"
+        }
+      ]
+    },
+    "sword-of-ruin": {
+      "body": "Notes: No armour, Ward or Regeneration saves are permitted against wounds caused by the Sword of Ruin.",
+      "profiel": [
+        {
+          "naam": "Sword of Ruin (Profile)",
+          "range": "Combat",
+          "strength": "S+1",
+          "ap": "*",
+          "specialRules": "Magical Attacks"
+        }
+      ]
+    },
+    "lifetaker": {
+      "body": "Armour Bane (1), Magical Attacks, Multiple Shots (D3+1), Poisoned Attacks",
+      "profiel": [
+        {
+          "naam": "Lifetaker (Profile)",
+          "range": "24\"",
+          "strength": "4",
+          "ap": "-1",
+          "specialRules": "Armour Bane (1), Magical Attacks, Multiple Shots (D3+1), Poisoned Attacks"
+        }
+      ]
+    },
+    "whip-of-agony": {
+      "body": "Notes: Any enemy model that suffers one or more unsaved wounds from the Whip of Agony suffers a -1 modifier to its Toughness characteristic (to a minimum of 1) for the remainder of the game.",
+      "profiel": [
+        {
+          "naam": "Whip of Agony (Profile)",
+          "range": "Combat",
+          "strength": "S+1",
+          "ap": "-1",
+          "specialRules": "Magical Attacks, Strike First"
+        }
+      ]
+    },
+    "shield-of-ghrond": {
+      "body": "The Shield of Ghrond is a shield. In addition, all attacks directed against its bearer suffer a -1 modifier to their Strength characteristic (to a minimum of 1)."
+    },
+    "blood-armour": {
+      "body": "Models whose troop type is ‘infantry’ or ‘cavalry’ only. The Blood Armour is a suit of armour that gives its wearer an armour value of 5+. For each unsaved wound the wearer inflicts, this armour value is improved by 1, to a maximum of 2+."
+    },
+    "pendant-of-khaeleth": {
+      "body": "The Pendant of Khaeleth gives its bearer a 5+ Ward save against any wounds suffered, and a 4+ Ward save against any wounds suffered that were caused by an attack with a Strength of 5 or higher."
+    },
+    "pearl-of-infinite-bleakness": {
+      "body": "The bearer of the Pearl of Infinite Bleakness and any unit they have joined gains the Immune to Psychology special rule."
+    },
+    "banner-of-nagarythe": {
+      "body": "A unit carrying the Banner of Nagarythe gains the Stubborn special rule. In addition, when calculating its combat result, the unit may claim an additional bonus of +1 combat result point."
+    },
+    "standard-of-slaughter": {
+      "body": "When calculating its combat result during a turn in which it charged, a unit carrying the Standard of Slaughter may claim an additional bonus of +D3 combat result points."
+    },
+    "banner-of-har-ganeth": {
+      "body": "A unit carrying the Banner of Har Ganeth improves the Armour Piercing characteristic of its combat weapons by 1."
+    },
+    "cold-blooded-banner": {
+      "body": "Single use. A unit carrying the Cold-blooded Banner may use it after making any test against its Leadership characteristic, including a Break test. When it does, it may re-roll the test."
+    },
+    "black-dragon-egg": {
+      "body": "Single use. During the Command sub-phase of their turn, the bearer of a Black Dragon Egg can consume it. Until your next Command sub-phase, the model has a Toughness characteristic of 6 (which cannot be improved further) and gains noxious breath (see page 18)."
+    },
+    "hydra-s-tooth": {
+      "body": "A Hydra’s Tooth is a missile weapon with the following profile:\nNotes: This weapon can target a specific model within the target unit, such as a champion or a character.",
+      "profiel": [
+        {
+          "naam": "Hydra's Tooth (Profile)",
+          "range": "9\"",
+          "strength": "S",
+          "ap": "-3",
+          "specialRules": "Magical Attacks, Move & Shoot, Multiple Wounds (2), Quick Shot"
+        }
+      ]
+    },
+    "the-guiding-eye": {
+      "body": "Single use. The bearer of the Guiding Eye and any unit they have joined may re-roll any failed rolls To Hit made during the Shooting phase."
+    },
+    "black-staff": {
+      "body": "The bearer of the Black Staff may use it when attempting to cast a spell. If they do so, roll an extra D6 when making the Casting roll and discard the lowest result. However, if a double 1 is rolled on any two of the dice rolled, the spell is miscast."
+    },
+    "focus-familiar": {
+      "body": "Single use. The owner of a Focus Familiar may use it when they attempt to cast a spell. Place a marker (such as a Familiar model) completely within 12\" of the owner. The range (including the range to dispel unless it is a vortex) and all effects of the spell, are measured from this marker, rather than from the owner. If the spell requires a line of sight, this is determined from the marker (which has a 360° vision arc). If the spell remains in play, keep the marker on the board until the spell is dispelled or removed from play."
+    },
+    "tome-of-furion": {
+      "body": "0-1 per model. The bearer of the Tome of Furion knows one more spell (chosen in the usual way) than is normal for their Level of Wizardry."
+    }
+  },
+  "addedUnits": {
+    "core": [
+      {
+        "name_en": "Black Guard of Naggarond",
+        "name_cn": "纳加隆德黑卫",
+        "name_de": "Black Guard of Naggarond",
+        "name_es": "Guardia negra de Naggarond",
+        "name_fr": "Garde Noire de Naggarond",
+        "id": "black-guard-of-naggarond",
+        "points": 15,
+        "minimum": 5,
+        "maximum": 0,
+        "command": [
+          {
+            "name_en": "Tower Master (champion)",
+            "name_cn": "塔主(冠军)",
+            "name_de": "Tower Master (champion)",
+            "name_es": "Castellano (campeón)",
+            "name_fr": "Maître de la Tour (champion)",
+            "points": 7,
+            "magic": {
+              "types": [
+                "weapon",
+                "armor",
+                "talisman",
+                "enchanted-item"
+              ],
+              "maxPoints": 50,
+              "multipleItems": true
+            }
+          },
+          {
+            "name_en": "Standard bearer",
+            "name_cn": "旗手",
+            "name_de": "Standard bearer",
+            "name_es": "Portaestandarte",
+            "name_fr": "Porte-étendard",
+            "points": 7,
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 100
+            }
+          },
+          {
+            "name_en": "Musician",
+            "name_cn": "乐手",
+            "name_de": "Musician",
+            "name_es": "Músico",
+            "name_fr": "Musicien",
+            "points": 7
+          }
+        ],
+        "equipment": [
+          {
+            "name_en": "Hand weapons, Dread halberds",
+            "name_cn": "单手武器, 死亡长戟",
+            "name_de": "Hand weapons, Dread halberds",
+            "name_es": "Armas de mano, Alabardas siniestras",
+            "name_fr": "Armes de base, Hallebardes d’effroi",
+            "points": 0,
+            "perModel": true,
+            "active": true
+          }
+        ],
+        "armor": [
+          {
+            "name_en": "Full plate armour",
+            "name_cn": "全身甲",
+            "name_de": "Full plate armour",
+            "name_es": "Armadura completa",
+            "name_fr": "Armure de plate complète",
+            "points": 0,
+            "perModel": true,
+            "active": true
+          }
+        ],
+        "options": [
+          {
+            "name_en": "Drilled",
+            "name_cn": "受训",
+            "name_de": "Drilled",
+            "name_es": "Bien entrenados",
+            "name_fr": "Bien Entraînés",
+            "points": 0,
+            "perModel": true,
+            "minimum": 0,
+            "maximum": 0,
+            "hidden": true
+          }
+        ],
+        "mounts": [],
+        "items": [],
+        "lores": [],
+        "specialRules": {
+          "name_en": "Close Order, Drilled, Elven Reflexes, Eternal Hatred, Hatred (all enemies), Immune to Psychology, Martial Prowess, Stubborn"
+        },
+        "notes": {},
+        "armyComposition": {
+          "de-renegade-v2-2026-12": {
+            "category": "core",
+            "requiresGeneralIds": [
+              "dark-elf-dreadlord"
+            ],
+            "maxUnits": 1,
+            "limitGroup": "de-v2-core-black-guard",
+            "notes": {
+              "name_en": "If your General is a Dark Elf Dreadlord, 0-1 unit of Black Guard of Naggarond may be taken as a Core choice"
+            }
+          }
+        }
+      }
+    ],
+    "rare": [
+      {
+        "name_en": "Merwyrm",
+        "name_cn": "海龙兽",
+        "name_it": "Merwyrm",
+        "name_de": "Merwyrm",
+        "name_fr": "Wyrm des Mers",
+        "name_es": "Merwyrm",
+        "id": "merwyrms",
+        "points": 200,
+        "armyComposition": {
+          "de-renegade-v2-2026-12": {
+            "category": "rare"
+          }
+        },
+        "command": [],
+        "equipment": [
+          {
+            "name_en": "Lashing talons, Serpentine tail, Briny breath",
+            "name_cn": "尖锐利爪, 蛇形尾击, 咸涩吐息",
+            "name_de": "Peitschende Krallen, Schlangenschwanz, Salziger Atem",
+            "name_es": "Garras Lacerantes, Cola Serpentina, Aliento Salino",
+            "name_fr": "Serres cinglantes, Queue de serpent, Souffle saumâtre",
+            "points": 0,
+            "active": true
+          }
+        ],
+        "armor": [
+          {
+            "name_en": "Heavy armour (Iridescent scales)",
+            "name_cn": "重甲(Iridescent scales)",
+            "name_de": "Schwere Rüstung (Schimmernde Schuppen)",
+            "name_es": "Armadura pesada (Escamas iridiscentes)",
+            "name_fr": "Armure lourde (Écailles irisées)",
+            "points": 0,
+            "active": true
+          }
+        ],
+        "options": [],
+        "mounts": [],
+        "specialRules": {
+          "name_en": "Abyssal Cloak, Close Order, Enfeebling Cold, Impact Hits (D3), Large Target, Stomp Attacks (D3+1), Terror",
+          "name_cn": "深渊暗影, 紧密阵型, 极度深寒, 撞击(D3), 大型目标, 践踏攻击(D3+1), 惊骇",
+          "name_it": "Abyssal Cloak, Close Order, Enfeebling Cold, Impact Hits (D3), Large Target, Stomp Attacks (D3+1), Terror",
+          "name_fr": "Cape Abyssale, Ordre Serré, Froid Engourdissant, Touches d’Impact (D3), Grande Cible, Attaques de Piétinement (D3+1), Terreur",
+          "name_es": "Capa Abisal, Formación Cerrada, Frío Debilitante, Impactos por Carga (D3), Objetivo Grande, Golpetazo (D3+1), Terror",
+          "name_de": "Mantel des Abgrunds, Geschlossene Ränge, Entkräftende Kälte, Aufpralltreffer (W3), Großes Ziel, Stampfattacken (W3+1), Entsetzen"
+        },
+        "notes": {},
+        "minimum": 1,
+        "maximum": 1
+      },
+      {
+        "name_en": "Cauldron of Blood",
+        "id": "cauldron-of-blood",
+        "points": 150,
+        "minimum": 1,
+        "maximum": 1,
+        "command": [],
+        "options": [],
+        "mounts": [],
+        "notes": {},
+        "equipment": [
+          {
+            "name_en": "Two hand weapons",
+            "points": 0,
+            "active": true
+          }
+        ],
+        "armor": [
+          {
+            "name_en": "4+",
+            "points": 0,
+            "active": true
+          }
+        ],
+        "specialRules": {
+          "name_en": "Close Order, Will of the Gods, Elven Reflexes, Frenzy, Hatred (High Elves), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Terror, Blessings Of Khaine, Altar of Khaine, Furious Charge (Witch Elf Crew only), Murderous (Witch Elf Crew only), Poisoned Attacks (Witch Elf Crew only)"
+        },
+        "armyComposition": {
+          "de-renegade-v2-2026-12": {
+            "category": "rare",
+            "maxUnits": 1,
+            "perPoints": 1000,
+            "limitGroup": "de-v2-cauldron",
+            "notes": {
+              "name_en": "0-1 Cauldron of Blood (including character mounts) per 1,000 points"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

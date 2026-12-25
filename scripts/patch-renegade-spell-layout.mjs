@@ -13,6 +13,7 @@
 //
 // Idempotent: al omgezette delen zijn objecten en worden overgeslagen.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { packFile } from './renegade-edition.mjs';
 
 const REN = new URL('../public/renegade/', import.meta.url);
 const droog = process.argv.includes('--droog');
@@ -37,7 +38,7 @@ const velden = (regel) => {
 
 let regels = 0;
 let bestanden = 0;
-for (const bestand of readdirSync(REN).filter((n) => n.endsWith('-renegade-v2.json'))) {
+for (const bestand of readdirSync(REN).filter((n) => n.endsWith(packFile('')))) {
   const url = new URL(bestand, REN);
   const overlay = JSON.parse(readFileSync(url, 'utf8'));
   let schreef = false;

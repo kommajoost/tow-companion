@@ -1,0 +1,2915 @@
+{
+ "id": "de-renegade-v2-2026-12-coverage",
+ "army": "dark-elves",
+ "reference": "de-renegade-v2-2026-12-reference.json",
+ "generatedBy": "scripts/compile-renegade-v2.mjs",
+ "counts": {
+  "applied": 122,
+  "captured": 31,
+  "unresolved": 0,
+  "unsupported": 0,
+  "todo": 0
+ },
+ "blocks": [
+  {
+   "blockId": "b0114",
+   "unitContext": null,
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "composition.sourceRules.Core"
+   ]
+  },
+  {
+   "blockId": "b0117",
+   "unitContext": null,
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "composition.sourceRules.Special"
+   ]
+  },
+  {
+   "blockId": "b0120",
+   "unitContext": null,
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "composition.sourceRules.Rare"
+   ]
+  },
+  {
+   "blockId": "b0122",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "composition.sourceRules.Mercenaries"
+   ]
+  },
+  {
+   "blockId": "b0123",
+   "unitContext": null,
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "composition.sourceRules.Mercenaries"
+   ]
+  },
+  {
+   "blockId": "b0126",
+   "unitContext": null,
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "composition.sourceRules.Allies"
+   ]
+  },
+  {
+   "blockId": "b0128",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "composition.sourceRules.Dark Elves Allies"
+   ]
+  },
+  {
+   "blockId": "b0130",
+   "unitContext": null,
+   "entryKind": "option",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "composition.sourceRules.Battle Standard Bearer"
+   ]
+  },
+  {
+   "blockId": "b0142",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.will-of-the-gods"
+   ]
+  },
+  {
+   "blockId": "b0143",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.will-of-the-gods"
+   ]
+  },
+  {
+   "blockId": "b0144",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.hekarti-s-blessing"
+   ]
+  },
+  {
+   "blockId": "b0145",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.hekarti-s-blessing"
+   ]
+  },
+  {
+   "blockId": "b0146",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.khainite"
+   ]
+  },
+  {
+   "blockId": "b0147",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.khainite"
+   ]
+  },
+  {
+   "blockId": "b0148",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.martial-prowess"
+   ]
+  },
+  {
+   "blockId": "b0149",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.martial-prowess"
+   ]
+  },
+  {
+   "blockId": "b0150",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.martial-prowess"
+   ]
+  },
+  {
+   "blockId": "b0151",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.murderous"
+   ]
+  },
+  {
+   "blockId": "b0152",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.murderous"
+   ]
+  },
+  {
+   "blockId": "b0153",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.murderous"
+   ]
+  },
+  {
+   "blockId": "b0162",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.executioner-s-axe"
+   ]
+  },
+  {
+   "blockId": "b0165",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.sword-of-ruin"
+   ]
+  },
+  {
+   "blockId": "b0168",
+   "unitContext": null,
+   "entryKind": "weapon-profile",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.lifetaker"
+   ]
+  },
+  {
+   "blockId": "b0169",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.whip-of-agony"
+   ]
+  },
+  {
+   "blockId": "b0171",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.whip-of-agony"
+   ]
+  },
+  {
+   "blockId": "b0172",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.whip-of-agony"
+   ]
+  },
+  {
+   "blockId": "b0180",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.pendant-of-khaeleth"
+   ]
+  },
+  {
+   "blockId": "b0184",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.banner-of-nagarythe"
+   ]
+  },
+  {
+   "blockId": "b0191",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.cold-blooded-banner"
+   ]
+  },
+  {
+   "blockId": "b0192",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.cold-blooded-banner"
+   ]
+  },
+  {
+   "blockId": "b0195",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.black-dragon-egg"
+   ]
+  },
+  {
+   "blockId": "b0200",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.hydra-s-tooth"
+   ]
+  },
+  {
+   "blockId": "b0206",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.focus-familiar"
+   ]
+  },
+  {
+   "blockId": "b0207",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.focus-familiar"
+   ]
+  },
+  {
+   "blockId": "b0208",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.tome-of-furion"
+   ]
+  },
+  {
+   "blockId": "b0209",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.tome-of-furion"
+   ]
+  },
+  {
+   "blockId": "b0214",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "lores.lore-of-naggaroth.spell-cursing-word"
+   ]
+  },
+  {
+   "blockId": "b0215",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "lores.lore-of-naggaroth.spell-cursing-word"
+   ]
+  },
+  {
+   "blockId": "b0216",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "lores.lore-of-naggaroth.spell-cursing-word"
+   ]
+  },
+  {
+   "blockId": "b0221",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "lores.lore-of-naggaroth.spell-black-horror"
+   ]
+  },
+  {
+   "blockId": "b0236",
+   "unitContext": {
+    "name": "Dark Elf Nobles",
+    "sourceBlockId": "b0223",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Dark Elf Dreadlord",
+     "Dark Elf Master"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.dark-elf-dreadlord.specialRules",
+    "units.dark-elf-master.specialRules"
+   ]
+  },
+  {
+   "blockId": "b0239",
+   "unitContext": {
+    "name": "Dark Elf Sorceresses",
+    "sourceBlockId": "b0239",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Supreme Sorceress",
+     "Sorceress"
+    ]
+   },
+   "entryKind": "statline",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.supreme-sorceress.points",
+    "units.sorceress.points",
+    "profiles.supreme sorceress",
+    "profiles.sorceress"
+   ]
+  },
+  {
+   "blockId": "b0262",
+   "unitContext": {
+    "name": "High Beastmasters",
+    "sourceBlockId": "b0253",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "High Beastmaster"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.high-beastmaster.specialRules"
+   ]
+  },
+  {
+   "blockId": "b0268",
+   "unitContext": {
+    "name": "Death Hags",
+    "sourceBlockId": "b0267",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Death Hag"
+    ]
+   },
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.death hag.notes"
+   ]
+  },
+  {
+   "blockId": "b0271",
+   "unitContext": {
+    "name": "Death Hags",
+    "sourceBlockId": "b0267",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Death Hag"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.death-hag.specialRules"
+   ]
+  },
+  {
+   "blockId": "b0274",
+   "unitContext": {
+    "name": "Death Hags",
+    "sourceBlockId": "b0267",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Death Hag"
+    ]
+   },
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.gifts-of-khaine"
+   ]
+  },
+  {
+   "blockId": "b0287",
+   "unitContext": {
+    "name": "Khainite Assassins",
+    "sourceBlockId": "b0276",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Khainite Assassin"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.khainite-assassin.specialRules"
+   ]
+  },
+  {
+   "blockId": "b0288",
+   "unitContext": {
+    "name": "Khainite Assassins",
+    "sourceBlockId": "b0276",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Khainite Assassin"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.feint"
+   ]
+  },
+  {
+   "blockId": "b0289",
+   "unitContext": {
+    "name": "Khainite Assassins",
+    "sourceBlockId": "b0276",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Khainite Assassin"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.feint"
+   ]
+  },
+  {
+   "blockId": "b0291",
+   "unitContext": {
+    "name": "Khainite Assassins",
+    "sourceBlockId": "b0276",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Khainite Assassin"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.hidden"
+   ]
+  },
+  {
+   "blockId": "b0292",
+   "unitContext": {
+    "name": "Khainite Assassins",
+    "sourceBlockId": "b0276",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Khainite Assassin"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.hidden"
+   ]
+  },
+  {
+   "blockId": "b0295",
+   "unitContext": {
+    "name": "Khainite Assassins",
+    "sourceBlockId": "b0276",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Khainite Assassin"
+    ]
+   },
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.forbidden-poisons"
+   ]
+  },
+  {
+   "blockId": "b0299",
+   "unitContext": {
+    "name": "Khainite Assassins",
+    "sourceBlockId": "b0276",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Khainite Assassin"
+    ]
+   },
+   "entryKind": "option",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.character-mounts"
+   ]
+  },
+  {
+   "blockId": "b0313",
+   "unitContext": {
+    "name": "Cold One",
+    "sourceBlockId": "b0308",
+    "method": "table-title",
+    "confidence": "high",
+    "profileNames": [
+     "Cold One"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "profiles.cold one.specialRules"
+   ]
+  },
+  {
+   "blockId": "b0321",
+   "unitContext": {
+    "name": "Dark Pegasus",
+    "sourceBlockId": "b0315",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Dark Pegasus"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.dark pegasus.notes"
+   ]
+  },
+  {
+   "blockId": "b0323",
+   "unitContext": {
+    "name": "Dark Elf City Guard",
+    "sourceBlockId": "b0323",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Dark Elf Warrior",
+     "Lordling",
+     "Repeater Crossbowman",
+     "Lordling"
+    ]
+   },
+   "entryKind": "statline",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.dark-elf-warriors.points",
+    "units.repeater-crossbowmen.points",
+    "profiles.dark elf warriors",
+    "profiles.repeater crossbowmen"
+   ]
+  },
+  {
+   "blockId": "b0326",
+   "unitContext": {
+    "name": "Dark Elf City Guard",
+    "sourceBlockId": "b0323",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Dark Elf Warrior",
+     "Lordling",
+     "Repeater Crossbowman",
+     "Lordling"
+    ]
+   },
+   "entryKind": "unit-size",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.dark-elf-warriors.minimum",
+    "units.repeater-crossbowmen.minimum"
+   ]
+  },
+  {
+   "blockId": "b0333",
+   "unitContext": {
+    "name": "Dark Elf City Guard",
+    "sourceBlockId": "b0323",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Dark Elf Warrior",
+     "Lordling",
+     "Repeater Crossbowman",
+     "Lordling"
+    ]
+   },
+   "entryKind": "option",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.dark-elf-warriors.options",
+    "units.repeater-crossbowmen.options"
+   ]
+  },
+  {
+   "blockId": "b0340",
+   "unitContext": {
+    "name": "Black Ark Corsairs",
+    "sourceBlockId": "b0340",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Corsair",
+     "Reaver"
+    ]
+   },
+   "entryKind": "statline",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.black-ark-corsairs.points",
+    "profiles.black ark corsairs"
+   ]
+  },
+  {
+   "blockId": "b0343",
+   "unitContext": {
+    "name": "Black Ark Corsairs",
+    "sourceBlockId": "b0340",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Corsair",
+     "Reaver"
+    ]
+   },
+   "entryKind": "unit-size",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.black-ark-corsairs.minimum"
+   ]
+  },
+  {
+   "blockId": "b0347",
+   "unitContext": {
+    "name": "Black Ark Corsairs",
+    "sourceBlockId": "b0340",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Corsair",
+     "Reaver"
+    ]
+   },
+   "entryKind": "option",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.black-ark-corsairs.options"
+   ]
+  },
+  {
+   "blockId": "b0349",
+   "unitContext": {
+    "name": "Black Ark Corsairs",
+    "sourceBlockId": "b0340",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Corsair",
+     "Reaver"
+    ]
+   },
+   "entryKind": "option",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.black-ark-corsairs.options"
+   ]
+  },
+  {
+   "blockId": "b0350",
+   "unitContext": {
+    "name": "Black Ark Corsairs",
+    "sourceBlockId": "b0340",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Corsair",
+     "Reaver"
+    ]
+   },
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.black ark corsairs.notes"
+   ]
+  },
+  {
+   "blockId": "b0351",
+   "unitContext": {
+    "name": "Black Ark Corsairs",
+    "sourceBlockId": "b0340",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Corsair",
+     "Reaver"
+    ]
+   },
+   "entryKind": "option",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.black-ark-corsairs.options"
+   ]
+  },
+  {
+   "blockId": "b0352",
+   "unitContext": {
+    "name": "Black Ark Corsairs",
+    "sourceBlockId": "b0340",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Corsair",
+     "Reaver"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.black-ark-corsairs.specialRules"
+   ]
+  },
+  {
+   "blockId": "b0355",
+   "unitContext": {
+    "name": "Black Guard Of Naggarond",
+    "sourceBlockId": "b0354",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Black Guard",
+     "Tower Master"
+    ]
+   },
+   "entryKind": "troop-type",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "profiles.black guard of naggarond.troopType",
+    "profiles.black guard of naggarond.troopType"
+   ]
+  },
+  {
+   "blockId": "b0357",
+   "unitContext": {
+    "name": "Black Guard Of Naggarond",
+    "sourceBlockId": "b0354",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Black Guard",
+     "Tower Master"
+    ]
+   },
+   "entryKind": "unit-size",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.black-guard-of-naggarond.minimum",
+    "units.black-guard-of-naggarond.minimum"
+   ]
+  },
+  {
+   "blockId": "b0361",
+   "unitContext": {
+    "name": "Black Guard Of Naggarond",
+    "sourceBlockId": "b0354",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Black Guard",
+     "Tower Master"
+    ]
+   },
+   "entryKind": "option",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.black-guard-of-naggarond.options",
+    "units.black-guard-of-naggarond.options"
+   ]
+  },
+  {
+   "blockId": "b0363",
+   "unitContext": {
+    "name": "Black Guard Of Naggarond",
+    "sourceBlockId": "b0354",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Black Guard",
+     "Tower Master"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.black-guard-of-naggarond.specialRules",
+    "units.black-guard-of-naggarond.specialRules"
+   ]
+  },
+  {
+   "blockId": "b0364",
+   "unitContext": {
+    "name": "Black Guard Of Naggarond",
+    "sourceBlockId": "b0354",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Black Guard",
+     "Tower Master"
+    ]
+   },
+   "entryKind": "weapon-profile",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.dread-halberd.weaponProfile"
+   ]
+  },
+  {
+   "blockId": "b0365",
+   "unitContext": {
+    "name": "Black Guard Of Naggarond",
+    "sourceBlockId": "b0354",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Black Guard",
+     "Tower Master"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.black guard of naggarond.notes"
+   ]
+  },
+  {
+   "blockId": "b0367",
+   "unitContext": {
+    "name": "Har Ganeth Executioners",
+    "sourceBlockId": "b0367",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Executioner",
+     "Draich Master"
+    ]
+   },
+   "entryKind": "statline",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.har-ganeth-executioners.points",
+    "profiles.har ganeth executioners"
+   ]
+  },
+  {
+   "blockId": "b0370",
+   "unitContext": {
+    "name": "Har Ganeth Executioners",
+    "sourceBlockId": "b0367",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Executioner",
+     "Draich Master"
+    ]
+   },
+   "entryKind": "unit-size",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.har-ganeth-executioners.minimum"
+   ]
+  },
+  {
+   "blockId": "b0374",
+   "unitContext": {
+    "name": "Har Ganeth Executioners",
+    "sourceBlockId": "b0367",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Executioner",
+     "Draich Master"
+    ]
+   },
+   "entryKind": "option",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.har-ganeth-executioners.options"
+   ]
+  },
+  {
+   "blockId": "b0375",
+   "unitContext": {
+    "name": "Har Ganeth Executioners",
+    "sourceBlockId": "b0367",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Executioner",
+     "Draich Master"
+    ]
+   },
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.har ganeth executioners.notes"
+   ]
+  },
+  {
+   "blockId": "b0376",
+   "unitContext": {
+    "name": "Har Ganeth Executioners",
+    "sourceBlockId": "b0367",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Executioner",
+     "Draich Master"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.har-ganeth-executioners.specialRules"
+   ]
+  },
+  {
+   "blockId": "b0377",
+   "unitContext": {
+    "name": "Har Ganeth Executioners",
+    "sourceBlockId": "b0367",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Executioner",
+     "Draich Master"
+    ]
+   },
+   "entryKind": "weapon-profile",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.har-ganeth.weaponProfile"
+   ]
+  },
+  {
+   "blockId": "b0382",
+   "unitContext": {
+    "name": "Dark Elf Shades",
+    "sourceBlockId": "b0378",
+    "method": "table-title",
+    "confidence": "high",
+    "profileNames": [
+     "Shade",
+     "Bloodshade"
+    ]
+   },
+   "entryKind": "equipment",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.dark elf shades.equipment"
+   ]
+  },
+  {
+   "blockId": "b0386",
+   "unitContext": {
+    "name": "Dark Elf Shades",
+    "sourceBlockId": "b0378",
+    "method": "table-title",
+    "confidence": "high",
+    "profileNames": [
+     "Shade",
+     "Bloodshade"
+    ]
+   },
+   "entryKind": "option",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.dark-elf-shades.options"
+   ]
+  },
+  {
+   "blockId": "b0387",
+   "unitContext": {
+    "name": "Dark Elf Shades",
+    "sourceBlockId": "b0378",
+    "method": "table-title",
+    "confidence": "high",
+    "profileNames": [
+     "Shade",
+     "Bloodshade"
+    ]
+   },
+   "entryKind": "option",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.dark-elf-shades.options"
+   ]
+  },
+  {
+   "blockId": "b0388",
+   "unitContext": {
+    "name": "Dark Elf Shades",
+    "sourceBlockId": "b0378",
+    "method": "table-title",
+    "confidence": "high",
+    "profileNames": [
+     "Shade",
+     "Bloodshade"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.dark-elf-shades.specialRules"
+   ]
+  },
+  {
+   "blockId": "b0390",
+   "unitContext": {
+    "name": "Witch Elves",
+    "sourceBlockId": "b0390",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Witch Elf",
+     "Hag"
+    ]
+   },
+   "entryKind": "statline",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "profiles.witch elves",
+    "profiles.witch elves"
+   ]
+  },
+  {
+   "blockId": "b0393",
+   "unitContext": {
+    "name": "Witch Elves",
+    "sourceBlockId": "b0390",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Witch Elf",
+     "Hag"
+    ]
+   },
+   "entryKind": "unit-size",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.witch-elves.minimum",
+    "units.witch-elves.minimum"
+   ]
+  },
+  {
+   "blockId": "b0397",
+   "unitContext": {
+    "name": "Witch Elves",
+    "sourceBlockId": "b0390",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Witch Elf",
+     "Hag"
+    ]
+   },
+   "entryKind": "option",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.witch-elves.options",
+    "units.witch-elves.options"
+   ]
+  },
+  {
+   "blockId": "b0398",
+   "unitContext": {
+    "name": "Witch Elves",
+    "sourceBlockId": "b0390",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Witch Elf",
+     "Hag"
+    ]
+   },
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.witch elves.notes"
+   ]
+  },
+  {
+   "blockId": "h0005",
+   "unitContext": {
+    "name": "Witch Elves",
+    "sourceBlockId": "b0390",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Witch Elf",
+     "Hag"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.witch-elves.specialRules",
+    "units.witch-elves.specialRules"
+   ]
+  },
+  {
+   "blockId": "b0406",
+   "unitContext": {
+    "name": "Sisters of Slaughter",
+    "sourceBlockId": "b0406",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Sister of Slaughter",
+     "Handmaiden of Shards"
+    ]
+   },
+   "entryKind": "statline",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.sisters-of-slaughter.points",
+    "profiles.sisters of slaughter"
+   ]
+  },
+  {
+   "blockId": "b0409",
+   "unitContext": {
+    "name": "Sisters of Slaughter",
+    "sourceBlockId": "b0406",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Sister of Slaughter",
+     "Handmaiden of Shards"
+    ]
+   },
+   "entryKind": "unit-size",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.sisters-of-slaughter.minimum"
+   ]
+  },
+  {
+   "blockId": "b0414",
+   "unitContext": {
+    "name": "Sisters of Slaughter",
+    "sourceBlockId": "b0406",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Sister of Slaughter",
+     "Handmaiden of Shards"
+    ]
+   },
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.sisters of slaughter.notes"
+   ]
+  },
+  {
+   "blockId": "h0006",
+   "unitContext": {
+    "name": "Sisters of Slaughter",
+    "sourceBlockId": "b0406",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Sister of Slaughter",
+     "Handmaiden of Shards"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.sisters-of-slaughter.specialRules"
+   ]
+  },
+  {
+   "blockId": "b0416",
+   "unitContext": {
+    "name": "Sisters of Slaughter",
+    "sourceBlockId": "b0406",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Sister of Slaughter",
+     "Handmaiden of Shards"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.dance-of-death"
+   ]
+  },
+  {
+   "blockId": "b0417",
+   "unitContext": {
+    "name": "Sisters of Slaughter",
+    "sourceBlockId": "b0406",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Sister of Slaughter",
+     "Handmaiden of Shards"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.first-to-the-fray"
+   ]
+  },
+  {
+   "blockId": "b0418",
+   "unitContext": {
+    "name": "Sisters of Slaughter",
+    "sourceBlockId": "b0406",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Sister of Slaughter",
+     "Handmaiden of Shards"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.first-to-the-fray"
+   ]
+  },
+  {
+   "blockId": "b0420",
+   "unitContext": {
+    "name": "Sisters of Slaughter",
+    "sourceBlockId": "b0406",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Sister of Slaughter",
+     "Handmaiden of Shards"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new",
+    "todo"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.sisters of slaughter.notes"
+   ],
+   "reason": "met de hand toegepast: notitie staat geel, maar hoort bij het wapen dat de speler kiest"
+  },
+  {
+   "blockId": "b0422",
+   "unitContext": {
+    "name": "Cold One Knights",
+    "sourceBlockId": "b0422",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Cold One Knight",
+     "Dread Knight",
+     "Cold One"
+    ]
+   },
+   "entryKind": "statline",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.cold-one-knights.points",
+    "profiles.cold one knights"
+   ]
+  },
+  {
+   "blockId": "b0425",
+   "unitContext": {
+    "name": "Cold One Knights",
+    "sourceBlockId": "b0422",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Cold One Knight",
+     "Dread Knight",
+     "Cold One"
+    ]
+   },
+   "entryKind": "unit-size",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.cold-one-knights.minimum"
+   ]
+  },
+  {
+   "blockId": "b0430",
+   "unitContext": {
+    "name": "Cold One Knights",
+    "sourceBlockId": "b0422",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Cold One Knight",
+     "Dread Knight",
+     "Cold One"
+    ]
+   },
+   "entryKind": "option",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.cold-one-knights.options"
+   ]
+  },
+  {
+   "blockId": "b0432",
+   "unitContext": {
+    "name": "Cold One Knights",
+    "sourceBlockId": "b0422",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Cold One Knight",
+     "Dread Knight",
+     "Cold One"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.cold-one-knights.specialRules"
+   ]
+  },
+  {
+   "blockId": "b0433",
+   "unitContext": {
+    "name": "Dark Riders",
+    "sourceBlockId": "b0433",
+    "method": "table-title",
+    "confidence": "high",
+    "profileNames": [
+     "Dark Rider",
+     "Herald",
+     "Dark Steed"
+    ]
+   },
+   "entryKind": "statline",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.dark-riders.points",
+    "profiles.dark riders"
+   ]
+  },
+  {
+   "blockId": "b0440",
+   "unitContext": {
+    "name": "Dark Riders",
+    "sourceBlockId": "b0433",
+    "method": "table-title",
+    "confidence": "high",
+    "profileNames": [
+     "Dark Rider",
+     "Herald",
+     "Dark Steed"
+    ]
+   },
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.dark riders.notes"
+   ]
+  },
+  {
+   "blockId": "b0441",
+   "unitContext": {
+    "name": "Dark Riders",
+    "sourceBlockId": "b0433",
+    "method": "table-title",
+    "confidence": "high",
+    "profileNames": [
+     "Dark Rider",
+     "Herald",
+     "Dark Steed"
+    ]
+   },
+   "entryKind": "option",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.dark-riders.options"
+   ]
+  },
+  {
+   "blockId": "b0447",
+   "unitContext": {
+    "name": "Doomfire Warlocks",
+    "sourceBlockId": "b0444",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Doomfire Warlock",
+     "Master",
+     "Dark Steed"
+    ]
+   },
+   "entryKind": "unit-size",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.doomfire-warlocks.minimum"
+   ]
+  },
+  {
+   "blockId": "b0454",
+   "unitContext": {
+    "name": "Doomfire Warlocks",
+    "sourceBlockId": "b0444",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Doomfire Warlock",
+     "Master",
+     "Dark Steed"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.cursed-coven"
+   ]
+  },
+  {
+   "blockId": "b0455",
+   "unitContext": {
+    "name": "Doomfire Warlocks",
+    "sourceBlockId": "b0444",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Doomfire Warlock",
+     "Master",
+     "Dark Steed"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.cursed-coven"
+   ]
+  },
+  {
+   "blockId": "b0456",
+   "unitContext": {
+    "name": "Doomfire Warlocks",
+    "sourceBlockId": "b0444",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Doomfire Warlock",
+     "Master",
+     "Dark Steed"
+    ]
+   },
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.cursed-coven"
+   ]
+  },
+  {
+   "blockId": "b0457",
+   "unitContext": {
+    "name": "Doomfire Warlocks",
+    "sourceBlockId": "b0444",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Doomfire Warlock",
+     "Master",
+     "Dark Steed"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.dark-runes"
+   ]
+  },
+  {
+   "blockId": "b0458",
+   "unitContext": {
+    "name": "Doomfire Warlocks",
+    "sourceBlockId": "b0444",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Doomfire Warlock",
+     "Master",
+     "Dark Steed"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.dark-runes"
+   ]
+  },
+  {
+   "blockId": "b0460",
+   "unitContext": {
+    "name": "Cauldron of Blood",
+    "sourceBlockId": "b0460",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Cauldron of Blood",
+     "Witch Elf Crew (x2)"
+    ]
+   },
+   "entryKind": "statline",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "profiles.cauldron of blood"
+   ]
+  },
+  {
+   "blockId": "b0462",
+   "unitContext": {
+    "name": "Cauldron of Blood",
+    "sourceBlockId": "b0460",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Cauldron of Blood",
+     "Witch Elf Crew (x2)"
+    ]
+   },
+   "entryKind": "base-size",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.cauldron of blood.baseSize"
+   ]
+  },
+  {
+   "blockId": "b0467",
+   "unitContext": {
+    "name": "Cauldron of Blood",
+    "sourceBlockId": "b0460",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Cauldron of Blood",
+     "Witch Elf Crew (x2)"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.cauldron-of-blood.specialRules"
+   ]
+  },
+  {
+   "blockId": "b0468",
+   "unitContext": {
+    "name": "Cauldron of Blood",
+    "sourceBlockId": "b0460",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Cauldron of Blood",
+     "Witch Elf Crew (x2)"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.cauldron of blood.notes"
+   ]
+  },
+  {
+   "blockId": "b0469",
+   "unitContext": {
+    "name": "Cauldron of Blood",
+    "sourceBlockId": "b0460",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Cauldron of Blood",
+     "Witch Elf Crew (x2)"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.altar-of-khaine"
+   ]
+  },
+  {
+   "blockId": "b0470",
+   "unitContext": {
+    "name": "Cauldron of Blood",
+    "sourceBlockId": "b0460",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Cauldron of Blood",
+     "Witch Elf Crew (x2)"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.altar-of-khaine"
+   ]
+  },
+  {
+   "blockId": "b0471",
+   "unitContext": {
+    "name": "Cauldron of Blood",
+    "sourceBlockId": "b0460",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Cauldron of Blood",
+     "Witch Elf Crew (x2)"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.blessings-of-khaine"
+   ]
+  },
+  {
+   "blockId": "b0472",
+   "unitContext": {
+    "name": "Cauldron of Blood",
+    "sourceBlockId": "b0460",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Cauldron of Blood",
+     "Witch Elf Crew (x2)"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.blessings-of-khaine"
+   ]
+  },
+  {
+   "blockId": "b0473",
+   "unitContext": {
+    "name": "Cauldron of Blood",
+    "sourceBlockId": "b0460",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Cauldron of Blood",
+     "Witch Elf Crew (x2)"
+    ]
+   },
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.blessings-of-khaine"
+   ]
+  },
+  {
+   "blockId": "b0474",
+   "unitContext": {
+    "name": "Cauldron of Blood",
+    "sourceBlockId": "b0460",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Cauldron of Blood",
+     "Witch Elf Crew (x2)"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.blessings-of-khaine"
+   ]
+  },
+  {
+   "blockId": "b0475",
+   "unitContext": {
+    "name": "Cauldron of Blood",
+    "sourceBlockId": "b0460",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Cauldron of Blood",
+     "Witch Elf Crew (x2)"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.blessings-of-khaine"
+   ]
+  },
+  {
+   "blockId": "b0476",
+   "unitContext": {
+    "name": "Cauldron of Blood",
+    "sourceBlockId": "b0460",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Cauldron of Blood",
+     "Witch Elf Crew (x2)"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.blessings-of-khaine"
+   ]
+  },
+  {
+   "blockId": "b0486",
+   "unitContext": {
+    "name": "Scourgerunner Chariots",
+    "sourceBlockId": "b0478",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Chariot",
+     "Beastmaster Crew (x2)",
+     "Dark Steed (x2)"
+    ]
+   },
+   "entryKind": "weapon-profile",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.ravager-harpoon.weaponProfile"
+   ]
+  },
+  {
+   "blockId": "b0488",
+   "unitContext": {
+    "name": "Cold One Chariots",
+    "sourceBlockId": "b0488",
+    "method": "table-title",
+    "confidence": "high",
+    "profileNames": [
+     "Chariot",
+     "Knight Charioteer (x2)",
+     "Cold One (x2)"
+    ]
+   },
+   "entryKind": "statline",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.cold-one-chariots.points",
+    "profiles.cold one chariot"
+   ]
+  },
+  {
+   "blockId": "b0492",
+   "unitContext": {
+    "name": "Cold One Chariots",
+    "sourceBlockId": "b0488",
+    "method": "table-title",
+    "confidence": "high",
+    "profileNames": [
+     "Chariot",
+     "Knight Charioteer (x2)",
+     "Cold One (x2)"
+    ]
+   },
+   "entryKind": "armour-value",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.cold one chariot.armourValue"
+   ]
+  },
+  {
+   "blockId": "b0498",
+   "unitContext": {
+    "name": "Bloodwrack Shrine",
+    "sourceBlockId": "b0498",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Bloodwrack Shrine",
+     "Shrinekeeper (x2)",
+     "Bloodwrack Medusa"
+    ]
+   },
+   "entryKind": "statline",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.bloodwrack-shrines.points",
+    "profiles.bloodwrack shrines"
+   ]
+  },
+  {
+   "blockId": "b0504",
+   "unitContext": {
+    "name": "Bloodwrack Shrine",
+    "sourceBlockId": "b0498",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Bloodwrack Shrine",
+     "Shrinekeeper (x2)",
+     "Bloodwrack Medusa"
+    ]
+   },
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.bloodwrack shrines.notes"
+   ]
+  },
+  {
+   "blockId": "b0505",
+   "unitContext": {
+    "name": "Bloodwrack Shrine",
+    "sourceBlockId": "b0498",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Bloodwrack Shrine",
+     "Shrinekeeper (x2)",
+     "Bloodwrack Medusa"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.bloodwrack-shrines.specialRules"
+   ]
+  },
+  {
+   "blockId": "b0506",
+   "unitContext": {
+    "name": "Bloodwrack Shrine",
+    "sourceBlockId": "b0498",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Bloodwrack Shrine",
+     "Shrinekeeper (x2)",
+     "Bloodwrack Medusa"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.aura-of-agony"
+   ]
+  },
+  {
+   "blockId": "b0507",
+   "unitContext": {
+    "name": "Bloodwrack Shrine",
+    "sourceBlockId": "b0498",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Bloodwrack Shrine",
+     "Shrinekeeper (x2)",
+     "Bloodwrack Medusa"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.aura-of-agony"
+   ]
+  },
+  {
+   "blockId": "b0508",
+   "unitContext": {
+    "name": "Bloodwrack Shrine",
+    "sourceBlockId": "b0498",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Bloodwrack Shrine",
+     "Shrinekeeper (x2)",
+     "Bloodwrack Medusa"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.aura-of-agony"
+   ]
+  },
+  {
+   "blockId": "b0509",
+   "unitContext": {
+    "name": "Bloodwrack Shrine",
+    "sourceBlockId": "b0498",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Bloodwrack Shrine",
+     "Shrinekeeper (x2)",
+     "Bloodwrack Medusa"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.aura-of-agony"
+   ]
+  },
+  {
+   "blockId": "b0510",
+   "unitContext": {
+    "name": "Bloodwrack Shrine",
+    "sourceBlockId": "b0498",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Bloodwrack Shrine",
+     "Shrinekeeper (x2)",
+     "Bloodwrack Medusa"
+    ]
+   },
+   "entryKind": "weapon-profile",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.bloodwrack-stare-ranged.weaponProfile",
+    "rules.bloodwrack-stare-combat.weaponProfile"
+   ]
+  },
+  {
+   "blockId": "b0511",
+   "unitContext": {
+    "name": "Bloodwrack Shrine",
+    "sourceBlockId": "b0498",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Bloodwrack Shrine",
+     "Shrinekeeper (x2)",
+     "Bloodwrack Medusa"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.bloodwrack shrines.notes"
+   ]
+  },
+  {
+   "blockId": "b0530",
+   "unitContext": {
+    "name": "Manticore",
+    "sourceBlockId": "b0530",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Manticore"
+    ]
+   },
+   "entryKind": "statline",
+   "changeKinds": [
+    "changed",
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "profiles.manticore"
+   ]
+  },
+  {
+   "blockId": "b0531",
+   "unitContext": {
+    "name": "Manticore",
+    "sourceBlockId": "b0530",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Manticore"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "changed"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.manticore.notes"
+   ]
+  },
+  {
+   "blockId": "b0546",
+   "unitContext": {
+    "name": "War Hydra",
+    "sourceBlockId": "b0546",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "War Hydra",
+     "Beastmaster Handlers (x2)"
+    ]
+   },
+   "entryKind": "statline",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.war-hydra.points",
+    "units.war-hydra.points",
+    "profiles.war hydra",
+    "profiles.war hydra"
+   ]
+  },
+  {
+   "blockId": "b0550",
+   "unitContext": {
+    "name": "War Hydra",
+    "sourceBlockId": "b0546",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "War Hydra",
+     "Beastmaster Handlers (x2)"
+    ]
+   },
+   "entryKind": "armour-value",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.war hydra.armourValue"
+   ]
+  },
+  {
+   "blockId": "b0552",
+   "unitContext": {
+    "name": "War Hydra",
+    "sourceBlockId": "b0546",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "War Hydra",
+     "Beastmaster Handlers (x2)"
+    ]
+   },
+   "entryKind": "list",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.war hydra.notes"
+   ]
+  },
+  {
+   "blockId": "b0553",
+   "unitContext": {
+    "name": "War Hydra",
+    "sourceBlockId": "b0546",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "War Hydra",
+     "Beastmaster Handlers (x2)"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.war-hydra.specialRules",
+    "units.war-hydra.specialRules"
+   ]
+  },
+  {
+   "blockId": "b0554",
+   "unitContext": {
+    "name": "War Hydra",
+    "sourceBlockId": "b0546",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "War Hydra",
+     "Beastmaster Handlers (x2)"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.if-one-head-is-severed-another-takes-its-place"
+   ]
+  },
+  {
+   "blockId": "b0555",
+   "unitContext": {
+    "name": "War Hydra",
+    "sourceBlockId": "b0546",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "War Hydra",
+     "Beastmaster Handlers (x2)"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.if-one-head-is-severed-another-takes-its-place"
+   ]
+  },
+  {
+   "blockId": "b0558",
+   "unitContext": {
+    "name": "War Hydra",
+    "sourceBlockId": "b0546",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "War Hydra",
+     "Beastmaster Handlers (x2)"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.r-s-ap-special-rules"
+   ]
+  },
+  {
+   "blockId": "b0559",
+   "unitContext": {
+    "name": "War Hydra",
+    "sourceBlockId": "b0546",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "War Hydra",
+     "Beastmaster Handlers (x2)"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.r-s-ap-special-rules"
+   ]
+  },
+  {
+   "blockId": "b0563",
+   "unitContext": {
+    "name": "Bloodwrack Medusa",
+    "sourceBlockId": "b0563",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Bloodwrack Medusa"
+    ]
+   },
+   "entryKind": "statline",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "profiles.bloodwrack medusas"
+   ]
+  },
+  {
+   "blockId": "b0567",
+   "unitContext": {
+    "name": "Bloodwrack Medusa",
+    "sourceBlockId": "b0563",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Bloodwrack Medusa"
+    ]
+   },
+   "entryKind": "equipment",
+   "changeKinds": [
+    "changed",
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.bloodwrack medusas.equipment"
+   ]
+  },
+  {
+   "blockId": "b0568",
+   "unitContext": {
+    "name": "Bloodwrack Medusa",
+    "sourceBlockId": "b0563",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Bloodwrack Medusa"
+    ]
+   },
+   "entryKind": "special-rules",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.bloodwrack-medusas.specialRules"
+   ]
+  },
+  {
+   "blockId": "b0569",
+   "unitContext": {
+    "name": "Bloodwrack Medusa",
+    "sourceBlockId": "b0563",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Bloodwrack Medusa"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.bloodwrack medusas.notes"
+   ]
+  },
+  {
+   "blockId": "b0570",
+   "unitContext": {
+    "name": "Bloodwrack Medusa",
+    "sourceBlockId": "b0563",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Bloodwrack Medusa"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.bloodwrack medusas.notes"
+   ]
+  },
+  {
+   "blockId": "b0571",
+   "unitContext": {
+    "name": "Bloodwrack Medusa",
+    "sourceBlockId": "b0563",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Bloodwrack Medusa"
+    ]
+   },
+   "entryKind": "weapon-profile",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.bloodwrack-stare-ranged.weaponProfile",
+    "rules.bloodwrack-stare-combat.weaponProfile"
+   ]
+  },
+  {
+   "blockId": "b0572",
+   "unitContext": {
+    "name": "Bloodwrack Medusa",
+    "sourceBlockId": "b0563",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Bloodwrack Medusa"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.bloodwrack medusas.notes"
+   ]
+  },
+  {
+   "blockId": "b0574",
+   "unitContext": {
+    "name": "Kharibdyss",
+    "sourceBlockId": "b0574",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Kharibdyss",
+     "Beastmaster Handlers (x2)"
+    ]
+   },
+   "entryKind": "statline",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.kharibdyss.points",
+    "units.kharibdyss.points",
+    "profiles.kharibdyss",
+    "profiles.kharibdyss"
+   ]
+  },
+  {
+   "blockId": "b0578",
+   "unitContext": {
+    "name": "Kharibdyss",
+    "sourceBlockId": "b0574",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Kharibdyss",
+     "Beastmaster Handlers (x2)"
+    ]
+   },
+   "entryKind": "armour-value",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.kharibdyss.armourValue"
+   ]
+  },
+  {
+   "blockId": "b0583",
+   "unitContext": {
+    "name": "Kharibdyss",
+    "sourceBlockId": "b0574",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Kharibdyss",
+     "Beastmaster Handlers (x2)"
+    ]
+   },
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.abyssal-howl"
+   ]
+  },
+  {
+   "blockId": "b0584",
+   "unitContext": {
+    "name": "Kharibdyss",
+    "sourceBlockId": "b0574",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Kharibdyss",
+     "Beastmaster Handlers (x2)"
+    ]
+   },
+   "entryKind": "weapon-profile",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.cavernous-maw.weaponProfile"
+   ]
+  },
+  {
+   "blockId": "b0587",
+   "unitContext": {
+    "name": "Reaper Bolt Thrower",
+    "sourceBlockId": "b0587",
+    "method": "table-title",
+    "confidence": "high",
+    "profileNames": [
+     "Reaper Bolt Thrower -",
+     "Dark Elf Crew 5"
+    ]
+   },
+   "entryKind": "statline",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "units.reaper-bolt-throwers.points",
+    "profiles.reaper bolt thrower"
+   ]
+  }
+ ]
+}

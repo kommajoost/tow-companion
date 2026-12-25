@@ -4,27 +4,15 @@
  "reference": "de-renegade-v2-reference.json",
  "generatedBy": "scripts/compile-renegade-v2.mjs",
  "counts": {
-  "applied": 122,
-  "captured": 31,
+  "applied": 86,
+  "captured": 14,
   "unresolved": 0,
   "unsupported": 0,
   "todo": 0
  },
  "blocks": [
   {
-   "blockId": "b0114",
-   "unitContext": null,
-   "entryKind": "list",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "composition.sourceRules.Core"
-   ]
-  },
-  {
-   "blockId": "b0117",
+   "blockId": "b0083",
    "unitContext": null,
    "entryKind": "list",
    "changeKinds": [
@@ -36,7 +24,7 @@
    ]
   },
   {
-   "blockId": "b0120",
+   "blockId": "b0086",
    "unitContext": null,
    "entryKind": "list",
    "changeKinds": [
@@ -48,67 +36,7 @@
    ]
   },
   {
-   "blockId": "b0122",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "composition.sourceRules.Mercenaries"
-   ]
-  },
-  {
-   "blockId": "b0123",
-   "unitContext": null,
-   "entryKind": "list",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "composition.sourceRules.Mercenaries"
-   ]
-  },
-  {
-   "blockId": "b0126",
-   "unitContext": null,
-   "entryKind": "list",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "composition.sourceRules.Allies"
-   ]
-  },
-  {
-   "blockId": "b0128",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "composition.sourceRules.Dark Elves Allies"
-   ]
-  },
-  {
-   "blockId": "b0130",
-   "unitContext": null,
-   "entryKind": "option",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "composition.sourceRules.Battle Standard Bearer"
-   ]
-  },
-  {
-   "blockId": "b0142",
+   "blockId": "b0105",
    "unitContext": null,
    "entryKind": "paragraph",
    "changeKinds": [
@@ -120,7 +48,7 @@
    ]
   },
   {
-   "blockId": "b0143",
+   "blockId": "b0106",
    "unitContext": null,
    "entryKind": "paragraph",
    "changeKinds": [
@@ -129,6 +57,90 @@
    "status": "applied",
    "targets": [
     "rules.will-of-the-gods"
+   ]
+  },
+  {
+   "blockId": "b0107",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.hekarti-s-blessing"
+   ]
+  },
+  {
+   "blockId": "b0108",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.hekarti-s-blessing"
+   ]
+  },
+  {
+   "blockId": "b0111",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.murderous"
+   ]
+  },
+  {
+   "blockId": "b0112",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.murderous"
+   ]
+  },
+  {
+   "blockId": "b0113",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "rules.murderous"
+   ]
+  },
+  {
+   "blockId": "b0129",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.whip-of-agony"
+   ]
+  },
+  {
+   "blockId": "b0131",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "magicItemText.whip-of-agony"
    ]
   },
   {
@@ -140,79 +152,7 @@
    ],
    "status": "applied",
    "targets": [
-    "rules.hekarti-s-blessing"
-   ]
-  },
-  {
-   "blockId": "b0145",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.hekarti-s-blessing"
-   ]
-  },
-  {
-   "blockId": "b0146",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.khainite"
-   ]
-  },
-  {
-   "blockId": "b0147",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.khainite"
-   ]
-  },
-  {
-   "blockId": "b0148",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.martial-prowess"
-   ]
-  },
-  {
-   "blockId": "b0149",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.martial-prowess"
-   ]
-  },
-  {
-   "blockId": "b0150",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.martial-prowess"
+    "magicItemText.banner-of-nagarythe"
    ]
   },
   {
@@ -224,7 +164,7 @@
    ],
    "status": "applied",
    "targets": [
-    "rules.murderous"
+    "magicItemText.cold-blooded-banner"
    ]
   },
   {
@@ -236,143 +176,11 @@
    ],
    "status": "applied",
    "targets": [
-    "rules.murderous"
-   ]
-  },
-  {
-   "blockId": "b0153",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.murderous"
-   ]
-  },
-  {
-   "blockId": "b0162",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "magicItemText.executioner-s-axe"
-   ]
-  },
-  {
-   "blockId": "b0165",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "magicItemText.sword-of-ruin"
-   ]
-  },
-  {
-   "blockId": "b0168",
-   "unitContext": null,
-   "entryKind": "weapon-profile",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "magicItemText.lifetaker"
-   ]
-  },
-  {
-   "blockId": "b0169",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "magicItemText.whip-of-agony"
-   ]
-  },
-  {
-   "blockId": "b0171",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "magicItemText.whip-of-agony"
-   ]
-  },
-  {
-   "blockId": "b0172",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "magicItemText.whip-of-agony"
-   ]
-  },
-  {
-   "blockId": "b0180",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "magicItemText.pendant-of-khaeleth"
-   ]
-  },
-  {
-   "blockId": "b0184",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "magicItemText.banner-of-nagarythe"
-   ]
-  },
-  {
-   "blockId": "b0191",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
     "magicItemText.cold-blooded-banner"
    ]
   },
   {
-   "blockId": "b0192",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "magicItemText.cold-blooded-banner"
-   ]
-  },
-  {
-   "blockId": "b0195",
+   "blockId": "b0155",
    "unitContext": null,
    "entryKind": "paragraph",
    "changeKinds": [
@@ -384,19 +192,7 @@
    ]
   },
   {
-   "blockId": "b0200",
-   "unitContext": null,
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "magicItemText.hydra-s-tooth"
-   ]
-  },
-  {
-   "blockId": "b0206",
+   "blockId": "b0166",
    "unitContext": null,
    "entryKind": "paragraph",
    "changeKinds": [
@@ -408,7 +204,7 @@
    ]
   },
   {
-   "blockId": "b0207",
+   "blockId": "b0167",
    "unitContext": null,
    "entryKind": "paragraph",
    "changeKinds": [
@@ -420,7 +216,7 @@
    ]
   },
   {
-   "blockId": "b0208",
+   "blockId": "b0168",
    "unitContext": null,
    "entryKind": "paragraph",
    "changeKinds": [
@@ -432,7 +228,7 @@
    ]
   },
   {
-   "blockId": "b0209",
+   "blockId": "b0169",
    "unitContext": null,
    "entryKind": "paragraph",
    "changeKinds": [
@@ -444,7 +240,7 @@
    ]
   },
   {
-   "blockId": "b0214",
+   "blockId": "b0174",
    "unitContext": null,
    "entryKind": "paragraph",
    "changeKinds": [
@@ -456,7 +252,7 @@
    ]
   },
   {
-   "blockId": "b0215",
+   "blockId": "b0176",
    "unitContext": null,
    "entryKind": "paragraph",
    "changeKinds": [
@@ -468,7 +264,7 @@
    ]
   },
   {
-   "blockId": "b0216",
+   "blockId": "b0177",
    "unitContext": null,
    "entryKind": "paragraph",
    "changeKinds": [
@@ -476,11 +272,11 @@
    ],
    "status": "applied",
    "targets": [
-    "lores.lore-of-naggaroth.spell-cursing-word"
+    "lores.lore-of-naggaroth.spell-power-of-darkness-renegade-v2"
    ]
   },
   {
-   "blockId": "b0221",
+   "blockId": "b0178",
    "unitContext": null,
    "entryKind": "paragraph",
    "changeKinds": [
@@ -488,36 +284,50 @@
    ],
    "status": "applied",
    "targets": [
-    "lores.lore-of-naggaroth.spell-black-horror"
+    "lores.lore-of-naggaroth.spell-power-of-darkness-renegade-v2"
    ]
   },
   {
-   "blockId": "b0236",
-   "unitContext": {
-    "name": "Dark Elf Nobles",
-    "sourceBlockId": "b0223",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Dark Elf Dreadlord",
-     "Dark Elf Master"
-    ]
-   },
-   "entryKind": "special-rules",
+   "blockId": "b0179",
+   "unitContext": null,
+   "entryKind": "paragraph",
    "changeKinds": [
     "new"
    ],
    "status": "applied",
    "targets": [
-    "units.dark-elf-dreadlord.specialRules",
-    "units.dark-elf-master.specialRules"
+    "lores.lore-of-naggaroth.spell-power-of-darkness-renegade-v2"
    ]
   },
   {
-   "blockId": "b0239",
+   "blockId": "b0180",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "lores.lore-of-naggaroth.spell-power-of-darkness-renegade-v2"
+   ]
+  },
+  {
+   "blockId": "b0181",
+   "unitContext": null,
+   "entryKind": "paragraph",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "applied",
+   "targets": [
+    "lores.lore-of-naggaroth.spell-power-of-darkness-renegade-v2"
+   ]
+  },
+  {
+   "blockId": "b0204",
    "unitContext": {
     "name": "Dark Elf Sorceresses",
-    "sourceBlockId": "b0239",
+    "sourceBlockId": "b0204",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -538,30 +348,10 @@
    ]
   },
   {
-   "blockId": "b0262",
-   "unitContext": {
-    "name": "High Beastmasters",
-    "sourceBlockId": "b0253",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "High Beastmaster"
-    ]
-   },
-   "entryKind": "special-rules",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "units.high-beastmaster.specialRules"
-   ]
-  },
-  {
-   "blockId": "b0268",
+   "blockId": "b0233",
    "unitContext": {
     "name": "Death Hags",
-    "sourceBlockId": "b0267",
+    "sourceBlockId": "b0232",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -578,10 +368,10 @@
    ]
   },
   {
-   "blockId": "b0271",
+   "blockId": "b0236",
    "unitContext": {
     "name": "Death Hags",
-    "sourceBlockId": "b0267",
+    "sourceBlockId": "b0232",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -598,30 +388,10 @@
    ]
   },
   {
-   "blockId": "b0274",
-   "unitContext": {
-    "name": "Death Hags",
-    "sourceBlockId": "b0267",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Death Hag"
-    ]
-   },
-   "entryKind": "list",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.gifts-of-khaine"
-   ]
-  },
-  {
-   "blockId": "b0287",
+   "blockId": "b0253",
    "unitContext": {
     "name": "Khainite Assassins",
-    "sourceBlockId": "b0276",
+    "sourceBlockId": "b0242",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -638,50 +408,10 @@
    ]
   },
   {
-   "blockId": "b0288",
+   "blockId": "b0255",
    "unitContext": {
     "name": "Khainite Assassins",
-    "sourceBlockId": "b0276",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Khainite Assassin"
-    ]
-   },
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.feint"
-   ]
-  },
-  {
-   "blockId": "b0289",
-   "unitContext": {
-    "name": "Khainite Assassins",
-    "sourceBlockId": "b0276",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Khainite Assassin"
-    ]
-   },
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.feint"
-   ]
-  },
-  {
-   "blockId": "b0291",
-   "unitContext": {
-    "name": "Khainite Assassins",
-    "sourceBlockId": "b0276",
+    "sourceBlockId": "b0242",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -698,30 +428,10 @@
    ]
   },
   {
-   "blockId": "b0292",
+   "blockId": "b0259",
    "unitContext": {
     "name": "Khainite Assassins",
-    "sourceBlockId": "b0276",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Khainite Assassin"
-    ]
-   },
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.hidden"
-   ]
-  },
-  {
-   "blockId": "b0295",
-   "unitContext": {
-    "name": "Khainite Assassins",
-    "sourceBlockId": "b0276",
+    "sourceBlockId": "b0242",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -738,30 +448,10 @@
    ]
   },
   {
-   "blockId": "b0299",
-   "unitContext": {
-    "name": "Khainite Assassins",
-    "sourceBlockId": "b0276",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Khainite Assassin"
-    ]
-   },
-   "entryKind": "option",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.character-mounts"
-   ]
-  },
-  {
-   "blockId": "b0313",
+   "blockId": "b0277",
    "unitContext": {
     "name": "Cold One",
-    "sourceBlockId": "b0308",
+    "sourceBlockId": "b0272",
     "method": "table-title",
     "confidence": "high",
     "profileNames": [
@@ -778,30 +468,10 @@
    ]
   },
   {
-   "blockId": "b0321",
-   "unitContext": {
-    "name": "Dark Pegasus",
-    "sourceBlockId": "b0315",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Dark Pegasus"
-    ]
-   },
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "profiles.dark pegasus.notes"
-   ]
-  },
-  {
-   "blockId": "b0323",
+   "blockId": "b0286",
    "unitContext": {
     "name": "Dark Elf City Guard",
-    "sourceBlockId": "b0323",
+    "sourceBlockId": "b0286",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -817,17 +487,16 @@
    ],
    "status": "applied",
    "targets": [
-    "units.dark-elf-warriors.points",
     "units.repeater-crossbowmen.points",
     "profiles.dark elf warriors",
     "profiles.repeater crossbowmen"
    ]
   },
   {
-   "blockId": "b0326",
+   "blockId": "b0289",
    "unitContext": {
     "name": "Dark Elf City Guard",
-    "sourceBlockId": "b0323",
+    "sourceBlockId": "b0286",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -848,56 +517,10 @@
    ]
   },
   {
-   "blockId": "b0333",
-   "unitContext": {
-    "name": "Dark Elf City Guard",
-    "sourceBlockId": "b0323",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Dark Elf Warrior",
-     "Lordling",
-     "Repeater Crossbowman",
-     "Lordling"
-    ]
-   },
-   "entryKind": "option",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "units.dark-elf-warriors.options",
-    "units.repeater-crossbowmen.options"
-   ]
-  },
-  {
-   "blockId": "b0340",
+   "blockId": "b0302",
    "unitContext": {
     "name": "Black Ark Corsairs",
-    "sourceBlockId": "b0340",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Corsair",
-     "Reaver"
-    ]
-   },
-   "entryKind": "statline",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "units.black-ark-corsairs.points",
-    "profiles.black ark corsairs"
-   ]
-  },
-  {
-   "blockId": "b0343",
-   "unitContext": {
-    "name": "Black Ark Corsairs",
-    "sourceBlockId": "b0340",
+    "sourceBlockId": "b0299",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -915,10 +538,10 @@
    ]
   },
   {
-   "blockId": "b0347",
+   "blockId": "b0308",
    "unitContext": {
     "name": "Black Ark Corsairs",
-    "sourceBlockId": "b0340",
+    "sourceBlockId": "b0299",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -936,10 +559,10 @@
    ]
   },
   {
-   "blockId": "b0349",
+   "blockId": "b0309",
    "unitContext": {
     "name": "Black Ark Corsairs",
-    "sourceBlockId": "b0340",
+    "sourceBlockId": "b0299",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -957,52 +580,10 @@
    ]
   },
   {
-   "blockId": "b0350",
+   "blockId": "b0310",
    "unitContext": {
     "name": "Black Ark Corsairs",
-    "sourceBlockId": "b0340",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Corsair",
-     "Reaver"
-    ]
-   },
-   "entryKind": "list",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "profiles.black ark corsairs.notes"
-   ]
-  },
-  {
-   "blockId": "b0351",
-   "unitContext": {
-    "name": "Black Ark Corsairs",
-    "sourceBlockId": "b0340",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Corsair",
-     "Reaver"
-    ]
-   },
-   "entryKind": "option",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "units.black-ark-corsairs.options"
-   ]
-  },
-  {
-   "blockId": "b0352",
-   "unitContext": {
-    "name": "Black Ark Corsairs",
-    "sourceBlockId": "b0340",
+    "sourceBlockId": "b0299",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1020,10 +601,10 @@
    ]
   },
   {
-   "blockId": "b0355",
+   "blockId": "b0313",
    "unitContext": {
     "name": "Black Guard Of Naggarond",
-    "sourceBlockId": "b0354",
+    "sourceBlockId": "b0312",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1037,15 +618,14 @@
    ],
    "status": "applied",
    "targets": [
-    "profiles.black guard of naggarond.troopType",
     "profiles.black guard of naggarond.troopType"
    ]
   },
   {
-   "blockId": "b0357",
+   "blockId": "b0315",
    "unitContext": {
     "name": "Black Guard Of Naggarond",
-    "sourceBlockId": "b0354",
+    "sourceBlockId": "b0312",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1059,37 +639,14 @@
    ],
    "status": "applied",
    "targets": [
-    "units.black-guard-of-naggarond.minimum",
     "units.black-guard-of-naggarond.minimum"
    ]
   },
   {
-   "blockId": "b0361",
+   "blockId": "b0321",
    "unitContext": {
     "name": "Black Guard Of Naggarond",
-    "sourceBlockId": "b0354",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Black Guard",
-     "Tower Master"
-    ]
-   },
-   "entryKind": "option",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "units.black-guard-of-naggarond.options",
-    "units.black-guard-of-naggarond.options"
-   ]
-  },
-  {
-   "blockId": "b0363",
-   "unitContext": {
-    "name": "Black Guard Of Naggarond",
-    "sourceBlockId": "b0354",
+    "sourceBlockId": "b0312",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1103,57 +660,14 @@
    ],
    "status": "applied",
    "targets": [
-    "units.black-guard-of-naggarond.specialRules",
     "units.black-guard-of-naggarond.specialRules"
    ]
   },
   {
-   "blockId": "b0364",
-   "unitContext": {
-    "name": "Black Guard Of Naggarond",
-    "sourceBlockId": "b0354",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Black Guard",
-     "Tower Master"
-    ]
-   },
-   "entryKind": "weapon-profile",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.dread-halberd.weaponProfile"
-   ]
-  },
-  {
-   "blockId": "b0365",
-   "unitContext": {
-    "name": "Black Guard Of Naggarond",
-    "sourceBlockId": "b0354",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Black Guard",
-     "Tower Master"
-    ]
-   },
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "profiles.black guard of naggarond.notes"
-   ]
-  },
-  {
-   "blockId": "b0367",
+   "blockId": "b0325",
    "unitContext": {
     "name": "Har Ganeth Executioners",
-    "sourceBlockId": "b0367",
+    "sourceBlockId": "b0325",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1172,10 +686,10 @@
    ]
   },
   {
-   "blockId": "b0370",
+   "blockId": "b0328",
    "unitContext": {
     "name": "Har Ganeth Executioners",
-    "sourceBlockId": "b0367",
+    "sourceBlockId": "b0325",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1193,10 +707,10 @@
    ]
   },
   {
-   "blockId": "b0374",
+   "blockId": "b0332",
    "unitContext": {
     "name": "Har Ganeth Executioners",
-    "sourceBlockId": "b0367",
+    "sourceBlockId": "b0325",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1214,10 +728,10 @@
    ]
   },
   {
-   "blockId": "b0375",
+   "blockId": "b0333",
    "unitContext": {
     "name": "Har Ganeth Executioners",
-    "sourceBlockId": "b0367",
+    "sourceBlockId": "b0325",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1235,31 +749,10 @@
    ]
   },
   {
-   "blockId": "b0376",
+   "blockId": "b0335",
    "unitContext": {
     "name": "Har Ganeth Executioners",
-    "sourceBlockId": "b0367",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Executioner",
-     "Draich Master"
-    ]
-   },
-   "entryKind": "special-rules",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "units.har-ganeth-executioners.specialRules"
-   ]
-  },
-  {
-   "blockId": "b0377",
-   "unitContext": {
-    "name": "Har Ganeth Executioners",
-    "sourceBlockId": "b0367",
+    "sourceBlockId": "b0325",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1277,10 +770,10 @@
    ]
   },
   {
-   "blockId": "b0382",
+   "blockId": "b0340",
    "unitContext": {
     "name": "Dark Elf Shades",
-    "sourceBlockId": "b0378",
+    "sourceBlockId": "b0336",
     "method": "table-title",
     "confidence": "high",
     "profileNames": [
@@ -1298,10 +791,10 @@
    ]
   },
   {
-   "blockId": "b0386",
+   "blockId": "b0344",
    "unitContext": {
     "name": "Dark Elf Shades",
-    "sourceBlockId": "b0378",
+    "sourceBlockId": "b0336",
     "method": "table-title",
     "confidence": "high",
     "profileNames": [
@@ -1319,10 +812,10 @@
    ]
   },
   {
-   "blockId": "b0387",
+   "blockId": "b0345",
    "unitContext": {
     "name": "Dark Elf Shades",
-    "sourceBlockId": "b0378",
+    "sourceBlockId": "b0336",
     "method": "table-title",
     "confidence": "high",
     "profileNames": [
@@ -1340,10 +833,10 @@
    ]
   },
   {
-   "blockId": "b0388",
+   "blockId": "b0346",
    "unitContext": {
     "name": "Dark Elf Shades",
-    "sourceBlockId": "b0378",
+    "sourceBlockId": "b0336",
     "method": "table-title",
     "confidence": "high",
     "profileNames": [
@@ -1361,32 +854,10 @@
    ]
   },
   {
-   "blockId": "b0390",
+   "blockId": "b0351",
    "unitContext": {
     "name": "Witch Elves",
-    "sourceBlockId": "b0390",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Witch Elf",
-     "Hag"
-    ]
-   },
-   "entryKind": "statline",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "profiles.witch elves",
-    "profiles.witch elves"
-   ]
-  },
-  {
-   "blockId": "b0393",
-   "unitContext": {
-    "name": "Witch Elves",
-    "sourceBlockId": "b0390",
+    "sourceBlockId": "b0348",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1405,53 +876,10 @@
    ]
   },
   {
-   "blockId": "b0397",
-   "unitContext": {
-    "name": "Witch Elves",
-    "sourceBlockId": "b0390",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Witch Elf",
-     "Hag"
-    ]
-   },
-   "entryKind": "option",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "units.witch-elves.options",
-    "units.witch-elves.options"
-   ]
-  },
-  {
-   "blockId": "b0398",
-   "unitContext": {
-    "name": "Witch Elves",
-    "sourceBlockId": "b0390",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Witch Elf",
-     "Hag"
-    ]
-   },
-   "entryKind": "list",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "profiles.witch elves.notes"
-   ]
-  },
-  {
    "blockId": "h0005",
    "unitContext": {
     "name": "Witch Elves",
-    "sourceBlockId": "b0390",
+    "sourceBlockId": "b0348",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1470,10 +898,31 @@
    ]
   },
   {
-   "blockId": "b0406",
+   "blockId": "h0006",
+   "unitContext": {
+    "name": "Witch Elves",
+    "sourceBlockId": "b0348",
+    "method": "preceding-heading",
+    "confidence": "medium",
+    "profileNames": [
+     "Witch Elf",
+     "Hag"
+    ]
+   },
+   "entryKind": "heading",
+   "changeKinds": [
+    "new"
+   ],
+   "status": "captured",
+   "targets": [
+    "profiles.witch elves.notes"
+   ]
+  },
+  {
+   "blockId": "b0363",
    "unitContext": {
     "name": "Sisters of Slaughter",
-    "sourceBlockId": "b0406",
+    "sourceBlockId": "b0363",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1492,10 +941,10 @@
    ]
   },
   {
-   "blockId": "b0409",
+   "blockId": "b0366",
    "unitContext": {
     "name": "Sisters of Slaughter",
-    "sourceBlockId": "b0406",
+    "sourceBlockId": "b0363",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1513,10 +962,10 @@
    ]
   },
   {
-   "blockId": "b0414",
+   "blockId": "b0371",
    "unitContext": {
     "name": "Sisters of Slaughter",
-    "sourceBlockId": "b0406",
+    "sourceBlockId": "b0363",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1534,10 +983,10 @@
    ]
   },
   {
-   "blockId": "h0006",
+   "blockId": "h0007",
    "unitContext": {
     "name": "Sisters of Slaughter",
-    "sourceBlockId": "b0406",
+    "sourceBlockId": "b0363",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1555,10 +1004,10 @@
    ]
   },
   {
-   "blockId": "b0416",
+   "blockId": "b0373",
    "unitContext": {
     "name": "Sisters of Slaughter",
-    "sourceBlockId": "b0406",
+    "sourceBlockId": "b0363",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1576,10 +1025,10 @@
    ]
   },
   {
-   "blockId": "b0417",
+   "blockId": "b0374",
    "unitContext": {
     "name": "Sisters of Slaughter",
-    "sourceBlockId": "b0406",
+    "sourceBlockId": "b0363",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1597,10 +1046,10 @@
    ]
   },
   {
-   "blockId": "b0418",
+   "blockId": "b0375",
    "unitContext": {
     "name": "Sisters of Slaughter",
-    "sourceBlockId": "b0406",
+    "sourceBlockId": "b0363",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1618,10 +1067,10 @@
    ]
   },
   {
-   "blockId": "b0420",
+   "blockId": "b0377",
    "unitContext": {
     "name": "Sisters of Slaughter",
-    "sourceBlockId": "b0406",
+    "sourceBlockId": "b0363",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1641,77 +1090,10 @@
    "reason": "met de hand toegepast: notitie staat geel, maar hoort bij het wapen dat de speler kiest"
   },
   {
-   "blockId": "b0422",
+   "blockId": "b0389",
    "unitContext": {
     "name": "Cold One Knights",
-    "sourceBlockId": "b0422",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Cold One Knight",
-     "Dread Knight",
-     "Cold One"
-    ]
-   },
-   "entryKind": "statline",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "units.cold-one-knights.points",
-    "profiles.cold one knights"
-   ]
-  },
-  {
-   "blockId": "b0425",
-   "unitContext": {
-    "name": "Cold One Knights",
-    "sourceBlockId": "b0422",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Cold One Knight",
-     "Dread Knight",
-     "Cold One"
-    ]
-   },
-   "entryKind": "unit-size",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "units.cold-one-knights.minimum"
-   ]
-  },
-  {
-   "blockId": "b0430",
-   "unitContext": {
-    "name": "Cold One Knights",
-    "sourceBlockId": "b0422",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Cold One Knight",
-     "Dread Knight",
-     "Cold One"
-    ]
-   },
-   "entryKind": "option",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "units.cold-one-knights.options"
-   ]
-  },
-  {
-   "blockId": "b0432",
-   "unitContext": {
-    "name": "Cold One Knights",
-    "sourceBlockId": "b0422",
+    "sourceBlockId": "b0379",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1730,99 +1112,10 @@
    ]
   },
   {
-   "blockId": "b0433",
-   "unitContext": {
-    "name": "Dark Riders",
-    "sourceBlockId": "b0433",
-    "method": "table-title",
-    "confidence": "high",
-    "profileNames": [
-     "Dark Rider",
-     "Herald",
-     "Dark Steed"
-    ]
-   },
-   "entryKind": "statline",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "units.dark-riders.points",
-    "profiles.dark riders"
-   ]
-  },
-  {
-   "blockId": "b0440",
-   "unitContext": {
-    "name": "Dark Riders",
-    "sourceBlockId": "b0433",
-    "method": "table-title",
-    "confidence": "high",
-    "profileNames": [
-     "Dark Rider",
-     "Herald",
-     "Dark Steed"
-    ]
-   },
-   "entryKind": "list",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "profiles.dark riders.notes"
-   ]
-  },
-  {
-   "blockId": "b0441",
-   "unitContext": {
-    "name": "Dark Riders",
-    "sourceBlockId": "b0433",
-    "method": "table-title",
-    "confidence": "high",
-    "profileNames": [
-     "Dark Rider",
-     "Herald",
-     "Dark Steed"
-    ]
-   },
-   "entryKind": "option",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "units.dark-riders.options"
-   ]
-  },
-  {
-   "blockId": "b0447",
+   "blockId": "b0411",
    "unitContext": {
     "name": "Doomfire Warlocks",
-    "sourceBlockId": "b0444",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Doomfire Warlock",
-     "Master",
-     "Dark Steed"
-    ]
-   },
-   "entryKind": "unit-size",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "units.doomfire-warlocks.minimum"
-   ]
-  },
-  {
-   "blockId": "b0454",
-   "unitContext": {
-    "name": "Doomfire Warlocks",
-    "sourceBlockId": "b0444",
+    "sourceBlockId": "b0401",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1841,10 +1134,10 @@
    ]
   },
   {
-   "blockId": "b0455",
+   "blockId": "b0412",
    "unitContext": {
     "name": "Doomfire Warlocks",
-    "sourceBlockId": "b0444",
+    "sourceBlockId": "b0401",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1863,10 +1156,10 @@
    ]
   },
   {
-   "blockId": "b0456",
+   "blockId": "b0413",
    "unitContext": {
     "name": "Doomfire Warlocks",
-    "sourceBlockId": "b0444",
+    "sourceBlockId": "b0401",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1885,10 +1178,10 @@
    ]
   },
   {
-   "blockId": "b0457",
+   "blockId": "b0414",
    "unitContext": {
     "name": "Doomfire Warlocks",
-    "sourceBlockId": "b0444",
+    "sourceBlockId": "b0401",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1907,10 +1200,10 @@
    ]
   },
   {
-   "blockId": "b0458",
+   "blockId": "b0415",
    "unitContext": {
     "name": "Doomfire Warlocks",
-    "sourceBlockId": "b0444",
+    "sourceBlockId": "b0401",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1929,10 +1222,10 @@
    ]
   },
   {
-   "blockId": "b0460",
+   "blockId": "b0417",
    "unitContext": {
-    "name": "Cauldron of Blood",
-    "sourceBlockId": "b0460",
+    "name": "Cauldron Of Blood",
+    "sourceBlockId": "b0417",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1950,10 +1243,10 @@
    ]
   },
   {
-   "blockId": "b0462",
+   "blockId": "b0419",
    "unitContext": {
-    "name": "Cauldron of Blood",
-    "sourceBlockId": "b0460",
+    "name": "Cauldron Of Blood",
+    "sourceBlockId": "b0417",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1971,10 +1264,10 @@
    ]
   },
   {
-   "blockId": "b0467",
+   "blockId": "b0424",
    "unitContext": {
-    "name": "Cauldron of Blood",
-    "sourceBlockId": "b0460",
+    "name": "Cauldron Of Blood",
+    "sourceBlockId": "b0417",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -1988,14 +1281,14 @@
    ],
    "status": "applied",
    "targets": [
-    "units.cauldron-of-blood.specialRules"
+    "profiles.cauldron of blood.specialRules"
    ]
   },
   {
-   "blockId": "b0468",
+   "blockId": "b0425",
    "unitContext": {
-    "name": "Cauldron of Blood",
-    "sourceBlockId": "b0460",
+    "name": "Cauldron Of Blood",
+    "sourceBlockId": "b0417",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2013,10 +1306,10 @@
    ]
   },
   {
-   "blockId": "b0469",
+   "blockId": "b0426",
    "unitContext": {
-    "name": "Cauldron of Blood",
-    "sourceBlockId": "b0460",
+    "name": "Cauldron Of Blood",
+    "sourceBlockId": "b0417",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2034,10 +1327,10 @@
    ]
   },
   {
-   "blockId": "b0470",
+   "blockId": "b0427",
    "unitContext": {
-    "name": "Cauldron of Blood",
-    "sourceBlockId": "b0460",
+    "name": "Cauldron Of Blood",
+    "sourceBlockId": "b0417",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2055,10 +1348,10 @@
    ]
   },
   {
-   "blockId": "b0471",
+   "blockId": "b0428",
    "unitContext": {
-    "name": "Cauldron of Blood",
-    "sourceBlockId": "b0460",
+    "name": "Cauldron Of Blood",
+    "sourceBlockId": "b0417",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2076,10 +1369,10 @@
    ]
   },
   {
-   "blockId": "b0472",
+   "blockId": "b0429",
    "unitContext": {
-    "name": "Cauldron of Blood",
-    "sourceBlockId": "b0460",
+    "name": "Cauldron Of Blood",
+    "sourceBlockId": "b0417",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2097,10 +1390,10 @@
    ]
   },
   {
-   "blockId": "b0473",
+   "blockId": "b0430",
    "unitContext": {
-    "name": "Cauldron of Blood",
-    "sourceBlockId": "b0460",
+    "name": "Cauldron Of Blood",
+    "sourceBlockId": "b0417",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2118,10 +1411,10 @@
    ]
   },
   {
-   "blockId": "b0474",
+   "blockId": "b0431",
    "unitContext": {
-    "name": "Cauldron of Blood",
-    "sourceBlockId": "b0460",
+    "name": "Cauldron Of Blood",
+    "sourceBlockId": "b0417",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2139,10 +1432,10 @@
    ]
   },
   {
-   "blockId": "b0475",
+   "blockId": "b0432",
    "unitContext": {
-    "name": "Cauldron of Blood",
-    "sourceBlockId": "b0460",
+    "name": "Cauldron Of Blood",
+    "sourceBlockId": "b0417",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2160,10 +1453,10 @@
    ]
   },
   {
-   "blockId": "b0476",
+   "blockId": "b0433",
    "unitContext": {
-    "name": "Cauldron of Blood",
-    "sourceBlockId": "b0460",
+    "name": "Cauldron Of Blood",
+    "sourceBlockId": "b0417",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2181,10 +1474,10 @@
    ]
   },
   {
-   "blockId": "b0486",
+   "blockId": "b0443",
    "unitContext": {
     "name": "Scourgerunner Chariots",
-    "sourceBlockId": "b0478",
+    "sourceBlockId": "b0435",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2203,10 +1496,10 @@
    ]
   },
   {
-   "blockId": "b0488",
+   "blockId": "b0445",
    "unitContext": {
     "name": "Cold One Chariots",
-    "sourceBlockId": "b0488",
+    "sourceBlockId": "b0445",
     "method": "table-title",
     "confidence": "high",
     "profileNames": [
@@ -2226,32 +1519,10 @@
    ]
   },
   {
-   "blockId": "b0492",
-   "unitContext": {
-    "name": "Cold One Chariots",
-    "sourceBlockId": "b0488",
-    "method": "table-title",
-    "confidence": "high",
-    "profileNames": [
-     "Chariot",
-     "Knight Charioteer (x2)",
-     "Cold One (x2)"
-    ]
-   },
-   "entryKind": "armour-value",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "profiles.cold one chariot.armourValue"
-   ]
-  },
-  {
-   "blockId": "b0498",
+   "blockId": "b0455",
    "unitContext": {
     "name": "Bloodwrack Shrine",
-    "sourceBlockId": "b0498",
+    "sourceBlockId": "b0455",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2271,10 +1542,10 @@
    ]
   },
   {
-   "blockId": "b0504",
+   "blockId": "b0461",
    "unitContext": {
     "name": "Bloodwrack Shrine",
-    "sourceBlockId": "b0498",
+    "sourceBlockId": "b0455",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2293,10 +1564,10 @@
    ]
   },
   {
-   "blockId": "b0505",
+   "blockId": "b0462",
    "unitContext": {
     "name": "Bloodwrack Shrine",
-    "sourceBlockId": "b0498",
+    "sourceBlockId": "b0455",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2315,98 +1586,10 @@
    ]
   },
   {
-   "blockId": "b0506",
+   "blockId": "b0465",
    "unitContext": {
     "name": "Bloodwrack Shrine",
-    "sourceBlockId": "b0498",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Bloodwrack Shrine",
-     "Shrinekeeper (x2)",
-     "Bloodwrack Medusa"
-    ]
-   },
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.aura-of-agony"
-   ]
-  },
-  {
-   "blockId": "b0507",
-   "unitContext": {
-    "name": "Bloodwrack Shrine",
-    "sourceBlockId": "b0498",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Bloodwrack Shrine",
-     "Shrinekeeper (x2)",
-     "Bloodwrack Medusa"
-    ]
-   },
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.aura-of-agony"
-   ]
-  },
-  {
-   "blockId": "b0508",
-   "unitContext": {
-    "name": "Bloodwrack Shrine",
-    "sourceBlockId": "b0498",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Bloodwrack Shrine",
-     "Shrinekeeper (x2)",
-     "Bloodwrack Medusa"
-    ]
-   },
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.aura-of-agony"
-   ]
-  },
-  {
-   "blockId": "b0509",
-   "unitContext": {
-    "name": "Bloodwrack Shrine",
-    "sourceBlockId": "b0498",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Bloodwrack Shrine",
-     "Shrinekeeper (x2)",
-     "Bloodwrack Medusa"
-    ]
-   },
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.aura-of-agony"
-   ]
-  },
-  {
-   "blockId": "b0510",
-   "unitContext": {
-    "name": "Bloodwrack Shrine",
-    "sourceBlockId": "b0498",
+    "sourceBlockId": "b0455",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2421,37 +1604,14 @@
    ],
    "status": "applied",
    "targets": [
-    "rules.bloodwrack-stare-ranged.weaponProfile",
-    "rules.bloodwrack-stare-combat.weaponProfile"
+    "rules.petrifying-gaze.weaponProfile"
    ]
   },
   {
-   "blockId": "b0511",
-   "unitContext": {
-    "name": "Bloodwrack Shrine",
-    "sourceBlockId": "b0498",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Bloodwrack Shrine",
-     "Shrinekeeper (x2)",
-     "Bloodwrack Medusa"
-    ]
-   },
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "profiles.bloodwrack shrines.notes"
-   ]
-  },
-  {
-   "blockId": "b0530",
+   "blockId": "b0485",
    "unitContext": {
     "name": "Manticore",
-    "sourceBlockId": "b0530",
+    "sourceBlockId": "b0485",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2460,8 +1620,7 @@
    },
    "entryKind": "statline",
    "changeKinds": [
-    "changed",
-    "new"
+    "changed"
    ],
    "status": "applied",
    "targets": [
@@ -2469,10 +1628,10 @@
    ]
   },
   {
-   "blockId": "b0531",
+   "blockId": "b0486",
    "unitContext": {
     "name": "Manticore",
-    "sourceBlockId": "b0530",
+    "sourceBlockId": "b0485",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2489,10 +1648,10 @@
    ]
   },
   {
-   "blockId": "b0546",
+   "blockId": "b0501",
    "unitContext": {
     "name": "War Hydra",
-    "sourceBlockId": "b0546",
+    "sourceBlockId": "b0501",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2513,10 +1672,10 @@
    ]
   },
   {
-   "blockId": "b0550",
+   "blockId": "b0505",
    "unitContext": {
     "name": "War Hydra",
-    "sourceBlockId": "b0546",
+    "sourceBlockId": "b0501",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2534,31 +1693,10 @@
    ]
   },
   {
-   "blockId": "b0552",
+   "blockId": "b0508",
    "unitContext": {
     "name": "War Hydra",
-    "sourceBlockId": "b0546",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "War Hydra",
-     "Beastmaster Handlers (x2)"
-    ]
-   },
-   "entryKind": "list",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "profiles.war hydra.notes"
-   ]
-  },
-  {
-   "blockId": "b0553",
-   "unitContext": {
-    "name": "War Hydra",
-    "sourceBlockId": "b0546",
+    "sourceBlockId": "b0501",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2577,10 +1715,10 @@
    ]
   },
   {
-   "blockId": "b0554",
+   "blockId": "b0509",
    "unitContext": {
     "name": "War Hydra",
-    "sourceBlockId": "b0546",
+    "sourceBlockId": "b0501",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2598,10 +1736,10 @@
    ]
   },
   {
-   "blockId": "b0555",
+   "blockId": "b0510",
    "unitContext": {
     "name": "War Hydra",
-    "sourceBlockId": "b0546",
+    "sourceBlockId": "b0501",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2619,10 +1757,10 @@
    ]
   },
   {
-   "blockId": "b0558",
+   "blockId": "b0513",
    "unitContext": {
     "name": "War Hydra",
-    "sourceBlockId": "b0546",
+    "sourceBlockId": "b0501",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2640,10 +1778,10 @@
    ]
   },
   {
-   "blockId": "b0559",
+   "blockId": "b0514",
    "unitContext": {
     "name": "War Hydra",
-    "sourceBlockId": "b0546",
+    "sourceBlockId": "b0501",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2661,10 +1799,10 @@
    ]
   },
   {
-   "blockId": "b0563",
+   "blockId": "b0518",
    "unitContext": {
     "name": "Bloodwrack Medusa",
-    "sourceBlockId": "b0563",
+    "sourceBlockId": "b0518",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2677,35 +1815,15 @@
    ],
    "status": "applied",
    "targets": [
+    "units.bloodwrack-medusas.points",
     "profiles.bloodwrack medusas"
    ]
   },
   {
-   "blockId": "b0567",
+   "blockId": "b0523",
    "unitContext": {
     "name": "Bloodwrack Medusa",
-    "sourceBlockId": "b0563",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Bloodwrack Medusa"
-    ]
-   },
-   "entryKind": "equipment",
-   "changeKinds": [
-    "changed",
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "profiles.bloodwrack medusas.equipment"
-   ]
-  },
-  {
-   "blockId": "b0568",
-   "unitContext": {
-    "name": "Bloodwrack Medusa",
-    "sourceBlockId": "b0563",
+    "sourceBlockId": "b0518",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2722,50 +1840,10 @@
    ]
   },
   {
-   "blockId": "b0569",
+   "blockId": "b0527",
    "unitContext": {
     "name": "Bloodwrack Medusa",
-    "sourceBlockId": "b0563",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Bloodwrack Medusa"
-    ]
-   },
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "profiles.bloodwrack medusas.notes"
-   ]
-  },
-  {
-   "blockId": "b0570",
-   "unitContext": {
-    "name": "Bloodwrack Medusa",
-    "sourceBlockId": "b0563",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Bloodwrack Medusa"
-    ]
-   },
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "profiles.bloodwrack medusas.notes"
-   ]
-  },
-  {
-   "blockId": "b0571",
-   "unitContext": {
-    "name": "Bloodwrack Medusa",
-    "sourceBlockId": "b0563",
+    "sourceBlockId": "b0518",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2778,35 +1856,14 @@
    ],
    "status": "applied",
    "targets": [
-    "rules.bloodwrack-stare-ranged.weaponProfile",
-    "rules.bloodwrack-stare-combat.weaponProfile"
+    "rules.petrifying-gaze.weaponProfile"
    ]
   },
   {
-   "blockId": "b0572",
-   "unitContext": {
-    "name": "Bloodwrack Medusa",
-    "sourceBlockId": "b0563",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Bloodwrack Medusa"
-    ]
-   },
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "captured",
-   "targets": [
-    "profiles.bloodwrack medusas.notes"
-   ]
-  },
-  {
-   "blockId": "b0574",
+   "blockId": "b0530",
    "unitContext": {
     "name": "Kharibdyss",
-    "sourceBlockId": "b0574",
+    "sourceBlockId": "b0530",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2827,10 +1884,10 @@
    ]
   },
   {
-   "blockId": "b0578",
+   "blockId": "b0534",
    "unitContext": {
     "name": "Kharibdyss",
-    "sourceBlockId": "b0574",
+    "sourceBlockId": "b0530",
     "method": "preceding-heading",
     "confidence": "medium",
     "profileNames": [
@@ -2845,70 +1902,6 @@
    "status": "captured",
    "targets": [
     "profiles.kharibdyss.armourValue"
-   ]
-  },
-  {
-   "blockId": "b0583",
-   "unitContext": {
-    "name": "Kharibdyss",
-    "sourceBlockId": "b0574",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Kharibdyss",
-     "Beastmaster Handlers (x2)"
-    ]
-   },
-   "entryKind": "paragraph",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.abyssal-howl"
-   ]
-  },
-  {
-   "blockId": "b0584",
-   "unitContext": {
-    "name": "Kharibdyss",
-    "sourceBlockId": "b0574",
-    "method": "preceding-heading",
-    "confidence": "medium",
-    "profileNames": [
-     "Kharibdyss",
-     "Beastmaster Handlers (x2)"
-    ]
-   },
-   "entryKind": "weapon-profile",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "rules.cavernous-maw.weaponProfile"
-   ]
-  },
-  {
-   "blockId": "b0587",
-   "unitContext": {
-    "name": "Reaper Bolt Thrower",
-    "sourceBlockId": "b0587",
-    "method": "table-title",
-    "confidence": "high",
-    "profileNames": [
-     "Reaper Bolt Thrower -",
-     "Dark Elf Crew 5"
-    ]
-   },
-   "entryKind": "statline",
-   "changeKinds": [
-    "new"
-   ],
-   "status": "applied",
-   "targets": [
-    "units.reaper-bolt-throwers.points",
-    "profiles.reaper bolt thrower"
    ]
   }
  ]

@@ -9,7 +9,9 @@
 // already live in the overlay are preserved.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { correctDarkElvesV2 } from './patch-dark-elves-v2.mjs';
+import { correctDarkElvesV2 as correctDarkElvesV2Dec2026 } from './patch-dark-elves-v2-2026-12.mjs';
 import { correctVampireCountsV2 } from './patch-vampire-counts-v2.mjs';
+import { EDITION, hasPack, packFile, packId } from './renegade-edition.mjs';
 
 const REN = new URL('../public/renegade/', import.meta.url);
 const OWB = new URL('../public/owb/', import.meta.url);
@@ -495,8 +497,9 @@ const addProfileValues = (overlay, keys, field, values) => {
 
 for (const [key, army] of Object.entries(PACKS)) {
   if (only && only !== key) continue;
-  const overlayUrl = new URL(`${key}-renegade-v2.json`, REN);
-  const reference = JSON.parse(readFileSync(new URL(`${key}-renegade-v2-reference.json`, REN), 'utf8'));
+  if (!hasPack(key)) continue; // this army has no such edition
+  const overlayUrl = new URL(packFile(key), REN);
+  const reference = JSON.parse(readFileSync(new URL(packFile(key, 'reference'), REN), 'utf8'));
   const catalogue = JSON.parse(readFileSync(new URL(`${army}.json`, OWB), 'utf8'));
   const overlay = JSON.parse(readFileSync(overlayUrl, 'utf8'));
   // Draft-namen naar catalogus-namen vertalen vóór elke resolutie. Alleen string-aliassen: een
@@ -1386,17 +1389,17 @@ for (const [key, army] of Object.entries(PACKS)) {
     }
   }
 
-  if (key === 'de') correctDarkElvesV2(overlay);
+  if (key === 'de') (EDITION === '2026-12' ? correctDarkElvesV2Dec2026 : correctDarkElvesV2)(overlay);
   if (key === 'vc') correctVampireCountsV2(overlay);
   writeFileSync(overlayUrl, `${JSON.stringify(overlay, null, 2)}\n`);
   const counts = Object.fromEntries(['applied', 'captured', 'unresolved', 'unsupported', 'todo'].map((status) => [
     status,
     coverage.filter((row) => row.status === status).length,
   ]));
-  writeFileSync(new URL(`${key}-renegade-v2-coverage.json`, REN), `${JSON.stringify({
-    id: `${key}-renegade-v2-coverage`,
+  writeFileSync(new URL(packFile(key, 'coverage'), REN), `${JSON.stringify({
+    id: `${packId(key)}-coverage`,
     army,
-    reference: `${key}-renegade-v2-reference.json`,
+    reference: packFile(key, 'reference'),
     generatedBy: 'scripts/compile-renegade-v2.mjs',
     counts,
     blocks: coverage,

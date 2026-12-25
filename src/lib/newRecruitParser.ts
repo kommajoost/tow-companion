@@ -1,6 +1,6 @@
 import type { Army, ArmyUnit } from '../types';
 import { COMPOSITION_RULES } from './owbBuilder';
-import { compName, titleCase } from './armies';
+import { compName, renegadeEdition, titleCase } from './armies';
 
 // NEW RECRUIT-EXPORT (30-10-2026, Joost): op een toernooi krijg je vlak voor elke 2v2-battle de lijsten
 // van je tegenstanders, gemaakt in New Recruit (newrecruit.eu). Die tekst ziet er anders uit dan een
@@ -329,7 +329,10 @@ export function resolveNewRecruitHeader(
     // andersom — dat zijn twee verschillende dingen (zie compName).
     if (/\brenegade\b/.test(k)) {
       const v2 = /\bv2\b/.test(k);
-      const hit = comps.filter((c) => v2 ? c.endsWith('-renegade-v2') : (c.endsWith('-renegade') || c === 'renegade-crowns'));
+      // Van V2 bestaan meer versies naast elkaar: een genoemde maand kiest die, zonder maand is het de eerste.
+      const maand = comps.filter((c) => { const e = renegadeEdition(c); return !!e && k.includes(compKey(e)); });
+      if (v2 && maand.length === 1) return maand[0];
+      const hit = comps.filter((c) => v2 ? renegadeEdition(c) === '' : (c.endsWith('-renegade') || c === 'renegade-crowns'));
       return hit.length === 1 ? hit[0] : null;
     }
     return uniqueMatch(k, comps, (c) => compNames(slug, c));
