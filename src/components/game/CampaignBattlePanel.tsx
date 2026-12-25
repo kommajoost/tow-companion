@@ -9,6 +9,8 @@ import { battleByCode, battleHandZet, battleTypeLabel, battleTypeNote, abilityLa
 import { ArmyListPicker } from './ArmyListPicker';
 import { parseSheetLayout, parseSheetSecLayout } from './CampaignBoard';
 import { ScenarioKaart, TerreinLijst, ScenarioVpLijst, WrathVoorBattle, eersteBeurtZin } from './CampaignScenarioBits';
+import { ArtefactTabelBlok, DuelKanten } from './DuelBlokken';
+import { duelVan, keuzesVerborgen, legerVerborgen, VERBORGEN_TEKST } from '../../lib/act5Duel';
 import type { Army } from '../../types';
 import { isTestBattleCode } from '../../lib/testBattle';
 import { isScenarioTestCode, scenarioTestPayload } from '../../lib/scenarioTest';
@@ -339,6 +341,15 @@ export function CampaignBattlePanel({ code, onDismiss, voorafBattle, alleenBrief
   }, [battle?.handen, battle?.aanvaller.id, myPlayerId, code]);
 
 
+  // ACT 5-DUEL (25-12-2026): de legers verschijnen als de War phase begint en de perks en items als beide
+  // generals ze bevestigd hebben. Zolang daar iets van ontbreekt haalt de briefing de battle rustig opnieuw op.
+  const duelWacht = !lokaal && !!battle && !!duelVan(battle) && (battle.warFase === false || keuzesVerborgen(battle));
+  useEffect(() => {
+    if (!duelWacht) return;
+    const t = setInterval(() => { battleByCode(code).then(setBattle).catch(() => { /* de volgende tik probeert het opnieuw */ }); }, 15000);
+    return () => clearInterval(t);
+  }, [duelWacht, code]);
+
   // Seed the name field from the campaign player's name once the battle loads.
   useEffect(() => {
     if (!battle || name) return;
@@ -435,7 +446,7 @@ export function CampaignBattlePanel({ code, onDismiss, voorafBattle, alleenBrief
   const scenarioName = typeof battle.scenario?.scenarioNaam === 'string' ? (battle.scenario.scenarioNaam as string) : null;
   // What KIND of battle this is (Conquest / Raid / Claim duel / The Calling / Challenge). Only labelled
   // and, where it matters, explained — how it is scored and reported does not depend on the type.
-  const typeLabel = battleTypeLabel(battle.type);
+  const typeLabel = duelVan(battle) ? 'Act 5 duel' : battleTypeLabel(battle.type);
   const typeNote = battleTypeNote(battle.type);
 
   // ── The rest of the BattleSheet ────────────────────────────────────────────────────────────────
@@ -483,6 +494,9 @@ export function CampaignBattlePanel({ code, onDismiss, voorafBattle, alleenBrief
   const eersteVast = eersteBeurtVast(sheet);
   const eersteZin = eersteBeurtZin(battle);
   const wrath = wrathGeldt(battle.fase ?? asNum(sheet.fase), battle.battleMarch);
+  // ACT 5-DUEL (25-12-2026): null bij elke andere battle, en dan verandert hieronder niets.
+  const duel = duelVan(battle);
+  const keuzesDicht = keuzesVerborgen(battle);
   // 14-08-2026: de campagne schrijft de scenario-uitleg mee in de sheet, zodat we hier niet z'n
   // scenario-catalogus hoeven na te bouwen. Ontbreekt hij (oudere battles), dan valt het blok weg.
   // 25-10-2026 (Joost): claim-battle zonder aanvaller/verdediger -- ook in de teksten van de sheet.
@@ -593,7 +607,13 @@ export function CampaignBattlePanel({ code, onDismiss, voorafBattle, alleenBrief
   if (terrain.some((t) => !t.byDefender)) setupStappen.push(muurVerdediger || scenarioGebouwen.length > 0 ? 'Then place the terrain pieces in turn (below).' : 'Place the terrain (below).');
   // 23-10-2026: de campagne gooit ze (begin War phase); aan tafel alleen nog weten welke twee het zijn.
   if (wrath) setupStappen.push(battle.wrath || scenarioTest ? 'Note the active Wrath Triggers of this battle — see Wrath Triggers.' : 'Wrath Triggers: rolled by the campaign when the War phase begins — see Wrath Triggers.');
-  setupStappen.push('Deploy your armies in their zones.');
+  if (duel?.plein) {
+    // The Square: de stukken en de volgorde uit het blad van de server (deployNote), dat hieronder voluit staat.
+    setupStappen.splice(toontKaart || deployNote ? 1 : 0, 0,
+      'Set up the square and its shrine where the map shows them.',
+      ...(terrain.length === 0 ? ['Place the terrain as usual; nothing goes on the square.'] : []));
+    setupStappen.push(`Deploy in the order given under Deployment: ${battle.verdediger.naam || 'the defender'} the whole army first, then ${battle.aanvaller.naam || 'the attacker'}.`);
+  } else setupStappen.push('Deploy your armies in their zones.');
   // 25-10-2026 (Joost): claim-battle zonder aanvaller/verdediger -- "The defender sets up ..." wordt de naam.
   const setupZinnen = setupStappen.map(rol);
   const heeftSetup = setupStappen.length > 1 || !!groundType || !!battle.hexGebouw || terrain.length > 0 || toontKaart || !!deployNote;
@@ -785,13 +805,13 @@ export function CampaignBattlePanel({ code, onDismiss, voorafBattle, alleenBrief
     { kant: 'verdediger', rol: kantLabel(battle.type, 'verdediger'), side: battle.verdediger, lijst: battle.verdLijst, vets: battle.veteranen?.verdediger,
       perks: perksVoorKant(battle, 'verdediger'), items: battle.items?.verdediger ?? [], roll: rollOffVoorKant(battle, 'verdediger') },
   ];
-  const heeftLegers = kanten.some((k) => k.lijst || vetRijen(k.vets).length > 0);
+  const heeftLegers = kanten.some((k) => k.lijst || vetRijen(k.vets).length > 0 || legerVerborgen(battle, k.lijst));
   // ROLL-OFF VOOR DE EERSTE BEURT (05-10-2026). De server levert per kant de modifiers en hun bron
   // (War Hall, Watchtower, Scouting Outpost, Raider's Den); wij tellen alleen op wat er staat.
   // 22-10-2026: ligt de eerste beurt vast (Breakthrough, Plunder, The Forge), dan is er geen roll-off en
   // doen de modifiers er niet toe: dan staat er wie begint, en geen "Roll for first turn".
   const heeftRollOff = !eersteVast && kanten.some((k) => k.roll.length > 0);
-  const heeftReminders = heeftRollOff || !!eersteZin || kanten.some((k) => k.perks.length > 0 || k.items.length > 0);
+  const heeftReminders = heeftRollOff || !!eersteZin || keuzesDicht || kanten.some((k) => k.perks.length > 0 || k.items.length > 0);
 
   // Secties nummeren we doorlopend: valt Objectives weg (challenge, of geen secondaries), dan volgt
   // er geen gat tussen 2 en 4.
@@ -815,6 +835,7 @@ export function CampaignBattlePanel({ code, onDismiss, voorafBattle, alleenBrief
         {reason && (
           <div style={{ fontFamily: serif, fontSize: 13.5, color: TOW.parchDim, marginTop: 4 }}>{reason}</div>
         )}
+        <DuelKanten battle={battle} />
         {feiten.length > 0 && (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginTop: 10 }}>{feiten.map(feit)}</div>
         )}
@@ -889,7 +910,7 @@ export function CampaignBattlePanel({ code, onDismiss, voorafBattle, alleenBrief
         {/* DE STREEK. Joost (05-10): "de Plains region is het type hex op de campagnekaart, en dat
             bepaalt welke terrain pieces er gekozen zijn." Dus de streek staat hier bóven de lijst, met
             het gebouw op de hex erbij (de server levert de naam; het ruwe id tonen we niet). */}
-        {(groundType || battle.hexGebouw) && (
+        {!duel && (groundType || battle.hexGebouw) && (
           <>
             {subkop('Region')}
             <div style={{ fontFamily: display, fontSize: 16, color: TOW.gold }}>
@@ -1009,6 +1030,7 @@ export function CampaignBattlePanel({ code, onDismiss, voorafBattle, alleenBrief
                 <ScenarioVpLijst def={scenarioDef} battle={battle} />
               </div>
             )}
+            {duel && <ArtefactTabelBlok duel={duel} />}
           </div>
         </Sectie>
       )}
@@ -1030,7 +1052,9 @@ export function CampaignBattlePanel({ code, onDismiss, voorafBattle, alleenBrief
           {kanten.map((k, i) => (
             <div key={k.kant} style={{ marginTop: i ? 16 : 0, paddingTop: i ? 12 : 0, borderTop: i ? `1px solid ${TOW.line}` : 'none' }}>
               {kantKop(k.side, k.rol)}
-              {renderLijst(k.lijst, 'Line-up')}
+              {legerVerborgen(battle, k.lijst)
+                ? <div data-testid={`leger-verborgen-${k.kant}`} style={{ marginTop: 6, fontFamily: serif, fontStyle: 'italic', fontSize: 13, color: TOW.muted }}>{VERBORGEN_TEKST}</div>
+                : renderLijst(k.lijst, 'Line-up')}
               {renderVets(k.vets, 'Campaign veterans', k.lijst)}
             </div>
           ))}
@@ -1065,6 +1089,11 @@ export function CampaignBattlePanel({ code, onDismiss, voorafBattle, alleenBrief
                 ))}
               </ul>
               {battle.battleMarch && <div style={{ marginTop: 8 }}><RegelTekst>{BM_FIRST_TURN}</RegelTekst></div>}
+            </div>
+          )}
+          {keuzesDicht && (
+            <div data-testid="duel-keuzes-verborgen" style={{ fontFamily: serif, fontSize: 13, color: TOW.parch, lineHeight: 1.45 }}>
+              Perks, magic items and the bonuses for the first turn are shown once both generals have confirmed their choice in the campaign app.
             </div>
           )}
           {kanten.filter((k) => k.perks.length > 0 || k.items.length > 0).map((k, i) => (

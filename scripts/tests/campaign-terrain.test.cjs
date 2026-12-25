@@ -97,24 +97,24 @@ test('plaatsingstekst: drie stappen vanaf Act 3, roll-off in Battle March', () =
   const ad = placement.terrainPlacementShort({ battleMarch: false, building: false });
   const adB = placement.terrainPlacementShort({ battleMarch: false, building: true });
   const bm = placement.terrainPlacementShort({ battleMarch: true });
-  assert.match(ad, /First the defender sets up the scenario pieces where the map shows them/);
-  assert.match(ad, /in Breakthrough their low wall anywhere in their own half/);
-  assert.match(ad, /Then the defender places the first terrain piece/);
-  assert.doesNotMatch(ad, /Roll off/i);
+  assert.match(ad, /First the scenario pieces go down, exactly where the map shows them/);
+  assert.match(ad, /in Breakthrough the defender’s low wall anywhere in their own half/);
+  assert.match(ad, /Roll off; the winner places first/);
+  assert.doesNotMatch(ad, /defender places the first/i); // 26-10-2026: in elke Act een roll-off
   assert.doesNotMatch(ad, /building and its low wall/);
   assert.match(adB, /building and its low wall are already on the table/);
   assert.match(bm, /Roll off; the winner places first/);
   assert.doesNotMatch(bm, /defender/);
   const gen = placement.TERRAIN_PLACEMENT_SHORT;
-  assert.match(gen, /From Act 3 the defender first sets up the scenario pieces/);
-  assert.match(gen, /Battle March/);
+  assert.match(gen, /From Act 3 the scenario pieces go down first/);
+  assert.match(gen, /roll off: the winner places the first terrain piece/);
 
   const stappen = placement.terrainPlacementSteps({ battleMarch: false, building: false });
   const titels = stappen.map((s) => s.title);
   assert.ok(titels.indexOf('Scenario pieces first') > 0);
   assert.ok(titels.indexOf("Breakthrough: the defender's low wall") > titels.indexOf('Scenario pieces first'));
   assert.ok(titels.indexOf('Who starts') > titels.indexOf("Breakthrough: the defender's low wall"), 'eerst scenario-stukken en muur, dan om de beurt');
-  assert.match(stappen.find((s) => s.title === 'Who starts').text, /^The defender places the first terrain piece/);
+  assert.match(stappen.find((s) => s.title === 'Who starts').text, /^Both players roll off\. The winner places the first piece/);
   const stappenB = placement.terrainPlacementSteps({ battleMarch: false, building: true });
   assert.ok(stappenB.some((s) => s.title === 'Already on the table'));
   assert.ok(!stappenB.some((s) => s.title === 'Scenario pieces first'));

@@ -55,6 +55,7 @@
     "test:scenario-bonus": "node --test scripts/tests/scenario-bonus.test.cjs",
     "test:scenario-units": "node --test scripts/tests/scenario-units.test.cjs",
     "test:tafel": "node --test scripts/tests/tafel.test.cjs",
+    "test:act5-duel": "node --test scripts/tests/act5-duel.test.cjs",
     "tactics:list": "node tactics/lijst.mjs",
     "tactics:select": "node tactics/selectie.mjs",
     "tactics:dates": "node tactics/datums.mjs",

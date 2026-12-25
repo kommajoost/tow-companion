@@ -12,10 +12,11 @@ import {
   MOCK_LEGERS, labPayload, labSheetSleutel, maakKeuzeGeldig, mockLeger, mockVersterking,
   type LabIndex, type LabKeuze, type LabSheets,
 } from '../../lib/scenarioLab';
-import { laadLabAct, laadLabIndex, startLabBattle, wisLabPotje } from '../../lib/scenarioLabLaden';
+import { laadDuelBladen, laadLabAct, laadLabIndex, startLabBattle, wisLabPotje } from '../../lib/scenarioLabLaden';
 import { vergeetCampagneBattle } from '../game/useCampaignBattle';
 import { LabContext, type LabActies } from './labContext';
 import { helftVan } from '../../lib/versterking';
+import { DUEL_LAB, duelLabPayload } from '../../lib/act5Lab';
 
 // HET SCENARIO LAB (23-10-2026) — alleen in de TEST-build, via `?lab=1` (zie lib/labModus.ts).
 //
@@ -152,6 +153,19 @@ function LabKiezer({ onStart, hervat }: { onStart: (p: Parameters<typeof startLa
   const [vorigeAd, setVorigeAd] = usePersistentState<string | null>('tow:lab:vorige-setup', null);
   const [sheets, setSheets] = useState<{ bestand: string; data: LabSheets | null } | null>(null);
   const [bezig, setBezig] = useState(false);
+  const [duelFout, setDuelFout] = useState(false);
+  const startDuel = async (id: string) => {
+    if (bezig) return;
+    setBezig(true);
+    setDuelFout(false);
+    try {
+      const bladen = await laadDuelBladen();
+      const duel = DUEL_LAB.find((d) => d.id === id);
+      const p = bladen && duel ? duelLabPayload(duel, bladen) : null;
+      if (p) await onStart(p);
+      else setDuelFout(true);
+    } finally { setBezig(false); }
+  };
 
   useEffect(() => {
     let leeft = true;
@@ -222,6 +236,20 @@ function LabKiezer({ onStart, hervat }: { onStart: (p: Parameters<typeof startLa
             <button type="button" onClick={hervat} style={{ ...chip(true), fontWeight: 700 }}>Resume test battle</button>
           </div>
         )}
+
+        {kop('Act 5 duels')}
+        <div style={{ fontFamily: serif, fontSize: 12.5, color: TOW.muted, marginBottom: 6, lineHeight: 1.45 }}>
+          One against one in Maerdrah’mar, 1500 points on 72×48″. Tap one to open its battle page. {MOCK_LEGERS[0].naam} attacks, {MOCK_LEGERS[1].naam} defends.
+        </div>
+        <div data-testid="lab-duels" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 6 }}>
+          {DUEL_LAB.map((d) => (
+            <button key={d.id} type="button" disabled={bezig} data-testid={`lab-duel-${d.id}`} onClick={() => void startDuel(d.id)} style={chip(false)}>
+              <span style={{ display: 'block' }}>{d.naam}</span>
+              <span style={{ display: 'block', fontFamily: serif, fontWeight: 400, fontSize: 11, color: TOW.muted }}>{d.uitleg}</span>
+            </button>
+          ))}
+        </div>
+        {duelFout && <p style={{ fontFamily: serif, fontSize: 13, color: TOW.blood }}>The duel sheets could not be loaded (scenario-lab/act5-duels.json).</p>}
 
         {indexFout && (
           <p style={{ fontFamily: serif, fontSize: 13.5, color: TOW.blood, marginTop: 14 }}>

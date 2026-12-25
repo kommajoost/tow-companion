@@ -6,7 +6,7 @@ import { collectVeteraan, verliesVan } from '../../lib/veteraanRapport';
 import {
   battleByCode, battleQuests, reportBattleResult, officieleUitslag, setReportApproval,
   kroniekMijn, kroniekBattleZet,
-  battleFotos, battleFotosZet, battleFotoUpload, battleFotoWis, type BattleFoto,
+  haalDuelBoeking,
   RESULTAAT_NAAM, TP_VAN_RESULTAAT, SPIEGEL, questTrede, questFoutTekst, fameOpbouw, kantLabel,
   type CampaignBattle, type BattleResultaat, type ToernooiResultaat, type BattleQuests, type BattleQuest,
   type RapportAkkoord, type RapportUitkomst,
@@ -14,6 +14,9 @@ import {
 import { berekenVictory, type VpBonus, type Uitslag } from '../../lib/victoryPoints';
 import { scenarioBonusVan } from '../../lib/campaignScenario';
 import type { ArmyUnit, GameTracker } from '../../types';
+import { duelFoutCode, duelFoutTekst, duelVan, standNaFout, type DuelBoeking } from '../../lib/act5Duel';
+import { DuelBoekingBlok, DuelVragen, useDuel } from './DuelBlokken';
+import { BattleFotos } from './BattleFotos';
 
 const eb = engraved as React.CSSProperties;
 const display = towFont.display;
@@ -96,11 +99,9 @@ export function CampaignResultReporter({ embedded = false }: { embedded?: boolea
   // gelukt is. null = nog niet ingediend, of een oudere server die het niet teruggeeft.
   const [uitkomst, setUitkomst] = useState<RapportUitkomst | null>(null);
   const [err, setErr] = useState<string | null>(null);
-  // Battle-foto's (24-08-2026): max 3 per kant, voer voor de chronicles. `fotos` is de HELE lijst
-  // van de battle (beide kanten); wat van mij is filtert op mijn campagne-speler-id.
-  const [fotos, setFotos] = useState<BattleFoto[]>([]);
-  const [fotoBezig, setFotoBezig] = useState(false);
-  const [fotoFout, setFotoFout] = useState<string | null>(null);
+  // ACT 5-DUEL (25-12-2026): null bij elke andere battle, en dan blijft het rapport precies wat het was.
+  const duelSpel = useDuel(battle);
+  const [duelUitslag, setDuelUitslag] = useState<{ boeking: DuelBoeking | null; gevolg: string | null } | null>(null);
 
   // De openstaande battle-quest van BEIDE kanten (01-08). Battle-quests zijn tafel-feiten, dus de
   // twee spelers vinken ze hier samen af; de campagne-app kan ze niet zelf verifiëren.
@@ -116,9 +117,6 @@ export function CampaignResultReporter({ embedded = false }: { embedded?: boolea
     battleQuests(code)
       .then((q) => { if (alive) setQuests(q); })
       .catch(() => { if (alive) setQuests({ aanvaller: null, verdediger: null }); });
-    battleFotos(code)
-      .then((f) => { if (alive) setFotos(f); })
-      .catch(() => { /* geen foto's is geen fout */ });
     return () => { alive = false; };
   }, [code]);
 
@@ -252,12 +250,16 @@ export function CampaignResultReporter({ embedded = false }: { embedded?: boolea
   // stond de dubbele goedkeuring een AI-battle in de weg. Expliciet op de ai-vlag uit de campagne dus.
   const tegenIsAi = ownSeat === 'host' ? battle?.verdediger.ai === true : battle?.aanvaller.ai === true;
   const geenTegenpartij = solo || tegenIsAi;
+  const duelExtra = duelSpel?.extra ?? null;
+  const duelKlaar = !duelSpel || duelSpel.ontbreekt.length === 0;
   const sig = useMemo(
     // 01-08: de quest-vinkjes zitten IN de sig. Anders kon iemand na de goedkeuring van de ander nog
     // een quest aanvinken en glipte dat langs de dubbele controle.
     // 04-10: het quest-AANTAL ook, anders kon je na de goedkeuring nog een trede hoger zetten.
-    () => JSON.stringify([vpHost, vpGuest, kills.map((k) => [k.side, k.unitId, k.lost, k.fleeing]), questAanvOk, questVerdOk, questAantalHost, questAantalGuest]),
-    [vpHost, vpGuest, kills, questAanvOk, questVerdOk, questAantalHost, questAantalGuest],
+    // 25-12-2026: bij een Act 5-duel ook de controleur van het artefact en de raider-beurten. Alleen dan: de
+    // vingerafdruk van elke andere battle blijft gelijk, ook tussen twee app-versies aan een tafel.
+    () => JSON.stringify([vpHost, vpGuest, kills.map((k) => [k.side, k.unitId, k.lost, k.fleeing]), questAanvOk, questVerdOk, questAantalHost, questAantalGuest, ...(duelExtra ? [duelExtra] : [])]),
+    [vpHost, vpGuest, kills, questAanvOk, questVerdOk, questAantalHost, questAantalGuest, duelExtra],
   );
   // ── HET RAPPORT: server-stand + mijn laatste actie ──────────────────────────────────────────
   // `eigenAkkoord` is wat de RPC net terugggaf. De gedeelde tracker loopt daar milliseconden tot
@@ -307,6 +309,18 @@ export function CampaignResultReporter({ embedded = false }: { embedded?: boolea
     }
   };
 
+  // Is dit duel al geboekt (door de ander, of eerder door mij)? Dan toont ook deze telefoon wat de campagne
+  // boekte, in plaats van een formulier dat alleen nog geweigerd kan worden.
+  const duelGeboekt = tracker.duel?.geboekt === true;
+  useEffect(() => {
+    if (!code || !battle || !duelGeboekt || done || !duelVan(battle)) return;
+    let alive = true;
+    haalDuelBoeking(code, battle.fase ?? 5)
+      .then((r) => { if (alive && r) { setDuelUitslag(r); setDone(true); } })
+      .catch(() => { /* geen verbinding: het formulier blijft staan en de server weigert een tweede keer */ });
+    return () => { alive = false; };
+  }, [code, battle, duelGeboekt, done]);
+
   if (!code || !battle) return null; // not a campaign battle → nothing to report
 
   // 25-10-2026 (Joost): claim-battle zonder aanvaller/verdediger -- ook de terugval zonder naam is dan
@@ -338,6 +352,7 @@ export function CampaignResultReporter({ embedded = false }: { embedded?: boolea
 
   const submit = async () => {
     if (!attackerId || !defenderId) { setErr('This battle is missing its campaign players.'); return; }
+    if (!duelKlaar) { setErr(`Still needed for the campaign: ${duelSpel!.ontbreekt.join('; ')}.`); return; }
     setBusy(true);
     setErr(null);
     const winnaar = tpWinnaar === 'host' ? attackerId : tpWinnaar === 'guest' ? defenderId : null;
@@ -354,13 +369,30 @@ export function CampaignResultReporter({ embedded = false }: { embedded?: boolea
       // Alleen bij een getrapte quest; een gewone quest blijft een vinkje (de server rekent dan met 1).
       questAanvAantal: questAanvOk && quests.aanvaller?.tiers ? questAantalHost : undefined,
       questVerdAantal: questVerdOk && quests.verdediger?.tiers ? questAantalGuest : undefined,
+      ...(duelExtra ?? {}),
     };
     try {
-      setUitkomst(await reportBattleResult(code, resultaat));
+      const uit = await reportBattleResult(code, resultaat);
+      setUitkomst(uit);
+      if (duelSpel) {
+        // Goud, items, artefact en rite geeft de RPC niet terug: die lezen we uit het geboekte rapport. Lukt
+        // dat niet, dan toont het scherm de zin van de campagne.
+        const r = await haalDuelBoeking(code, battle.fase ?? 5).catch(() => null);
+        setDuelUitslag({ boeking: r?.boeking ?? null, gevolg: r?.gevolg ?? uit.gevolg ?? null });
+        setTracker({ ...tracker, duel: { ...(tracker.duel ?? {}), geboekt: true } });
+      }
       setDone(true);
       setOpen(false);
     } catch (e) {
-      setErr(reportFoutTekst((e as { message?: string })?.message || (e instanceof Error ? e.message : '') || ''));
+      const melding = (e as { message?: string })?.message || (e instanceof Error ? e.message : '') || '';
+      if (duelSpel) {
+        const fout = duelFoutCode(melding);
+        const stand = standNaFout(fout, tracker.duel);
+        if (stand) setTracker({ ...tracker, duel: stand });
+        const r = fout === 'AL_VERWERKT' ? await haalDuelBoeking(code, battle.fase ?? 5).catch(() => null) : null;
+        if (r) { setDuelUitslag(r); setDone(true); return; }
+      }
+      setErr((duelSpel && duelFoutTekst(melding)) || reportFoutTekst(melding));
     } finally {
       setBusy(false);
     }
@@ -387,8 +419,9 @@ export function CampaignResultReporter({ embedded = false }: { embedded?: boolea
       <div style={formWrap}>
         <div style={{ ...eb, fontSize: 8.5, color: TOW.goldDeep, marginBottom: 4 }}>Result reported</div>
         <div style={{ fontFamily: serif, fontSize: 13.5, color: TOW.ink }}>
-          {uitkomst?.verwerkt ? 'Recorded by the campaign.' : 'Reported to the campaign.'}
+          {uitkomst?.verwerkt || duelUitslag?.boeking ? 'Recorded by the campaign.' : 'Reported to the campaign.'}
         </div>
+        {duelUitslag && <DuelBoekingBlok battle={battle} boeking={duelUitslag.boeking} gevolg={duelUitslag.gevolg} />}
         {fame && (
           <div style={{ marginTop: 8 }}>
             <div style={{ ...eb, fontSize: 8, color: TOW.muted, marginBottom: 2 }}>Fame from this battle</div>
@@ -403,7 +436,7 @@ export function CampaignResultReporter({ embedded = false }: { embedded?: boolea
               : `${q.kant === 'aanvaller' ? hostName : guestName}: ${questFoutTekst(q)}`}
           </div>
         ))}
-        <button onClick={() => { setDone(false); setOpen(true); }} style={{ marginTop: 8, background: 'none', border: 'none', cursor: 'pointer', fontFamily: serif, fontSize: 12.5, color: TOW.muted, textDecoration: 'underline' }}>Report again</button>
+        {!duelSpel && <button onClick={() => { setDone(false); setOpen(true); }} style={{ marginTop: 8, background: 'none', border: 'none', cursor: 'pointer', fontFamily: serif, fontSize: 12.5, color: TOW.muted, textDecoration: 'underline' }}>Report again</button>}
       </div>
     );
   }
@@ -466,6 +499,8 @@ export function CampaignResultReporter({ embedded = false }: { embedded?: boolea
               ? 'Challenge: +1 Fame only on a Crushing Victory, XP and scars count as normal.'
               : battle.type === 'call'
                 ? `Call to Arms: a normal battle for ${hostName}, the caller. ${guestName} is the Champion: +1 Fame only on a Crushing Victory, loses nothing. The campaign settles the Fame.`
+                : duelSpel
+                ? 'Fame is settled by the campaign: Council modifier, painted bonus and more are added there. There is no defence bonus in a duel.'
                 : 'Fame is settled by the campaign: defence bonus, Council modifier, painted bonus and more are added there.'}
           </div>
         </div>
@@ -474,6 +509,8 @@ export function CampaignResultReporter({ embedded = false }: { embedded?: boolea
           {uitslagLabel(res.uitslag)} · +{res.verschil} VP
         </div>
       )}
+
+      {duelSpel && <DuelVragen battle={battle} spel={duelSpel} />}
 
       {veteraanPerZijde.length > 0 && (
         <>
@@ -641,88 +678,8 @@ export function CampaignResultReporter({ embedded = false }: { embedded?: boolea
       <div style={{ ...eb, fontSize: 8, color: TOW.muted, marginBottom: 5 }}>Notes (optional)</div>
       <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} placeholder="Anything the campaign should know…" style={{ width: '100%', borderRadius: 10, border: `1px solid ${TOW.lineStrong}`, background: TOW.cardLt, color: TOW.ink, padding: '9px 11px', fontFamily: serif, fontSize: 13, boxSizing: 'border-box', resize: 'vertical', marginBottom: 12 }} />
 
-      {/* Battle-foto's (24-08-2026, Joost): max 3 per kant, aan de battle gekoppeld. Ze verschijnen
-          in de Battle Log van de campagne en zijn het beeldmateriaal voor de chronicles. Uploaden mag
-          vóór en ná het indienen van de uitslag; verwijderen kan alleen je eigen foto's. */}
-      {battle && (() => {
-        const mijnSpelerId = ownSeat === 'host' ? battle.aanvaller.id : battle.verdediger.id;
-        const mijnFotos = fotos.filter((f) => f.speler === mijnSpelerId);
-        const hunFotos = fotos.filter((f) => f.speler !== mijnSpelerId);
-        const kiesFotos = async (files: FileList | null) => {
-          if (!files || fotoBezig) return;
-          setFotoBezig(true);
-          setFotoFout(null);
-          try {
-            const ruimte = 3 - mijnFotos.length;
-            const nieuw2: string[] = [];
-            for (const f of Array.from(files).slice(0, Math.max(0, ruimte))) {
-              nieuw2.push(await battleFotoUpload(battle.id, mijnSpelerId, f));
-            }
-            if (nieuw2.length === 0) { setFotoFout('Three photos is the limit — remove one first.'); return; }
-            setFotos(await battleFotosZet(code!, mijnSpelerId, [...mijnFotos.map((f) => f.url), ...nieuw2]));
-          } catch (e) {
-            setFotoFout(e instanceof Error ? e.message : String(e));
-          } finally {
-            setFotoBezig(false);
-          }
-        };
-        const wisFoto = async (url: string) => {
-          if (fotoBezig) return;
-          setFotoBezig(true);
-          setFotoFout(null);
-          try {
-            setFotos(await battleFotosZet(code!, mijnSpelerId, mijnFotos.map((f) => f.url).filter((u) => u !== url)));
-            void battleFotoWis(url);
-          } catch (e) {
-            setFotoFout(e instanceof Error ? e.message : String(e));
-          } finally {
-            setFotoBezig(false);
-          }
-        };
-        const thumb = (f: BattleFoto, vanMij: boolean) => (
-          <div key={f.url} style={{ position: 'relative', width: 74, height: 74, borderRadius: 9, overflow: 'hidden', border: `1px solid ${TOW.lineStrong}` }}>
-            <a href={f.url} target="_blank" rel="noreferrer">
-              <img src={f.url} alt="Battle photo" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-            </a>
-            {vanMij && (
-              <button
-                type="button"
-                onClick={() => void wisFoto(f.url)}
-                aria-label="Remove photo"
-                style={{ position: 'absolute', top: 3, right: 3, width: 20, height: 20, borderRadius: 10, border: 'none', background: 'rgba(20,14,8,0.75)', color: '#e8dcc4', fontSize: 12, lineHeight: '20px', padding: 0, cursor: 'pointer' }}
-              >
-                ×
-              </button>
-            )}
-          </div>
-        );
-        return (
-          <div style={{ borderRadius: 12, border: `1px solid ${TOW.line}`, padding: '11px 12px', marginBottom: 12 }}>
-            <div style={{ ...eb, fontSize: 8, color: TOW.muted, marginBottom: 5 }}>Battle photos (up to 3)</div>
-            <div style={{ fontFamily: serif, fontSize: 12, color: TOW.muted, lineHeight: 1.45, marginBottom: 8 }}>
-              Upload the three best moments of this battle — the most characteristic or the most epic.
-              They are kept with the battle in the campaign's Battle Log, and the chronicles are written
-              from them.
-            </div>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-              {mijnFotos.map((f) => thumb(f, true))}
-              {mijnFotos.length < 3 && (
-                <label style={{ width: 74, height: 74, borderRadius: 9, border: `1px dashed ${TOW.goldDeep}`, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: fotoBezig ? 'default' : 'pointer', color: TOW.gold, fontFamily: serif, fontSize: 11.5, textAlign: 'center', opacity: fotoBezig ? 0.5 : 1 }}>
-                  {fotoBezig ? 'Uploading…' : 'Add photo'}
-                  <input type="file" accept="image/*" multiple disabled={fotoBezig} style={{ display: 'none' }} onChange={(e) => { void kiesFotos(e.target.files); e.target.value = ''; }} />
-                </label>
-              )}
-            </div>
-            {hunFotos.length > 0 && (
-              <div style={{ marginTop: 9 }}>
-                <div style={{ fontFamily: serif, fontSize: 11, color: TOW.muted, marginBottom: 5 }}>From the other side of the table:</div>
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{hunFotos.map((f) => thumb(f, false))}</div>
-              </div>
-            )}
-            {fotoFout && <div style={{ fontFamily: serif, fontSize: 12, color: TOW.blood, marginTop: 7 }}>{fotoFout}</div>}
-          </div>
-        );
-      })()}
+      {/* Battle-foto's (24-08-2026): zie BattleFotos. */}
+      <BattleFotos code={code} battleId={battle.id} mijnSpelerId={ownSeat === 'host' ? battle.aanvaller.id : battle.verdediger.id} />
 
       {/* De chronicler. Persoonlijk, niet gedeeld: dit stuk hangt aan JOU, niet aan de battle, dus
           beide kanten kunnen hun eigen versie van hetzelfde gevecht schrijven. Eigen opslaan-knop,
@@ -786,14 +743,16 @@ export function CampaignResultReporter({ embedded = false }: { embedded?: boolea
           </div>
           <button
             onClick={() => zetAkkoord(!ikOk)}
+            disabled={!duelKlaar}
             style={{
+              ...(duelKlaar ? {} : { opacity: 0.45 }),
               width: '100%', marginBottom: 10, borderRadius: 10, cursor: 'pointer', padding: '10px 14px',
               border: `1px solid ${ikOk ? TOW.lineStrong : TOW.goldDeep}`,
               background: ikOk ? 'transparent' : TOW.cardLt,
               color: ikOk ? TOW.muted : TOW.ink, fontFamily: display, fontWeight: 600, fontSize: 13.5,
             }}
           >
-            {ikOk ? 'Withdraw my approval' : 'I agree with this result'}
+            {!duelKlaar ? 'Answer the questions of the duel first' : ikOk ? 'Withdraw my approval' : 'I agree with this result'}
           </button>
           {vervallenDoor.length > 0 && (
             <div style={{ fontFamily: serif, fontSize: 12.5, color: TOW.blood, marginBottom: 10 }}>
@@ -829,15 +788,15 @@ export function CampaignResultReporter({ embedded = false }: { embedded?: boolea
       <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
         <button
           onClick={submit}
-          disabled={busy || !beidenAkkoord}
+          disabled={busy || !beidenAkkoord || !duelKlaar}
           style={{
-            flex: 1, border: 'none', borderRadius: 10, cursor: busy || !beidenAkkoord ? 'not-allowed' : 'pointer',
+            flex: 1, border: 'none', borderRadius: 10, cursor: busy || !beidenAkkoord || !duelKlaar ? 'not-allowed' : 'pointer',
             padding: '11px 16px', background: `linear-gradient(180deg, ${TOW.goldBright}, ${TOW.gold} 55%, ${TOW.goldDeep})`,
             color: TOW.onGrad, fontFamily: display, fontWeight: 700, fontSize: 14,
-            opacity: busy || !beidenAkkoord ? 0.45 : 1,
+            opacity: busy || !beidenAkkoord || !duelKlaar ? 0.45 : 1,
           }}
         >
-          {busy ? 'Reporting…' : beidenAkkoord ? 'Report to campaign' : 'Both must approve first'}
+          {busy ? 'Reporting…' : !duelKlaar ? 'Answer the questions of the duel first' : beidenAkkoord ? 'Report to campaign' : 'Both must approve first'}
         </button>
         {!embedded && <button onClick={() => setOpen(false)} style={{ border: `1px solid ${TOW.lineStrong}`, borderRadius: 10, background: 'transparent', color: TOW.muted, cursor: 'pointer', padding: '11px 14px', fontFamily: display, fontSize: 13 }}>Cancel</button>}
       </div>

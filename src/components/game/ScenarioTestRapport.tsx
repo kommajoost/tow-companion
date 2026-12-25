@@ -6,6 +6,9 @@ import type { CampagneUitslag } from './useCampagneUitslag';
 import type { VpResultaat } from '../../lib/victoryPoints';
 import type { Army } from '../../types';
 import { useLab } from '../lab/labContext';
+import { useCampaignBattle } from './useCampaignBattle';
+import { DuelBoekingBlok, DuelVragen, useDuel } from './DuelBlokken';
+import { voorbeeldBoeking } from '../../lib/act5Duel';
 
 const eb = engraved as React.CSSProperties;
 const display = towFont.display;
@@ -30,8 +33,12 @@ export function ScenarioTestRapport({ res, camp, hostName, guestName, hostArmy, 
   hostArmy: Army | null;
   guestArmy: Army | null;
 }) {
-  const { tracker } = useGame();
+  const { tracker, code } = useGame();
   const lab = useLab();
+  // ACT 5-DUEL (25-12-2026): de echte vragen en de twee extra velden, met dezelfde functies als de reporter.
+  const battle = useCampaignBattle(code);
+  const duelSpel = useDuel(battle);
+  const voorbeeld = battle && duelSpel && duelSpel.ontbreekt.length === 0 ? voorbeeldBoeking(battle, duelSpel.duel, camp?.tp ?? null, duelSpel.extra) : null;
   const winnaarKant = camp ? camp.winnaar : res.winnaar;
   const winnaar = winnaarKant === 'host' ? 'attacker' : winnaarKant === 'guest' ? 'defender' : null;
   const kills = collectKills(tracker, hostArmy?.units, guestArmy?.units);
@@ -51,6 +58,7 @@ export function ScenarioTestRapport({ res, camp, hostName, guestName, hostArmy, 
     kills,
     veteraan,
     notities: uitslagRegel,
+    ...(duelSpel?.extra ?? {}),
   };
 
   const rij = (label: string, waarde: React.ReactNode) => (
@@ -71,6 +79,7 @@ export function ScenarioTestRapport({ res, camp, hostName, guestName, hostArmy, 
           ? <>Campaign result: <strong>{camp.label === 'Draw' ? 'Draw' : `${camp.winnaar === 'host' ? hostName : guestName}: ${camp.label}`}</strong> (code {camp.tp}, {camp.cap} pt bracket, Tournament Points {camp.tpHost}-{camp.tpGuest}).</>
           : <>No campaign result: this test has no points cap, or the result table could not be reached.</>}
       </div>
+      {battle && duelSpel && <DuelVragen battle={battle} spel={duelSpel} />}
       <div style={{ ...eb, fontSize: 7.5, color: TOW.muted, margin: '6px 0 3px' }}>What the report would send</div>
       {rij('Winner', winnaar ? `${winnaar === 'attacker' ? hostName : guestName} (${winnaar})` : 'none (draw)')}
       {rij(`VP · ${hostName} (attacker)`, res.hostVp)}
@@ -79,6 +88,12 @@ export function ScenarioTestRapport({ res, camp, hostName, guestName, hostArmy, 
       {rij('Units with losses', kills.length)}
       {rij('Veteran lines', veteraan.length)}
       {rij('Notes line', uitslagRegel)}
+      {battle && voorbeeld && (
+        <div data-testid="duel-voorbeeld" style={{ marginTop: 10 }}>
+          <div style={{ ...eb, fontSize: 7.5, color: TOW.muted }}>What the end screen shows after reporting</div>
+          <DuelBoekingBlok battle={battle} boeking={voorbeeld} gevolg={null} voorbeeld />
+        </div>
+      )}
       <details style={{ marginTop: 8 }}>
         <summary style={{ cursor: 'pointer', color: TOW.muted, fontSize: 12.5 }}>Report payload (not sent)</summary>
         <pre data-testid="scenario-test-payload" style={{ margin: '6px 0 0', padding: 8, borderRadius: 8, background: TOW.cardLt, color: TOW.ink, fontSize: 11, lineHeight: 1.35, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', maxHeight: 260, overflowY: 'auto' }}>

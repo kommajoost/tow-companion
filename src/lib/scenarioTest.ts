@@ -50,6 +50,9 @@ export interface ScenarioTestPayload {
    *  toevoegen (twee tegen drie), in dezelfde vorm als `towc_battle_by_code.versterking`. In het lab
    *  laadt de briefing dan de mock-versterking van dat leger vanzelf. */
   versterking?: BattleVersterking | null;
+  /** ACT 5-DUEL (25-12-2026, lib/act5Lab.ts): wie raider is, en of de campagne de legers (tot de War phase)
+   *  of de perks en items (tot beide generals bevestigd hebben) nog verbergt. */
+  duel?: { raiders: ('aanvaller' | 'verdediger')[]; voorWarPhase?: boolean; keuzesDicht?: boolean };
 }
 
 const kant = (v: unknown, terug: string, kleur: string): ScenarioTestPayload['aanvaller'] => {
@@ -130,7 +133,7 @@ export function buildScenarioTestBattle(): CampaignBattle | null {
 export function battleUitPayload(p: ScenarioTestPayload): CampaignBattle {
   const side = (k: ScenarioTestPayload['aanvaller'], id: string): BattleSide => ({ id, naam: k.naam, factie: k.factie, kleur: k.kleur, ai: false });
   const intentie = typeof p.sheet.intentie === 'string' ? p.sheet.intentie : 'attack';
-  return {
+  const battle: CampaignBattle = {
     ok: true,
     id: -2,
     code: SCENARIO_TEST_CODE,
@@ -158,5 +161,19 @@ export function battleUitPayload(p: ScenarioTestPayload): CampaignBattle {
     hexGebouw: null,
     rollOff: p.rollOff ?? null,
     versterking: p.versterking ?? undefined,
+  };
+  if (!p.duel) return battle;
+  const dicht = p.duel.voorWarPhase === true;
+  const keuzesDicht = dicht || p.duel.keuzesDicht === true;
+  return {
+    ...battle,
+    type: 'calling',
+    status: dicht ? 'geaccepteerd' : battle.status,
+    beideGelockt: !dicht,
+    warFase: !dicht,
+    aanvaller: { ...battle.aanvaller, raider: p.duel.raiders.includes('aanvaller') },
+    verdediger: { ...battle.verdediger, raider: p.duel.raiders.includes('verdediger') },
+    ...(dicht ? { aanvLijst: null, verdLijst: null } : {}),
+    ...(keuzesDicht ? { perks: undefined, items: undefined, rollOff: null } : {}),
   };
 }

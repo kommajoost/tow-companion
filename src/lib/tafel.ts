@@ -189,6 +189,17 @@ export function alleGenerals(info: TafelInfo): (TafelGeneral & { kant: TafelKant
 export const generalOpId = (info: TafelInfo | null | undefined, id: string | null | undefined) =>
   (info && id ? alleGenerals(info).find((g) => g.id === id) ?? null : null);
 
+/** De battle (id en code) waarin deze general speelt, voor zijn foto's (25-12-2026). Aan een tafel liggen twee
+ *  battles; de codes staan op volgorde van battle-id (contract 1). null als dat niet vast te stellen is. Klopt
+ *  het een keer niet, dan weigert de server de foto (NIET_JOUW_BATTLE). */
+export function fotoBattle(info: TafelInfo, general: string | null | undefined): { battleId: number; code: string } | null {
+  const id = generalOpId(info, general)?.battleId ?? null;
+  const ids = [...new Set(alleGenerals(info).map((g) => g.battleId).filter((x): x is number => x !== null))].sort((a, b) => a - b);
+  if (id === null || ids.length !== info.codes.length) return null;
+  const code = info.codes[ids.indexOf(id)];
+  return code ? { battleId: id, code } : null;
+}
+
 /** Wie zit waar (kolom `tow_games.stoelen`). */
 export interface StoelBezetting { apparaat: string; general: string; naam: string; sinds?: string }
 export type Stoelen = Partial<Record<TeamStoel, StoelBezetting>>;

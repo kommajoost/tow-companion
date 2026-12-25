@@ -5,6 +5,7 @@ import { buildScenarioTestBattle, isScenarioTestCode } from './scenarioTest';
 import { parseWrath } from './wrathTriggers';
 import { parseVersterking, type BattleVersterking } from './versterking';
 import { tafelBattleVoorCode } from './tafelRegister';
+import { leesBoeking, type DuelBoeking } from './act5Duel';
 
 // Client-laag voor de campagne-BATTLE-brug ("De Grensvorsten", zelfde Supabase-project). Waar
 // campaign.ts de speler-identiteit/lijstbouw-context levert, opent deze module een concrete
@@ -32,6 +33,9 @@ export interface BattleSide {
   /** Door de campagne bestuurde AI-general. Die drukt nooit op Start en keurt nooit een rapport goed,
    *  dus er valt niets te wachten: de server stempelt zo'n kant automatisch mee (30-07). */
   ai: boolean;
+  /** 25-12-2026 (Act 5): is deze general een raider? De server stuurt dit nog niet mee (dan undefined en
+   *  zoekt het duel het zelf op, zie `raiderStand`); stuurt hij `rol` of `raider`, dan gaat dat voor. */
+  raider?: boolean;
 }
 
 /** Samenvatting van een gekozen campagne-lijst (alleen namen/punten — GEEN stats). Alleen gevuld
@@ -309,7 +313,8 @@ export const battleTypeNote = (type: string): string | null => BATTLE_TYPE_NOTE[
 
 function parseSide(raw: unknown): BattleSide {
   const s = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
-  return { id: str(s.id), naam: str(s.naam), factie: str(s.factie), kleur: str(s.kleur), ai: s.ai === true };
+  const raider = typeof s.raider === 'boolean' ? s.raider : typeof s.rol === 'string' ? s.rol === 'raider' : undefined;
+  return { id: str(s.id), naam: str(s.naam), factie: str(s.factie), kleur: str(s.kleur), ai: s.ai === true, ...(raider === undefined ? {} : { raider }) };
 }
 
 /** Eén unit-regel, tolerant voor beide formaten: een kale naam-string (oude battles) of het volledige
@@ -567,6 +572,10 @@ export interface BattleResultaat {
    *  hij Calming altijd de laagste trede. Alleen meegestuurd bij een quest met `tiers`. */
   questAanvAantal?: number;
   questVerdAantal?: number;
+  /** ACT 5-DUEL (25-12-2026), zie lib/act5Duel.ts. `artefactControleur` moet AANWEZIG zijn als er een
+   *  artefact op tafel ligt (null = niemand), en `raiders` noemt elke raider in het duel, ook met 0. */
+  artefactControleur?: string | null;
+  raiders?: Record<string, { beurten: number }>;
   /** Campagne-relevante per-unit feiten voor de MELDENDE speler z'n EIGEN leger — voedt de
    *  veteraan-XP + battle-scar-triggers van "De Grensvorsten". De campagne-RPC mag dit voorlopig
    *  negeren; het gaat mee in dezelfde jsonb-payload. Optioneel (oude clients sturen het niet). */
@@ -812,6 +821,8 @@ export interface RapportUitkomst {
   res: ToernooiResultaat | null;
   fame: FameBlok | null;
   quests: QuestUitkomst[];
+  /** De zin van de campagne over deze uitslag (25-12-2026); alleen een duel toont hem. */
+  gevolg?: string | null;
 }
 
 const RESULTATEN: ToernooiResultaat[] = ['CD', 'RD', 'MD', 'D', 'MV', 'RV', 'CV'];
@@ -895,7 +906,33 @@ export async function reportBattleResult(code: string, resultaat: BattleResultaa
     res,
     fame: parseFame(d.fame),
     quests: arr(d.quests).map(parseQuestUitkomst).filter((q): q is QuestUitkomst => !!q),
+    gevolg: typeof d.gevolg === 'string' && d.gevolg.trim() ? d.gevolg.trim() : null,
   };
+}
+
+// ── ACT 5-DUEL (25-12-2026): twee leesvragen aan de campagne ──────────────────────────────────────
+
+/** Is deze general een raider? `towc_battle_by_code` zegt dat (nog) niet. null = niet te achterhalen. */
+export async function raiderStand(speler: string): Promise<boolean | null> {
+  try {
+    const { data, error } = await supabase.rpc('towc_raider_stand', { p_speler: speler });
+    const d = (data && typeof data === 'object' ? data : {}) as Record<string, unknown>;
+    return error || d.ok !== true || typeof d.rol !== 'string' ? null : d.rol === 'raider';
+  } catch {
+    return null;
+  }
+}
+
+/** Wat de campagne van een duel boekte. `towc_battle_resultaat` geeft alleen de Fame en een zin terug; goud,
+ *  items, artefact en rite staan in het rapport dat de ledger toont. null = (nog) niet geboekt of onleesbaar. */
+export async function haalDuelBoeking(code: string, fase: number): Promise<{ boeking: DuelBoeking; gevolg: string | null } | null> {
+  const { data, error } = await supabase.rpc('towc_battle_ledger', { p_fase: fase });
+  if (error) throw error;
+  const rij = arr((data as Record<string, unknown> | null)?.battles)
+    .map((b) => (b && typeof b === 'object' ? b : {}) as Record<string, unknown>)
+    .find((b) => str(b.code).toUpperCase() === cleanBattleCode(code));
+  const boeking = leesBoeking(rij?.resultaat);
+  return boeking ? { boeking, gevolg: typeof rij?.gevolg === 'string' ? rij.gevolg : null } : null;
 }
 
 /** Samenvatting van één speelklare campagne-battle (beide legers gelockt → code aanwezig). Voor de

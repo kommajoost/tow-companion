@@ -42,6 +42,16 @@ export function laadLabAct(act: LabAct): Promise<LabSheets | null> {
   return p;
 }
 
+let duelBelofte: Promise<LabSheets | null> | null = null;
+/** De bladen van de Act 5-duels (25-12-2026), zie lib/act5Lab.ts. */
+export function laadDuelBladen(): Promise<LabSheets | null> {
+  return (duelBelofte ??= fetch(`${BASE}scenario-lab/act5-duels.json`, { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => (j && typeof j === 'object' && !Array.isArray(j) ? (j as LabSheets) : null))
+    .catch(() => null)
+    .then((j) => { if (!j) duelBelofte = null; return j; }));
+}
+
 const catalogusCache = new Map<string, Promise<OwbArmy | null>>();
 const laadCatalogus = (slug: string): Promise<OwbArmy | null> => {
   let p = catalogusCache.get(slug);

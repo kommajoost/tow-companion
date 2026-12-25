@@ -64,7 +64,7 @@ export interface CampaignLayout {
   dims?: CampaignDim[];
   /** ACT 4 (King of the Shrine, sheet v6, 24-11-2026): het plein rond de shrine in het midden, straal in
    *  inches (r 4 = ongeveer 8" doorsnede). De shrine zelf staat in het midden: impassable. */
-  plein?: { x: number; y: number; r: number; label: string };
+  plein?: { x: number; y: number; r: number; label: string; vorm?: 'vierkant' };
 }
 
 /** ACT 4: een artefact-marker met zijn aura (inches), uit `secLayout.artefacten`. */
@@ -250,7 +250,7 @@ export function parseSheetLayout(v: unknown): CampaignLayout | null {
   const pl = sRec(o.plein);
   const plx = pl ? num(pl.x) : null, ply = pl ? num(pl.y) : null, plr = pl ? num(pl.r) : null;
   return {
-    plein: plx != null && ply != null && plr != null && plr > 0 ? { x: plx, y: ply, r: plr, label: sStr(pl?.label) ?? 'Plaza' } : undefined,
+    plein: plx != null && ply != null && plr != null && plr > 0 ? { x: plx, y: ply, r: plr, label: sStr(pl?.label) ?? 'Plaza', ...(pl?.vorm === 'vierkant' ? { vorm: 'vierkant' as const } : {}) } : undefined,
     zones,
     objective: parsePoint(o.objective) ?? undefined,
     impassable: (Array.isArray(o.impassable) ? o.impassable : []).map(parseBox).filter((b): b is NonNullable<typeof b> => !!b),
@@ -519,9 +519,13 @@ export function CampaignBoard({ layout, secLayout, tableW, tableH, youSide, terr
             impassable en blokkeert zicht; het plein is de cirkel eromheen. */}
         {layout.plein && (
           <g data-testid="bord-plein">
-            <circle cx={layout.plein.x} cy={layout.plein.y} r={layout.plein.r} fill="rgba(184,134,47,0.16)" stroke={TOW.goldDeep} strokeWidth={0.3} />
+            {/* Act 5 (25-12-2026): The Square is een vierkant van 2r tegen de zone van de verdediger. */}
+            {layout.plein.vorm === 'vierkant'
+              ? <rect x={layout.plein.x - layout.plein.r} y={layout.plein.y - layout.plein.r} width={2 * layout.plein.r} height={2 * layout.plein.r} fill="rgba(184,134,47,0.16)" stroke={TOW.goldDeep} strokeWidth={0.3} />
+              : <circle cx={layout.plein.x} cy={layout.plein.y} r={layout.plein.r} fill="rgba(184,134,47,0.16)" stroke={TOW.goldDeep} strokeWidth={0.3} />}
             <rect x={layout.plein.x - 1.1} y={layout.plein.y - 1.1} width={2.2} height={2.2} rx={0.3} fill="rgba(58,47,28,0.85)" stroke={TOW.goldDeep} strokeWidth={0.18} transform={`rotate(45 ${layout.plein.x} ${layout.plein.y})`} />
-            <text x={layout.plein.x} y={layout.plein.y + layout.plein.r + 2.4} fontSize={2.1} textAnchor="middle" fontFamily={towFont.display} fontWeight={700} fill="#46341a" style={halo}>{layout.plein.label} · shrine</text>
+            {/* Bij het vierkant staat de naam ernaast: eronder raakt hij het label van het artefact (aura 9"). */}
+            <text {...(layout.plein.vorm === 'vierkant' ? { x: layout.plein.x + layout.plein.r + 0.9, y: layout.plein.y + 0.7, textAnchor: 'start' as const } : { x: layout.plein.x, y: layout.plein.y + layout.plein.r + 2.4, textAnchor: 'middle' as const })} fontSize={2.1} fontFamily={towFont.display} fontWeight={700} fill="#46341a" style={halo}>{layout.plein.label} · shrine</text>
           </g>
         )}
 

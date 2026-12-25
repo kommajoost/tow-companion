@@ -18,6 +18,8 @@ import {
   type WrathTrigger,
 } from '../../lib/wrathTriggers';
 import { isTafelTestCode } from '../../lib/tafel';
+import { duelVan } from '../../lib/act5Duel';
+import { ArtefactTabelBlok } from './DuelBlokken';
 import { isScenarioTestCode } from '../../lib/scenarioTest';
 
 // GEDEELDE STUKKEN VAN DE CAMPAGNE-BRIEFING (22-10-2026).
@@ -336,6 +338,7 @@ export function CampaignScenarioOverlay({ battle, code, mySeat, onClose }: {
   const eerste = eersteBeurtZin(battle);
   const fase = battle.fase ?? asNum(sheet.fase);
   const wrath = useWrath(battle, code);
+  const duel = duelVan(battle); // Act 5 (25-12-2026); anders null
   const secundair = (Array.isArray(sheet.secondaries) ? sheet.secondaries : []).map(asStr).filter((s): s is string => !!s);
   const objectives = secundair.map((id) => ({ id, ...(CAMPAGNE_OBJECTIVES[id] ?? null) })).filter((o) => o.naam);
   const [open, setOpen] = useState<Record<string, boolean>>({ terrein: false });
@@ -382,6 +385,8 @@ export function CampaignScenarioOverlay({ battle, code, mySeat, onClose }: {
           </>
         )}
         {def && <>{kop('Scenario victory points')}<ScenarioVpLijst def={def} battle={battle} compact /></>}
+
+        {duel?.artefact && <>{kop('Artefact')}<ArtefactTabelBlok duel={duel} /></>}
 
         {wrath.geldt && <>{kop('Wrath Triggers')}<WrathVast stand={wrath} compact /></>}
 

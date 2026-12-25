@@ -39,6 +39,7 @@ import { postGeldtVoor } from '../../lib/scenarioBonus';
 import { aangetikt, gedoodDoorVijand, knopLabel, postUitUnits, REKENREGEL, soortUitsluiting, tikUnit, uitsluiting, uitsluitingTekst, waardeNu } from '../../lib/scenarioUnits';
 import type { VpUnitTrack } from '../../lib/victoryPoints';
 import { TafelTempo } from './TafelTempo';
+import { DuelInSpel } from './DuelBlokken';
 import { stoelLabel, TAFEL_TEAMNAMEN, tafelInfo } from '../../lib/tafel';
 import type { Team } from '../../lib/teams';
 
@@ -437,14 +438,16 @@ export function GameView() {
   // 29-08). Het volgt de kant-schakelaar hierboven, net als het roster eronder — je scoort voor
   // wie je op dat moment bijhoudt. Buiten een campagne (geen objectives) rendert het niets.
   // 2v2: de objectives zijn van het TEAM en staan op host (team A) of guest (team B), zodat ze één keer tellen.
-  const objectivesPaneelVan = (z: Zicht) => toonPanelen && (
+  const objectivesPaneelVan = (z: Zicht) => toonPanelen && (<>
     <ObjectivesTracker
       zijde={teamModus ? objectiefStoel(teamVan(z.speler)) : absSeat(z.side) === 'guest' ? 'guest' : 'host'}
       naam={teamModus ? teamNaam(teamVan(z.speler)) : z.side === 'me' ? (myName || 'You') : (opponentName || 'Opponent')}
       editable={editable}
       round={tracker.round}
     />
-  );
+    {/* ACT 5-DUEL (25-12-2026): de artefact-tabel en de teller van een raider. Buiten een duel niets. */}
+    {!teamModus && <DuelInSpel battle={campagne} zijde={absSeat(z.side) === 'guest' ? 'guest' : 'host'} editable={editable} metArtefact={!naast || z.side === 'me'} />}
+  </>);
   const objectivesPaneel = objectivesPaneelVan(zicht);
   // DE BATTLE SHEET AAN TAFEL (13-09). Halverwege een potje wil je terug kunnen lezen wat er ook
   // alweer gold: welk scenario, waar de zones liggen, welke secondaries meetellen, welk weer er

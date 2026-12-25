@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, rmSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -15,6 +16,19 @@ try { if (!buildSha) buildSha = execSync('git rev-parse --short HEAD').toString(
 buildSha = buildSha ? buildSha.slice(0, 7) : 'dev';
 const buildDate = new Date().toISOString().slice(0, 10);
 
+/** De Act 5-duels van het Scenario lab horen alleen in de test-build: op live zouden ze op te vragen zijn
+  *  terwijl de briefing van die Act nog dicht is (25-12-2026). */
+const zonderDuelLab = () => {
+  let uit = '';
+  return {
+    name: 'zonder-duel-lab',
+    configResolved(c: { mode: string; root: string; build: { outDir: string } }) {
+      uit = c.mode === 'test' ? '' : resolve(c.root, c.build.outDir, 'scenario-lab/act5-duels.json');
+    },
+    closeBundle() { if (uit) rmSync(uit, { force: true }); },
+  };
+};
+
 // https://vite.dev/config/
 export default defineConfig({
   define: {
@@ -26,6 +40,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    zonderDuelLab(),
     VitePWA({
       registerType: 'prompt',
       includeAssets: ['favicon.png', 'apple-touch-icon.png', 'logo.png'],

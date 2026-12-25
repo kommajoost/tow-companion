@@ -358,6 +358,9 @@ export interface GameTracker {
   tempo?: unknown;
   /** ACT 4-TAFEL: de eindvragen (plein aan het eind, artefact, raiders), zodat alle vier de telefoons ze zien. */
   tafelEinde?: { plein?: 'A' | 'B' | null; artefact?: string | null; raiders?: Record<string, boolean> };
+  /** ACT 5-DUEL (25-12-2026): de antwoorden die alleen een duel vraagt (lib/act5Duel.ts). Ontbreekt bij elk
+   *  ander potje. */
+  duel?: import('./lib/act5Duel').DuelStand;
 }
 
 /** A shared game row (mirrors the tow_games table). */

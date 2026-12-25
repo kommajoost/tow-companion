@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { battleByCode, type CampaignBattle } from '../../lib/campaignBattle';
 import { isVrijPotjeCode } from '../../lib/battleCode';
+import { keuzesVerborgen } from '../../lib/act5Duel';
 
 /** DE CAMPAGNE-BATTLE ACHTER EEN LOPEND POTJE, één keer opgehaald (05-10-2026).
  *
@@ -46,8 +47,17 @@ export function useCampaignBattle(code: string | null | undefined): CampaignBatt
   useEffect(() => {
     if (!code || isVrijPotjeCode(code)) { setBattle(null); return; }
     let leeft = true;
-    haal(code).then((b) => { if (leeft) setBattle(b); });
-    return () => { leeft = false; };
+    let wacht: ReturnType<typeof setTimeout> | undefined;
+    const laad = (opnieuw = false) => haal(code).then((b) => {
+      if (!leeft) return;
+      if (b || !opnieuw) setBattle(b); // een mislukte herhaling wist niet wat er al staat
+      else wacht = setTimeout(() => void laad(true), 20000);
+      // ACT 5-DUEL (25-12-2026): perks en items komen pas als beide generals ze bevestigd hebben. Begon het
+      // potje eerder, dan vragen we het rustig opnieuw tot ze er zijn. Elke andere battle: één keer, zoals altijd.
+      if (b && keuzesVerborgen(b)) wacht = setTimeout(() => { vergeetCampagneBattle(code); void laad(true); }, 20000);
+    });
+    void laad();
+    return () => { leeft = false; clearTimeout(wacht); };
   }, [code]);
   return battle;
 }

@@ -3,13 +3,14 @@ import { TOW, towFont, engraved } from '../../design/tow';
 import { useGame } from '../../game';
 import { getCachedCampaign } from '../../lib/campaign';
 import {
-  alleGenerals, generalOpId, isTafelTestCode, killsVoorStoel, raidersVan, TAFEL_TEAMNAMEN, TEAM_VAN_KANT, tafelInfo,
+  alleGenerals, fotoBattle, generalOpId, isTafelTestCode, killsVoorStoel, raidersVan, TAFEL_TEAMNAMEN, TEAM_VAN_KANT, tafelInfo,
   tafelUitslagMelden, veteraanVoorStoel, type TafelUitkomst, type TafelUitslag,
 } from '../../lib/tafel';
 import { gespeeldeRondes, leesTempo, raiderBeurten, tempoLogboek, type EindReden } from '../../lib/tempo';
 import { TEAM_STOELEN, teamVan, type Team } from '../../lib/teams';
 import type { VpResultaat } from '../../lib/victoryPoints';
 import type { Army, TeamStoel } from '../../types';
+import { BattleFotos } from './BattleFotos';
 
 const eb = engraved as React.CSSProperties;
 const display = towFont.display;
@@ -99,6 +100,7 @@ export function TafelEinde({ res, legers }: { res: VpResultaat; legers: Record<T
   const mijnGeneral = (stoel ? spelerVan(stoel) : null) ?? getCachedCampaign()?.context?.speler.id ?? null;
   const rapporteur = generalOpId(info, info.rapporteur);
   const ikMeld = !!mijnGeneral && mijnGeneral === info.rapporteur;
+  const fotos = fotoBattle(info, mijnGeneral);
   const legersCompleet = TEAM_STOELEN.filter((s) => !!spelerVan(s)).every((s) => !!legers[s]);
   const vragenKlaar = pleinEind !== undefined && (!heeftPost('ks-artefact') || einde.artefact !== undefined);
 
@@ -196,6 +198,10 @@ export function TafelEinde({ res, legers }: { res: VpResultaat; legers: Record<T
           </button>
           {fout && <div data-testid="tafel-meld-fout" style={{ marginTop: 6, fontFamily: serif, fontSize: 13, color: TOW.blood }}>{fout}</div>}
         </>
+      )}
+
+      {!test && mijnGeneral && fotos && (
+        <div style={{ marginTop: 12 }}><BattleFotos code={fotos.code} battleId={fotos.battleId} mijnSpelerId={mijnGeneral} /></div>
       )}
 
       <button onClick={() => setToonObject((v) => !v)} style={{ marginTop: 8, border: 'none', background: 'none', color: TOW.muted, fontFamily: serif, fontSize: 12, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}>
