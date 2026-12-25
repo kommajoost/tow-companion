@@ -86,6 +86,11 @@ export interface RenderedList {
 }
 
 /** Minimale vorm van een opgeslagen lijst die we hier nodig hebben. */
+/** De campagneserver leest punten als HEEL getal (`::int`); "52.5" geeft daar een fout (Gnoblar Fighters kosten
+ *  2.5 per model, Ogre Kingdoms Renegade V1.5.3.2.1). Naar boven, zodat 1000.5 nooit binnen een grens van 1000
+ *  lijkt te passen. Alleen voor wat naar de server gaat: de app zelf rekent en toont exact. */
+export const serverPunten = (n: number): number => Math.ceil(n);
+
 type SavedLike = BuilderList & { id?: string; name?: string; army?: string; computedPoints?: number };
 
 const BASE = (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/';
@@ -240,7 +245,7 @@ function renderEen(
       // mag een unit verplaatsen. Zonder catalogus valt er niets te bepalen → dan de basis.
       catEff: unit ? unitCategoryFor(unit, list.composition, e.cat) : e.cat,
       count,
-      punten: unit ? entryPoints(unit, e, itemsData ?? undefined) : null,
+      punten: unit ? serverPunten(entryPoints(unit, e, itemsData ?? undefined)) : null,
       // Met "Detachment of <regiment>" (16-10-2026): de muster list noemt het regiment.
       opties: unit ? labels(rosterWhisper(unit, e, itemsData ?? undefined, list.entries ?? [], getUnit)) : [],
       datasheet: unit?.name_en ?? null,
@@ -253,10 +258,12 @@ function renderEen(
     };
   });
   const bekend = entries.every((x) => x.punten != null);
+  // De som uit de EXACTE punten, pas daarna afgerond; anders telt elke halve unit apart naar boven.
+  const som = () => (list.entries ?? []).reduce((s, e) => { const u = getUnit(e.cat, e.unitId); return s + (u ? entryPoints(u, e, itemsData ?? undefined) : 0); }, 0);
   return {
     id: String(list.id ?? ''),
     naam: (list.name ?? '').trim(),
-    punten: bekend ? entries.reduce((s, x) => s + (x.punten ?? 0), 0) : (list.computedPoints ?? null),
+    punten: bekend ? serverPunten(som()) : (list.computedPoints ?? null),
     entries,
     fouten,
     versie: APP_VERSIE,

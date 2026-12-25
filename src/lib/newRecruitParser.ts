@@ -56,9 +56,9 @@ export interface NewRecruitUnit {
 
 export interface NewRecruitList { header: NewRecruitHeader; units: NewRecruitUnit[] }
 
-const PTS_RE = /\[\s*(\d+)\s*(?:pts|points)?\s*\]/i;
-const PTS_ALL = /\s*\[\s*\d+\s*(?:pts|points)?\s*\]/gi;
-const HEADER_RE = /^(.+?)\s+-\s+\[\s*(\d+)\s*(?:pts|points)?\s*\]\s*$/i;
+const PTS_RE = /\[\s*(\d+(?:\.\d+)?)\s*(?:pts|points)?\s*\]/i;
+const PTS_ALL = /\s*\[\s*\d+(?:\.\d+)?\s*(?:pts|points)?\s*\]/gi;
+const HEADER_RE = /^(.+?)\s+-\s+\[\s*(\d+(?:\.\d+)?)\s*(?:pts|points)?\s*\]\s*$/i;
 const RULE_RE = /^#\s*\+\+\s*(.+?)\s*\+\+/;
 const CAT_RE = /^##\s*(.+?)\s*$/;
 const MODEL_RE = /^[•·*•-]\s*(\d+)\s*x\s+(.+)$/i;
@@ -68,7 +68,7 @@ const COUNT_NAME_RE = /^(\d+)\s*x?\s+(.+)$/i;
 // Een subregel onder een unit ("  • 1x Ogre Loader" onder een Grand Cannon): crew of een los model.
 const SUB_RE = /^[•·*]\s*(?:\d+\s*x\s+)?(.+)$/i;
 
-const ptsOf = (s: string): number | null => { const m = s.match(PTS_RE); return m ? parseInt(m[1], 10) : null; };
+const ptsOf = (s: string): number | null => { const m = s.match(PTS_RE); return m ? Number(m[1]) : null; };
 const stripPts = (s: string) => s.replace(PTS_ALL, '').replace(/\s+/g, ' ').trim();
 
 /** Herkent een New Recruit-tekstexport. De voettekst is het zekerst; zonder voettekst (iemand knipt
@@ -125,7 +125,7 @@ function parseCompact(text: string): NewRecruitList {
     const u: NewRecruitUnit = {
       name: cn ? cn[2].trim() : stripPts(eerste ?? '') || 'Unit',
       count: cn ? parseInt(cn[1], 10) || 1 : 1,
-      points: parseInt(m[1], 10),
+      points: Number(m[1]),
       category: '', options: [], subOptions: [], itemCounts: {},
     };
     // Geen aantallen per item: die gelden voor de hele unit (zoals importOwbText dan ook aanneemt).
@@ -183,7 +183,7 @@ export function parseNewRecruitHeader(line: string): NewRecruitHeader {
   const t = (line ?? '').trim();
   const m = t.match(HEADER_RE);
   const body = m ? m[1] : stripPts(t);
-  header.points = m ? parseInt(m[2], 10) : ptsOf(t);
+  header.points = m ? Number(m[2]) : ptsOf(t);
   const parts = body.split(/\s+-\s+/).map((p) => p.trim()).filter(Boolean);
   header.faction = parts[0] ?? '';
   if (parts.length >= 3) {
