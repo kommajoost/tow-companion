@@ -54,10 +54,11 @@ const THIN_SPACE = ' ';
  * number the same way. Three different formatters existed across the screens at one point (commas
  * here, thin spaces in the roster chrome, bare digits in the picker), which reads as three different
  * apps. Import this one; do not write another.
+ * Half points are printed exactly (Gnoblar Fighters cost 2.5 points per model), never rounded.
  * Non-finite input degrades to 0 rather than rendering "NaN" into someone's army list.
  */
 export const fmt = (n: number): string =>
-  (Number.isFinite(n) ? Math.round(n) : 0).toLocaleString('en-US').replace(/,/g, THIN_SPACE);
+  (Number.isFinite(n) ? n : 0).toLocaleString('en-US', { maximumFractionDigits: 2 }).replace(/,/g, THIN_SPACE);
 
 // ─────────────────────────── shared row typography ───────────────────────────
 // UnitRow and CompactRow share one type scale so a compact list never drifts from a roster list.

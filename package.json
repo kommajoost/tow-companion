@@ -21,6 +21,8 @@
     "patch-dark-elves-v2": "node scripts/patch-dark-elves-v2.mjs",
     "test:dark-elves-v2": "node --test scripts/tests/dark-elves-v2.test.cjs",
     "test:dark-elves-v2-2026-12": "node --test scripts/tests/dark-elves-v2-2026-12.test.cjs",
+    "patch-ogre-kingdoms-v2-2026-12": "node scripts/patch-ogre-kingdoms-v2-2026-12.mjs",
+    "test:ogre-kingdoms-v2-2026-12": "node --test scripts/tests/ogre-kingdoms-v2-2026-12.test.cjs",
     "patch-vampire-counts-v2": "node scripts/patch-vampire-counts-v2.mjs",
     "test:vampire-counts-v2": "node --test scripts/tests/vampire-counts-v2.test.cjs",
     "test:veteraan-rapport": "node --test scripts/tests/veteraan-rapport.test.cjs",

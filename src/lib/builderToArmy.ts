@@ -4,7 +4,7 @@
 // profiles) directly from the builder entries + the OWB catalogue.
 
 import type { Army, ArmyUnit, UnitProfile } from '../types';
-import { CATEGORIES, campaignUnitId, detachmentLabel, findUnit, entryPoints, loadoutLabels, withDetachmentLabel, magicItemId, selectedMagicItems, selectedMountIndex, selectedOptions, validate, type BuilderList, type Category, type OwbArmy, type OwbUnit, type MagicItemsData } from './owbBuilder';
+import { CATEGORIES, absentProfiles, campaignUnitId, effectiveSpecialRules, detachmentLabel, findUnit, entryPoints, loadoutLabels, withDetachmentLabel, magicItemId, selectedMagicItems, selectedMountIndex, selectedOptions, validate, type BuilderList, type Category, type OwbArmy, type OwbUnit, type MagicItemsData } from './owbBuilder';
 import { applyMountStatModifiers, mountStatModifiers } from './mountModifiers';
 import { extraMountSleutels } from './statSleutel';
 import { splitCompoundLabel } from './armyRules';
@@ -131,14 +131,17 @@ export function builderListToArmy(
     const droppedChampions = (Array.isArray(u.command) ? u.command : [])
       .filter((o) => /\(champion\)/i.test(o?.name_en || '') && !o.active && !selectedOptNames.has((o.name_en || '').toLowerCase()))
       .map((o) => (o.name_en || '').replace(/\s*\(champion\)\s*/i, '').trim().toLowerCase());
+    // Rows of a model that is only there when its option is taken ("May add 1 Ogre Crew").
+    const absent = absentProfiles(u, e);
+    const present = (r: StatRow) => !absent.has((r.Name || '').replace(/\s*\(x\s*\d+\)\s*$/i, '').toLowerCase());
     const mIdx = selectedMountIndex(u, e);
     const mOpt = mIdx >= 0 && Array.isArray(u.mounts) ? u.mounts[mIdx] : undefined;
     const mRows = mOpt?.name_en && !/^on foot$/i.test(mOpt.name_en)
-      ? (statsFor(mOpt.name_en).length ? statsFor(mOpt.name_en) : statsFor(normMount(mOpt.name_en)))
+      ? (statsFor(mOpt.name_en).length ? statsFor(mOpt.name_en) : statsFor(normMount(mOpt.name_en))).filter(present)
       : [];
     const mountModifiers = mountStatModifiers(mRows);
     const baseRows = statsFor(u.bronNaam ?? u.name_en)
-      .filter((r) => !droppedChampions.includes((r.Name || '').toLowerCase()));
+      .filter((r) => !droppedChampions.includes((r.Name || '').toLowerCase()) && present(r));
     const effectiveRows = applyMountStatModifiers(baseRows, mountModifiers);
     const mountName = mOpt?.name_en?.replace(/\s*\{[^}]*\}/g, '').trim();
     // mount-text sleutelt de factie plat in de sleutel ("cold one dark elves"), omdat dezelfde
@@ -178,7 +181,7 @@ export function builderListToArmy(
       }),
     }));
     // Niet op de komma binnen haakjes: "Armour Bane (1, Cold One only)" is een regel.
-    const specialRules = splitCompoundLabel(u.specialRules?.name_en || '');
+    const specialRules = splitCompoundLabel(effectiveSpecialRules(u, e));
     // Selected magic items (one pass). `magicItems` = ALL of them (weapons, armour, talismans,
     // enchanted/arcane items, runes, banners) → tappable terms on the unit card. `magicWeapons` =
     // just the weapons, also surfaced as pickable loadout weapons in CombatStats.

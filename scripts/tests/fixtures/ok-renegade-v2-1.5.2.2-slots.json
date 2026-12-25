@@ -1,0 +1,315 @@
+{
+ "characters/tyrant": {
+  "command": [
+   "General"
+  ],
+  "equipment": [
+   "Hand weapon",
+   "Additional hand weapon",
+   "Ironfist [hidden]",
+   "Ironfist {renegade}",
+   "Great weapon"
+  ],
+  "armor": [
+   "Light armour",
+   "Heavy armour"
+  ],
+  "options": [
+   "Ogre pistol",
+   "Brace of Ogre pistols"
+  ],
+  "mounts": [
+   "On foot",
+   "Stonehorn",
+   "Thundertusk"
+  ],
+  "items": [
+   "Magic Items weapon+armor+talisman+enchanted-item 100",
+   "Big Name big-name 0"
+  ]
+ },
+ "characters/bruiser": {
+  "command": [
+   "General",
+   "Battle Standard Bearer"
+  ],
+  "equipment": [
+   "Hand weapon",
+   "Additional hand weapon",
+   "Ironfist [hidden]",
+   "Ironfist {renegade}",
+   "Great weapon"
+  ],
+  "armor": [
+   "Light armour",
+   "Heavy armour"
+  ],
+  "options": [
+   "Ogre pistol",
+   "Brace of Ogre pistols"
+  ],
+  "mounts": [
+   "On foot",
+   "Stonehorn",
+   "Thundertusk"
+  ],
+  "items": [
+   "Magic Items weapon+armor+talisman+enchanted-item 50",
+   "Big Name big-name 0"
+  ]
+ },
+ "characters/slaughtermaster": {
+  "command": [
+   "General"
+  ],
+  "equipment": [
+   "Hand weapon",
+   "Additional hand weapon"
+  ],
+  "options": [
+   "Butcher's Cauldron",
+   "Wizard > Level 3 Wizard, Level 4 Wizard"
+  ],
+  "items": [
+   "Magic Items enchanted-item+talisman+weapon+arcane-item 100",
+   "Big Name big-name 0"
+  ]
+ },
+ "characters/butcher": {
+  "command": [
+   "General"
+  ],
+  "equipment": [
+   "Hand weapon",
+   "Additional hand weapon"
+  ],
+  "options": [
+   "Butcher's Cauldron",
+   "Wizard > Level 1 Wizard, Level 2 Wizard"
+  ],
+  "items": [
+   "Magic Items enchanted-item+talisman+weapon+arcane-item 50",
+   "Big Name big-name 0"
+  ]
+ },
+ "characters/hunter": {
+  "equipment": [
+   "Hand weapon, Great throwing spear",
+   "Great weapon"
+  ],
+  "armor": [
+   "Light armour"
+  ],
+  "options": [
+   "Additional hand weapon",
+   "Harpoon launcher",
+   "Blood Vulture"
+  ],
+  "mounts": [
+   "On foot > Ambushers, Scouts, Vanguard",
+   "Stonehorn",
+   "Thundertusk"
+  ],
+  "items": [
+   "Magic Items weapon+armor+talisman+enchanted-item 50",
+   "Big Name big-name 0"
+  ]
+ },
+ "characters/firebelly": {
+  "command": [
+   "General"
+  ],
+  "equipment": [
+   "Hand weapon, Flaming breath {ogre kingdoms}"
+  ],
+  "options": [
+   "Great weapon",
+   "Wizard > Level 1 Wizard, Level 2 Wizard"
+  ],
+  "items": [
+   "Magic Items weapon+talisman+enchanted-item+arcane-item 50"
+  ]
+ },
+ "core/ogre-bulls": {
+  "command": [
+   "Crusher (champion)",
+   "Standard bearer > Look-out Gnoblar",
+   "Bellower (musician)"
+  ],
+  "equipment": [
+   "Hand weapon",
+   "Additional hand weapons",
+   "Ironfists [hidden]",
+   "Ironfists {renegade}"
+  ],
+  "armor": [
+   "Light armour"
+  ]
+ },
+ "core/ironguts": {
+  "command": [
+   "Gutlord (champion)",
+   "Standard bearer",
+   "Bellower (musician)"
+  ],
+  "equipment": [
+   "Hand weapons, Great weapons"
+  ],
+  "armor": [
+   "Heavy armour"
+  ],
+  "options": [
+   "Look-out Gnoblar (Standard bearer)",
+   "Veteran"
+  ],
+  "items": [
+   "Magic Items  0"
+  ]
+ },
+ "core/gnoblar-fighters": {
+  "command": [
+   "Groinbiter (champion)"
+  ],
+  "equipment": [
+   "Hand weapons, Throwing weapons (Sharp stuff)"
+  ]
+ },
+ "core/gnoblar-trappers": {
+  "command": [
+   "Snarefinger (champion)"
+  ],
+  "equipment": [
+   "Hand weapons, Throwing weapons (Sharp stuff)"
+  ]
+ },
+ "core/sabretusk-packs": {
+  "equipment": [
+   "Hand weapons (Claws and fangs)"
+  ],
+  "options": [
+   "Ambushers",
+   "Scouts",
+   "Vanguard"
+  ]
+ },
+ "special/leadbelchers": {
+  "command": [
+   "Thunderfist (champion)",
+   "Bellower (musician)"
+  ],
+  "equipment": [
+   "Hand weapons, Leadbelcher guns {renegade}"
+  ],
+  "armor": [
+   "Light armour"
+  ],
+  "options": [
+   "Veteran"
+  ]
+ },
+ "special/maneaters": {
+  "command": [
+   "Maneater Captain (champion)",
+   "Standard bearer > Look-out Gnoblar",
+   "Bellower (musician)",
+   "A standard bearer may have the Look-out Gnoblar"
+  ],
+  "equipment": [
+   "Hand weapons"
+  ],
+  "armor": [
+   "Light armour"
+  ],
+  "options": [
+   "Immune to Psychology",
+   "Poisoned Attacks",
+   "Stubborn",
+   "Vanguard",
+   "Additional hand weapons",
+   "Ironfists [hidden]",
+   "Ironfists {renegade}",
+   "Great weapons",
+   "Ogre pistols",
+   "Brace of Ogre pistols",
+   "Heavy armour"
+  ]
+ },
+ "special/mournfang-cavalry": {
+  "command": [
+   "Crusher (champion) > Brace of Ogre pistols",
+   "Standard bearer",
+   "Bellower (musician)"
+  ],
+  "equipment": [
+   "Hand weapon, Monstrous tusks (Mournfang)",
+   "Ironfist [hidden]",
+   "Ironfist {renegade}",
+   "Great weapon"
+  ],
+  "armor": [
+   "Light armour",
+   "Heavy armour"
+  ]
+ },
+ "special/yhetees": {
+  "command": [
+   "Greyback"
+  ],
+  "equipment": [
+   "Grimfrost weapons"
+  ],
+  "options": [
+   "Scouts",
+   "Vanguard",
+   "Ambushers"
+  ]
+ },
+ "special/ironblaster": {
+  "equipment": [
+   "Cannon of the Sky-titans {renegade}, Hand weapons"
+  ]
+ },
+ "special/gnoblar-scraplauncher": {
+  "equipment": [
+   "Scraplauncher catapult, Hand weapons"
+  ]
+ },
+ "rare/stonehorn-riders": {
+  "equipment": [
+   "Hand weapon, Horns of stone (Stonehorn), Harpoon launcher (Ogre Crew), Chaintrap (Ogre Beast Rider)",
+   "Hand weapon, Horns of stone (Stonehorn), Harpoon launcher (Ogre Crew), Blood vulture (Ogre Beast Rider)"
+  ],
+  "options": [
+   "Harpoon launcher (Ogre Beast Rider)"
+  ]
+ },
+ "rare/thundertusk-riders": {
+  "equipment": [
+   "Hand weapon, Great tusks (Thundertusk), Chill breath (Thundertusk), Harpoon launcher (Ogre Crew), Chaintrap (Ogre Beast Rider)",
+   "Hand weapon, Great tusks (Thundertusk), Chill breath (Thundertusk), Harpoon launcher (Ogre Crew), Blood vulture (Ogre Beast Rider)"
+  ],
+  "options": [
+   "Harpoon launcher (Ogre Beast Rider)"
+  ]
+ },
+ "rare/giant": {
+  "equipment": [
+   "Giant's club"
+  ],
+  "armor": [
+   "Light armour (Calloused hide)"
+  ]
+ },
+ "rare/gorgers": {
+  "equipment": [
+   "Wicked claws, Distensible jaw"
+  ],
+  "armor": [
+   "Light armour (Calloused hide)"
+  ],
+  "options": [
+   "Scouts",
+   "Vanguard"
+  ]
+ }
+}

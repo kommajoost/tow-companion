@@ -65,6 +65,15 @@ export interface OwbOption {
   /** De beperking die OWB bij DEZE optie zet ("0-1 character per 1000 points", "Only if Ungrim
    *  Ironfist is not in your list"). Getoond in de editor; de eenduidige vormen toetst validate(). */
   notes?: { name_en?: string };
+  /** What taking this option changes in the unit's special-rules line (25-12-2026, Ogre Kingdoms Renegade
+   *  V1.5.3.2.1): "if this option is chosen, this model loses the Impact Hits (2), Bull Charge … special
+   *  rules", "This character replaces the Impact Hits (2) special rule with the Impact Hits (D3+1) special
+   *  rule", "Replace Open Order for Close Order". Names exactly as in the line. Read by
+   *  `effectiveSpecialRules`; without the field nothing changes. */
+  rulesChange?: { remove?: string[]; add?: string[] };
+  /** This option adds a model with its own profile row (25-12-2026, Ogre Kingdoms Renegade V1.5.3.2.1: "May
+   *  add 1 Ogre Crew … +25 points"). The game list drops the row of that name while the option is off. */
+  addsProfile?: string;
 }
 // A unit's magic-item "section" (from the catalogue's per-unit `items[]`). Each section permits a
 // set of item `types` (mapping to the `type` field in magic-items.json) and carries its own
@@ -991,6 +1000,41 @@ export function optionOn(unit: OwbUnit, entry: ListEntry, group: keyof OwbUnit, 
   return isStandardOption(unit, group, opt) || entry.opts.includes(`${String(group)}/${i}`);
 }
 
+/** Every option that is ON for this entry, sub-options of active parents included. */
+function optionsOn(unit: OwbUnit, entry: ListEntry): OwbOption[] {
+  return [
+    ...OPTION_GROUPS.flatMap(({ key }) => groupItems(unit, key).filter((_, i) => optionOn(unit, entry, key, i))),
+    ...subOptionGroups(unit, entry).flatMap((g) => g.items.filter((it) => it.selected).map((it) => it.opt)),
+  ];
+}
+
+/** The unit's special-rules line as it stands with the options this entry has taken (`rulesChange`).
+ *  A replacing rule takes the place of the rule it replaces; without such an option: the line itself. */
+export function effectiveSpecialRules(unit: OwbUnit, entry: ListEntry): string {
+  const line = unit.specialRules?.name_en ?? '';
+  const changes = optionsOn(unit, entry).flatMap((o) => (o.rulesChange ? [o.rulesChange] : []));
+  if (!changes.length) return line;
+  const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+  let rules = line.split(/,(?![^()]*\))/).map((r) => r.trim()).filter(Boolean);
+  for (const { remove = [], add = [] } of changes) {
+    const at = rules.findIndex((r) => remove.some((x) => same(x, r)));
+    const nieuw = add.filter((x) => !rules.some((r) => same(r, x)));
+    rules = rules.flatMap((r, i) => [...(i === at ? nieuw : []), ...(remove.some((x) => same(x, r)) ? [] : [r])]);
+    if (at < 0) rules.push(...nieuw);
+  }
+  return rules.join(', ');
+}
+
+/** Profile rows that belong to an option this entry has NOT taken (`addsProfile`), lower case. */
+export function absentProfiles(unit: OwbUnit, entry: ListEntry): Set<string> {
+  const all: string[] = [];
+  const walk = (options?: OwbOption[]) => { for (const o of options ?? []) { if (o?.addsProfile) all.push(o.addsProfile); walk(o?.options); } };
+  for (const { key } of OPTION_GROUPS) walk(groupItems(unit, key));
+  if (!all.length) return new Set();
+  const taken = new Set(optionsOn(unit, entry).map((o) => o.addsProfile));
+  return new Set(all.filter((n) => !taken.has(n)).map((n) => n.toLowerCase()));
+}
+
 /** Alle `<group>/<i>`-sleutels van deze unit waarmee optie `key` niet samen mag (beide richtingen). */
 export function notWithKeys(unit: OwbUnit, key: string): string[] {
   const [g, iStr] = key.split('/');
@@ -1421,6 +1465,10 @@ export function validate(
         if (item.foreign || category.hidden) {
           warnEntry(e.uid, `${schoneItemNaam(item)}: not available in this army composition`);
         }
+        // The item's own printed restriction ("0-1 per army. Hunter only."), quoted as printed.
+        if (item.restrict && (!itemFitsModel(item, unit, e) || itemOverArmyLimit(item, list.entries))) {
+          warnEntry(e.uid, `${schoneItemNaam(item)}: ${item.restrict.note}`);
+        }
         if (itemAllowedInRule(item, list.rule)) continue;
         const regelNaam = COMPOSITION_RULES.find((r) => r.id === item.compositionRule)?.name ?? item.compositionRule;
         warnEntry(e.uid, `${schoneItemNaam(item)}: only available in ${regelNaam}`);
@@ -1478,11 +1526,12 @@ export function validate(
     const t = byCategory[c];
     if (t.limit.maxPercent != null) {
       t.cap = Math.floor((t.limit.maxPercent / 100) * target);
-      if (t.points > t.cap) { t.over = true; warnings.push(`${cap(c)} over its ${t.limit.maxPercent}% cap (${t.points}/${t.cap} pts)`); }
+      // Judged on the exact percentage: a unit of 2.5-point models can land on 312.5 of 1,250 points.
+      if (t.points > t.cap && t.points * 100 > t.limit.maxPercent * target) { t.over = true; warnings.push(`${cap(c)} over its ${t.limit.maxPercent}% cap (${t.points}/${t.cap} pts)`); }
     }
     if (t.limit.minPercent != null) {
       t.floor = Math.ceil((t.limit.minPercent / 100) * target);
-      if (t.points < t.floor) { t.under = true; warnings.push(`${cap(c)} below its ${t.limit.minPercent}% minimum (${t.points}/${t.floor} pts)`); }
+      if (t.points < t.floor && t.points * 100 < t.limit.minPercent * target) { t.under = true; warnings.push(`${cap(c)} below its ${t.limit.minPercent}% minimum (${t.points}/${t.floor} pts)`); }
     }
   }
 
@@ -1548,7 +1597,7 @@ export function validate(
         const pct = capPct[r.cat];
         if (pct == null) continue;
         const capPts = Math.floor((pct / 100) * target);
-        if (r.p > capPts) warnEntry(r.e.uid, `${r.unit.name_en} over the ${pct}% single-${r.cat === 'characters' ? 'character' : 'unit'} cap (${r.p}/${capPts} pts)`);
+        if (r.p > capPts && r.p * 100 > pct * target) warnEntry(r.e.uid, `${r.unit.name_en} over the ${pct}% single-${r.cat === 'characters' ? 'character' : 'unit'} cap (${r.p}/${capPts} pts)`);
       }
     }
   }
@@ -2090,6 +2139,11 @@ export interface MagicItem {
    *  Het blijft in de data zodat een opgeslagen keuze zijn punten houdt, maar de kiezer biedt het niet
    *  aan en `validate()` meldt het. */
   foreign?: boolean;
+  /** WHO may take this item, where the pack prints it with the item itself (25-12-2026, Ogre Kingdoms Renegade
+   *  V1.5.3.2.1, Big Names): "0-1 per army. Hunter only." / "Models whose troop type is 'infantry' only.".
+   *  `note` is the printed sentence. The picker leaves the item out for a model it does not fit; validate()
+   *  reports an existing choice with the note. */
+  restrict?: { unitIds?: string[]; notMounted?: boolean; maxPerArmy?: number; note: string };
   /** "Common" = a MULTI-TAKEABLE item: one that more than one model may carry (OWB prints these with
    *  a '*'; in the data they carry `stackable: true`). Any number of common items may be taken in a
    *  category, alongside one unique (one-per-army) item. NOT "from the general list" — most general
@@ -2408,12 +2462,12 @@ export function magicCategoriesInRule(cats: MagicCategory[], entry: ListEntry, r
  *    categorie past, staat daar al; hem twee keer tonen zou suggereren dat hij twee keer telt.
  *
  *  Net als bij `magicCategoriesInRule` blijft de REKENKANT (`magicCategories`) compleet. */
-export function magicCategoriesForPicker(cats: MagicCategory[], entry: ListEntry, rule?: string): MagicCategory[] {
+export function magicCategoriesForPicker(cats: MagicCategory[], entry: ListEntry, rule?: string, unit?: OwbUnit): MagicCategory[] {
   const zichtbaar = cats.filter((c) => !c.hidden);
   const gekozen = (c: MagicCategory, it: MagicItem) => entry.opts.includes(magicKey(c.id, magicItemId(it)));
   return magicCategoriesInRule(cats, entry, rule)
     .map((c) => {
-      if (!c.hidden) return { ...c, items: c.items.filter((it) => !it.foreign || gekozen(c, it)) };
+      if (!c.hidden) return { ...c, items: c.items.filter((it) => (!it.foreign && itemFitsModel(it, unit, entry)) || gekozen(c, it)) };
       return {
         ...c,
         items: c.items.filter((it) => {
@@ -2423,6 +2477,23 @@ export function magicCategoriesForPicker(cats: MagicCategory[], entry: ListEntry
       };
     })
     .filter((c) => c.items.length > 0);
+}
+
+/** Does this item's printed restriction (`MagicItem.restrict`) allow it on this model? */
+function itemFitsModel(item: MagicItem, unit: OwbUnit | undefined, entry: ListEntry): boolean {
+  const r = item.restrict;
+  if (!r) return true;
+  if (r.unitIds && !r.unitIds.includes(entry.unitId)) return false;
+  const mount = unit && r.notMounted ? unit.mounts?.[selectedMountIndex(unit, entry)] : undefined;
+  return !mount || /^on foot$/i.test(mount.name_en);
+}
+
+/** "0-1 per army" on the item itself: do more entries hold it than that? */
+function itemOverArmyLimit(item: MagicItem, entries: ListEntry[]): boolean {
+  const max = item.restrict?.maxPerArmy;
+  if (max == null) return false;
+  const id = magicItemId(item);
+  return entries.filter((e) => e.opts.some((k) => k.startsWith(`${MAGIC_PREFIX}/`) && k.split('/')[2] === id)).length > max;
 }
 
 /** Does ANOTHER entry in this army already hold this exact pick? For the categories whose only
@@ -2459,6 +2530,8 @@ export function magicWouldExceed(
   const key = magicKey(categoryId, magicItemId(item));
   const selected = selectedMagicKeys({ ...entry, opts: canonicalMagicOptions(unit, entry, itemsData, armyItemLists) }, categoryId);
   if (selected.includes(key)) return false; // re-pick = deselect (always allowed)
+  // "0-1 per army" printed with the item: taken on another model means not here.
+  if (item.restrict?.maxPerArmy === 1 && opts?.entries && magicItemTakenElsewhere(opts.entries, entry.uid, categoryId, magicItemId(item))) return true;
   // Per-category limit. Runes/banners use a plain count cap (finite maxItems). The normal magic-item
   // categories (maxItems Infinity) allow only ONE unique (one-per-army) item — but ANY number of
   // common (multi-takeable) items alongside it. So a fresh unique item is blocked once a unique item

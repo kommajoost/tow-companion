@@ -1390,6 +1390,8 @@ for (const [key, army] of Object.entries(PACKS)) {
   }
 
   if (key === 'de') (EDITION === '2026-12' ? correctDarkElvesV2Dec2026 : correctDarkElvesV2)(overlay);
+  // Loaded only when needed: the tests of the other armies compile an isolated copy without this file.
+  if (key === 'ok' && EDITION === '2026-12') (await import('./patch-ogre-kingdoms-v2-2026-12.mjs')).correctOgreKingdomsV2Dec2026(overlay);
   if (key === 'vc') correctVampireCountsV2(overlay);
   writeFileSync(overlayUrl, `${JSON.stringify(overlay, null, 2)}\n`);
   const counts = Object.fromEntries(['applied', 'captured', 'unresolved', 'unsupported', 'todo'].map((status) => [

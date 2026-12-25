@@ -52,6 +52,12 @@ export interface WeaponProfile {
   specialRules: string[];
   /** True when the Strength/AP bonus applies only on the charge (cavalry spear, lance). */
   chargeBonus: boolean;
+  /** Notes: "suffers no negative modifiers for firing at long range, for using the Multiple Shots (D3) special
+   *  rule, or Moving and Shooting" (Leadbelcher gun, Ogre Kingdoms Renegade V1.5.3.2.1). */
+  noShootingPenalties?: true;
+  /** Notes: "When firing at an enemy with troop type Monster, the user may apply a +1 modifier on their rolls to
+   *  hit" (Harpoon launcher, same document). */
+  monsterToHit?: number;
 }
 
 const norm = (s: string) =>
@@ -155,6 +161,8 @@ export function parseWeaponProfile(rule: Rule, baseRule?: Rule): WeaponProfile |
     ...(/substitute the target.s Toughness with its Initiative/i.test(notes) ? { woundsOnInitiative: true as const } : {}),
     ...(/No armour save is permitted against wounds caused by this weapon/i.test(notes) ? { noArmourSave: true as const } : {}),
     ...(additional ? { additionalAttacks: additional[1] } : {}),
+    ...(/suffers no negative modifiers for firing at long range, for using the Multiple Shots \([^)]*\) special rule, or Moving and Shooting/i.test(notes) ? { noShootingPenalties: true as const } : {}),
+    ...(/When firing at an enemy with troop type Monster, the user may apply a \+1 modifier on their rolls to hit/i.test(notes) ? { monsterToHit: 1 } : {}),
     ...(noToHit ? { noToHit: true } : {}),
     shots: 1,
     multiShots: msExpr ?? (rapidFire ? 'D3+3' : null),

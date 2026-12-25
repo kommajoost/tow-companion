@@ -200,6 +200,10 @@ const TELT: Record<string, { kant: Kant; soort?: AanvalSoort }> = {
   // khopesh: "A hand weapon carried by a model with this special rule has an Armour Piercing characteristic of
   // -1 ... does not apply to a model's mount"
   khopesh: { kant: 'aanvaller', soort: 'combat' },
+  // ogre-club (Ogre Kingdoms Renegade V2 and December 2026, same words): "A hand weapon carried by a model with this
+  // special rule has an Armour Piercing characteristic of -1. Note that this special rule only applies to a single,
+  // non-magical hand weapon, and does not apply to a model's mount (should it have one)."
+  'ogre-club-renegade-v2': { kant: 'aanvaller', soort: 'combat' },
   // gromril-weapons: "A hand weapon carried by a model with this special rule has an Armour Piercing
   // characteristic of -1 ... or if their hand weapon is inscribed with any Weapon runes, this special rule ceases"
   'gromril-weapons': { kant: 'aanvaller', soort: 'combat' },
@@ -303,6 +307,8 @@ const NIET_MET_REDEN: Record<string, string> = {
   'breath-weapon': 'Template attack — the number of models hit depends on the table',
   // ogre-charge: "improved by the current Rank Bonus of its unit"
   'ogre-charge': 'AP depends on the current Rank Bonus — not known to the app',
+  // ogre-kingdoms-charge (Renegade): "improved by the current rank bonus of its unit"; Impact Hits (1) after a natural 6
+  'ogre-kingdoms-charge-renegade-v2': 'Strength and AP depend on the current Rank Bonus, the extra Impact Hit on the Charge roll — not known to the app',
   // dry-as-dust: "On a roll of 4+ ... this model loses one additional Wound" (vs Flaming)
   'dry-as-dust': 'Extra Wound from Flaming attacks (4+) — not evaluated',
   // gaze-of-the-gods: a random table roll during the game
@@ -317,6 +323,12 @@ const NIET_MET_REDEN: Record<string, string> = {
 // save against any wounds suffered." (the 6+ for a Khainite unit it joins depends on the table: not counted).
 const WARD_REGELS = new Set<string>(['dance-of-death', 'dark-runes', 'feint', 'feint-renegade-v2', 'altar-of-khaine', 'altar-of-khaine-renegade-v2']);
 const WARD_ZIN = /^(?:Models with this special rule have|A model with this special rule has|This model has) a (\d)\+ Ward save against any wounds suffered(?:, and a (\d)\+ Ward save against any wounds suffered during the Combat phase)?\./;
+
+// What a rule does to the Armour Piercing of Impact Hits, read from the active text. bull-charge: "Impact Hits caused by
+// this model (but not its mount) have an Armour Piercing characteristic of -1."; thunderous-charge: "... of -2.";
+// mournfang-charge: "Impact Hits caused by a model with this special rule have the Armour Bane (1) special rule and an
+// Armour Piercing characteristic of -1."
+const IMPACT_ZIN = /^Impact Hits caused by (?:this model|a model with this special rule)( \(but not its mount\))? have (?:the Armour Bane \((\d)\) special rule and )?an Armour Piercing characteristic of (-\d)\./;
 
 // Rules that may sit on a weapon or model and are implemented by weaponStats / the engine directly.
 const WEAPON_HANDLED = new Set<string>(['multiple-shots', 'rapid-fire', 'extra-attacks', 'two-hand-weapons-additional-hand-weapon']);
@@ -524,10 +536,14 @@ function instanties(u: ArmyUnit, rows: Rij[], rules: Record<string, Rule>, metIt
         if (m.length === 1) rijen = new Set(m);
         else onmatchbaar = true;
       }
-    } else if (rijIdx == null && /[^*]\*$/.test(label) && (slug === 'hatred' || slug === 'strike-first') && rows.some((r) => r.wielder)) {
+    } else if (rijIdx == null && /[^*]\*$/.test(label) && (slug === 'hatred' || slug === 'strike-first') && rows.some((r) => r.wielder)
+      || rijIdx == null && /[^*]\*\*$/.test(label) && slug === 'armour-bane' && rows.some((r) => r.wielder)) {
       // "Hatred (all enemies)*", "Strike First*": "*Note that these special rules do not apply to this model's mount
-      // (should it have one)." Only these two carry that asterisk in the catalogue.
-      rijen = new Set(rows.flatMap((r, i) => (r.wielder ? [i] : [])));
+      // (should it have one)." Only these two carry that asterisk in the catalogue. "Armour Bane (1)**" is the same
+      // note with two asterisks in the Ogre Kingdoms Renegade list ("**Note that these special rules do not apply to
+      // this model's mount (should it have one)."); that mount may carry a crew with a full profile, so only own rows.
+      const eigen = slug === 'armour-bane' ? (u.profiles ?? []).length : rows.length;
+      rijen = new Set(rows.flatMap((r, i) => (r.wielder && i < eigen ? [i] : [])));
       alleenRuiter = true;
     }
     inst.push({ label, slug, waarde: noot && /only/i.test(noot) ? waarde : waarde && noot ? `${waarde}, ${noot}` : waarde, noot, bron, rijen, onmatchbaar, ...(alleenRuiter ? { alleenRuiter } : {}) });
@@ -575,6 +591,8 @@ function instanties(u: ArmyUnit, rows: Rij[], rules: Record<string, Rule>, metIt
   return { inst, proza };
 }
 
+// A label with its own value ("Daemonic Charge (-1)", Daemons of Chaos Renegade) does not follow the fixed value in this text: left as it was.
+const isImpactRegel = (i: Inst, rules: Record<string, Rule>) => !!i.slug && i.bron !== 'wapen' && !i.onmatchbaar && !/\(/.test(i.label) && IMPACT_ZIN.test(rules[i.slug]?.bodyIndex ?? '');
 const geldtVoor = (i: Inst, rij: number) => !i.onmatchbaar && (i.rijen == null || i.rijen.has(rij));
 
 // ───────────────────────────── probability core ─────────────────────────────
@@ -1151,6 +1169,7 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
       if ((m.key === 'soft' || m.key === 'full') && (ignoreCover || doel.largeTarget)) continue;
       if (m.key === 'skirmish' && !doel.skirmishers) continue;
       if (m.key === 'moved' && wHeeft('quick-shot') && !wHeeft('move-or-shoot') && !volley) continue;
+      if ((m.key === 'moved' || m.key === 'long') && rw.noShootingPenalties) continue;
       let p = m.penalty;
       if (m.key === 'moved' && wHeeft('ponderous')) p = 2;
       if (m.key === 'moved' && wHeeft('quick-shot')) p = 0; // quick-shot: "does not suffer the usual -1 To Hit modifier for Moving and Shooting"
@@ -1165,7 +1184,10 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
     if (doel.largeTarget) meeg('Large Target', 'Target gets no cover modifier');
     if (wHeeft('quick-shot')) meeg('Quick Shot', 'No −1 for moving and shooting');
     if (wHeeft('ponderous')) meeg('Ponderous', 'Moving and shooting is −2 instead of −1');
-    if (multi) { pen += 1; notes.push(`${rw.multiProfile ? 'Rapid fire' : 'Multiple Shots'} −1`); meeg(`Multiple Shots (${rw.multiShots})`, `${rw.multiShots} shots per model at −1 To Hit`); }
+    if (rw.noShootingPenalties) meeg(rw.name, 'No To Hit penalty for long range, Multiple Shots or Moving and Shooting');
+    if (rw.monsterToHit && isMonster(doel.tt)) { pen -= rw.monsterToHit; notes.push(`target is a Monster +${rw.monsterToHit}`); meeg(rw.name, `+${rw.monsterToHit} To Hit against a Monster`); }
+    if (multi && rw.noShootingPenalties) meeg(`Multiple Shots (${rw.multiShots})`, `${rw.multiShots} shots per model`);
+    else if (multi) { pen += 1; notes.push(`${rw.multiProfile ? 'Rapid fire' : 'Multiple Shots'} −1`); meeg(`Multiple Shots (${rw.multiShots})`, `${rw.multiShots} shots per model at −1 To Hit`); }
     const extra = o.toHitMod ?? 0;
     if (extra) { pen += extra; notes.push(`custom ${extra > 0 ? '−' : '+'}${Math.abs(extra)}`); }
 
@@ -1304,6 +1326,7 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
     const attTT = effectiefTroopType(a);
     const impactInst = inst.find((i) => i.slug === 'impact-hits' && !i.onmatchbaar);
     const stompInst = inst.find((i) => i.slug === 'stomp-attacks' && !i.onmatchbaar);
+    const impactRegels = inst.filter((i) => isImpactRegel(i, rules));
     // split-profile-*: "Impact Hits and/or Stomp Attacks use the mount's / chariot's Strength."
     const automatischeRij = (): number => {
       // monster-handlers: "A monster with this special rule is accompanied by one or more models representing its
@@ -1317,7 +1340,7 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
       const kand = rows.map((r, i) => (absGetal(cel(r.stats, 'S')) != null ? i : -1)).filter((i) => i >= 0);
       return kand.length === 1 ? kand[0] : -1;
     };
-    const autoGroep = (ii: Inst, naam: string, apBasis: number, apNote: string | null) => {
+    const autoGroep = (ii: Inst, naam: string, apBasis: number, apNote: string | null, bane = 0) => {
       const ri = automatischeRij();
       if (ri < 0) { uit.nietMeegerekend.push({ regel: ii.label, van: 'aanvaller', reden: 'Cannot tell which profile row\'s Strength it uses' }); return; }
       const perModel = dobbelVerdeling(ii.waarde ?? '');
@@ -1327,7 +1350,7 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
       // impact-hits: "can only be made by a charging model ... that is in base contact with the enemy"; stomp-attacks:
       // "can only be made by a model that is in base contact with the enemy" → with Files, the front rank only.
       const sp = basisSpec(`${naam}`, perModel, breedteActief ? front : modellen, perModel.length === 2 && perModel[1] === 1 ? null : ii.waarde!, { kind: 'auto' }, 'auto', `S${s} (${zonderAantal(rows[ri].label)}, unmodified)`);
-      vulWondEnSaves(sp, { s, ap: apBasis, wapen: null, magisch, rij: ri, isMagicWeapon: false, wHeeft: () => false, wapenRegels: [], combatRij: false, auto: true });
+      vulWondEnSaves(sp, { s, ap: apBasis, wapen: null, magisch, rij: ri, isMagicWeapon: false, wHeeft: () => false, wapenRegels: [], combatRij: false, auto: true, bane });
       if (apNote) sp.notes.push(apNote);
       // impact-hits: "resolved against the charged unit when the combat is chosen ..., before issuing challenges" →
       // before every Initiative step; stomp-attacks: "must be made last, after all other attacks have been made,
@@ -1340,7 +1363,19 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
     if (impactInst && charged()) {
       // scythed-wheels: "Any Impact Hits caused by a heavy chariot have an Armour Piercing characteristic of -2."
       const scythed = attTT === 'HCh';
-      autoGroep(impactInst, 'Impact Hits', scythed ? -2 : 0, scythed ? 'Scythed Wheels: AP −2' : null);
+      let ap = scythed ? -2 : 0;
+      let bane = 0;
+      const apNotes = scythed ? ['Scythed Wheels: AP −2'] : [];
+      for (const i of impactRegels) {
+        const [, nietRijdier, armourBane, waarde] = IMPACT_ZIN.exec(rules[i.slug!].bodyIndex)!;
+        if (nietRijdier && !rows[automatischeRij()]?.wielder) { meeg(i.label, 'No effect: the Impact Hits are the mount\'s'); continue; }
+        ap = Math.min(ap, parseInt(waarde, 10));
+        bane += armourBane ? parseInt(armourBane, 10) : 0;
+        const tekst = `AP ${waarde}${armourBane ? `, Armour Bane (${armourBane})` : ''}`;
+        apNotes.push(`${i.label}: ${tekst}`);
+        meeg(i.label, `Impact Hits have ${tekst}`);
+      }
+      autoGroep(impactInst, 'Impact Hits', ap, apNotes.join(', ') || null, bane);
       if (scythed) meeg('Scythed Wheels (Heavy Chariot)', 'Impact Hits have AP −2');
     }
 
@@ -1561,7 +1596,10 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
   }
 
   // ── classify everything that was not consumed ──
-  for (const i of inst) classificeer(i, 'aanvaller', o.soort, rules, uit);
+  for (const i of inst) {
+    if (!isImpactRegel(i, rules)) { classificeer(i, 'aanvaller', o.soort, rules, uit); continue; }
+    if (o.soort === 'combat' && /\bIn addition\b/.test(rules[i.slug!].bodyIndex)) uit.nietMeegerekend.push({ regel: i.label, van: 'aanvaller', reden: 'Only its effect on the AP of Impact Hits is counted; the part that depends on the Charge roll is not' });
+  }
   for (const i of wapenRegels) classificeer(i, 'wapen', o.soort, rules, uit);
   if (breedteActief && !skirm) {
     // With Files the engine works these out itself (above); drop the generic "set the number yourself" entries.
@@ -1643,7 +1681,7 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
   if (W == null && specs.some((sp) => sp.nat6 === 'kb')) uit.nietMeegerekend.push({ regel: 'Killing Blow / Monster Slayer', van: 'doelwit', reden: 'Target Wounds unknown — counted as a single Wound' });
 
   // ── record the rules that changed the numbers ──
-  for (const sp of specs) for (const n of sp.notes) if (/^(Armour Bane|Poisoned|Killing Blow|Cleaving|Monster Slaying|Murderous|Choppas|Ensorcelled|Khopesh|Gromril|Foe Render)/.test(n)) meeg(n.split(':')[0], n.split(':').slice(1).join(':').trim() || n);
+  for (const sp of specs) for (const n of sp.notes) if (/^(Armour Bane|Poisoned|Killing Blow|Cleaving|Monster Slaying|Murderous|Choppas|Ensorcelled|Khopesh|Ogre Club|Gromril|Foe Render)/.test(n)) meeg(n.split(':')[0], n.split(':').slice(1).join(':').trim() || n);
   if (specs.some((sp) => sp.ward != null)) {
     const wd = doel.ward(false).label || doel.ward(true).label;
     if (wd) meeg(wd, 'Ward save after the armour save');
@@ -1673,7 +1711,7 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
     };
   }
 
-  function vulWondEnSaves(sp: Spec, x: { s: number; ap: number; wapen: WeaponProfile | null; magisch: boolean; rij: number; isMagicWeapon: boolean; wHeeft: (slug: string) => boolean; wapenRegels: Inst[]; combatRij: boolean; auto?: boolean }) {
+  function vulWondEnSaves(sp: Spec, x: { s: number; ap: number; wapen: WeaponProfile | null; magisch: boolean; rij: number; isMagicWeapon: boolean; wHeeft: (slug: string) => boolean; wapenRegels: Inst[]; combatRij: boolean; auto?: boolean; bane?: number }) {
     const t = doel.t!;
     const handw = !!x.wapen && isHandWeapon(x.wapen) && !x.isMagicWeapon;
     const wielder = rows[x.rij]?.wielder ?? false;
@@ -1685,6 +1723,7 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
       if (opModel('foe-render') && ctx.sit('primalFury', 'Subject to Primal Fury')) { ap = -2; sp.notes.push('Foe Render: hand weapon AP −2'); }
       else if (opModel('ensorcelled-weapons')) { ap = Math.min(ap, -1); sp.notes.push('Ensorcelled Weapons: hand weapon AP −1, Magical'); }
       else if (opModel('khopesh')) { ap = Math.min(ap, -1); sp.notes.push('Khopesh: hand weapon AP −1'); }
+      else if (opModel('ogre-club-renegade-v2')) { ap = Math.min(ap, -1); sp.notes.push('Ogre Club: hand weapon AP −1'); }
       else if (opModel('gromril-weapons')) {
         if ((a.magicItems ?? []).some((m) => /rune/i.test(m.name))) uit.nietMeegerekend.push({ regel: 'Gromril Weapons', van: 'aanvaller', reden: 'Not applied: the unit carries runes (a rune-inscribed hand weapon cancels it)' });
         else { ap = Math.min(ap, -1); sp.notes.push('Gromril Weapons: hand weapon AP −1'); }
@@ -1729,7 +1768,7 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
 
     // Armour, AP, Armour Bane (cumulative-special-rules: duplicate versions combine)
     sp.apImp = Math.max(0, -ap);
-    let bane = murderousNu ? 1 : 0;
+    let bane = (murderousNu ? 1 : 0) + (x.bane ?? 0);
     if (!x.auto) {
       for (const i of [...x.wapenRegels.filter((w) => w.slug === 'armour-bane'), ...instVan('armour-bane', x.rij)]) {
         const v = parseInt(i.waarde ?? '', 10);

@@ -1182,6 +1182,40 @@ function optionOn(unit, entry, group, i) {
 	if (isRadioGroup(unit, group)) return radioSelected(unit, entry, group) === `${String(group)}/${i}`;
 	return isStandardOption(unit, group, opt) || entry.opts.includes(`${String(group)}/${i}`);
 }
+/** Every option that is ON for this entry, sub-options of active parents included. */
+function optionsOn(unit, entry) {
+	return [...OPTION_GROUPS.flatMap(({ key }) => groupItems(unit, key).filter((_, i) => optionOn(unit, entry, key, i))), ...subOptionGroups(unit, entry).flatMap((g) => g.items.filter((it) => it.selected).map((it) => it.opt))];
+}
+/** The unit's special-rules line as it stands with the options this entry has taken (`rulesChange`).
+*  A replacing rule takes the place of the rule it replaces; without such an option: the line itself. */
+function effectiveSpecialRules(unit, entry) {
+	const line = unit.specialRules?.name_en ?? "";
+	const changes = optionsOn(unit, entry).flatMap((o) => o.rulesChange ? [o.rulesChange] : []);
+	if (!changes.length) return line;
+	const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+	let rules = line.split(/,(?![^()]*\))/).map((r) => r.trim()).filter(Boolean);
+	for (const { remove = [], add = [] } of changes) {
+		const at = rules.findIndex((r) => remove.some((x) => same(x, r)));
+		const nieuw = add.filter((x) => !rules.some((r) => same(r, x)));
+		rules = rules.flatMap((r, i) => [...i === at ? nieuw : [], ...remove.some((x) => same(x, r)) ? [] : [r]]);
+		if (at < 0) rules.push(...nieuw);
+	}
+	return rules.join(", ");
+}
+/** Profile rows that belong to an option this entry has NOT taken (`addsProfile`), lower case. */
+function absentProfiles(unit, entry) {
+	const all = [];
+	const walk = (options) => {
+		for (const o of options ?? []) {
+			if (o?.addsProfile) all.push(o.addsProfile);
+			walk(o?.options);
+		}
+	};
+	for (const { key } of OPTION_GROUPS) walk(groupItems(unit, key));
+	if (!all.length) return /* @__PURE__ */ new Set();
+	const taken = new Set(optionsOn(unit, entry).map((o) => o.addsProfile));
+	return new Set(all.filter((n) => !taken.has(n)).map((n) => n.toLowerCase()));
+}
 /** Alle `<group>/<i>`-sleutels van deze unit waarmee optie `key` niet samen mag (beide richtingen). */
 function notWithKeys(unit, key) {
 	const [g, iStr] = key.split("/");
@@ -1408,6 +1442,7 @@ function validate(list, getUnit, itemsData, campaignMods, compRules, usVoor) {
 			}
 			for (const { item, category } of selectedMagicItems(unit, e, itemsData)) {
 				if (item.foreign || category.hidden) warnEntry(e.uid, `${schoneItemNaam(item)}: not available in this army composition`);
+				if (item.restrict && (!itemFitsModel(item, unit, e) || itemOverArmyLimit(item, list.entries))) warnEntry(e.uid, `${schoneItemNaam(item)}: ${item.restrict.note}`);
 				if (itemAllowedInRule(item, list.rule)) continue;
 				const regelNaam = COMPOSITION_RULES.find((r) => r.id === item.compositionRule)?.name ?? item.compositionRule;
 				warnEntry(e.uid, `${schoneItemNaam(item)}: only available in ${regelNaam}`);
@@ -1444,14 +1479,14 @@ function validate(list, getUnit, itemsData, campaignMods, compRules, usVoor) {
 		const t = byCategory[c];
 		if (t.limit.maxPercent != null) {
 			t.cap = Math.floor(t.limit.maxPercent / 100 * target);
-			if (t.points > t.cap) {
+			if (t.points > t.cap && t.points * 100 > t.limit.maxPercent * target) {
 				t.over = true;
 				warnings.push(`${cap(c)} over its ${t.limit.maxPercent}% cap (${t.points}/${t.cap} pts)`);
 			}
 		}
 		if (t.limit.minPercent != null) {
 			t.floor = Math.ceil(t.limit.minPercent / 100 * target);
-			if (t.points < t.floor) {
+			if (t.points < t.floor && t.points * 100 < t.limit.minPercent * target) {
 				t.under = true;
 				warnings.push(`${cap(c)} below its ${t.limit.minPercent}% minimum (${t.points}/${t.floor} pts)`);
 			}
@@ -1518,7 +1553,7 @@ function validate(list, getUnit, itemsData, campaignMods, compRules, usVoor) {
 				const pct = capPct[r.cat];
 				if (pct == null) continue;
 				const capPts = Math.floor(pct / 100 * target);
-				if (r.p > capPts) warnEntry(r.e.uid, `${r.unit.name_en} over the ${pct}% single-${r.cat === "characters" ? "character" : "unit"} cap (${r.p}/${capPts} pts)`);
+				if (r.p > capPts && r.p * 100 > pct * target) warnEntry(r.e.uid, `${r.unit.name_en} over the ${pct}% single-${r.cat === "characters" ? "character" : "unit"} cap (${r.p}/${capPts} pts)`);
 			}
 		}
 	}
@@ -2095,6 +2130,21 @@ function magicItemsPoints(unit, entry, itemsData, armyItemLists) {
 *
 *  Items zonder `compositionRule` mogen overal — dat is verreweg het gewone geval. */
 const itemAllowedInRule = (item, rule) => !item.compositionRule || item.compositionRule === (rule || "");
+/** Does this item's printed restriction (`MagicItem.restrict`) allow it on this model? */
+function itemFitsModel(item, unit, entry) {
+	const r = item.restrict;
+	if (!r) return true;
+	if (r.unitIds && !r.unitIds.includes(entry.unitId)) return false;
+	const mount = unit && r.notMounted ? unit.mounts?.[selectedMountIndex(unit, entry)] : void 0;
+	return !mount || /^on foot$/i.test(mount.name_en);
+}
+/** "0-1 per army" on the item itself: do more entries hold it than that? */
+function itemOverArmyLimit(item, entries) {
+	const max = item.restrict?.maxPerArmy;
+	if (max == null) return false;
+	const id = magicItemId(item);
+	return entries.filter((e) => e.opts.some((k) => k.startsWith(`${MAGIC_PREFIX}/`) && k.split("/")[2] === id)).length > max;
+}
 //#endregion
 //#region src/lib/statSleutel.ts
 const plat$1 = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
@@ -2241,6 +2291,7 @@ function compName(comp, army) {
 *  entry here is simply an ordinary OWB composition; nothing breaks. */
 const OVERLAY_FILES = {
 	"ok-renegade-v2": "ok-renegade-v2.json",
+	"ok-renegade-v2-2026-12": "ok-renegade-v2-2026-12.json",
 	"de-renegade-v2": "de-renegade-v2.json",
 	"de-renegade-v2-2026-12": "de-renegade-v2-2026-12.json",
 	"sk-renegade-v2": "sk-renegade-v2.json",
@@ -2265,6 +2316,7 @@ function overlayCompsFor(armySlug, base = []) {
 /** overlay id → the army it patches. Kept beside OVERLAY_FILES so adding a pack is one line in each. */
 const OVERLAY_BASE_ARMY = {
 	"ok-renegade-v2": "ogre-kingdoms",
+	"ok-renegade-v2-2026-12": "ogre-kingdoms",
 	"de-renegade-v2": "dark-elves",
 	"de-renegade-v2-2026-12": "dark-elves",
 	"sk-renegade-v2": "skaven",
@@ -3148,11 +3200,13 @@ function builderListToArmy(list, catalogue, statsFor, opts = {}) {
 		const multi = (u.maximum ?? 1) !== 1 || (u.minimum ?? 1) > 1;
 		const selectedOptNames = new Set(selectedOptions(u, e).map(({ opt }) => (opt.name_en || "").toLowerCase()));
 		const droppedChampions = (Array.isArray(u.command) ? u.command : []).filter((o) => /\(champion\)/i.test(o?.name_en || "") && !o.active && !selectedOptNames.has((o.name_en || "").toLowerCase())).map((o) => (o.name_en || "").replace(/\s*\(champion\)\s*/i, "").trim().toLowerCase());
+		const absent = absentProfiles(u, e);
+		const present = (r) => !absent.has((r.Name || "").replace(/\s*\(x\s*\d+\)\s*$/i, "").toLowerCase());
 		const mIdx = selectedMountIndex(u, e);
 		const mOpt = mIdx >= 0 && Array.isArray(u.mounts) ? u.mounts[mIdx] : void 0;
-		const mRows = mOpt?.name_en && !/^on foot$/i.test(mOpt.name_en) ? statsFor(mOpt.name_en).length ? statsFor(mOpt.name_en) : statsFor(normMount(mOpt.name_en)) : [];
+		const mRows = mOpt?.name_en && !/^on foot$/i.test(mOpt.name_en) ? (statsFor(mOpt.name_en).length ? statsFor(mOpt.name_en) : statsFor(normMount(mOpt.name_en))).filter(present) : [];
 		const mountModifiers = mountStatModifiers(mRows);
-		const baseRows = statsFor(u.bronNaam ?? u.name_en).filter((r) => !droppedChampions.includes((r.Name || "").toLowerCase()));
+		const baseRows = statsFor(u.bronNaam ?? u.name_en).filter((r) => !droppedChampions.includes((r.Name || "").toLowerCase()) && present(r));
 		const effectiveRows = applyMountStatModifiers(baseRows, mountModifiers);
 		const mountName = mOpt?.name_en?.replace(/\s*\{[^}]*\}/g, "").trim();
 		const facKey = normMountProfile(opts.faction ?? "");
@@ -3197,7 +3251,7 @@ function builderListToArmy(list, catalogue, statsFor, opts = {}) {
 				};
 			})
 		}));
-		const specialRules = splitCompoundLabel(u.specialRules?.name_en || "");
+		const specialRules = splitCompoundLabel(effectiveSpecialRules(u, e));
 		const selMagic = opts.itemsData ? selectedMagicItems(u, e, opts.itemsData, opts.armyItemLists) : [];
 		const magicItems = selMagic.map(({ item }) => {
 			const tx = opts.magicText?.[magicItemId(item)];
@@ -5023,6 +5077,8 @@ function parseWeaponProfile(rule, baseRule) {
 		.../substitute the target.s Toughness with its Initiative/i.test(notes) ? { woundsOnInitiative: true } : {},
 		.../No armour save is permitted against wounds caused by this weapon/i.test(notes) ? { noArmourSave: true } : {},
 		...additional ? { additionalAttacks: additional[1] } : {},
+		.../suffers no negative modifiers for firing at long range, for using the Multiple Shots \([^)]*\) special rule, or Moving and Shooting/i.test(notes) ? { noShootingPenalties: true } : {},
+		.../When firing at an enemy with troop type Monster, the user may apply a \+1 modifier on their rolls to hit/i.test(notes) ? { monsterToHit: 1 } : {},
 		...noToHit ? { noToHit: true } : {},
 		shots: 1,
 		multiShots: msExpr ?? (rapidFire ? "D3+3" : null),
@@ -5514,6 +5570,10 @@ const TELT = {
 		kant: "aanvaller",
 		soort: "combat"
 	},
+	"ogre-club-renegade-v2": {
+		kant: "aanvaller",
+		soort: "combat"
+	},
 	"gromril-weapons": {
 		kant: "aanvaller",
 		soort: "combat"
@@ -5663,6 +5723,7 @@ const NIET_MET_REDEN = {
 	"motley-crew": "Mixed weapons/armour inside the unit — the unit's listed loadout is used",
 	"breath-weapon": "Template attack — the number of models hit depends on the table",
 	"ogre-charge": "AP depends on the current Rank Bonus — not known to the app",
+	"ogre-kingdoms-charge-renegade-v2": "Strength and AP depend on the current Rank Bonus, the extra Impact Hit on the Charge roll — not known to the app",
 	"dry-as-dust": "Extra Wound from Flaming attacks (4+) — not evaluated",
 	"gaze-of-the-gods": "Random in-game result — not known to the app",
 	"blood-rage": "Frenzy gained in-game — not known to the app"
@@ -5676,6 +5737,7 @@ const WARD_REGELS = new Set([
 	"altar-of-khaine-renegade-v2"
 ]);
 const WARD_ZIN = /^(?:Models with this special rule have|A model with this special rule has|This model has) a (\d)\+ Ward save against any wounds suffered(?:, and a (\d)\+ Ward save against any wounds suffered during the Combat phase)?\./;
+const IMPACT_ZIN = /^Impact Hits caused by (?:this model|a model with this special rule)( \(but not its mount\))? have (?:the Armour Bane \((\d)\) special rule and )?an Armour Piercing characteristic of (-\d)\./;
 const WEAPON_HANDLED = new Set([
 	"multiple-shots",
 	"rapid-fire",
@@ -5857,8 +5919,9 @@ function instanties(u, rows, rules, metItems, uitsluitItems) {
 			if (m.length === 1) rijen = new Set(m);
 			else onmatchbaar = true;
 		}
-		else if (rijIdx == null && /[^*]\*$/.test(label) && (slug === "hatred" || slug === "strike-first") && rows.some((r) => r.wielder)) {
-			rijen = new Set(rows.flatMap((r, i) => r.wielder ? [i] : []));
+		else if (rijIdx == null && /[^*]\*$/.test(label) && (slug === "hatred" || slug === "strike-first") && rows.some((r) => r.wielder) || rijIdx == null && /[^*]\*\*$/.test(label) && slug === "armour-bane" && rows.some((r) => r.wielder)) {
+			const eigen = slug === "armour-bane" ? (u.profiles ?? []).length : rows.length;
+			rijen = new Set(rows.flatMap((r, i) => r.wielder && i < eigen ? [i] : []));
 			alleenRuiter = true;
 		}
 		inst.push({
@@ -5914,6 +5977,7 @@ function instanties(u, rows, rules, metItems, uitsluitItems) {
 		proza
 	};
 }
+const isImpactRegel = (i, rules) => !!i.slug && i.bron !== "wapen" && !i.onmatchbaar && !/\(/.test(i.label) && IMPACT_ZIN.test(rules[i.slug]?.bodyIndex ?? "");
 const geldtVoor = (i, rij) => !i.onmatchbaar && (i.rijen == null || i.rijen.has(rij));
 /** P(hit by a natural 6 that may use Poisoned Attacks) and P(other hit). */
 function hitKansen(h) {
@@ -6550,6 +6614,7 @@ function reken(a, d, o, rules, ctx, gv) {
 			if ((m.key === "soft" || m.key === "full") && (ignoreCover || doel.largeTarget)) continue;
 			if (m.key === "skirmish" && !doel.skirmishers) continue;
 			if (m.key === "moved" && wHeeft("quick-shot") && !wHeeft("move-or-shoot") && !volley) continue;
+			if ((m.key === "moved" || m.key === "long") && rw.noShootingPenalties) continue;
 			let p = m.penalty;
 			if (m.key === "moved" && wHeeft("ponderous")) p = 2;
 			if (m.key === "moved" && wHeeft("quick-shot")) p = 0;
@@ -6563,7 +6628,14 @@ function reken(a, d, o, rules, ctx, gv) {
 		if (doel.largeTarget) meeg("Large Target", "Target gets no cover modifier");
 		if (wHeeft("quick-shot")) meeg("Quick Shot", "No −1 for moving and shooting");
 		if (wHeeft("ponderous")) meeg("Ponderous", "Moving and shooting is −2 instead of −1");
-		if (multi) {
+		if (rw.noShootingPenalties) meeg(rw.name, "No To Hit penalty for long range, Multiple Shots or Moving and Shooting");
+		if (rw.monsterToHit && isMonster(doel.tt)) {
+			pen -= rw.monsterToHit;
+			notes.push(`target is a Monster +${rw.monsterToHit}`);
+			meeg(rw.name, `+${rw.monsterToHit} To Hit against a Monster`);
+		}
+		if (multi && rw.noShootingPenalties) meeg(`Multiple Shots (${rw.multiShots})`, `${rw.multiShots} shots per model`);
+		else if (multi) {
 			pen += 1;
 			notes.push(`${rw.multiProfile ? "Rapid fire" : "Multiple Shots"} −1`);
 			meeg(`Multiple Shots (${rw.multiShots})`, `${rw.multiShots} shots per model at −1 To Hit`);
@@ -6731,6 +6803,7 @@ function reken(a, d, o, rules, ctx, gv) {
 		const attTT = effectiefTroopType(a);
 		const impactInst = inst.find((i) => i.slug === "impact-hits" && !i.onmatchbaar);
 		const stompInst = inst.find((i) => i.slug === "stomp-attacks" && !i.onmatchbaar);
+		const impactRegels = inst.filter((i) => isImpactRegel(i, rules));
 		const automatischeRij = () => {
 			if (isMonster(attTT) && !(a.mounts ?? []).length && heeftUnit("monster-handlers") && absGetal(cel(rows[0].stats, "S")) != null) return 0;
 			if (isChariot(attTT)) return rows.findIndex((r) => absGetal(cel(r.stats, "WS")) == null && absGetal(cel(r.stats, "S")) != null);
@@ -6741,7 +6814,7 @@ function reken(a, d, o, rules, ctx, gv) {
 			const kand = rows.map((r, i) => absGetal(cel(r.stats, "S")) != null ? i : -1).filter((i) => i >= 0);
 			return kand.length === 1 ? kand[0] : -1;
 		};
-		const autoGroep = (ii, naam, apBasis, apNote) => {
+		const autoGroep = (ii, naam, apBasis, apNote, bane = 0) => {
 			const ri = automatischeRij();
 			if (ri < 0) {
 				uit.nietMeegerekend.push({
@@ -6773,7 +6846,8 @@ function reken(a, d, o, rules, ctx, gv) {
 				wHeeft: () => false,
 				wapenRegels: [],
 				combatRij: false,
-				auto: true
+				auto: true,
+				bane
 			});
 			if (apNote) sp.notes.push(apNote);
 			const isImpact = naam === "Impact Hits";
@@ -6789,7 +6863,22 @@ function reken(a, d, o, rules, ctx, gv) {
 		};
 		if (impactInst && charged()) {
 			const scythed = attTT === "HCh";
-			autoGroep(impactInst, "Impact Hits", scythed ? -2 : 0, scythed ? "Scythed Wheels: AP −2" : null);
+			let ap = scythed ? -2 : 0;
+			let bane = 0;
+			const apNotes = scythed ? ["Scythed Wheels: AP −2"] : [];
+			for (const i of impactRegels) {
+				const [, nietRijdier, armourBane, waarde] = IMPACT_ZIN.exec(rules[i.slug].bodyIndex);
+				if (nietRijdier && !rows[automatischeRij()]?.wielder) {
+					meeg(i.label, "No effect: the Impact Hits are the mount's");
+					continue;
+				}
+				ap = Math.min(ap, parseInt(waarde, 10));
+				bane += armourBane ? parseInt(armourBane, 10) : 0;
+				const tekst = `AP ${waarde}${armourBane ? `, Armour Bane (${armourBane})` : ""}`;
+				apNotes.push(`${i.label}: ${tekst}`);
+				meeg(i.label, `Impact Hits have ${tekst}`);
+			}
+			autoGroep(impactInst, "Impact Hits", ap, apNotes.join(", ") || null, bane);
 			if (scythed) meeg("Scythed Wheels (Heavy Chariot)", "Impact Hits have AP −2");
 		}
 		let pobN = 0;
@@ -7042,7 +7131,17 @@ function reken(a, d, o, rules, ctx, gv) {
 		if (!specs.length) return stop("No model in this unit can make attacks.");
 		rangLimiet();
 	}
-	for (const i of inst) classificeer(i, "aanvaller", o.soort, rules, uit);
+	for (const i of inst) {
+		if (!isImpactRegel(i, rules)) {
+			classificeer(i, "aanvaller", o.soort, rules, uit);
+			continue;
+		}
+		if (o.soort === "combat" && /\bIn addition\b/.test(rules[i.slug].bodyIndex)) uit.nietMeegerekend.push({
+			regel: i.label,
+			van: "aanvaller",
+			reden: "Only its effect on the AP of Impact Hits is counted; the part that depends on the Charge roll is not"
+		});
+	}
 	for (const i of wapenRegels) classificeer(i, "wapen", o.soort, rules, uit);
 	if (breedteActief && !skirm) uit.nietMeegerekend = uit.nietMeegerekend.filter((x) => !(x.reden === NIET_MET_REDEN["volley-fire"] || x.reden === NIET_MET_REDEN["fight-in-extra-rank"]));
 	for (const i of inst) {
@@ -7159,7 +7258,7 @@ function reken(a, d, o, rules, ctx, gv) {
 		van: "doelwit",
 		reden: "Target Wounds unknown — counted as a single Wound"
 	});
-	for (const sp of specs) for (const n of sp.notes) if (/^(Armour Bane|Poisoned|Killing Blow|Cleaving|Monster Slaying|Murderous|Choppas|Ensorcelled|Khopesh|Gromril|Foe Render)/.test(n)) meeg(n.split(":")[0], n.split(":").slice(1).join(":").trim() || n);
+	for (const sp of specs) for (const n of sp.notes) if (/^(Armour Bane|Poisoned|Killing Blow|Cleaving|Monster Slaying|Murderous|Choppas|Ensorcelled|Khopesh|Ogre Club|Gromril|Foe Render)/.test(n)) meeg(n.split(":")[0], n.split(":").slice(1).join(":").trim() || n);
 	if (specs.some((sp) => sp.ward != null)) {
 		const wd = doel.ward(false).label || doel.ward(true).label;
 		if (wd) meeg(wd, "Ward save after the armour save");
@@ -7216,6 +7315,9 @@ function reken(a, d, o, rules, ctx, gv) {
 			} else if (opModel("khopesh")) {
 				ap = Math.min(ap, -1);
 				sp.notes.push("Khopesh: hand weapon AP −1");
+			} else if (opModel("ogre-club-renegade-v2")) {
+				ap = Math.min(ap, -1);
+				sp.notes.push("Ogre Club: hand weapon AP −1");
 			} else if (opModel("gromril-weapons")) if ((a.magicItems ?? []).some((m) => /rune/i.test(m.name))) uit.nietMeegerekend.push({
 				regel: "Gromril Weapons",
 				van: "aanvaller",
@@ -7275,7 +7377,7 @@ function reken(a, d, o, rules, ctx, gv) {
 			sp.notes.push("Murderous: re-roll To Wound 1s (first round)");
 		}
 		sp.apImp = Math.max(0, -ap);
-		let bane = murderousNu ? 1 : 0;
+		let bane = (murderousNu ? 1 : 0) + (x.bane ?? 0);
 		if (!x.auto) for (const i of [...x.wapenRegels.filter((w) => w.slug === "armour-bane"), ...instVan("armour-bane", x.rij)]) {
 			const v = parseInt(i.waarde ?? "", 10);
 			if (Number.isFinite(v)) bane += v;

@@ -21,7 +21,7 @@ import { isNewRecruitText, newRecruitToArmy } from './newRecruitParser';
 //
 // It is line-based and tolerant of blank lines and minor spacing differences.
 
-const POINTS_RE = /\[\s*(\d+)\s*(?:pts|points)?\s*\]/i;
+const POINTS_RE = /\[\s*(\d+(?:\.\d+)?)\s*(?:pts|points)?\s*\]/i;
 const CATEGORY_RE = /^\+\+\s*(.+?)\s*\+\+$/;
 const PROFILE_RE = /^\[(.+?)\]\s*(.*)$/;
 // stat cells like  M(5)  WS(4)  W((+1))  Ld(-)  — value is everything up to the ")" that
@@ -31,7 +31,7 @@ const STAT_RE = /([A-Za-z]+)\((.*?)\)(?=\s|$)/g;
 const stripPoints = (s: string) => s.replace(POINTS_RE, '').trim();
 const pointsOf = (s: string): number | null => {
   const m = s.match(POINTS_RE);
-  return m ? parseInt(m[1], 10) : null;
+  return m ? Number(m[1]) : null;
 };
 
 export function parseArmyList(text: string): Army {

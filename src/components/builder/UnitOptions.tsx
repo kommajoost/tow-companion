@@ -39,7 +39,7 @@ import { useExit } from '../../lib/motion';
 import { makeTroopTypeLookup } from '../../lib/troopTypes';
 import {
   DEFAULT_MAGIC_BUDGET, canonicalMagicOptions, detachmentOptionKey, detachmentParents, detachmentStatus, dropNotWith,
-  entryMinimum, entryPoints, isDetachmentEntry, magicCategories, magicCategoriesForPicker, magicGroupSpent, magicItemId, magicItemTakenElsewhere, setDetachment,
+  effectiveSpecialRules, entryMinimum, entryPoints, isDetachmentEntry, magicCategories, magicCategoriesForPicker, magicGroupSpent, magicItemId, magicItemTakenElsewhere, setDetachment,
   magicWouldExceed, radioSelected, selectedMagicKeys, selectedMountIndex, setExclusiveSubOption,
   setStackCount, stackMax, stackTaken, subOptionGroups,
   toggleMagicItem, toggleOption, toggleSubOption, unitBlocks, unitCategoryFor, validate,
@@ -780,7 +780,7 @@ export function UnitOptions(props: {
   // Magic items need `itemsData`; while it is undefined we simply render no magic section and touch
   // nothing in `opts`.
   const magicCats = itemsData
-    ? magicCategoriesForPicker(magicCategories(unit, ctx.armyItemLists ?? [], itemsData, entry), entry, ctx.list.rule)
+    ? magicCategoriesForPicker(magicCategories(unit, ctx.armyItemLists ?? [], itemsData, entry), entry, ctx.list.rule, unit)
       .filter((c) => c.items.length > 0)
     : [];
   /** One entry per shared points budget: all per-type categories of one section pool into it. */
@@ -793,7 +793,7 @@ export function UnitOptions(props: {
   // 25-08-2026: via allowedLores, want de catalogus-slug wijkt bij drie lores af van de
   // lore-data ('troll-magic' vs 'lore-of-troll-magic') en die vielen hier stil weg.
   const allowedLores = resolveLores(unit, lores);
-  const specialRules = splitCompoundLabel(unit.specialRules?.name_en || '');
+  const specialRules = splitCompoundLabel(effectiveSpecialRules(unit, entry));
 
   // ── option rows ────────────────────────────────────────────────────────────────────────────────
   /** An option's cost as the spec's delta string. A per-model option ALWAYS carries the `/model`
@@ -929,6 +929,7 @@ export function UnitOptions(props: {
    *  uniqueness rule → shared points budget). Never used to decide whether something is blocked. */
   const blockReason = (cat: MagicCategory, item: MagicItem, budget: number): string => {
     const selected = selectedMagicKeys(entry, cat.id);
+    if (item.restrict?.maxPerArmy === 1 && magicItemTakenElsewhere(ctx.list.entries, entry.uid, cat.id, magicItemId(item))) return '0-1 per army: already taken elsewhere';
     if (isFinite(cat.maxItems)) {
       if (selected.length >= cat.maxItems) {
         return cat.maxItems === 1 ? 'Only one in this section' : `Only ${cat.maxItems} in this section`;
@@ -966,6 +967,7 @@ export function UnitOptions(props: {
         // Only the rare state earns a second line: `common` (multi-takeable) is the exception, while
         // "one per army" is true of nearly every item and would be noise on every row.
         sub={item.foreign || cat.hidden ? 'Not available in this army composition — remove it'
+          : item.restrict ? item.restrict.note
           : item.common ? 'Common — more than one model may carry it'
           : cat.uniqueness === 'per-army' ? 'One per army — no limit on how many this model takes'
             : undefined}

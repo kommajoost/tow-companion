@@ -1,0 +1,4782 @@
+{
+  "id": "ok-renegade-v2-2026-12",
+  "label": "Renegade V2 (Dec 2026)",
+  "baseArmy": "ogre-kingdoms",
+  "packVersion": "1.5.3.2.1",
+  "source": {
+    "name": "Renegade Legacy Pack",
+    "author": "Square Based",
+    "url": "https://squarebased.com/",
+    "official": false,
+    "terms": "Free to use in whole or in part (squarebased.com)"
+  },
+  "status": "stable",
+  "scope": "points-and-rules",
+  "inheritsComposition": "ok-renegade",
+  "units": {
+    "tyrant": {
+      "points": 185,
+      "specialRules": "Armour Bane (1)**, Bull Charge, Fear, Impact Hits (2), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+      "options": [
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Additional hand weapon",
+          "points": 3
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Ironfist",
+          "points": 6,
+          "renameTo": "Ogre Kingdoms Ironfist"
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Great weapon",
+          "points": 5
+        },
+        {
+          "group": "armor",
+          "action": "patch",
+          "name_en": "Heavy armour",
+          "points": 3
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Ogre pistol",
+          "points": 6
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Brace of Ogre pistols",
+          "points": 12
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Stonehorn",
+          "points": 195,
+          "option": {
+            "rulesChange": {
+              "remove": [
+                "Impact Hits (2)",
+                "Bull Charge",
+                "Ogre Kingdoms Charge",
+                "Ravenous Hunger"
+              ]
+            },
+            "notes": {
+              "name_en": "Note that if this option is chosen, this model loses the Impact Hits (2), Bull Charge, Ogre Kingdoms Charge and Ravenous Hunger special rules."
+            },
+            "options": [
+              {
+                "name_en": "Ogre Crew, Hand weapon (Ogre Crew), Harpoon launcher (Ogre Crew)",
+                "points": 25,
+                "addsProfile": "Ogre Crew",
+                "notes": {
+                  "name_en": "May add 1 Ogre Crew with Hand weapon and harpoon launcher"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Thundertusk",
+          "points": 160,
+          "option": {
+            "rulesChange": {
+              "remove": [
+                "Impact Hits (2)",
+                "Bull Charge",
+                "Ogre Kingdoms Charge",
+                "Ravenous Hunger"
+              ]
+            },
+            "notes": {
+              "name_en": "Note that if this option is chosen, this model loses the Impact Hits (2), Bull Charge, Ogre Kingdoms Charge and Ravenous Hunger special rules."
+            },
+            "options": [
+              {
+                "name_en": "Ogre Crew, Hand weapon (Ogre Crew), Harpoon launcher (Ogre Crew)",
+                "points": 25,
+                "addsProfile": "Ogre Crew",
+                "notes": {
+                  "name_en": "May add 1 Ogre Crew with Hand weapon and harpoon launcher"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "_changed": [
+        "special-rules",
+        "equipment",
+        "options"
+      ]
+    },
+    "bruiser": {
+      "points": 110,
+      "specialRules": "Armour Bane (1)**, Bull Charge, Fear, Impact Hits (2), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+      "options": [
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Additional hand weapon",
+          "points": 3
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Ironfist",
+          "points": 6,
+          "renameTo": "Ogre Kingdoms Ironfist"
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Great weapon",
+          "points": 5
+        },
+        {
+          "group": "armor",
+          "action": "patch",
+          "name_en": "Heavy armour",
+          "points": 3
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Ogre pistol",
+          "points": 6
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Brace of Ogre pistols",
+          "points": 12
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Stonehorn",
+          "points": 195,
+          "option": {
+            "rulesChange": {
+              "remove": [
+                "Impact Hits (2)",
+                "Bull Charge",
+                "Ogre Kingdoms Charge",
+                "Ravenous Hunger"
+              ]
+            },
+            "notes": {
+              "name_en": "Note that if this option is chosen, this model loses the Impact Hits (2), Bull Charge, Ogre Kingdoms Charge and Ravenous Hunger special rules."
+            },
+            "options": [
+              {
+                "name_en": "Ogre Crew, Hand weapon (Ogre Crew), Harpoon launcher (Ogre Crew)",
+                "points": 25,
+                "addsProfile": "Ogre Crew",
+                "notes": {
+                  "name_en": "May add 1 Ogre Crew with Hand weapon and harpoon launcher"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Thundertusk",
+          "points": 160,
+          "option": {
+            "rulesChange": {
+              "remove": [
+                "Impact Hits (2)",
+                "Bull Charge",
+                "Ogre Kingdoms Charge",
+                "Ravenous Hunger"
+              ]
+            },
+            "notes": {
+              "name_en": "Note that if this option is chosen, this model loses the Impact Hits (2), Bull Charge, Ogre Kingdoms Charge and Ravenous Hunger special rules."
+            },
+            "options": [
+              {
+                "name_en": "Ogre Crew, Hand weapon (Ogre Crew), Harpoon launcher (Ogre Crew)",
+                "points": 25,
+                "addsProfile": "Ogre Crew",
+                "notes": {
+                  "name_en": "May add 1 Ogre Crew with Hand weapon and harpoon launcher"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Battle Standard Bearer",
+          "points": 25,
+          "option": {
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 0
+            },
+            "unitLimit": {
+              "group": "ok-v2-battle-standard-bearer",
+              "max": 1
+            }
+          }
+        }
+      ],
+      "_changed": [
+        "special-rules",
+        "equipment",
+        "options"
+      ]
+    },
+    "slaughtermaster": {
+      "_was": 230,
+      "points": 180,
+      "specialRules": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+      "options": [
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Additional hand weapon",
+          "points": 4
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Butcher's Cauldron",
+          "points": 30,
+          "perModel": false,
+          "option": {
+            "rulesChange": {
+              "remove": [
+                "Impact Hits (2)"
+              ],
+              "add": [
+                "Impact Hits (D3+1)"
+              ]
+            },
+            "unitLimit": {
+              "group": "ok-v2-butchers-cauldron",
+              "max": 1
+            },
+            "notes": {
+              "name_en": "0-1 per army"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Level 4 Wizard",
+          "points": 30
+        }
+      ],
+      "_changed": [
+        "points",
+        "special-rules",
+        "options"
+      ]
+    },
+    "butcher": {
+      "_was": 105,
+      "points": 95,
+      "specialRules": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+      "options": [
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Additional hand weapon",
+          "points": 4
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Butcher's Cauldron",
+          "points": 30,
+          "perModel": false,
+          "option": {
+            "rulesChange": {
+              "remove": [
+                "Impact Hits (2)"
+              ],
+              "add": [
+                "Impact Hits (D3+1)"
+              ]
+            },
+            "unitLimit": {
+              "group": "ok-v2-butchers-cauldron",
+              "max": 1
+            },
+            "notes": {
+              "name_en": "0-1 per army"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Level 2 Wizard",
+          "points": 30
+        }
+      ],
+      "_changed": [
+        "points",
+        "special-rules",
+        "options"
+      ]
+    },
+    "hunter": {
+      "points": 115,
+      "specialRules": "Armour Bane (1)**, Fear, Impact Hits (1), Loner, Move Through Cover, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger, Running with the Pack, Vanguard",
+      "options": [
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Hand weapon, Great throwing spear",
+          "points": 0,
+          "renameTo": "Hand weapon, Great throwing spears",
+          "option": {
+            "equippedDefault": true
+          }
+        },
+        {
+          "group": "equipment",
+          "action": "upsert",
+          "name_en": "Great weapon",
+          "points": 5
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Additional hand weapon",
+          "points": 4
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Harpoon launcher",
+          "points": 15,
+          "option": {
+            "exclusiveGroup": "hunter-missile-weapon"
+          }
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Blood Vulture",
+          "points": 5,
+          "option": {
+            "exclusiveGroup": "hunter-missile-weapon"
+          }
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "On foot",
+          "points": 0,
+          "option": {
+            "options": [
+              {
+                "name_en": "Ambushers",
+                "points": 6,
+                "exclusive": true
+              },
+              {
+                "name_en": "Scouts",
+                "points": 4,
+                "exclusive": true
+              },
+              {
+                "name_en": "Vanguard",
+                "points": 0,
+                "exclusive": true,
+                "hidden": true
+              },
+              {
+                "name_en": "None",
+                "points": 0,
+                "exclusive": true,
+                "active": true
+              }
+            ]
+          }
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Stonehorn",
+          "points": 195,
+          "option": {
+            "rulesChange": {
+              "remove": [
+                "Impact Hits (1)",
+                "Ogre Kingdoms Charge",
+                "Move Through Cover",
+                "Running with the Pack",
+                "Vanguard",
+                "Ravenous Hunger"
+              ]
+            },
+            "notes": {
+              "name_en": "Note that if this option is chosen, this model loses the Impact Hits (1), Ogre Kingdoms Charge, Move Through Cover, Running with the Pack, Vanguard and Ravenous Hunger special rules."
+            },
+            "options": [
+              {
+                "name_en": "Ogre Crew, Hand weapon (Ogre Crew), Harpoon launcher (Ogre Crew)",
+                "points": 25,
+                "addsProfile": "Ogre Crew",
+                "notes": {
+                  "name_en": "May add 1 Ogre Crew with Hand weapon and harpoon launcher"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "group": "mounts",
+          "action": "patch",
+          "name_en": "Thundertusk",
+          "points": 160,
+          "option": {
+            "rulesChange": {
+              "remove": [
+                "Impact Hits (1)",
+                "Ogre Kingdoms Charge",
+                "Move Through Cover",
+                "Running with the Pack",
+                "Vanguard",
+                "Ravenous Hunger"
+              ]
+            },
+            "notes": {
+              "name_en": "Note that if this option is chosen, this model loses the Impact Hits (1), Ogre Kingdoms Charge, Move Through Cover, Running with the Pack, Vanguard and Ravenous Hunger special rules."
+            },
+            "options": [
+              {
+                "name_en": "Ogre Crew, Hand weapon (Ogre Crew), Harpoon launcher (Ogre Crew)",
+                "points": 25,
+                "addsProfile": "Ogre Crew",
+                "notes": {
+                  "name_en": "May add 1 Ogre Crew with Hand weapon and harpoon launcher"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "replace": {
+        "items": [
+          {
+            "name_en": "Magic Items",
+            "name_cn": "魔法物品",
+            "name_fr": "Objets Magiques",
+            "name_de": "Magische Gegenstände",
+            "types": [
+              "weapon",
+              "armor",
+              "talisman",
+              "enchanted-item"
+            ],
+            "selected": [],
+            "maxPoints": 75
+          },
+          {
+            "name_en": "Big Name",
+            "name_cn": "威名",
+            "name_de": "Großer Name",
+            "name_fr": "Grand Nom",
+            "types": [
+              "big-name"
+            ],
+            "selected": [],
+            "maxPoints": 0
+          }
+        ]
+      },
+      "_changed": [
+        "special-rules",
+        "equipment",
+        "options"
+      ]
+    },
+    "firebelly": {
+      "points": 110,
+      "specialRules": "Armour Bane (1), Blessings of the Volcano God, Fear, Flaming Attacks, Impact Hits (1), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+      "options": [
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Great weapon",
+          "points": 5
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Level 2 Wizard",
+          "points": 30
+        }
+      ],
+      "_changed": [
+        "special-rules",
+        "options"
+      ]
+    },
+    "ogre-bulls": {
+      "points": 31,
+      "minimum": 3,
+      "specialRules": "Armour Bane (1), Close Order, Fear, Impact Hits (1), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+      "options": [
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Additional hand weapons",
+          "points": 2,
+          "perModel": true
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Ironfists",
+          "points": 4,
+          "perModel": true,
+          "renameTo": "Ogre Kingdoms Ironfists"
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Crusher (champion)",
+          "points": 7
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Standard bearer",
+          "points": 6,
+          "option": {
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 50,
+              "unitLimit": {
+                "group": "ok-v2-bulls-standard",
+                "max": 1,
+                "perPoints": 1000
+              }
+            },
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points may purchase a magic standard worth up to 50 points"
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Look-out Gnoblar",
+          "points": 5
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Bellower (musician)",
+          "points": 6
+        }
+      ],
+      "_changed": [
+        "special-rules",
+        "equipment",
+        "options"
+      ]
+    },
+    "ironguts": {
+      "points": 39,
+      "minimum": 3,
+      "specialRules": "Close Order, Fear, Impact Hits (1), Ogre Kingdoms Charge, Ravenous Hunger",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Gutlord (champion)",
+          "points": 7,
+          "option": {
+            "magic": {
+              "types": [
+                "weapon",
+                "armor",
+                "talisman",
+                "enchanted-item"
+              ],
+              "maxPoints": 25,
+              "multipleItems": true
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Standard bearer",
+          "points": 7,
+          "option": {
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 50
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Bellower (musician)",
+          "points": 7
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Look-out Gnoblar (Standard bearer)",
+          "points": 5,
+          "option": {
+            "notes": {
+              "name_en": "A standard bearer may have the Look-out Gnoblar special rule"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Veteran",
+          "points": 2,
+          "perModel": true
+        }
+      ],
+      "_changed": [
+        "special-rules",
+        "options"
+      ]
+    },
+    "leadbelchers": {
+      "_was": 41,
+      "points": 39,
+      "minimum": 2,
+      "specialRules": "Fear, Impact Hits (1), Ogre Club, Ogre Kingdoms Charge, Open Order, Ravenous Hunger",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Thunderfist (champion)",
+          "points": 7
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Bellower (musician)",
+          "points": 6
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Veteran",
+          "points": 2,
+          "perModel": true
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Close Order",
+          "points": 0,
+          "option": {
+            "rulesChange": {
+              "remove": [
+                "Open Order"
+              ],
+              "add": [
+                "Close Order"
+              ]
+            },
+            "notes": {
+              "name_en": "Replace Open Order for Close Order"
+            }
+          }
+        }
+      ],
+      "_changed": [
+        "points",
+        "special-rules",
+        "options"
+      ]
+    },
+    "gnoblar-trappers": {
+      "points": 5,
+      "minimum": 10,
+      "specialRules": "Entourage, Largely Insignificant, Move through Cover, Scouts, Skirmishers, Traps & Snares",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Snarefinger (champion)",
+          "points": 5
+        }
+      ],
+      "_changed": [
+        "special-rules"
+      ]
+    },
+    "gnoblar-fighters": {
+      "_was": 2,
+      "points": 2.5,
+      "minimum": 20,
+      "specialRules": "Close Order, Horde, Largely Insignificant",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Groinbiter (champion)",
+          "points": 5
+        }
+      ],
+      "_changed": [
+        "points"
+      ]
+    },
+    "maneaters": {
+      "points": 54,
+      "minimum": 2,
+      "specialRules": "Close Order, Fear, Impact Hits (1), Motley Crew, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger, Veteran",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Maneater Captain (champion)",
+          "points": 7,
+          "option": {
+            "magic": {
+              "types": [
+                "weapon",
+                "armor",
+                "talisman",
+                "enchanted-item"
+              ],
+              "maxPoints": 50,
+              "multipleItems": true
+            },
+            "magicAllowances": [
+              {
+                "types": [
+                  "big-name"
+                ],
+                "maxPoints": 0,
+                "maxItemsPerCategory": 1
+              }
+            ]
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Standard bearer",
+          "points": 7,
+          "option": {
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 100,
+              "unitLimit": {
+                "group": "ok-v2-maneaters-standard",
+                "max": 1,
+                "perPoints": 1000
+              }
+            },
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points may purchase a magic standard worth up to 100 points"
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Look-out Gnoblar",
+          "points": 5
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Bellower (musician)",
+          "points": 7
+        },
+        {
+          "group": "command",
+          "action": "upsert",
+          "name_en": "A standard bearer may have the Look-out Gnoblar",
+          "points": 0,
+          "option": {
+            "hidden": true,
+            "unavailableReason": "take the Look-out Gnoblar under the Standard bearer"
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Additional hand weapons",
+          "points": 2,
+          "option": {
+            "notes": {
+              "name_en": "Any model in the unit may take one of the following:"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Ironfists",
+          "points": 4,
+          "option": {
+            "notes": {
+              "name_en": "Any model in the unit may take one of the following:"
+            }
+          },
+          "renameTo": "Ogre Kingdoms Ironfists"
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Great weapons",
+          "points": 4,
+          "option": {
+            "notes": {
+              "name_en": "Any model in the unit may take one of the following:"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Ogre pistols",
+          "points": 0,
+          "option": {
+            "notes": {
+              "name_en": "Any model in the unit may take one of the following:"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Brace of Ogre pistols",
+          "points": 6,
+          "option": {
+            "notes": {
+              "name_en": "Any model in the unit may take one of the following:"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Heavy armour",
+          "points": 3
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Immune to Psychology",
+          "points": 0,
+          "option": {
+            "notes": {
+              "name_en": "A unit may have 0-2 of these options"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Poisoned Attacks",
+          "points": 0,
+          "option": {
+            "notes": {
+              "name_en": "A unit may have 0-2 of these options"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Stubborn",
+          "points": 0,
+          "option": {
+            "notes": {
+              "name_en": "A unit may have 0-2 of these options"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Vanguard",
+          "points": 0,
+          "option": {
+            "notes": {
+              "name_en": "A unit may have 0-2 of these options"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Ambushers",
+          "points": 0,
+          "option": {
+            "notes": {
+              "name_en": "A unit may have 0-2 of these options"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Move Through Cover",
+          "points": 0,
+          "option": {
+            "notes": {
+              "name_en": "A unit may have 0-2 of these options"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Scouts",
+          "points": 0,
+          "option": {
+            "notes": {
+              "name_en": "A unit may have 0-2 of these options"
+            }
+          }
+        }
+      ],
+      "_changed": [
+        "special-rules",
+        "options"
+      ]
+    },
+    "yhetees": {
+      "_was": 46,
+      "points": 43,
+      "minimum": 3,
+      "specialRules": "Fear, Furious Charge, Loner, Move through Cover, Numbing Chill, Open Order, Ravenous Hunger, Swiftstride",
+      "options": [
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Greyback",
+          "points": 7,
+          "renameTo": "Greyback (champion)"
+        },
+        {
+          "group": "armor",
+          "action": "upsert",
+          "name_en": "Light armour (Calloused hide)",
+          "points": 0,
+          "option": {
+            "active": true
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Scouts",
+          "points": 2,
+          "perModel": true,
+          "option": {
+            "exclusiveGroup": "yhetee-special-rule",
+            "unitLimit": {
+              "group": "ok-v2-yhetee-special-rule",
+              "max": 1,
+              "perPoints": 1000
+            },
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points may have one of the following:"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Vanguard",
+          "points": 1,
+          "perModel": true,
+          "option": {
+            "exclusiveGroup": "yhetee-special-rule",
+            "unitLimit": {
+              "group": "ok-v2-yhetee-special-rule",
+              "max": 1,
+              "perPoints": 1000
+            },
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points may have one of the following:"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Ambushers",
+          "points": 3,
+          "perModel": true,
+          "option": {
+            "exclusiveGroup": "yhetee-special-rule",
+            "unitLimit": {
+              "group": "ok-v2-yhetee-special-rule",
+              "max": 1,
+              "perPoints": 1000
+            },
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points may have one of the following:"
+            }
+          }
+        }
+      ],
+      "_changed": [
+        "points",
+        "special-rules",
+        "equipment",
+        "options"
+      ]
+    },
+    "sabretusk-packs": {
+      "points": 17,
+      "minimum": 2,
+      "maximum": 10,
+      "specialRules": "Armour Bane (1), Fear, Impetuous, Loner, Move Through Cover, Open Order, Skirmishers, Swiftstride",
+      "options": [
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Ambushers",
+          "points": 3,
+          "perModel": true,
+          "option": {
+            "exclusiveGroup": "sabretusk-special-rule"
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Scouts",
+          "points": 2,
+          "perModel": true,
+          "option": {
+            "exclusiveGroup": "sabretusk-special-rule"
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Vanguard",
+          "points": 1,
+          "perModel": true,
+          "option": {
+            "exclusiveGroup": "sabretusk-special-rule"
+          }
+        }
+      ],
+      "_changed": [
+        "options"
+      ]
+    },
+    "mournfang-cavalry": {
+      "points": 64,
+      "minimum": 2,
+      "specialRules": "Armoured Hide (1), Close Order, Fear, Impact Hits (D3), Mournfang Charge, Ogre Club, Swiftstride",
+      "options": [
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Ironfist",
+          "points": 4,
+          "perModel": true,
+          "option": {
+            "exclusiveGroup": "mournfang-weapon"
+          },
+          "renameTo": "Ogre Kingdoms Ironfist"
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Great weapon",
+          "points": 4,
+          "perModel": true,
+          "option": {
+            "exclusiveGroup": "mournfang-weapon"
+          }
+        },
+        {
+          "group": "armor",
+          "action": "patch",
+          "name_en": "Heavy armour",
+          "points": 3,
+          "perModel": true
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Crusher (champion)",
+          "points": 7,
+          "option": {
+            "magic": {
+              "types": [
+                "weapon",
+                "armor",
+                "talisman",
+                "enchanted-item"
+              ],
+              "maxPoints": 25,
+              "multipleItems": true
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Brace of Ogre pistols",
+          "points": 12
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Standard bearer",
+          "points": 7,
+          "option": {
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 50,
+              "unitLimit": {
+                "group": "ok-v2-mournfang-upgrades",
+                "max": 1,
+                "perPoints": 1000
+              }
+            },
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points may purchase a magic standard worth up to 50 points"
+            }
+          }
+        },
+        {
+          "group": "command",
+          "action": "patch",
+          "name_en": "Bellower (musician)",
+          "points": 7
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "First Charge",
+          "points": 10,
+          "perModel": false,
+          "option": {
+            "unitLimit": {
+              "group": "ok-v2-mournfang-upgrades",
+              "max": 1,
+              "perPoints": 1000
+            },
+            "notes": {
+              "name_en": "0-1 unit per 1,000 points may have the First Charge Special Rule +10 points per unit"
+            }
+          }
+        }
+      ],
+      "_changed": [
+        "special-rules",
+        "equipment",
+        "options"
+      ]
+    },
+    "ironblaster": {
+      "points": 185,
+      "minimum": 1,
+      "maximum": 1,
+      "specialRules": "Armour Bane (2, Rhinox only), Close Order, Fear, First Charge, Impact Hits (D6+1), Large Target, Ogre Club (Leadbelcher only)",
+      "_changed": [
+        "unit-size",
+        "special-rules"
+      ]
+    },
+    "gnoblar-scraplauncher": {
+      "_was": 140,
+      "points": 130,
+      "minimum": 1,
+      "maximum": 1,
+      "specialRules": "Armour Bane (2, Rhinox only), Close Order, Fear, First Charge, Impact Hits (D6+1), Large Target",
+      "_changed": [
+        "points",
+        "unit-size",
+        "special-rules"
+      ]
+    },
+    "stonehorn-riders": {
+      "_was": 245,
+      "points": 220,
+      "minimum": 1,
+      "maximum": 1,
+      "specialRules": "Armour Bane (2, Stonehorn only), Close Order, First Charge, Howdah, Impact Hits (D6+1), Large Target, Ogre Club, Stomp Attacks (D3), Stone Skeleton, Swiftstride, Terror, Thunderous Charge",
+      "options": [
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Hand weapon, Horns of stone (Stonehorn), Harpoon launcher (Ogre Crew), Chaintrap (Ogre Beast Rider)",
+          "points": 0,
+          "renameTo": "Hand weapon, Horns of stone (Stonehorn), Chaintrap (Ogre Beast Rider)"
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Hand weapon, Horns of stone (Stonehorn), Harpoon launcher (Ogre Crew), Blood vulture (Ogre Beast Rider)",
+          "points": 5,
+          "renameTo": "Hand weapon, Horns of stone (Stonehorn), Blood vulture (Ogre Beast Rider)",
+          "option": {
+            "notes": {
+              "name_en": "The Ogre Beast Rider may replace their chaintrap with one of the following:"
+            }
+          }
+        },
+        {
+          "group": "equipment",
+          "action": "upsert",
+          "name_en": "Hand weapon, Horns of stone (Stonehorn), Harpoon launcher (Ogre Beast Rider)",
+          "points": 15,
+          "perModel": false,
+          "option": {
+            "notes": {
+              "name_en": "The Ogre Beast Rider may replace their chaintrap with one of the following:"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Harpoon launcher (Ogre Beast Rider)",
+          "option": {
+            "hidden": true,
+            "unavailableReason": "choose the harpoon launcher of the Ogre Beast Rider under Equipment, where it replaces the chaintrap"
+          }
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Additional hand weapon (Ogre Beast Rider)",
+          "points": 3
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Great weapon (Ogre Beast Rider)",
+          "points": 4
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Ogre Kingdoms Ironfist (Ogre Beast Rider)",
+          "points": 4
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Ogre Crew, Hand weapon (Ogre Crew), Harpoon launcher (Ogre Crew)",
+          "points": 25,
+          "option": {
+            "addsProfile": "Ogre Crew",
+            "notes": {
+              "name_en": "May add 1 Ogre Crew with Hand weapon and harpoon launcher"
+            }
+          }
+        }
+      ],
+      "_changed": [
+        "points",
+        "unit-size",
+        "special-rules",
+        "equipment",
+        "options"
+      ]
+    },
+    "thundertusk-riders": {
+      "_was": 215,
+      "points": 190,
+      "minimum": 1,
+      "maximum": 1,
+      "specialRules": "Close Order, First Charge, Howdah, Impact Hits (D3), Large Target, Numbing Chill, Ogre Club, Stomp Attacks (D3+1), Smooth Ride, Terror, Thunderous Charge",
+      "options": [
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Hand weapon, Great tusks (Thundertusk), Chill breath (Thundertusk), Harpoon launcher (Ogre Crew), Chaintrap (Ogre Beast Rider)",
+          "points": 0,
+          "renameTo": "Hand weapon, Great tusks (Thundertusk), Sphere of Frost-wreathed Ice (Thundertusk), Chaintrap (Ogre Beast Rider)"
+        },
+        {
+          "group": "equipment",
+          "action": "patch",
+          "name_en": "Hand weapon, Great tusks (Thundertusk), Chill breath (Thundertusk), Harpoon launcher (Ogre Crew), Blood vulture (Ogre Beast Rider)",
+          "points": 5,
+          "renameTo": "Hand weapon, Great tusks (Thundertusk), Sphere of Frost-wreathed Ice (Thundertusk), Blood vulture (Ogre Beast Rider)",
+          "option": {
+            "notes": {
+              "name_en": "The Ogre Beast Rider may replace their chaintrap with one of the following:"
+            }
+          }
+        },
+        {
+          "group": "equipment",
+          "action": "upsert",
+          "name_en": "Hand weapon, Great tusks (Thundertusk), Sphere of Frost-wreathed Ice (Thundertusk), Harpoon launcher (Ogre Beast Rider)",
+          "points": 15,
+          "perModel": false,
+          "option": {
+            "notes": {
+              "name_en": "The Ogre Beast Rider may replace their chaintrap with one of the following:"
+            }
+          }
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Harpoon launcher (Ogre Beast Rider)",
+          "option": {
+            "hidden": true,
+            "unavailableReason": "choose the harpoon launcher of the Ogre Beast Rider under Equipment, where it replaces the chaintrap"
+          }
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Additional hand weapon (Ogre Beast Rider)",
+          "points": 3
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Great weapon (Ogre Beast Rider)",
+          "points": 4
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Ogre Kingdoms Ironfist (Ogre Beast Rider)",
+          "points": 4
+        },
+        {
+          "group": "options",
+          "action": "upsert",
+          "name_en": "Ogre Crew, Hand weapon (Ogre Crew), Harpoon launcher (Ogre Crew)",
+          "points": 25,
+          "option": {
+            "addsProfile": "Ogre Crew",
+            "notes": {
+              "name_en": "May add 1 Ogre Crew with Hand weapon and harpoon launcher"
+            }
+          }
+        }
+      ],
+      "_changed": [
+        "points",
+        "unit-size",
+        "special-rules",
+        "equipment",
+        "options"
+      ]
+    },
+    "giant": {
+      "points": 200,
+      "minimum": 1,
+      "maximum": 1,
+      "specialRules": "Close Order, Giant Attacks, Immune to Psychology, Large Target, Pick Up And…, Stomp Attacks (D6), Terror, Timmm-berrr!, Unbreakable",
+      "_changed": [
+        "unit-size",
+        "special-rules"
+      ]
+    },
+    "gorgers": {
+      "points": 90,
+      "minimum": 1,
+      "maximum": 1,
+      "specialRules": "Ambushers, Open Order, Fear, Frenzy, Ravenous Hunger, Regeneration (6+), Swiftstride, Unbreakable",
+      "options": [
+        {
+          "group": "armor",
+          "action": "patch",
+          "name_en": "Light armour (Calloused hide)",
+          "points": 0,
+          "renameTo": "Heavy armour (Frozen Pelt)"
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Scouts",
+          "points": 3
+        },
+        {
+          "group": "options",
+          "action": "patch",
+          "name_en": "Vanguard",
+          "points": 3
+        }
+      ],
+      "_changed": [
+        "unit-size",
+        "special-rules",
+        "equipment"
+      ]
+    }
+  },
+  "magicItems": {
+    "ogre-kingdoms": [
+      {
+        "name": "thundermace",
+        "name_en": "Thundermace",
+        "points": 90,
+        "type": "weapon",
+        "onePerArmy": true,
+        "stackable": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "tenderiser",
+        "name_en": "Tenderiser",
+        "points": 70,
+        "type": "weapon",
+        "onePerArmy": true,
+        "stackable": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "skullplucker",
+        "name_en": "Skullplucker",
+        "points": 45,
+        "type": "weapon",
+        "onePerArmy": true,
+        "stackable": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "bloodcleaver",
+        "name_en": "Bloodcleaver",
+        "points": 30,
+        "type": "weapon",
+        "onePerArmy": true,
+        "stackable": false,
+        "restrict": {
+          "unitIds": [
+            "slaughtermaster",
+            "butcher"
+          ],
+          "note": "Emissaries of the Great Maw only."
+        },
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "gut maw",
+        "name_en": "Gut Maw",
+        "points": 45,
+        "type": "armor",
+        "onePerArmy": true,
+        "stackable": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "mastodon armour",
+        "name_en": "Mastodon Armour",
+        "points": 40,
+        "type": "armor",
+        "onePerArmy": true,
+        "stackable": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "spangleshard",
+        "name_en": "Spangleshard",
+        "points": 30,
+        "type": "talisman",
+        "_was": 35,
+        "onePerArmy": true,
+        "stackable": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "cathayan jet pendant",
+        "name_en": "Cathayan Jet Pendant*",
+        "points": 10,
+        "type": "talisman",
+        "onePerArmy": false,
+        "stackable": true,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "dragonhide banner",
+        "name_en": "Dragonhide Banner",
+        "points": 80,
+        "type": "banner",
+        "_was": 45,
+        "onePerArmy": true,
+        "stackable": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "rune maw",
+        "name_en": "Rune Maw",
+        "points": 40,
+        "type": "banner",
+        "onePerArmy": true,
+        "stackable": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "cannibal totem",
+        "name_en": "Cannibal Totem",
+        "points": 30,
+        "type": "banner",
+        "onePerArmy": true,
+        "stackable": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "bull standard",
+        "name_en": "Bull Standard",
+        "points": 20,
+        "type": "banner",
+        "onePerArmy": true,
+        "stackable": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "jade lion",
+        "name_en": "Jade Lion",
+        "points": 25,
+        "type": "enchanted-item",
+        "onePerArmy": true,
+        "stackable": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "daemon-slayer scars",
+        "name_en": "Daemon-Slayer Scars*",
+        "points": 20,
+        "type": "enchanted-item",
+        "onePerArmy": false,
+        "stackable": true,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "fistful of laurels",
+        "name_en": "Fistful of Laurels*",
+        "points": 15,
+        "type": "enchanted-item",
+        "onePerArmy": false,
+        "stackable": true,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "halfling cookbook",
+        "name_en": "Halfling Cookbook",
+        "points": 30,
+        "type": "arcane-item",
+        "onePerArmy": true,
+        "stackable": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "hellheart",
+        "name_en": "Hellheart",
+        "points": 20,
+        "type": "arcane-item",
+        "onePerArmy": true,
+        "stackable": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "grut's sickle",
+        "name_en": "Grut's Sickle",
+        "points": 40,
+        "type": "arcane-item",
+        "onePerArmy": true,
+        "stackable": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "tooth-gnoblar",
+        "name_en": "Tooth-Gnoblar*",
+        "points": 10,
+        "type": "arcane-item",
+        "foreign": true
+      }
+    ],
+    "big-names": [
+      {
+        "name": "beastkiller",
+        "name_en": "Beastkiller",
+        "points": 40,
+        "type": "big-name",
+        "_was": 5,
+        "onePerArmy": false,
+        "restrict": {
+          "unitIds": [
+            "hunter"
+          ],
+          "maxPerArmy": 1,
+          "note": "0-1 per army. Hunter only."
+        },
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "mawseeker",
+        "name_en": "Mawseeker",
+        "points": 30,
+        "type": "big-name",
+        "onePerArmy": false,
+        "restrict": {
+          "maxPerArmy": 1,
+          "note": "0-1 per army."
+        },
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "wallcrusher",
+        "name_en": "Wallcrusher",
+        "points": 30,
+        "type": "big-name",
+        "onePerArmy": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "mountaineater",
+        "name_en": "Mountaineater",
+        "points": 25,
+        "type": "big-name",
+        "onePerArmy": false,
+        "restrict": {
+          "maxPerArmy": 1,
+          "note": "0-1 per army."
+        },
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "giantbreaker",
+        "name_en": "Giantbreaker",
+        "points": 20,
+        "type": "big-name",
+        "onePerArmy": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "kineater",
+        "name_en": "Kineater",
+        "points": 15,
+        "type": "big-name",
+        "onePerArmy": false,
+        "restrict": {
+          "unitIds": [
+            "tyrant",
+            "bruiser",
+            "slaughtermaster",
+            "butcher",
+            "hunter"
+          ],
+          "note": "Characters only."
+        },
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "longstrider",
+        "name_en": "Longstrider",
+        "points": 20,
+        "type": "big-name",
+        "_was": 10,
+        "onePerArmy": false,
+        "restrict": {
+          "notMounted": true,
+          "note": "Models whose troop type is ‘infantry’ only."
+        },
+        "armyComposition": "ok-renegade-v2-2026-12"
+      },
+      {
+        "name": "deathcheater",
+        "name_en": "Deathcheater",
+        "points": 5,
+        "type": "big-name",
+        "onePerArmy": false,
+        "armyComposition": "ok-renegade-v2-2026-12"
+      }
+    ]
+  },
+  "rules": {
+    "bellowers-and-musicians": {
+      "name_en": "Bellowers & Musicians",
+      "body": [
+        "Rather than using instruments, most Ogre ‘musicians’ belong to a special caste known as Bellowers. As their name implies, a Bellower’s instrument is their voice and lungs, with which they can make an incredible noise, even if only another Ogre would find it musical."
+      ],
+      "overrides": "bellowers-and-musicians"
+    },
+    "ogre-kingdoms-charge": {
+      "name_en": "Ogre Kingdoms Charge",
+      "body": [
+        "The Strength and Armour Piercing characteristics of any impact hits caused by an Infantry model with this special rule are improved by the current rank bonus of its unit, or in the case of characters, the current rank bonus of any unit they have joined.",
+        "In addition, if a unit with this special rule makes a Charge move of 3\" or more following a Charge or Pursuit roll that includes one or more natural 6s, all models in the unit gain Impact Hits (1) and treat low linear obstacles as open ground during the turn in which they charge.",
+        "Note: This means that models separated only by a low linear obstacle are considered to be in base contact with one another for the purposes of combat and the enemy unit receives no benefits for defending a low linear obstacle against this unit. If the model already has Impact Hits (X) increase the value of X by 1 instead as per Cumulative Special Rules."
+      ],
+      "overrides": null
+    },
+    "ravenous-hunger": {
+      "name_en": "Ravenous Hunger",
+      "body": [
+        "If the majority of the models in a unit have this special rule, it may re-roll its Charge roll."
+      ],
+      "overrides": "ravenous-hunger"
+    },
+    "largely-insignificant": {
+      "name_en": "Largely Insignificant",
+      "body": [
+        "Units with this special rule never cause friendly units to make Panic tests unless they also have this special rule. However, a unit with this special rule cannot be joined by a character without this special rule."
+      ],
+      "overrides": "largely-insignificant"
+    },
+    "look-out-gnoblar": {
+      "name_en": "Look-Out Gnoblar",
+      "body": [
+        "A champion or character that has joined a unit with this special rule may make a “Look Out, Sir!” roll if there are two or more rank and file models in the unit (rather than the usual five). In addition, you may re-roll a “Look Out, Sir!” roll if there are five or more rank and file models in the unit."
+      ],
+      "overrides": "look-out-gnoblar"
+    },
+    "numbing-chill": {
+      "name_en": "Numbing Chill",
+      "body": [
+        "Enemy units engaged in combat with one or more models with this rule have the Strikes Last special rule and a -1 modifier to their Weapon Skill characteristic, to a minimum of 1."
+      ],
+      "overrides": "numbing-chill"
+    },
+    "ogre-club": {
+      "name_en": "Ogre Club",
+      "body": [
+        "A hand weapon carried by a model with this special rule has an Armour Piercing characteristic of -1.",
+        "Note that this special rule only applies to a single, non-magical hand weapon, and does not apply to a model's mount (should it have one). If the model is using an Ogre Kingdoms Ironfist as a weapon (or any other sort of weapon), this special rule ceases to apply."
+      ],
+      "overrides": null
+    },
+    "big-names": {
+      "name_en": "Big Names",
+      "body": [
+        "Some models drawn from the Ogre Kingdoms army list may be given a Big Name, chosen from those detailed on this page. Each Big Name gives the model certain benefits in the form of modified characteristics and additional special rules:"
+      ],
+      "overrides": "big-names"
+    },
+    "ogre-kingdoms-magic-items": {
+      "name_en": "Ogre Kingdoms Magic Items",
+      "body": [
+        "The pages that follow detail magic items unique to Ogre Kingdoms armies. These can be purchased by models within an Ogre Kingdoms army in exactly the same way as Common magic items, as described in the Warhammer: the Old World rulebook.",
+        "Extremely Common Magic Items: Any magic item marked with an asterisk (*) is considered to be extremely common, as described in the Warhammer: the Old World rulebook."
+      ],
+      "overrides": "ogre-kingdoms-magic-items"
+    },
+    "bull-charge": {
+      "name_en": "Bull Charge",
+      "body": [
+        "Impact Hits caused by this model have an Armour Piercing characteristic of -1."
+      ],
+      "overrides": "bull-charge"
+    },
+    "butchers-cauldron": {
+      "name_en": "Butcher’s Cauldron",
+      "body": [
+        "This character replaces the Impact Hits (2) special rule with the Impact Hits (D3+1) special rule. In addition, once per game, during the Command sub-phase of their turn, if they are not engaged in combat, a character with a Butcher’s Cauldron may attempt to make an offering to the Great Maw by making a Leadership test (using their own unmodified Leadership). If this test is passed, until your next Start of Turn sub-phase this character and any unit they have joined gains one of the following special rules:",
+        {
+          "lijst": [
+            "Hatred (All Enemies)",
+            "Regeneration (5+)",
+            "Stubborn"
+          ]
+        },
+        "However, if this test is failed, this character immediately loses a single Wound."
+      ],
+      "overrides": "butchers-cauldron"
+    },
+    "running-with-the-pack": {
+      "name_en": "Running With The Pack",
+      "body": [
+        "A Hunter that joins a unit of Sabretusks gains the Swiftstride special rule, but loses the Ravenous Hunger special rule for as long as they remain with the unit. For as long as the Hunter remains with the unit, the Sabretusks lose the Impetuous special rule. Note: When a Hunter joins a unit of Sabretusks the unit may adopt or stay in a Skirmish formation, despite the difference in their unit types. Additionally, while joined to a unit of Sabretusks, and one or more Sabretooth remains, The Hunter cannot be targeted by enemy shooting and he can make a \"Look Out, Sir!\" roll."
+      ],
+      "overrides": "running-with-the-pack"
+    },
+    "running-with-the-pack-renegade": {
+      "name_en": "Running With The Pack",
+      "body": [
+        "A Hunter that joins a unit of Sabretusks gains the Swiftstride special rule, but loses the Ravenous Hunger special rule for as long as they remain with the unit. For as long as the Hunter remains with the unit, the Sabretusks lose the Impetuous special rule. Note: When a Hunter joins a unit of Sabretusks the unit may adopt or stay in a Skirmish formation, despite the difference in their unit types. Additionally, while joined to a unit of Sabretusks, and one or more Sabretooth remains, The Hunter cannot be targeted by enemy shooting and he can make a \"Look Out, Sir!\" roll."
+      ],
+      "overrides": "running-with-the-pack-renegade"
+    },
+    "blessings-of-the-volcano-god": {
+      "name_en": "Blessings Of The Volcano God",
+      "body": [
+        "Instead of discarding one of their randomly generated spells for a Signature Spell, a model with this special rule may discard one of their spells to learn Fireball instead. This rule may not be used to learn Fireball a second time if it was already randomly generated by this model. In addition, a model with this special rule has a 4+ Ward save against any wounds suffered that were caused by an attack that has the Flaming Attacks special rule."
+      ],
+      "overrides": "blessings-of-the-volcano-god"
+    },
+    "character-mounts": {
+      "name_en": "Character Mounts",
+      "body": [
+        "A character that can be mounted may choose a mount from the following list. These mounts have their own dedicated entries later in this army list.",
+        "A Tyrant, Bruiser or Hunter may be mounted on a:",
+        {
+          "lijst": [
+            "Stonehorn +195 points",
+            "Thundertusk +160 points"
+          ]
+        }
+      ],
+      "overrides": null
+    },
+    "traps-and-snares": {
+      "name_en": "Traps & Snares",
+      "body": [
+        "Any enemy model that ends its movement within 6 inches of one or more units with this special rule (that are not fleeing or engaged in combat with another unit at the start of this phase) must make a Dangerous Terrain Test."
+      ],
+      "overrides": "traps-and-snares"
+    },
+    "entourage": {
+      "name_en": "Entourage",
+      "body": [
+        "A unit of Gnoblar Trappers within the Command Range of a Hunter who is not fleeing may use the Hunter’s Leadership characteristic instead of their own."
+      ],
+      "overrides": null
+    },
+    "mournfang-charge": {
+      "name_en": "Mournfang Charge",
+      "body": [
+        "Impact Hits caused by a model with this special rule have the Armour Bane (1) special rule and an Armour Piercing characteristic of -1. In addition, if a unit with this special rule makes a Charge move of 3\" or more following a Charge roll that includes one or more natural 6s, all models in the unit gain Impact Hits (1) and treat low linear obstacles as open ground during the turn in which they charge.",
+        "Note: This means that models separated only by a low linear obstacle are considered to be in base contact with one another for the purposes of combat and the enemy unit receives no benefits for defending a low linear obstacle against this unit.",
+        "If the model already has Impact Hits (X) increase the value of X by 1 instead as per Cumulative Special Rules."
+      ],
+      "overrides": "mournfang-charge"
+    },
+    "deluge-of-sharp-instruments": {
+      "name_en": "Deluge of Sharp Instruments",
+      "body": [
+        "If a natural 6 is rolled when making a roll To Wound with this weapon, Enemy models whose troop type is regular infantry, heavy infantry, light cavalry, heavy cavalry or war beasts are not permitted an armour or Regeneration save (Ward saves can be attempted as normal)."
+      ],
+      "overrides": null
+    },
+    "thunderous-charge": {
+      "name_en": "Thunderous Charge",
+      "body": [
+        "Impact Hits caused by this model have an Armour Piercing characteristic of -2."
+      ],
+      "overrides": "thunderous-charge"
+    },
+    "stone-skeleton": {
+      "name_en": "Stone Skeleton",
+      "body": [
+        "This model is less vulnerable to the Multiple Wounds (X) special rule. If it suffers an unsaved wound from an attack with this special rule, reduce the number of Wounds lost by 1, to a minimum of 1."
+      ],
+      "overrides": "stone-skeleton"
+    },
+    "smooth-ride": {
+      "name_en": "Smooth Ride",
+      "body": [
+        "This model ignores the To Hit modifier for Moving and Shooting."
+      ],
+      "overrides": null
+    },
+    "ironblaster-misfire-table": {
+      "name_en": "Ironblaster Misfire Table",
+      "body": [
+        {
+          "tabel": {
+            "headers": [
+              "D6",
+              "Result"
+            ],
+            "rows": [
+              [
+                "1",
+                "Kaboom! Constantly mistreated by the Ogres, the cannon explodes spectacularly. The model is destroyed and immediately removed from play."
+              ],
+              [
+                "2",
+                "Krrack! With a tremendous crack, the cannon splits along its length, rendering it useless. The model cannot shoot with this weapon for the remainder of the game."
+              ],
+              [
+                "3-4",
+                "Ack! Through its own ineptitude, the Gnoblar Scrapper has become stuck in the mechanism. The model does not shoot this turn and cannot shoot with this weapon during the next round."
+              ],
+              [
+                "5-6",
+                "Durr! The cannon may not shoot this turn."
+              ]
+            ]
+          }
+        }
+      ],
+      "overrides": null
+    },
+    "scraplauncher-catapult-misfire-table": {
+      "name_en": "Scraplauncher Catapult Misfire Table",
+      "body": [
+        {
+          "tabel": {
+            "headers": [
+              "D6",
+              "Result"
+            ],
+            "rows": [
+              [
+                "1",
+                "Kerr-unch! The Scraplauncher comes apart in a shower of metal and wood. The model is destroyed and immediately removed from play."
+              ],
+              [
+                "2",
+                "Snap! With an ear-splitting crack, the arm of the catapult snaps cleanly in two. The model cannot shoot with this weapon for the remainder of the game."
+              ],
+              [
+                "3-4",
+                "Splang! The Scraplauncher sprays debris in all directions, but mainly straight up. The model does not shoot this turn and cannot shoot with this weapon during the next round."
+              ],
+              [
+                "5-6",
+                "It’s mine! The Scrappers squabble over a shiny thing found nearby and fail to shoot this turn."
+              ]
+            ]
+          }
+        }
+      ],
+      "overrides": null
+    },
+    "giant-attacks": {
+      "name_en": "Giant Attacks",
+      "body": [
+        "Giants do not attack in the same way as other creatures. They are far too large and fractious to take orders and much too scatter-brained to have any sort of coherent plan.",
+        "Instead of attacking normally during the Combat phase or making a Pick Up And… attack, a Giant may choose to make a ‘Giant Attack.’ To make a Giant Attack, nominate an enemy unit that the Giant is engaged in combat with to be the target of the attack and roll on the Giant Attacks table below to determine what the Giant does:",
+        {
+          "kop": "Giant Attacks Table"
+        },
+        {
+          "tabel": {
+            "headers": [
+              "D6",
+              "Result"
+            ],
+            "rows": [
+              [
+                "1",
+                "’Eadbutt: The Giant singles out a lone enemy and ’eadbutts them. Nominate a single model in the fighting rank of an enemy unit the Giant is engaged with to be the target of this attack. That model is hit and suffers D3+1 wounds with no armour or Regeneration saves permitted (Ward saves can be attempted as normal)."
+              ],
+              [
+                "2",
+                "Belly Flop: The Giant crashes down bodily upon the enemy. Place a small (3\") blast template so that its central hole is directly over the centre of the target unit. Any model (friend or foe, but not including this model) whose base lies underneath the template risks being hit and suffering a single hit, using the Strength characteristic of this model, with an AP of -2."
+              ],
+              [
+                "3-4",
+                "Mighty Swing: The Giant swings its club through the enemy ranks. For this attack, the Giant is subject to the Random Attacks special rule and has an Attacks characteristic of D6+1, and the Giant’s club has a Strength characteristic of S+1 and an AP of -2."
+              ],
+              [
+                "5",
+                "Thump With Club: The Giant grasps its club two-handed and cracks its enemy on the head. Nominate a single model in the fighting rank of an enemy unit the Giant is engaged with to be the target of this attack. For this attack, the Giant’s club has a Strength characteristic of S+4, an AP of -4 and the Multiple Wounds (D6) special rule."
+              ],
+              [
+                "6",
+                "Jump Up & Down: The Giant jumps around, kicking and flattening the enemy. For this attack, the Giant does not use its club. Instead, the target unit suffers D6+1 hits, each using the Strength characteristic of this model, with no armour save permitted (Ward and Regeneration saves can be attempted as normal)."
+              ]
+            ]
+          }
+        }
+      ],
+      "overrides": "giant-attacks"
+    },
+    "eadbutt-giant": {
+      "name_en": "'Eadbutt",
+      "body": [
+        "The Giant singles out a lone enemy and ’eadbutts them. Nominate a single model in the fighting rank of an enemy unit the Giant is engaged with to be the target of this attack. That model is hit and suffers D3+1 wounds with no armour or Regeneration saves permitted (Ward saves can be attempted as normal)."
+      ],
+      "overrides": "eadbutt-giant"
+    },
+    "belly-flop": {
+      "name_en": "Belly Flop",
+      "body": [
+        "The Giant crashes down bodily upon the enemy. Place a small (3\") blast template so that its central hole is directly over the centre of the target unit. Any model (friend or foe, but not including this model) whose base lies underneath the template risks being hit and suffering a single hit, using the Strength characteristic of this model, with an AP of -2."
+      ],
+      "overrides": "belly-flop"
+    },
+    "mighty-swing-giant": {
+      "name_en": "Mighty Swing",
+      "body": [
+        "The Giant swings its club through the enemy ranks. For this attack, the Giant is subject to the Random Attacks special rule and has an Attacks characteristic of D6+1, and the Giant’s club has a Strength characteristic of S+1 and an AP of -2."
+      ],
+      "overrides": "mighty-swing-giant"
+    },
+    "thump-with-club": {
+      "name_en": "Thump With Club",
+      "body": [
+        "The Giant grasps its club two-handed and cracks its enemy on the head. Nominate a single model in the fighting rank of an enemy unit the Giant is engaged with to be the target of this attack. For this attack, the Giant’s club has a Strength characteristic of S+4, an AP of -4 and the Multiple Wounds (D6) special rule."
+      ],
+      "overrides": "thump-with-club"
+    },
+    "jump-up-and-down": {
+      "name_en": "Jump Up & Down",
+      "body": [
+        "The Giant jumps around, kicking and flattening the enemy. For this attack, the Giant does not use its club. Instead, the target unit suffers D6+1 hits, each using the Strength characteristic of this model, with no armour save permitted (Ward and Regeneration saves can be attempted as normal)."
+      ],
+      "overrides": "jump-up-and-down"
+    },
+    "pick-up-and": {
+      "name_en": "Pick Up And...",
+      "body": [
+        "Sometimes, Giants forget there is a battle raging around them and, when faced with rank upon rank of bite-sized snacks, will become distracted, reaching down and grabbing enemies by the handful. What happens to these unfortunate souls varies; some are thrust into a sack or under the Giant’s clothing for later, others are eaten on the spot, and still others are tossed carelessly aside to bounce off the scenery. Whatever the case, such unfortunates are rarely seen again.",
+        "Instead of attacking normally during the Combat phase or making a Giant Attack, a Giant that is engaged in combat with one or more units whose troop type is ‘regular infantry’ or ‘heavy infantry’ may choose to make a ‘Pick Up And…’ attack. To make a Pick Up And… attack, nominate an enemy unit of regular or heavy infantry that the Giant is engaged in combat with. The unit must immediately make an Initiative test:",
+        {
+          "lijst": [
+            "If this test is failed, a victim is picked up by the Giant. What happens next does not bear thinking about but, whatever it is, a single model belonging to the target unit is immediately removed from play as a casualty.",
+            "If this test is passed, the warriors manage to duck and dodge away from the Giant’s grasping hands. No one is picked up and the attack has no effect."
+          ]
+        },
+        "Next, roll a D6:",
+        {
+          "lijst": [
+            "On a roll of 1-3, the Giant forgets what it is doing and makes no further attacks.",
+            "On a roll of 4+, the Giant attempts to pick up another enemy. The target unit must make another Initiative test."
+          ]
+        },
+        "This continues until the Giant forgets what it is doing and stops making attacks, or until the target unit is destroyed.",
+        "Enemy models removed from play are considered to have been removed from the fighting rank of the enemy unit."
+      ],
+      "overrides": "pick-up-and"
+    },
+    "harpoon-launcher": {
+      "name_en": "Harpoon Launcher",
+      "overrides": "harpoon-launcher",
+      "body": [
+        "Notes: When firing at an enemy with troop type Monster, the user may apply a +1 modifier on their rolls to hit."
+      ],
+      "weaponProfile": {
+        "range": "36\"",
+        "strength": "6",
+        "ap": "-2",
+        "specialRules": "Cumbersome, Multiple Wounds (2), Through & Through"
+      }
+    },
+    "harpoon-launcher-profile": {
+      "name_en": "Harpoon Launcher (Profile)",
+      "overrides": "harpoon-launcher-profile",
+      "body": [
+        "Notes: When firing at an enemy with troop type Monster, the user may apply a +1 modifier on their rolls to hit."
+      ],
+      "weaponProfile": {
+        "range": "36\"",
+        "strength": "6",
+        "ap": "-2",
+        "specialRules": "Cumbersome, Multiple Wounds (2), Through & Through"
+      }
+    },
+    "ogre-kingdoms-ironfist": {
+      "name_en": "Ogre Kingdoms Ironfist",
+      "overrides": "ogre-kingdoms-ironfist",
+      "body": [
+        "Notes: The Ironfist has two profiles. You must choose which the wielder will use at the start of each round of combat. An Ironfist is a type of shield. A model that is equipped with an Ironfist can use either profile, while maintaining the benefits that a shield provides. Furthermore, whilst engaged in close combat, a model that is equipped with and chooses to use an Ironfist as a weapon improves its armour value (but not the value of its mount’s save, if any) by an additional 1, to a maximum of 3+"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "",
+            "R",
+            "S",
+            "AP",
+            "Special Rules"
+          ],
+          "rows": [
+            [
+              "Stab",
+              "Combat",
+              "S",
+              "-1",
+              "Requires Two Hands"
+            ],
+            [
+              "Smash",
+              "Combat",
+              "S",
+              "-",
+              "Extra Attacks (+1), Requires Two Hands"
+            ]
+          ]
+        }
+      ]
+    },
+    "ogre-kingdoms-ironfist-profile": {
+      "name_en": "Ogre Kingdoms Ironfist Stab (Profile)",
+      "overrides": "ogre-kingdoms-ironfist-profile",
+      "body": [
+        "Notes: The Ironfist has two profiles. You must choose which the wielder will use at the start of each round of combat. An Ironfist is a type of shield. A model that is equipped with an Ironfist can use either profile, while maintaining the benefits that a shield provides. Furthermore, whilst engaged in close combat, a model that is equipped with and chooses to use an Ironfist as a weapon improves its armour value (but not the value of its mount’s save, if any) by an additional 1, to a maximum of 3+"
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-1",
+        "specialRules": "Requires Two Hands"
+      }
+    },
+    "ogre-kingdoms-ironfist-combat-profile": {
+      "name_en": "Ogre Kingdoms Ironfist Smash (Profile)",
+      "overrides": "ogre-kingdoms-ironfist-combat-profile",
+      "body": [
+        "Notes: The Ironfist has two profiles. You must choose which the wielder will use at the start of each round of combat. An Ironfist is a type of shield. A model that is equipped with an Ironfist can use either profile, while maintaining the benefits that a shield provides. Furthermore, whilst engaged in close combat, a model that is equipped with and chooses to use an Ironfist as a weapon improves its armour value (but not the value of its mount’s save, if any) by an additional 1, to a maximum of 3+"
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-",
+        "specialRules": "Extra Attacks (+1), Requires Two Hands"
+      }
+    },
+    "ogre-pistol": {
+      "name_en": "Ogre Pistol",
+      "overrides": "ogre-pistol",
+      "body": [],
+      "weaponProfile": {
+        "range": "24\"",
+        "strength": "4",
+        "ap": "-1",
+        "specialRules": "Armour Bane (1), Quick Shot"
+      }
+    },
+    "ogre-pistol-profile": {
+      "name_en": "Ogre Pistol (Profile)",
+      "overrides": "ogre-pistol-profile",
+      "body": [],
+      "weaponProfile": {
+        "range": "24\"",
+        "strength": "4",
+        "ap": "-1",
+        "specialRules": "Armour Bane (1), Quick Shot"
+      }
+    },
+    "brace-of-ogre-pistols": {
+      "name_en": "Brace of Ogre Pistols",
+      "overrides": "brace-of-ogre-pistols",
+      "body": [
+        "Notes: A brace of Ogre pistols has two profiles, representing how the weapons are used in combat."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "",
+            "R",
+            "S",
+            "AP",
+            "Special Rules"
+          ],
+          "rows": [
+            [
+              "Ranged",
+              "24\"",
+              "4",
+              "-1",
+              "Armour Bane (1), Multiple Shots (2), Quick Shot"
+            ],
+            [
+              "Combat",
+              "Combat",
+              "S",
+              "-",
+              "Extra Attacks (1), Requires Two Hands"
+            ]
+          ]
+        }
+      ]
+    },
+    "brace-of-ogre-pistols-ranged-profile": {
+      "name_en": "Brace of Ogre Pistols Ranged (Profile)",
+      "overrides": "brace-of-ogre-pistols-ranged-profile",
+      "body": [
+        "Notes: A brace of Ogre pistols has two profiles, representing how the weapons are used in combat."
+      ],
+      "weaponProfile": {
+        "range": "24\"",
+        "strength": "4",
+        "ap": "-1",
+        "specialRules": "Armour Bane (1), Multiple Shots (2), Quick Shot"
+      }
+    },
+    "brace-of-ogre-pistols-combat-profile": {
+      "name_en": "Brace of Ogre Pistols Combat (Profile)",
+      "overrides": "brace-of-ogre-pistols-combat-profile",
+      "body": [
+        "Notes: A brace of Ogre pistols has two profiles, representing how the weapons are used in combat."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-",
+        "specialRules": "Extra Attacks (1), Requires Two Hands"
+      }
+    },
+    "chaintrap": {
+      "name_en": "Chaintrap",
+      "overrides": "chaintrap",
+      "body": [
+        "Notes: Ranged attacks made with this weapon apply Killing Blows in the same manner as melee attacks."
+      ],
+      "weaponProfile": {
+        "range": "12\"",
+        "strength": "S+1",
+        "ap": "-",
+        "specialRules": "Killing Blow"
+      }
+    },
+    "chaintrap-profile": {
+      "name_en": "Chaintrap (Profile)",
+      "overrides": "chaintrap-profile",
+      "body": [
+        "Notes: Ranged attacks made with this weapon apply Killing Blows in the same manner as melee attacks."
+      ],
+      "weaponProfile": {
+        "range": "12\"",
+        "strength": "S+1",
+        "ap": "-",
+        "specialRules": "Killing Blow"
+      }
+    },
+    "blood-vulture": {
+      "name_en": "Blood Vulture",
+      "overrides": "blood-vulture",
+      "body": [],
+      "weaponProfile": {
+        "range": "36\"",
+        "strength": "4",
+        "ap": "-1",
+        "specialRules": "Ignores Cover, Move & Shoot, Quick Shot"
+      }
+    },
+    "blood-vulture-profile": {
+      "name_en": "Blood Vulture (Profile)",
+      "overrides": "blood-vulture-profile",
+      "body": [],
+      "weaponProfile": {
+        "range": "36\"",
+        "strength": "4",
+        "ap": "-1",
+        "specialRules": "Ignores Cover, Move & Shoot, Quick Shot"
+      }
+    },
+    "great-throwing-spears": {
+      "name_en": "Great Throwing Spears",
+      "overrides": "great-throwing-spears",
+      "body": [],
+      "weaponProfile": {
+        "range": "12\"",
+        "strength": "S+1",
+        "ap": "-1",
+        "specialRules": "Move & Shoot, Quick Shot"
+      }
+    },
+    "great-throwing-spears-profile": {
+      "name_en": "Great Throwing Spears (Profile)",
+      "overrides": "great-throwing-spears-profile",
+      "body": [],
+      "weaponProfile": {
+        "range": "12\"",
+        "strength": "S+1",
+        "ap": "-1",
+        "specialRules": "Move & Shoot, Quick Shot"
+      }
+    },
+    "flaming-breath-ogre-kingdoms": {
+      "name_en": "Flaming Breath",
+      "overrides": "flaming-breath-ogre-kingdoms",
+      "body": [],
+      "weaponProfile": {
+        "range": "N/A",
+        "strength": "4",
+        "ap": "-1",
+        "specialRules": "Breath Weapon, Flaming Attacks"
+      }
+    },
+    "flaming-breath-ogre-kingdoms-profile": {
+      "name_en": "Flaming Breath (Profile)",
+      "overrides": "flaming-breath-ogre-kingdoms-profile",
+      "body": [],
+      "weaponProfile": {
+        "range": "N/A",
+        "strength": "4",
+        "ap": "-1",
+        "specialRules": "Breath Weapon, Flaming Attacks"
+      }
+    },
+    "flaming-breath-profile": {
+      "name_en": "Flaming Breath (Profile)",
+      "overrides": "flaming-breath-profile",
+      "body": [],
+      "weaponProfile": {
+        "range": "N/A",
+        "strength": "4",
+        "ap": "-1",
+        "specialRules": "Breath Weapon, Flaming Attacks"
+      }
+    },
+    "leadbelcher-gun": {
+      "name_en": "Leadbelcher Gun",
+      "overrides": "leadbelcher-gun",
+      "body": [
+        "Notes: A Leadbelcher gun has two profiles, representing its two modes of firing. In addition, A Leadbelcher Gun suffers no negative modifiers for firing at long range, for using the Multiple Shots (D3) special rule, or Moving and Shooting."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "",
+            "R",
+            "S",
+            "AP",
+            "Special Rules"
+          ],
+          "rows": [
+            [
+              "Solid Shot",
+              "24\"",
+              "5",
+              "-2",
+              "Armour Bane (1), Cumbersome, Multiple Wounds (2)"
+            ],
+            [
+              "Scatter Shot",
+              "18\"",
+              "4",
+              "-1",
+              "Armour Bane (1), Multiple Shots (D3)"
+            ]
+          ]
+        }
+      ]
+    },
+    "leadbelcher-gun-renegade": {
+      "name_en": "Leadbelcher Gun",
+      "overrides": "leadbelcher-gun-renegade",
+      "body": [
+        "Notes: A Leadbelcher gun has two profiles, representing its two modes of firing. In addition, A Leadbelcher Gun suffers no negative modifiers for firing at long range, for using the Multiple Shots (D3) special rule, or Moving and Shooting."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "",
+            "R",
+            "S",
+            "AP",
+            "Special Rules"
+          ],
+          "rows": [
+            [
+              "Solid Shot",
+              "24\"",
+              "5",
+              "-2",
+              "Armour Bane (1), Cumbersome, Multiple Wounds (2)"
+            ],
+            [
+              "Scatter Shot",
+              "18\"",
+              "4",
+              "-1",
+              "Armour Bane (1), Multiple Shots (D3)"
+            ]
+          ]
+        }
+      ]
+    },
+    "leadbelcher-gun-profile": {
+      "name_en": "Leadbelcher Gun Solid Shot (Profile)",
+      "overrides": "leadbelcher-gun-profile",
+      "body": [
+        "Notes: A Leadbelcher gun has two profiles, representing its two modes of firing. In addition, A Leadbelcher Gun suffers no negative modifiers for firing at long range, for using the Multiple Shots (D3) special rule, or Moving and Shooting."
+      ],
+      "weaponProfile": {
+        "range": "24\"",
+        "strength": "5",
+        "ap": "-2",
+        "specialRules": "Armour Bane (1), Cumbersome, Multiple Wounds (2)"
+      }
+    },
+    "leadbelcher-gun-solid-shot-profile": {
+      "name_en": "Leadbelcher Gun Solid Shot (Profile)",
+      "overrides": "leadbelcher-gun-solid-shot-profile",
+      "body": [
+        "Notes: A Leadbelcher gun has two profiles, representing its two modes of firing. In addition, A Leadbelcher Gun suffers no negative modifiers for firing at long range, for using the Multiple Shots (D3) special rule, or Moving and Shooting."
+      ],
+      "weaponProfile": {
+        "range": "24\"",
+        "strength": "5",
+        "ap": "-2",
+        "specialRules": "Armour Bane (1), Cumbersome, Multiple Wounds (2)"
+      }
+    },
+    "leadbelcher-gun-ranged-profile": {
+      "name_en": "Leadbelcher Gun Scatter Shot (Profile)",
+      "overrides": "leadbelcher-gun-ranged-profile",
+      "body": [
+        "Notes: A Leadbelcher gun has two profiles, representing its two modes of firing. In addition, A Leadbelcher Gun suffers no negative modifiers for firing at long range, for using the Multiple Shots (D3) special rule, or Moving and Shooting."
+      ],
+      "weaponProfile": {
+        "range": "18\"",
+        "strength": "4",
+        "ap": "-1",
+        "specialRules": "Armour Bane (1), Multiple Shots (D3)"
+      }
+    },
+    "leadbelcher-gun-scatter-shot-profile": {
+      "name_en": "Leadbelcher Gun Scatter Shot (Profile)",
+      "overrides": "leadbelcher-gun-scatter-shot-profile",
+      "body": [
+        "Notes: A Leadbelcher gun has two profiles, representing its two modes of firing. In addition, A Leadbelcher Gun suffers no negative modifiers for firing at long range, for using the Multiple Shots (D3) special rule, or Moving and Shooting."
+      ],
+      "weaponProfile": {
+        "range": "18\"",
+        "strength": "4",
+        "ap": "-1",
+        "specialRules": "Armour Bane (1), Multiple Shots (D3)"
+      }
+    },
+    "leadbelcher-gun-scatter-shot-renegade-profile": {
+      "name_en": "Leadbelcher Gun Scatter Shot (Profile)",
+      "overrides": "leadbelcher-gun-scatter-shot-renegade-profile",
+      "body": [
+        "Notes: A Leadbelcher gun has two profiles, representing its two modes of firing. In addition, A Leadbelcher Gun suffers no negative modifiers for firing at long range, for using the Multiple Shots (D3) special rule, or Moving and Shooting."
+      ],
+      "weaponProfile": {
+        "range": "18\"",
+        "strength": "4",
+        "ap": "-1",
+        "specialRules": "Armour Bane (1), Multiple Shots (D3)"
+      }
+    },
+    "grimfrost-weapon": {
+      "name_en": "Grimfrost Weapon",
+      "overrides": "grimfrost-weapon",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-1",
+        "specialRules": "Armour Bane (1), Magical Attacks"
+      }
+    },
+    "grimfrost-weapon-profile": {
+      "name_en": "Grimfrost Weapon (Profile)",
+      "overrides": "grimfrost-weapon-profile",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-1",
+        "specialRules": "Armour Bane (1), Magical Attacks"
+      }
+    },
+    "monstrous-tusks": {
+      "name_en": "Monstrous Tusks",
+      "overrides": "monstrous-tusks",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-1",
+        "specialRules": "Armour Bane (1)"
+      }
+    },
+    "monstrous-tusks-profile": {
+      "name_en": "Monstrous Tusks (Profile)",
+      "overrides": "monstrous-tusks-profile",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-1",
+        "specialRules": "Armour Bane (1)"
+      }
+    },
+    "cannon-of-the-sky-titans": {
+      "name_en": "Cannon of the Sky-Titans",
+      "overrides": "cannon-of-the-sky-titans",
+      "body": [
+        "Notes: A Cannon of the Sky-Titans has two profiles, representing its two modes of firing. This weapon uses the Ironblaster Misfire table. When firing solid shot, this weapon shoots like a cannon, using the ‘Cannon Fire’ special rule. When firing scatter shot, This weapon shoots like a cannon firing grape shot, using the ‘Needs More Nails’ special rule. This weapon does not have a 360 line of sight, it can only shoot into the Ironblaster’s front arc.",
+        {
+          "kop": "Ironblaster Misfire Table"
+        },
+        {
+          "tabel": {
+            "headers": [
+              "D6",
+              "Result"
+            ],
+            "rows": [
+              [
+                "1",
+                "Kaboom! Constantly mistreated by the Ogres, the cannon explodes spectacularly. The model is destroyed and immediately removed from play."
+              ],
+              [
+                "2",
+                "Krrack! With a tremendous crack, the cannon splits along its length, rendering it useless. The model cannot shoot with this weapon for the remainder of the game."
+              ],
+              [
+                "3-4",
+                "Ack! Through its own ineptitude, the Gnoblar Scrapper has become stuck in the mechanism. The model does not shoot this turn and cannot shoot with this weapon during the next round."
+              ],
+              [
+                "5-6",
+                "Durr! The cannon may not shoot this turn."
+              ]
+            ]
+          }
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "",
+            "R",
+            "S",
+            "AP",
+            "Special Rules"
+          ],
+          "rows": [
+            [
+              "Solid Shot",
+              "36\"",
+              "10",
+              "-3",
+              "Armour Bane (2), Cannon Fire, Cumbersome, Multiple Wounds (D3+1)"
+            ],
+            [
+              "Scatter Shot",
+              "12\"",
+              "4",
+              "-1",
+              "Cumbersome, Needs More Nails"
+            ]
+          ]
+        }
+      ]
+    },
+    "cannon-of-the-sky-titans-renegade": {
+      "name_en": "Cannon of the Sky-Titans",
+      "overrides": "cannon-of-the-sky-titans-renegade",
+      "body": [
+        "Notes: A Cannon of the Sky-Titans has two profiles, representing its two modes of firing. This weapon uses the Ironblaster Misfire table. When firing solid shot, this weapon shoots like a cannon, using the ‘Cannon Fire’ special rule. When firing scatter shot, This weapon shoots like a cannon firing grape shot, using the ‘Needs More Nails’ special rule. This weapon does not have a 360 line of sight, it can only shoot into the Ironblaster’s front arc.",
+        {
+          "kop": "Ironblaster Misfire Table"
+        },
+        {
+          "tabel": {
+            "headers": [
+              "D6",
+              "Result"
+            ],
+            "rows": [
+              [
+                "1",
+                "Kaboom! Constantly mistreated by the Ogres, the cannon explodes spectacularly. The model is destroyed and immediately removed from play."
+              ],
+              [
+                "2",
+                "Krrack! With a tremendous crack, the cannon splits along its length, rendering it useless. The model cannot shoot with this weapon for the remainder of the game."
+              ],
+              [
+                "3-4",
+                "Ack! Through its own ineptitude, the Gnoblar Scrapper has become stuck in the mechanism. The model does not shoot this turn and cannot shoot with this weapon during the next round."
+              ],
+              [
+                "5-6",
+                "Durr! The cannon may not shoot this turn."
+              ]
+            ]
+          }
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "",
+            "R",
+            "S",
+            "AP",
+            "Special Rules"
+          ],
+          "rows": [
+            [
+              "Solid Shot",
+              "36\"",
+              "10",
+              "-3",
+              "Armour Bane (2), Cannon Fire, Cumbersome, Multiple Wounds (D3+1)"
+            ],
+            [
+              "Scatter Shot",
+              "12\"",
+              "4",
+              "-1",
+              "Cumbersome, Needs More Nails"
+            ]
+          ]
+        }
+      ]
+    },
+    "cannon-of-the-sky-titans-profile": {
+      "name_en": "Cannon of the Sky-Titans Solid Shot (Profile)",
+      "overrides": "cannon-of-the-sky-titans-profile",
+      "body": [
+        "Notes: A Cannon of the Sky-Titans has two profiles, representing its two modes of firing. This weapon uses the Ironblaster Misfire table. When firing solid shot, this weapon shoots like a cannon, using the ‘Cannon Fire’ special rule. When firing scatter shot, This weapon shoots like a cannon firing grape shot, using the ‘Needs More Nails’ special rule. This weapon does not have a 360 line of sight, it can only shoot into the Ironblaster’s front arc."
+      ],
+      "weaponProfile": {
+        "range": "36\"",
+        "strength": "10",
+        "ap": "-3",
+        "specialRules": "Armour Bane (2), Cannon Fire, Cumbersome, Multiple Wounds (D3+1)"
+      }
+    },
+    "cannon-of-the-sky-titans-solid-shot-profile": {
+      "name_en": "Cannon of the Sky-Titans Solid Shot (Profile)",
+      "overrides": "cannon-of-the-sky-titans-solid-shot-profile",
+      "body": [
+        "Notes: A Cannon of the Sky-Titans has two profiles, representing its two modes of firing. This weapon uses the Ironblaster Misfire table. When firing solid shot, this weapon shoots like a cannon, using the ‘Cannon Fire’ special rule. When firing scatter shot, This weapon shoots like a cannon firing grape shot, using the ‘Needs More Nails’ special rule. This weapon does not have a 360 line of sight, it can only shoot into the Ironblaster’s front arc."
+      ],
+      "weaponProfile": {
+        "range": "36\"",
+        "strength": "10",
+        "ap": "-3",
+        "specialRules": "Armour Bane (2), Cannon Fire, Cumbersome, Multiple Wounds (D3+1)"
+      }
+    },
+    "cannon-of-the-sky-titans-ranged-profile": {
+      "name_en": "Cannon of the Sky-Titans Scatter Shot (Profile)",
+      "overrides": "cannon-of-the-sky-titans-ranged-profile",
+      "body": [
+        "Notes: A Cannon of the Sky-Titans has two profiles, representing its two modes of firing. This weapon uses the Ironblaster Misfire table. When firing solid shot, this weapon shoots like a cannon, using the ‘Cannon Fire’ special rule. When firing scatter shot, This weapon shoots like a cannon firing grape shot, using the ‘Needs More Nails’ special rule. This weapon does not have a 360 line of sight, it can only shoot into the Ironblaster’s front arc."
+      ],
+      "weaponProfile": {
+        "range": "12\"",
+        "strength": "4",
+        "ap": "-1",
+        "specialRules": "Cumbersome, Needs More Nails"
+      }
+    },
+    "cannon-of-the-sky-titans-scatter-shot-profile": {
+      "name_en": "Cannon of the Sky-Titans Scatter Shot (Profile)",
+      "overrides": "cannon-of-the-sky-titans-scatter-shot-profile",
+      "body": [
+        "Notes: A Cannon of the Sky-Titans has two profiles, representing its two modes of firing. This weapon uses the Ironblaster Misfire table. When firing solid shot, this weapon shoots like a cannon, using the ‘Cannon Fire’ special rule. When firing scatter shot, This weapon shoots like a cannon firing grape shot, using the ‘Needs More Nails’ special rule. This weapon does not have a 360 line of sight, it can only shoot into the Ironblaster’s front arc."
+      ],
+      "weaponProfile": {
+        "range": "12\"",
+        "strength": "4",
+        "ap": "-1",
+        "specialRules": "Cumbersome, Needs More Nails"
+      }
+    },
+    "scraplauncher-catapult": {
+      "name_en": "Scraplauncher Catapult",
+      "overrides": "scraplauncher-catapult",
+      "body": [
+        "Notes: This weapon shoots like a stone thrower, using the ‘Bombardment’ special rule, a 5\" blast template and the Scraplauncher Misfire table. This weapon does not have a 360 line of sight, it can only shoot into the Scraplauncher’s front arc.",
+        {
+          "kop": "Scraplauncher Catapult Misfire Table"
+        },
+        {
+          "tabel": {
+            "headers": [
+              "D6",
+              "Result"
+            ],
+            "rows": [
+              [
+                "1",
+                "Kerr-unch! The Scraplauncher comes apart in a shower of metal and wood. The model is destroyed and immediately removed from play."
+              ],
+              [
+                "2",
+                "Snap! With an ear-splitting crack, the arm of the catapult snaps cleanly in two. The model cannot shoot with this weapon for the remainder of the game."
+              ],
+              [
+                "3-4",
+                "Splang! The Scraplauncher sprays debris in all directions, but mainly straight up. The model does not shoot this turn and cannot shoot with this weapon during the next round."
+              ],
+              [
+                "5-6",
+                "It’s mine! The Scrappers squabble over a shiny thing found nearby and fail to shoot this turn."
+              ]
+            ]
+          }
+        }
+      ],
+      "weaponProfile": {
+        "range": "12-48\"",
+        "strength": "3 (4)",
+        "ap": "- (-2)",
+        "specialRules": "Bombardment, Cumbersome, Deluge of Sharp Instruments"
+      }
+    },
+    "scraplauncher-catapult-profile": {
+      "name_en": "Scraplauncher Catapult (Profile)",
+      "overrides": "scraplauncher-catapult-profile",
+      "body": [
+        "Notes: This weapon shoots like a stone thrower, using the ‘Bombardment’ special rule, a 5\" blast template and the Scraplauncher Misfire table. This weapon does not have a 360 line of sight, it can only shoot into the Scraplauncher’s front arc."
+      ],
+      "weaponProfile": {
+        "range": "12-48\"",
+        "strength": "3 (4)",
+        "ap": "- (-2)",
+        "specialRules": "Bombardment, Cumbersome, Deluge of Sharp Instruments"
+      }
+    },
+    "horns-of-stone": {
+      "name_en": "Horns of Stone",
+      "overrides": "horns-of-stone",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-2",
+        "specialRules": "-"
+      }
+    },
+    "horns-of-stone-profile": {
+      "name_en": "Horns of Stone (Profile)",
+      "overrides": "horns-of-stone-profile",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-2",
+        "specialRules": "-"
+      }
+    },
+    "great-tusks": {
+      "name_en": "Great Tusks",
+      "overrides": "great-tusks",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-1",
+        "specialRules": "Armour Bane (2)"
+      }
+    },
+    "great-tusks-profile": {
+      "name_en": "Great Tusks (Profile)",
+      "overrides": "great-tusks-profile",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-1",
+        "specialRules": "Armour Bane (2)"
+      }
+    },
+    "sphere-of-frost-wreathed-ice": {
+      "name_en": "Sphere of Frost-wreathed Ice",
+      "overrides": "sphere-of-frost-wreathed-ice",
+      "body": [
+        "Notes: This weapon shoots like a stone thrower, using the ‘Bombardment’ special rule and a 3\" blast template. If a misfire result is rolled this model suffers a wound and this weapon cannot shoot this turn. The Multiple Wounds (D3) special rule applies only to a single model whose base lies underneath the central hole of the blast template."
+      ],
+      "weaponProfile": {
+        "range": "6-24\"",
+        "strength": "3(6)",
+        "ap": "-1(-2)",
+        "specialRules": "Bombardment, Cumbersome, Multiple Wounds (D3)"
+      }
+    },
+    "sphere-of-frost-wreathed-ice-profile": {
+      "name_en": "Sphere of Frost-wreathed Ice (Profile)",
+      "overrides": "sphere-of-frost-wreathed-ice-profile",
+      "body": [
+        "Notes: This weapon shoots like a stone thrower, using the ‘Bombardment’ special rule and a 3\" blast template. If a misfire result is rolled this model suffers a wound and this weapon cannot shoot this turn. The Multiple Wounds (D3) special rule applies only to a single model whose base lies underneath the central hole of the blast template."
+      ],
+      "weaponProfile": {
+        "range": "6-24\"",
+        "strength": "3(6)",
+        "ap": "-1(-2)",
+        "specialRules": "Bombardment, Cumbersome, Multiple Wounds (D3)"
+      }
+    },
+    "giants-club": {
+      "name_en": "Giant's Club",
+      "overrides": "giants-club",
+      "body": [
+        "Notes: *A Giant’s club may have different characteristics and special rules depending upon what they do with it, as described in the Giant Attacks special rule."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "*",
+        "ap": "*",
+        "specialRules": "*"
+      }
+    },
+    "giants-club-profile": {
+      "name_en": "Giant's Club (Profile)",
+      "overrides": "giants-club-profile",
+      "body": [
+        "Notes: *A Giant’s club may have different characteristics and special rules depending upon what they do with it, as described in the Giant Attacks special rule."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "*",
+        "ap": "*",
+        "specialRules": "*"
+      }
+    },
+    "wicked-claws": {
+      "name_en": "Wicked Claws",
+      "overrides": "wicked-claws",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-2",
+        "specialRules": "-"
+      }
+    },
+    "wicked-claws-profile": {
+      "name_en": "Wicked Claws (Profile)",
+      "overrides": "wicked-claws-profile",
+      "body": [],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-2",
+        "specialRules": "-"
+      }
+    },
+    "distensible-jaw": {
+      "name_en": "Distensible Jaw",
+      "overrides": "distensible-jaw",
+      "body": [
+        "Note: In combat, this model may make one of its attacks each turn with this weapon. For each unsaved wound this attack causes, this model recovers a single lost Wound."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-",
+        "specialRules": "Killing Blow"
+      }
+    },
+    "distensible-jaw-profile": {
+      "name_en": "Distensible Jaw (Profile)",
+      "overrides": "distensible-jaw-profile",
+      "body": [
+        "Note: In combat, this model may make one of its attacks each turn with this weapon. For each unsaved wound this attack causes, this model recovers a single lost Wound."
+      ],
+      "weaponProfile": {
+        "range": "Combat",
+        "strength": "S",
+        "ap": "-",
+        "specialRules": "Killing Blow"
+      }
+    },
+    "lore-of-the-great-maw": {
+      "name_en": "Lore of the Great Maw",
+      "body": [
+        "A Wizard with the ‘Lore of the Great Maw’ special rule may discard one of their randomly generated spells as normal. When they do so, they may select instead either the signature spell of their chosen Lore of Magic, or one of the spells listed below.",
+        {
+          "kop": "Toothcracker"
+        },
+        {
+          "tabel": {
+            "headers": [],
+            "rows": [
+              [
+                "Type",
+                "Enchantment"
+              ],
+              [
+                "Casting Value",
+                "7+/10+"
+              ],
+              [
+                "Range",
+                "12\""
+              ]
+            ]
+          }
+        },
+        "Effect: If this spell is cast with a casting result of 7 or more, the target friendly unit gains a +1 modifier to its Toughness characteristic (to a maximum of 10). If this spell is cast with a casting result of 10 or more, the target friendly unit gains a +2 modifier to its Toughness characteristic (to a maximum of 10). This spell lasts until your next Start of Turn sub-phase.",
+        {
+          "kop": "Trollguts"
+        },
+        {
+          "tabel": {
+            "headers": [],
+            "rows": [
+              [
+                "Type",
+                "Enchantment"
+              ],
+              [
+                "Casting Value",
+                "7+/10+"
+              ],
+              [
+                "Range",
+                "15\""
+              ]
+            ]
+          }
+        },
+        "Effect: Remains in play. If this spell is cast with a casting result of 7 or more, the target friendly unit gains the Regeneration (6+) special rule. If this spell is cast with a casting result of 10 or more, the target friendly unit gains the Regeneration (5+) special rule."
+      ],
+      "overrides": "lore-of-the-great-maw"
+    },
+    "lore-of-the-great-maw-renegade": {
+      "name_en": "Lore of the Great Maw",
+      "body": [
+        "A Wizard with the ‘Lore of the Great Maw’ special rule may discard one of their randomly generated spells as normal. When they do so, they may select instead either the signature spell of their chosen Lore of Magic, or one of the spells listed below.",
+        {
+          "kop": "Toothcracker"
+        },
+        {
+          "tabel": {
+            "headers": [],
+            "rows": [
+              [
+                "Type",
+                "Enchantment"
+              ],
+              [
+                "Casting Value",
+                "7+/10+"
+              ],
+              [
+                "Range",
+                "12\""
+              ]
+            ]
+          }
+        },
+        "Effect: If this spell is cast with a casting result of 7 or more, the target friendly unit gains a +1 modifier to its Toughness characteristic (to a maximum of 10). If this spell is cast with a casting result of 10 or more, the target friendly unit gains a +2 modifier to its Toughness characteristic (to a maximum of 10). This spell lasts until your next Start of Turn sub-phase.",
+        {
+          "kop": "Trollguts"
+        },
+        {
+          "tabel": {
+            "headers": [],
+            "rows": [
+              [
+                "Type",
+                "Enchantment"
+              ],
+              [
+                "Casting Value",
+                "7+/10+"
+              ],
+              [
+                "Range",
+                "15\""
+              ]
+            ]
+          }
+        },
+        "Effect: Remains in play. If this spell is cast with a casting result of 7 or more, the target friendly unit gains the Regeneration (6+) special rule. If this spell is cast with a casting result of 10 or more, the target friendly unit gains the Regeneration (5+) special rule."
+      ],
+      "overrides": "lore-of-the-great-maw-renegade"
+    },
+    "spell-toothcracker": {
+      "name_en": "Toothcracker",
+      "body": [
+        {
+          "tabel": {
+            "headers": [],
+            "rows": [
+              [
+                "Type",
+                "Enchantment"
+              ],
+              [
+                "Casting Value",
+                "7+/10+"
+              ],
+              [
+                "Range",
+                "12\""
+              ]
+            ]
+          }
+        },
+        "Effect: If this spell is cast with a casting result of 7 or more, the target friendly unit gains a +1 modifier to its Toughness characteristic (to a maximum of 10). If this spell is cast with a casting result of 10 or more, the target friendly unit gains a +2 modifier to its Toughness characteristic (to a maximum of 10). This spell lasts until your next Start of Turn sub-phase."
+      ],
+      "overrides": "spell-toothcracker"
+    },
+    "spell-trollguts": {
+      "name_en": "Trollguts",
+      "body": [
+        {
+          "tabel": {
+            "headers": [],
+            "rows": [
+              [
+                "Type",
+                "Enchantment"
+              ],
+              [
+                "Casting Value",
+                "7+/10+"
+              ],
+              [
+                "Range",
+                "15\""
+              ]
+            ]
+          }
+        },
+        "Effect: Remains in play. If this spell is cast with a casting result of 7 or more, the target friendly unit gains the Regeneration (6+) special rule. If this spell is cast with a casting result of 10 or more, the target friendly unit gains the Regeneration (5+) special rule."
+      ],
+      "overrides": "spell-trollguts"
+    }
+  },
+  "lores": {
+    "lore-of-the-great-maw": {
+      "name": "Lore of the Great Maw",
+      "spells": [
+        {
+          "slug": "spell-toothcracker",
+          "name": "Toothcracker",
+          "number": null,
+          "signature": true
+        },
+        {
+          "slug": "spell-trollguts",
+          "name": "Trollguts",
+          "number": null,
+          "signature": true
+        }
+      ]
+    }
+  },
+  "composition": {
+    "includeOnly": true,
+    "units": {
+      "tyrant": {
+        "category": "characters",
+        "notes": "0-1 Tyrant or Slaughtermaster per 1,000 points",
+        "maxUnits": 1,
+        "perPoints": 1000,
+        "limitGroup": "ok-v2-lords"
+      },
+      "slaughtermaster": {
+        "category": "characters",
+        "notes": "0-1 Tyrant or Slaughtermaster per 1,000 points",
+        "maxUnits": 1,
+        "perPoints": 1000,
+        "limitGroup": "ok-v2-lords"
+      },
+      "bruiser": {
+        "category": "characters",
+        "notes": ""
+      },
+      "butcher": {
+        "category": "characters",
+        "notes": ""
+      },
+      "hunter": {
+        "category": "characters",
+        "notes": ""
+      },
+      "firebelly": {
+        "category": "characters",
+        "notes": ""
+      },
+      "ogre-bulls": {
+        "category": "core",
+        "notes": ""
+      },
+      "ironguts": {
+        "category": "core",
+        "notes": ""
+      },
+      "gnoblar-fighters": {
+        "category": "core",
+        "notes": ""
+      },
+      "gnoblar-trappers": {
+        "category": "core",
+        "notes": ""
+      },
+      "sabretusk-packs": {
+        "category": "core",
+        "notes": ""
+      },
+      "leadbelchers": {
+        "category": "special",
+        "notes": ""
+      },
+      "yhetees": {
+        "category": "special",
+        "notes": ""
+      },
+      "gnoblar-scraplauncher": {
+        "category": "special",
+        "notes": ""
+      },
+      "maneaters": {
+        "category": "special",
+        "notes": "0-1 unit of Maneaters per 1,000 points",
+        "maxUnits": 1,
+        "perPoints": 1000,
+        "limitGroup": "ok-v2-maneaters"
+      },
+      "mournfang-cavalry": {
+        "category": "special",
+        "notes": "0-1 unit of Mournfang Cavalry per 1,000 points",
+        "maxUnits": 1,
+        "perPoints": 1000,
+        "limitGroup": "ok-v2-mournfang"
+      },
+      "ironblaster": {
+        "category": "special",
+        "notes": "0-1 Ironblaster per 1,000 points",
+        "maxUnits": 1,
+        "perPoints": 1000,
+        "limitGroup": "ok-v2-ironblaster"
+      },
+      "gorgers": {
+        "category": "rare",
+        "notes": ""
+      },
+      "giant": {
+        "category": "rare",
+        "notes": ""
+      },
+      "thundertusk-riders": {
+        "category": "rare",
+        "notes": "0-1 Thundertusk Riders per 1,000 points",
+        "maxUnits": 1,
+        "perPoints": 1000,
+        "limitGroup": "ok-v2-thundertusk"
+      },
+      "stonehorn-riders": {
+        "category": "rare",
+        "notes": "0-1 Stonehorn Riders per 1,000 points",
+        "maxUnits": 1,
+        "perPoints": 1000,
+        "limitGroup": "ok-v2-stonehorn"
+      }
+    },
+    "sourceRules": {
+      "Characters": [
+        "Up to 50% of your army’s points value may be spent on:",
+        "0-1 Tyrant or Slaughtermaster per 1,000 points",
+        "Bruisers, Butchers, Hunters and Firebellies"
+      ],
+      "Core": [
+        "At least 25% of your army’s points value must be spent on:",
+        "Ogre Bulls, Ironguts, Gnoblar Fighters, Gnoblar Trappers and Sabretusk Packs"
+      ],
+      "Special": [
+        "Up to 50% of your army’s points value may be spent on:",
+        "Leadbelchers, Yhetees and Gnoblar Scraplaunchers",
+        "0-1 unit of Maneaters per 1,000 points",
+        "0-1 unit of Mournfang Cavalry per 1,000 points",
+        "0-1 Ironblaster per 1,000 points"
+      ],
+      "Rare": [
+        "Up to 25% of your army’s points value may be spent on:",
+        "Gorgers and Giants",
+        "0-1 Thundertusk Riders per 1,000 points",
+        "0-1 Stonehorn Riders per 1,000 points"
+      ],
+      "Mercenaries": [
+        "Up to 20% of your army’s points value may be spent on mercenaries including:",
+        "0-1 Bonegrinder Giant (see Arcane Journal: Orc & Goblin Tribes)"
+      ],
+      "Allies": [
+        "Up to 25% of your army’s points value may be spent on a single allied contingent drawn from one of the following Grand Army composition lists:",
+        "Orc & Goblin Tribes",
+        "Chaos Dwarfs (Uneasy)",
+        "Grand Cathay (Uneasy)"
+      ],
+      "Ogre Kingdoms Allies": [
+        "In addition to the Allies listed in their own Grand Army composition lists, armies made using the Orc & Goblin Tribes Grand Army composition list may include an Allied Contingent drawn from the Ogre Kingdoms Grand Army composition list.",
+        "Armies made using the Grand Cathay Grand Army and Chaos Dwarfs Grand Army composition list may include an Allied Contingent drawn from the Ogre Kingdoms Grand Army composition list as 'Uneasy' allies. Armies made using the Beastmen Brayherds Grand Army composition list may include an Allied Contingent drawn from the Ogre Kingdoms Grand Army composition list as 'Suspicious' allies."
+      ],
+      "Battle Standard Bearer": [
+        "A single Bruiser in your army may be upgraded to be your Battle Standard Bearer for +25 points. In addition to their usual allowance of points to spend on magic items, a Battle Standard Bearer can purchase a single magic standard with no points limit."
+      ]
+    }
+  },
+  "profiles": {
+    "tyrant": {
+      "stats": [
+        {
+          "Name": "Tyrant",
+          "M": "6",
+          "WS": "6",
+          "BS": "4",
+          "S": "5",
+          "T": "5",
+          "W": "5",
+          "I": "5",
+          "A": "5",
+          "Ld": "9"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous infantry (character)",
+      "baseSize": "40 x 40 mm",
+      "equipment": [
+        "Hand weapon and light armour"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapon",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "light armour",
+            "rule": "Light Armour"
+          }
+        ]
+      ],
+      "equipmentPerModel": [
+        {
+          "model": "Tyrant",
+          "line": "Hand weapon and light armour"
+        },
+        {
+          "model": "Stonehorn",
+          "line": "Horns of stone (see below)"
+        },
+        {
+          "model": "Thundertusk",
+          "line": "Great tusks (see below) and Sphere of Frost-wreathed Ice"
+        },
+        {
+          "model": "Ogre Crew",
+          "line": "Hand weapon and harpoon launcher"
+        }
+      ],
+      "notes": [
+        "*Note that if this option is chosen, this model loses the Impact Hits (2), Bull Charge, Ogre Kingdoms Charge and Ravenous Hunger special rules.",
+        "**Note that these special rules do not apply to this model’s mount (should it have one)."
+      ]
+    },
+    "bruiser": {
+      "stats": [
+        {
+          "Name": "Bruiser",
+          "M": "6",
+          "WS": "5",
+          "BS": "3",
+          "S": "5",
+          "T": "5",
+          "W": "4",
+          "I": "4",
+          "A": "4",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous infantry (character)",
+      "baseSize": "40 x 40 mm",
+      "equipment": [
+        "Hand weapon and light armour"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapon",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "light armour",
+            "rule": "Light Armour"
+          }
+        ]
+      ],
+      "equipmentPerModel": [
+        {
+          "model": "Bruiser",
+          "line": "Hand weapon and light armour"
+        },
+        {
+          "model": "Stonehorn",
+          "line": "Horns of stone (see below)"
+        },
+        {
+          "model": "Thundertusk",
+          "line": "Great tusks (see below) and Sphere of Frost-wreathed Ice"
+        },
+        {
+          "model": "Ogre Crew",
+          "line": "Hand weapon and harpoon launcher"
+        }
+      ],
+      "notes": [
+        "*Note that if this option is chosen, this model loses the Impact Hits (2), Bull Charge, Ogre Kingdoms Charge and Ravenous Hunger special rules.",
+        "**Note that these special rules do not apply to this model’s mount (should it have one)."
+      ]
+    },
+    "slaughtermaster": {
+      "stats": [
+        {
+          "Name": "Slaughtermaster",
+          "M": "6",
+          "WS": "4",
+          "BS": "3",
+          "S": "4",
+          "T": "5",
+          "W": "5",
+          "I": "3",
+          "A": "4",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous infantry (character)",
+      "baseSize": "40 x 40 mm, (40 x 40 mm (min) 50 x 100 mm (max) with Butcher’s Cauldron)",
+      "equipment": [
+        "Hand weapon"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapon",
+            "rule": "Hand Weapon"
+          }
+        ]
+      ],
+      "notes": [
+        "Magic: A Slaughtermaster is a Level 3 Wizard. A Butcher is a Level 1 Wizard. Every Emissary of the Great Maw knows spells from one of the following Lores of Magic:"
+      ]
+    },
+    "butcher": {
+      "stats": [
+        {
+          "Name": "Butcher",
+          "M": "6",
+          "WS": "3",
+          "BS": "2",
+          "S": "4",
+          "T": "5",
+          "W": "4",
+          "I": "2",
+          "A": "3",
+          "Ld": "7"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous infantry (character)",
+      "baseSize": "40 x 40 mm, (40 x 40 mm (min) 50 x 100 mm (max) with Butcher’s Cauldron)",
+      "equipment": [
+        "Hand weapon"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapon",
+            "rule": "Hand Weapon"
+          }
+        ]
+      ],
+      "notes": [
+        "Magic: A Slaughtermaster is a Level 3 Wizard. A Butcher is a Level 1 Wizard. Every Emissary of the Great Maw knows spells from one of the following Lores of Magic:"
+      ]
+    },
+    "hunter": {
+      "stats": [
+        {
+          "Name": "Hunter",
+          "M": "6",
+          "WS": "5",
+          "BS": "4",
+          "S": "5",
+          "T": "5",
+          "W": "4",
+          "I": "3",
+          "A": "4",
+          "Ld": "9"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous infantry (character)",
+      "baseSize": "50 x 50 mm",
+      "equipment": [
+        "Hand weapon, great throwing spears (see below) and light armour"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapon",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "great throwing spears",
+            "rule": "Great Throwing Spears"
+          },
+          {
+            "text": "light armour",
+            "rule": "Light Armour"
+          }
+        ]
+      ],
+      "equipmentPerModel": [
+        {
+          "model": "Hunter",
+          "line": "Hand weapon, great throwing spears (see below) and light armour"
+        },
+        {
+          "model": "Stonehorn",
+          "line": "Horns of stone (see below)"
+        },
+        {
+          "model": "Thundertusk",
+          "line": "Great tusks (see below) and Sphere of Frost-wreathed Ice"
+        },
+        {
+          "model": "Ogre Crew",
+          "line": "Hand weapon and harpoon launcher"
+        }
+      ],
+      "notes": [
+        "*Note that if this option is chosen, this model loses the Impact Hits (1), Ogre Kingdoms Charge, Move Through Cover, Running with the Pack, Vanguard and Ravenous Hunger special rules.",
+        "**Note that these special rules do not apply to this model’s mount (should it have one)."
+      ]
+    },
+    "firebelly": {
+      "stats": [
+        {
+          "Name": "Firebelly",
+          "M": "6",
+          "WS": "3",
+          "BS": "2",
+          "S": "4",
+          "T": "5",
+          "W": "4",
+          "I": "2",
+          "A": "3",
+          "Ld": "7"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous infantry (character)",
+      "baseSize": "40 x 40 mm",
+      "equipment": [
+        "Hand weapon and flaming breath (see below)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapon",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "flaming breath",
+            "rule": "Flaming Breath (Ogre Kingdoms)"
+          }
+        ]
+      ],
+      "notes": [
+        "Magic: A Firebelly is a Level 1 Wizard. Every Firebelly knows spells from one of the following Lores of Magic:"
+      ]
+    },
+    "ogre bulls": {
+      "stats": [
+        {
+          "Name": "Ogre",
+          "M": "6",
+          "WS": "3",
+          "BS": "2",
+          "S": "4",
+          "T": "4",
+          "W": "3",
+          "I": "2",
+          "A": "3",
+          "Ld": "7"
+        },
+        {
+          "Name": "Crusher",
+          "M": "6",
+          "WS": "3",
+          "BS": "2",
+          "S": "4",
+          "T": "4",
+          "W": "3",
+          "I": "2",
+          "A": "4",
+          "Ld": "7"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous infantry",
+      "baseSize": "40 x 40 mm",
+      "equipment": [
+        "Hand weapons and light armour"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "light armour",
+            "rule": "Light Armour"
+          }
+        ]
+      ]
+    },
+    "ironguts": {
+      "stats": [
+        {
+          "Name": "Irongut",
+          "M": "6",
+          "WS": "3",
+          "BS": "2",
+          "S": "4",
+          "T": "4",
+          "W": "3",
+          "I": "2",
+          "A": "3",
+          "Ld": "8"
+        },
+        {
+          "Name": "Gutlord",
+          "M": "6",
+          "WS": "3",
+          "BS": "2",
+          "S": "4",
+          "T": "4",
+          "W": "3",
+          "I": "2",
+          "A": "4",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous infantry",
+      "baseSize": "40 x 40 mm",
+      "equipment": [
+        "Hand weapons, great weapons and heavy armour"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "great weapons",
+            "rule": "Great Weapon"
+          },
+          {
+            "text": "heavy armour",
+            "rule": "Heavy Armour"
+          }
+        ]
+      ]
+    },
+    "leadbelchers": {
+      "stats": [
+        {
+          "Name": "Leadbelcher",
+          "M": "6",
+          "WS": "3",
+          "BS": "3",
+          "S": "4",
+          "T": "4",
+          "W": "3",
+          "I": "2",
+          "A": "3",
+          "Ld": "7"
+        },
+        {
+          "Name": "Thunderfist",
+          "M": "6",
+          "WS": "3",
+          "BS": "4",
+          "S": "4",
+          "T": "4",
+          "W": "3",
+          "I": "2",
+          "A": "4",
+          "Ld": "7"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous infantry",
+      "baseSize": "40 x 40 mm",
+      "equipment": [
+        "Hand weapons, leadbelcher guns (see below) and light armour"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "leadbelcher guns",
+            "rule": "Leadbelcher Gun"
+          },
+          {
+            "text": "light armour",
+            "rule": "Light Armour"
+          }
+        ]
+      ]
+    },
+    "leadbelchers renegade": {
+      "stats": [
+        {
+          "Name": "Leadbelcher",
+          "M": "6",
+          "WS": "3",
+          "BS": "3",
+          "S": "4",
+          "T": "4",
+          "W": "3",
+          "I": "2",
+          "A": "3",
+          "Ld": "7"
+        },
+        {
+          "Name": "Thunderfist",
+          "M": "6",
+          "WS": "3",
+          "BS": "4",
+          "S": "4",
+          "T": "4",
+          "W": "3",
+          "I": "2",
+          "A": "4",
+          "Ld": "7"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous infantry",
+      "baseSize": "40 x 40 mm",
+      "equipment": [
+        "Hand weapons, leadbelcher guns (see below) and light armour"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "leadbelcher guns",
+            "rule": "Leadbelcher Gun"
+          },
+          {
+            "text": "light armour",
+            "rule": "Light Armour"
+          }
+        ]
+      ]
+    },
+    "gnoblar trappers": {
+      "stats": [
+        {
+          "Name": "Gnoblar Trapper",
+          "M": "4",
+          "WS": "2",
+          "BS": "3",
+          "S": "2",
+          "T": "3",
+          "W": "1",
+          "I": "3",
+          "A": "1",
+          "Ld": "5"
+        },
+        {
+          "Name": "Snarefinger",
+          "M": "4",
+          "WS": "2",
+          "BS": "4",
+          "S": "2",
+          "T": "3",
+          "W": "1",
+          "I": "3",
+          "A": "1",
+          "Ld": "5"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry",
+      "baseSize": "25 x 25 mm",
+      "equipment": [
+        "Sharp stuff (counts as hand weapons and throwing weapons)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "throwing weapons",
+            "rule": "Throwing Weapon"
+          }
+        ]
+      ]
+    },
+    "maneaters": {
+      "stats": [
+        {
+          "Name": "Maneater",
+          "M": "6",
+          "WS": "4",
+          "BS": "4",
+          "S": "5",
+          "T": "4",
+          "W": "3",
+          "I": "3",
+          "A": "4",
+          "Ld": "8"
+        },
+        {
+          "Name": "Maneater Captain",
+          "M": "6",
+          "WS": "4",
+          "BS": "4",
+          "S": "5",
+          "T": "4",
+          "W": "3",
+          "I": "3",
+          "A": "5",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous infantry",
+      "baseSize": "40 x 40 mm",
+      "equipment": [
+        "Hand weapons, and light armour"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "light armour",
+            "rule": "Light Armour"
+          }
+        ]
+      ]
+    },
+    "gnoblar fighters": {
+      "stats": [
+        {
+          "Name": "Gnoblar Fighter",
+          "M": "4",
+          "WS": "2",
+          "BS": "3",
+          "S": "2",
+          "T": "3",
+          "W": "1",
+          "I": "3",
+          "A": "1",
+          "Ld": "5"
+        },
+        {
+          "Name": "Groinbiter",
+          "M": "4",
+          "WS": "2",
+          "BS": "3",
+          "S": "2",
+          "T": "3",
+          "W": "1",
+          "I": "3",
+          "A": "2",
+          "Ld": "5"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Regular infantry",
+      "baseSize": "25 x 25 mm",
+      "equipment": [
+        "Sharp stuff (counts as hand weapons and throwing weapons)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "throwing weapons",
+            "rule": "Throwing Weapon"
+          }
+        ]
+      ]
+    },
+    "yhetees": {
+      "stats": [
+        {
+          "Name": "Yhetee",
+          "M": "7",
+          "WS": "3",
+          "BS": "0",
+          "S": "5",
+          "T": "4",
+          "W": "3",
+          "I": "4",
+          "A": "3",
+          "Ld": "7"
+        },
+        {
+          "Name": "Greyback",
+          "M": "7",
+          "WS": "3",
+          "BS": "0",
+          "S": "5",
+          "T": "4",
+          "W": "3",
+          "I": "4",
+          "A": "4",
+          "Ld": "7"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous infantry",
+      "baseSize": "40 x 40 mm",
+      "equipment": [
+        "Grimfrost weapons and calloused hide (counts as light armour)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Grimfrost weapons",
+            "rule": "Grimfrost Weapon"
+          },
+          {
+            "text": "light armour",
+            "rule": "Light Armour"
+          }
+        ]
+      ]
+    },
+    "sabretusk pack": {
+      "stats": [
+        {
+          "Name": "Sabretusk",
+          "M": "8",
+          "WS": "4",
+          "BS": "0",
+          "S": "4",
+          "T": "4",
+          "W": "2",
+          "I": "4",
+          "A": "2",
+          "Ld": "6"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "War beasts",
+      "baseSize": "25 x 50 mm",
+      "equipment": [
+        "Claws and fangs (counts as hand weapons)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "hand weapons",
+            "rule": "Hand Weapon"
+          }
+        ]
+      ]
+    },
+    "mournfang cavalry": {
+      "stats": [
+        {
+          "Name": "Ogre",
+          "M": "-",
+          "WS": "3",
+          "BS": "2",
+          "S": "4",
+          "T": "4",
+          "W": "4",
+          "I": "2",
+          "A": "3",
+          "Ld": "7"
+        },
+        {
+          "Name": "Crusher",
+          "M": "-",
+          "WS": "3",
+          "BS": "2",
+          "S": "4",
+          "T": "4",
+          "W": "4",
+          "I": "2",
+          "A": "4",
+          "Ld": "7"
+        },
+        {
+          "Name": "Mournfang",
+          "M": "8",
+          "WS": "3",
+          "BS": "-",
+          "S": "5",
+          "T": "-",
+          "W": "-",
+          "I": "2",
+          "A": "3",
+          "Ld": "-"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous cavalry",
+      "baseSize": "50 x 100 mm",
+      "equipment": [
+        "Ogre: Hand weapons and light armour",
+        "Mournfang: Monstrous tusks (see below)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "light armour",
+            "rule": "Light Armour"
+          }
+        ],
+        [
+          {
+            "text": "Monstrous tusks",
+            "rule": "Monstrous Tusks"
+          }
+        ]
+      ],
+      "equipmentPerModel": [
+        {
+          "model": "Ogre",
+          "line": "Hand weapons and light armour"
+        },
+        {
+          "model": "Mournfang",
+          "line": "Monstrous tusks (see below)"
+        }
+      ]
+    },
+    "ironblaster": {
+      "stats": [
+        {
+          "Name": "Ironblaster",
+          "M": "-",
+          "WS": "-",
+          "BS": "-",
+          "S": "5",
+          "T": "6",
+          "W": "5",
+          "I": "-",
+          "A": "-",
+          "Ld": "-"
+        },
+        {
+          "Name": "Leadbelcher (x1)",
+          "M": "-",
+          "WS": "3",
+          "BS": "3",
+          "S": "4",
+          "T": "-",
+          "W": "-",
+          "I": "2",
+          "A": "3",
+          "Ld": "7"
+        },
+        {
+          "Name": "Gnoblar Scrapper (x1)",
+          "M": "-",
+          "WS": "2",
+          "BS": "3",
+          "S": "2",
+          "T": "-",
+          "W": "-",
+          "I": "3",
+          "A": "1",
+          "Ld": "5"
+        },
+        {
+          "Name": "Rhinox (x1)",
+          "M": "6",
+          "WS": "3",
+          "BS": "-",
+          "S": "5",
+          "T": "-",
+          "W": "-",
+          "I": "2",
+          "A": "3",
+          "Ld": "-"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Heavy Chariot",
+      "baseSize": "60 x 100 mm",
+      "armourValue": "4+",
+      "equipment": [
+        "Ironblaster: Cannon of the Sky-titans (see below)",
+        "Leadbelcher: Hand weapon",
+        "Gnoblar Scrapper: Sharp stuff (counts as a hand weapon and throwing weapons)",
+        "Rhinox: Tusks and horns (counts as a hand weapon)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Cannon of the Sky-titans",
+            "rule": "Cannon of the Sky-Titans"
+          }
+        ],
+        [
+          {
+            "text": "Hand weapon",
+            "rule": "Hand Weapon"
+          }
+        ],
+        [
+          {
+            "text": "hand weapon",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "throwing weapons",
+            "rule": "Throwing Weapon"
+          }
+        ],
+        [
+          {
+            "text": "hand weapon",
+            "rule": "Hand Weapon"
+          }
+        ]
+      ],
+      "equipmentPerModel": [
+        {
+          "model": "Ironblaster",
+          "line": "Cannon of the Sky-titans (see below)"
+        },
+        {
+          "model": "Leadbelcher",
+          "line": "Hand weapon"
+        },
+        {
+          "model": "Gnoblar Scrapper",
+          "line": "Sharp stuff (counts as a hand weapon and throwing weapons)"
+        },
+        {
+          "model": "Rhinox",
+          "line": "Tusks and horns (counts as a hand weapon)"
+        }
+      ],
+      "specialRules": [
+        "Armour Bane (2, Rhinox only)",
+        "Close Order",
+        "Fear",
+        "First Charge",
+        "Impact Hits (D6+1)",
+        "Large Target",
+        "Ogre Club (Leadbelcher only)"
+      ]
+    },
+    "gnoblar scraplauncher": {
+      "stats": [
+        {
+          "Name": "Scraplauncher",
+          "M": "-",
+          "WS": "-",
+          "BS": "-",
+          "S": "5",
+          "T": "5",
+          "W": "5",
+          "I": "-",
+          "A": "-",
+          "Ld": "-"
+        },
+        {
+          "Name": "Gnoblar Scrapper (x7)",
+          "M": "-",
+          "WS": "2",
+          "BS": "3",
+          "S": "2",
+          "T": "-",
+          "W": "-",
+          "I": "3",
+          "A": "1",
+          "Ld": "5"
+        },
+        {
+          "Name": "Rhinox (x1)",
+          "M": "6",
+          "WS": "3",
+          "BS": "-",
+          "S": "5",
+          "T": "-",
+          "W": "-",
+          "I": "2",
+          "A": "3",
+          "Ld": "-"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Heavy Chariot",
+      "baseSize": "60 x 100 mm",
+      "armourValue": "4+",
+      "equipment": [
+        "Scraplauncher: Scraplauncher catapult (see below)",
+        "Gnoblar Scrapper: Sharp stuff (counts as hand weapons and throwing weapons)",
+        "Rhinox: Tusks and horns (counts as a hand weapon)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Scraplauncher catapult",
+            "rule": "Scraplauncher Catapult"
+          }
+        ],
+        [
+          {
+            "text": "hand weapons",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "throwing weapons",
+            "rule": "Throwing Weapon"
+          }
+        ],
+        [
+          {
+            "text": "hand weapon",
+            "rule": "Hand Weapon"
+          }
+        ]
+      ],
+      "equipmentPerModel": [
+        {
+          "model": "Scraplauncher",
+          "line": "Scraplauncher catapult (see below)"
+        },
+        {
+          "model": "Gnoblar Scrapper",
+          "line": "Sharp stuff (counts as hand weapons and throwing weapons)"
+        },
+        {
+          "model": "Rhinox",
+          "line": "Tusks and horns (counts as a hand weapon)"
+        }
+      ],
+      "specialRules": [
+        "Armour Bane (2, Rhinox only)",
+        "Close Order",
+        "Fear",
+        "First Charge",
+        "Impact Hits (D6+1)",
+        "Large Target"
+      ]
+    },
+    "stonehorn riders": {
+      "stats": [
+        {
+          "Name": "Stonehorn",
+          "M": "7",
+          "WS": "3",
+          "BS": "-",
+          "S": "6",
+          "T": "6",
+          "W": "6",
+          "I": "2",
+          "A": "4",
+          "Ld": "-"
+        },
+        {
+          "Name": "Ogre Beast Rider (x1)",
+          "M": "-",
+          "WS": "3",
+          "BS": "3",
+          "S": "4",
+          "T": "-",
+          "W": "-",
+          "I": "2",
+          "A": "4",
+          "Ld": "7"
+        },
+        {
+          "Name": "Ogre Crew",
+          "M": "-",
+          "WS": "3",
+          "BS": "3",
+          "S": "4",
+          "T": "-",
+          "W": "-",
+          "I": "2",
+          "A": "3",
+          "Ld": "7"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Behemoth",
+      "baseSize": "100 x 150 mm",
+      "armourValue": "4+",
+      "equipment": [
+        "Stonehorn: Horns of stone (see below)",
+        "Ogre Beast Rider: Hand weapon and chaintrap"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Horns of stone",
+            "rule": "Horns of Stone"
+          }
+        ],
+        [
+          {
+            "text": "Hand weapon",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "chaintrap",
+            "rule": "Chaintrap"
+          }
+        ]
+      ],
+      "equipmentPerModel": [
+        {
+          "model": "Stonehorn",
+          "line": "Horns of stone (see below)"
+        },
+        {
+          "model": "Ogre Beast Rider",
+          "line": "Hand weapon and chaintrap"
+        },
+        {
+          "model": "Ogre Crew",
+          "line": "Hand weapon and harpoon launcher"
+        }
+      ],
+      "specialRules": [
+        "Armour Bane (2, Stonehorn only)",
+        "Close Order",
+        "First Charge",
+        "Howdah",
+        "Impact Hits (D6+1)",
+        "Large Target",
+        "Ogre Club",
+        "Stomp Attacks (D3)",
+        "Stone Skeleton",
+        "Swiftstride",
+        "Terror",
+        "Thunderous Charge"
+      ]
+    },
+    "thundertusk riders": {
+      "stats": [
+        {
+          "Name": "Thundertusk",
+          "M": "6",
+          "WS": "3",
+          "BS": "-",
+          "S": "6",
+          "T": "6",
+          "W": "6",
+          "I": "2",
+          "A": "4",
+          "Ld": "-"
+        },
+        {
+          "Name": "Ogre Beast Rider (x1)",
+          "M": "-",
+          "WS": "3",
+          "BS": "3",
+          "S": "4",
+          "T": "-",
+          "W": "-",
+          "I": "2",
+          "A": "4",
+          "Ld": "7"
+        },
+        {
+          "Name": "Ogre Crew",
+          "M": "-",
+          "WS": "3",
+          "BS": "3",
+          "S": "4",
+          "T": "-",
+          "W": "-",
+          "I": "2",
+          "A": "3",
+          "Ld": "7"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Behemoth",
+      "baseSize": "100 x 150 mm",
+      "armourValue": "5+",
+      "equipment": [
+        "Thundertusk: Great tusks (see below) and Sphere of Frost-wreathed Ice",
+        "Ogre Beast Rider: Hand weapon and chaintrap"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Great tusks",
+            "rule": "Great Tusks"
+          },
+          {
+            "text": "Sphere of Frost-wreathed Ice",
+            "rule": "Sphere of Frost-wreathed Ice"
+          }
+        ],
+        [
+          {
+            "text": "Hand weapon",
+            "rule": "Hand Weapon"
+          },
+          {
+            "text": "chaintrap",
+            "rule": "Chaintrap"
+          }
+        ]
+      ],
+      "equipmentPerModel": [
+        {
+          "model": "Thundertusk",
+          "line": "Great tusks (see below) and Sphere of Frost-wreathed Ice"
+        },
+        {
+          "model": "Ogre Beast Rider",
+          "line": "Hand weapon and chaintrap"
+        },
+        {
+          "model": "Ogre Crew",
+          "line": "Hand weapon and harpoon launcher"
+        }
+      ],
+      "specialRules": [
+        "Close Order",
+        "First Charge",
+        "Howdah",
+        "Impact Hits (D3)",
+        "Large Target",
+        "Numbing Chill",
+        "Ogre Club",
+        "Stomp Attacks (D3+1)",
+        "Smooth Ride",
+        "Terror",
+        "Thunderous Charge"
+      ]
+    },
+    "stonehorn": {
+      "stats": [
+        {
+          "Name": "Stonehorn",
+          "M": "7",
+          "WS": "3",
+          "BS": "-",
+          "S": "6",
+          "T": "6",
+          "W": "5",
+          "I": "2",
+          "A": "4",
+          "Ld": "-"
+        },
+        {
+          "Name": "Ogre Crew",
+          "M": "-",
+          "WS": "3",
+          "BS": "3",
+          "S": "4",
+          "T": "-",
+          "W": "-",
+          "I": "2",
+          "A": "3",
+          "Ld": "7"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Behemoth",
+      "baseSize": "100 x 150 mm",
+      "armourValue": "4+",
+      "equipment": [
+        "Stonehorn: Horns of stone (see below)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Horns of stone",
+            "rule": "Horns of Stone"
+          }
+        ]
+      ],
+      "specialRules": [
+        "Armour Bane (2, Stonehorn only)",
+        "Close Order",
+        "First Charge",
+        "Howdah",
+        "Impact Hits (D6+1)",
+        "Large Target",
+        "Ogre Club",
+        "Stomp Attacks (D3)",
+        "Stone Skeleton",
+        "Swiftstride",
+        "Terror",
+        "Thunderous Charge"
+      ],
+      "notes": [
+        "Character Mount: A Stonehorn may also be included in your army as a character’s mount. If so, its points are added to that of its rider. When doing so, the character replaces the Ogre Beast Rider, and the Stonehorn uses the following profile and points value with the same equipment, options and special rules as above:",
+        "Note that, because it has the Howdah special rule a Stonehorn is considered to be a chariot mount, rather than a ridden monster."
+      ]
+    },
+    "thundertusk": {
+      "stats": [
+        {
+          "Name": "Thundertusk",
+          "M": "6",
+          "WS": "3",
+          "BS": "-",
+          "S": "6",
+          "T": "6",
+          "W": "5",
+          "I": "2",
+          "A": "4",
+          "Ld": "-"
+        },
+        {
+          "Name": "Ogre Crew",
+          "M": "-",
+          "WS": "3",
+          "BS": "3",
+          "S": "4",
+          "T": "-",
+          "W": "-",
+          "I": "2",
+          "A": "3",
+          "Ld": "7"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Behemoth",
+      "baseSize": "100 x 150 mm",
+      "armourValue": "5+",
+      "equipment": [
+        "Thundertusk: Great tusks (see below) and Sphere of Frost-wreathed Ice"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Great tusks",
+            "rule": "Great Tusks"
+          },
+          {
+            "text": "Sphere of Frost-wreathed Ice",
+            "rule": "Sphere of Frost-wreathed Ice"
+          }
+        ]
+      ],
+      "specialRules": [
+        "Close Order",
+        "First Charge",
+        "Howdah",
+        "Impact Hits (D3)",
+        "Large Target",
+        "Numbing Chill",
+        "Ogre Club",
+        "Stomp Attacks (D3+1)",
+        "Smooth Ride",
+        "Terror",
+        "Thunderous Charge"
+      ],
+      "notes": [
+        "Character Mount: A Thundertusk may also be included in your army as a character’s mount. If so, its points are added to that of its rider. When doing so, the character replaces the Ogre Beast Rider, and the Thundertusk uses the following profile and points value with the same equipment and special rules as above:",
+        "Note that, because it has the Howdah special rule, a Thundertusk is considered to be a chariot mount, rather than a ridden monster."
+      ]
+    },
+    "giant": {
+      "stats": [
+        {
+          "Name": "Giant",
+          "M": "6",
+          "WS": "3",
+          "BS": "1",
+          "S": "6",
+          "T": "7",
+          "W": "6",
+          "I": "2",
+          "A": "*",
+          "Ld": "10"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Behemoth",
+      "baseSize": "50 x 50 mm (min), 50 x 75 mm (max)",
+      "equipment": [
+        "Giant’s club (see page 18) and calloused hide (counts as light armour)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Giant’s club",
+            "rule": "Giant's Club"
+          },
+          {
+            "text": "light armour",
+            "rule": "Light Armour"
+          }
+        ]
+      ]
+    },
+    "gorger": {
+      "stats": [
+        {
+          "Name": "Gorger",
+          "M": "6",
+          "WS": "3",
+          "BS": "0",
+          "S": "5",
+          "T": "5",
+          "W": "5",
+          "I": "2",
+          "A": "4",
+          "Ld": "8"
+        }
+      ],
+      "replaceStats": true,
+      "troopType": "Monstrous creature",
+      "baseSize": "50 x 50 mm",
+      "equipment": [
+        "Wicked claws (see below), distensible jaw (see below) and Frozen Pelt (counts as heavy armour)"
+      ],
+      "equipmentLinks": [
+        [
+          {
+            "text": "Wicked claws",
+            "rule": "Wicked Claws"
+          },
+          {
+            "text": "distensible jaw",
+            "rule": "Distensible Jaw"
+          },
+          {
+            "text": "heavy armour",
+            "rule": "Heavy Armour"
+          }
+        ]
+      ]
+    }
+  },
+  "notes": [
+    "Q: There’s a little blurb below the Stonehorn and Thundertusk that says “Note that, because it has the Howdah special rule, a Thundertusk is considered to be a chariot mount, rather than a ridden monster.” Is a character on a Stonehorn or Thundertusk riding a chariot or a monster?",
+    "Long Answer: This is a bit of boiler plate that the publisher includes in the core rules for the Arachnarok and the Warsphinx as well. I didn’t write it. People really think I did but I didn’t, I swear. It means nothing.",
+    "If you’ve read the Howdah rule (and who hasn’t?) you’d know this is redundant. The Howdah rule says very plainly: “a behemoth with this special rule has a split profile and follows both the Split Profile (Chariots) and Firing Platform. In all other respects, this model is a behemoth.”",
+    "Short Answer: It’s a behemoth. Which is a monster."
+  ],
+  "magicItemText": {
+    "thundermace": {
+      "body": "Notes: Rather than attacking normally, the wielder of the Thundermace may choose to make a special ‘Thunderstrike’ attack. If they do, place a small (3\") blast template so that its central hole is directly over the centre of the target unit. Any enemy model whose base lies underneath the template risks being hit by this weapon.",
+      "profiel": [
+        {
+          "naam": "Thundermace (Profile)",
+          "range": "Combat",
+          "strength": "S+2",
+          "ap": "-2",
+          "specialRules": "Armour Bane (1), Magical Attacks, Requires Two Hands, Strike Last"
+        }
+      ]
+    },
+    "tenderiser": {
+      "body": "",
+      "profiel": [
+        {
+          "naam": "Tenderiser (Profile)",
+          "range": "Combat",
+          "strength": "S+2",
+          "ap": "-3",
+          "specialRules": "Extra Attacks (+1), Magical Attacks, Multiple Wounds (D3), Strike Last"
+        }
+      ]
+    },
+    "skullplucker": {
+      "body": "",
+      "profiel": [
+        {
+          "naam": "Skullplucker (Profile)",
+          "range": "Combat",
+          "strength": "S",
+          "ap": "-",
+          "specialRules": "Killing Blow, Magical Attacks, Strike First"
+        }
+      ]
+    },
+    "bloodcleaver": {
+      "body": "Notes: Emissaries of the Great Maw only. If the wielder of the Bloodcleaver causes one or more unsaved wounds during the Combat phase, they recover a single lost Wound.",
+      "profiel": [
+        {
+          "naam": "Bloodcleaver (Profile)",
+          "range": "Combat",
+          "strength": "+1",
+          "ap": "-1",
+          "specialRules": "Magical Attacks"
+        }
+      ]
+    },
+    "gut-maw": {
+      "body": "May be worn with other armour. The wearer of the Gut Maw improves their armour save by one. In addition, for each unsaved wound the wearer causes during a Challenge, they recover a single lost Wound."
+    },
+    "mastodon-armour": {
+      "body": "The Mastodon Armour is a suit of full plate armour. In addition, its wearer has a 6+ Ward save against any wounds suffered."
+    },
+    "spangleshard": {
+      "body": "The Spangleshard gives its bearer a 4+ Ward save against any wounds suffered. However, if a natural 1 is rolled, the Spangleshard is destroyed and it cannot be used again."
+    },
+    "cathayan-jet-pendant": {
+      "body": "A Cathayan Jet Pendant gives its bearer (and any unit they have joined) a 6+ Ward save against any wounds suffered that were caused by a Magic Missile, a Magical Vortex, or an Assailment spell."
+    },
+    "dragonhide-banner": {
+      "body": "A unit carrying the Dragonhide Banner may re-roll any rolls To Hit of a natural 1. In addition, a unit carrying the Dragonhide Banner has the Numbing Chill special rule."
+    },
+    "rune-maw": {
+      "body": "When an enemy Wizard chooses a unit carrying the Rune Maw as the target of a spell, roll a D6. On a 3+, the Wizard’s controlling player must choose another target. If there is no other viable target in range, the spell cannot be cast."
+    },
+    "cannibal-totem": {
+      "body": "A unit carrying the Cannibal Totem gains the Regeneration (5+) special rule, but rolls only a single D6 when making a Pursuit roll (rather than the usual 2D6)."
+    },
+    "bull-standard": {
+      "body": "A unit carrying the Bull Standard may re-roll any failed rolls To Wound when resolving Impact Hits."
+    },
+    "jade-lion": {
+      "body": "The bearer of the Jade Lion and their unit may re-roll any failed Fear, Panic, Rally or Terror test."
+    },
+    "daemon-slayer-scars": {
+      "body": "The bearer of Daemon-slayer Scars gains the Terror special rule."
+    },
+    "fistful-of-laurels": {
+      "body": "Single use. The bearer of a Fistful of Laurels and their unit may re-roll the 2D6 when making a Break test."
+    },
+    "halfling-cookbook": {
+      "body": "The bearer of the Halfling Cookbook increases their Command range, Dispel range and the range of a single spell chosen by their controlling player (not including range ‘self ’ spells) by 3\"."
+    },
+    "hellheart": {
+      "body": "Single use. During the Command sub-phase of their turn, the bearer of the Hellheart may consume it. When they do so, they immediately lose a single Wound. However, until your next Start of Turn sub-phase, if any enemy Wizard rolls any natural double when making a Casting roll, the spell is miscast."
+    },
+    "grut-s-sickle": {
+      "body": "Before making a Casting roll, the bearer of Grut’s Sickle may use it to roll an additional D3 and add its result to their Casting roll. However, a single friendly model within 3\" of the bearer immediately loses a single Wound.\nNote that the result of this additional D3 cannot cause a miscast or a perfect invocation."
+    },
+    "beastkiller": {
+      "body": "0-1 per army. Hunter only. Unless wielding a magic weapon, a model with this Big Name (but not its mount) gains the Monster Slayer special rule.\nNote: Monster Slayer does not apply to shooting attacks."
+    },
+    "mawseeker": {
+      "body": "0-1 per army. This model (including their mount if it has one) has a +1 modifier to their Toughness characteristic. However, this model is also subject to the Stupidity special rule."
+    },
+    "wallcrusher": {
+      "body": "A model with this Big Name (but not their mount) gains Impact Hits (1). In addition, Wallcrushers and any unit they have joined treat low linear obstacles as open ground. Note: This means that models separated only by a low linear obstacle are considered to be in base contact with one another for the purposes of combat and the enemy unit receives no benefits for defending a low linear obstacle against this unit.\nIf the model already has Impact Hits (X) increase the value of X by 1 instead as per Cumulative Special Rules."
+    },
+    "mountaineater": {
+      "body": "0-1 per army. This model cannot be wounded by a roll To Wound of 2, regardless of the Strength of the attack."
+    },
+    "giantbreaker": {
+      "body": "This model (but not their mount) has a +1 modifier to their Strength characteristic. However, this model cannot refuse a challenge and neither they, nor any unit they have joined, can Flee as a charge reaction."
+    },
+    "kineater": {
+      "body": "Characters only. Unless this character is fleeing, friendly models within this character’s Command range may re-roll any failed Panic or Rally test."
+    },
+    "longstrider": {
+      "body": "Models whose troop type is ‘infantry’ only. This model has a +2 modifier to their Movement characteristic."
+    },
+    "deathcheater": {
+      "body": "Once per game, you may make your opponent re-roll a single roll To Wound made against this model."
+    }
+  },
+  "addedUnits": {
+    "mercenaries": [
+      {
+        "name_en": "Bonegrinder Giant",
+        "name_cn": "碾骨者巨人",
+        "name_de": "Knochenmalmer-Riese",
+        "name_es": "Bonegrinder Giant",
+        "name_fr": "Géant Broyeur d’Os",
+        "name_it": "Bonegrinder Giant",
+        "name_pl": "Bonegrinder Giant",
+        "id": "bonegrinder-giant",
+        "army": "orc-and-goblin-tribes",
+        "armyComposition": {
+          "ok-renegade-v2-2026-12": {
+            "category": "mercenaries",
+            "maxUnits": 1,
+            "limitGroup": "ok-v2-bonegrinder",
+            "notes": {
+              "name_en": "0-1 Bonegrinder Giant (see Arcane Journal: Orc & Goblin Tribes)"
+            }
+          }
+        },
+        "points": 300,
+        "command": [],
+        "equipment": [
+          {
+            "name_en": "Bonegrinder Giant's club",
+            "name_cn": "碾骨者巨人大棒",
+            "name_de": "Knochenmalmer-Riesenkeule",
+            "name_es": "Bonegrinder Giant's club",
+            "name_fr": "Massue de Géant Broyeur d’Os",
+            "name_it": "Bonegrinder Giant's club",
+            "name_pl": "Bonegrinder Giant's club",
+            "points": 0,
+            "active": true
+          }
+        ],
+        "armor": [
+          {
+            "name_en": "Light armour",
+            "name_cn": "轻甲",
+            "name_de": "Leichte Rüstung",
+            "name_es": "Light armour",
+            "name_fr": "Armure légère",
+            "name_it": "Light armour",
+            "name_pl": "Light armour",
+            "points": 0,
+            "active": true,
+            "notes": {
+              "name_en": "Calloused hide",
+              "name_cn": "坚硬皮肤",
+              "name_de": "Schwielige Haut",
+              "name_fr": "Peau calleuse"
+            }
+          }
+        ],
+        "options": [],
+        "mounts": [],
+        "items": [],
+        "lores": [],
+        "specialRules": {
+          "name_en": "Bonegrinder Giant Attacks, Close Order, Immune to Psychology, Large Target, Mercenaries, Stomp Attacks (D6+1), Terror, Timmm-berrr!, Unbreakable",
+          "name_cn": "碾骨者巨人攻击, 紧密阵型, 心理免疫, 大型目标, 佣兵, 践踏攻击(D6+1), 惊骇, 倒啦！, 永不战败",
+          "name_de": "Knochenmalmer-Riesenattacken, Geschlossen Ränge, Immun gegen Psychologie, Großes Ziel, Söldner, Stampfattacken (W6+1), Entsetzen, Baum fällt!, Unerschütterlich",
+          "name_es": "Bonegrinder Giant Attacks, Close Order, Immune to Psychology, Large Target, Mercenaries, Stomp Attacks (D6+1), Terror, Timmm-berrr!, Unbreakable",
+          "name_fr": "Attaques de Géant Broyeur d’Os, Ordre Serré, Immunisé à la Psychologie, Grande Cible, Mercenaires, Attaques de Piétinement (D6+1), Terreur, Timmm-berrr!, Indémoralisable",
+          "name_it": "Bonegrinder Giant Attacks, Close Order, Immune to Psychology, Large Target, Mercenaries, Stomp Attacks (D6+1), Terror, Timmm-berrr!, Unbreakable",
+          "name_pl": "Bonegrinder Giant Attacks, Close Order, Immune to Psychology, Large Target, Mercenaries, Stomp Attacks (D6+1), Terror, Timmm-berrr!, Unbreakable"
+        },
+        "notes": {},
+        "minimum": 1,
+        "maximum": 1
+      }
+    ]
+  }
+}

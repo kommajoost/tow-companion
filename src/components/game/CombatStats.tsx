@@ -78,10 +78,13 @@ export function CombatStats({ unit, onProfileInfo }: { unit: ArmyUnit; onProfile
   // wielder's Strength, e.g. thrown weapons), so the shooting table shows a number, not an em-dash.
   const shooterS = Math.max(0, ...unit.profiles.filter((p) => isWielder(p.stats)).map((p) => statValue(p.stats, 'S') ?? 0));
 
-  const activeMods = SHOOTING_MODS.filter((m) => mods[m.key]);
+  // The Leadbelcher gun of the December 2026 Renegade list has no penalty for long range, moving or Multiple Shots.
+  const vrij = !!rw?.noShootingPenalties;
+  const shootingMods = SHOOTING_MODS.filter((m) => !(vrij && (m.key === 'long' || m.key === 'moved')));
+  const activeMods = shootingMods.filter((m) => mods[m.key]);
   // Firing the multiple-shots mode adds an extra −1 To Hit (the "Multiple Shots" rule).
   const multiActive = !!(rw && rw.multiShots && multiOn);
-  const penalty = activeMods.reduce((n, m) => n + m.penalty, 0) - custom + (multiActive ? 1 : 0);
+  const penalty = activeMods.reduce((n, m) => n + m.penalty, 0) - custom + (multiActive && !vrij ? 1 : 0);
   const modCount = activeMods.length + (custom !== 0 ? 1 : 0);
   // Bombardment en Cannon Fire gebruiken geen BS: geen To Hit tonen (04-10-2026, Empire Mortar).
   const hit = bs > 0 && !rw?.noToHit ? rangedToHit(bs, penalty) : null;
@@ -219,7 +222,7 @@ export function CombatStats({ unit, onProfileInfo }: { unit: ArmyUnit; onProfile
                   the multiple-shot mode costing −1 To Hit. */}
               {rw.multiShots && (
                 <div style={{ display: 'inline-flex', gap: 3, padding: 3, borderRadius: 9, background: 'rgba(74,55,22,0.07)', border: `1px solid ${TOW.line}`, marginTop: 8, marginRight: 8 }}>
-                  {([['single', `Single shot`], ['multi', `${rw.multiProfile ? 'Rapid fire' : 'Multiple'} (${rw.multiShots}) −1`]] as const).map(([k, label]) => {
+                  {([['single', `Single shot`], ['multi', `${rw.multiProfile ? 'Rapid fire' : 'Multiple'} (${rw.multiShots})${vrij ? '' : ' −1'}`]] as const).map(([k, label]) => {
                     const sel = (k === 'multi') === multiOn;
                     return (
                       <button key={k} onClick={() => setMultiOn(k === 'multi')} style={{ padding: '4px 10px', borderRadius: 7, cursor: 'pointer', border: 'none', fontFamily: towFont.serif, fontSize: 11.5, background: sel ? goldGrad : 'transparent', color: sel ? TOW.onGrad : TOW.muted, fontWeight: sel ? 600 : 400, whiteSpace: 'nowrap' }}>
@@ -251,7 +254,7 @@ export function CombatStats({ unit, onProfileInfo }: { unit: ArmyUnit; onProfile
                           <span>To Hit modifiers</span>
                           <span style={{ color: TOW.goldDeep }}>{hit && !hit.impossible ? `${hit.value}+` : '—'}</span>
                         </div>
-                        {SHOOTING_MODS.map((m) => {
+                        {shootingMods.map((m) => {
                           const checked = !!mods[m.key];
                           return (
                             <button key={m.key} onClick={() => setMods((p) => ({ ...p, [m.key]: !p[m.key] }))} style={{ display: 'flex', alignItems: 'center', gap: 9, width: '100%', padding: '6px 8px', borderRadius: 8, border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left' }}>

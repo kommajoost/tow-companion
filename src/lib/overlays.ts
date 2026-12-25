@@ -227,6 +227,7 @@ export interface CompositionOverlay {
  *  entry here is simply an ordinary OWB composition; nothing breaks. */
 export const OVERLAY_FILES: Record<string, string> = {
   'ok-renegade-v2': 'ok-renegade-v2.json',
+  'ok-renegade-v2-2026-12': 'ok-renegade-v2-2026-12.json',
   'de-renegade-v2': 'de-renegade-v2.json',
   // De december-2026-versie (V1.5.3.2.1) NAAST V2, als eigen keuze: bestaande lijsten houden hun versie en punten.
   'de-renegade-v2-2026-12': 'de-renegade-v2-2026-12.json',
@@ -260,6 +261,7 @@ export function overlayCompsFor(armySlug: string, base: CompositionOverlay['base
 /** overlay id → the army it patches. Kept beside OVERLAY_FILES so adding a pack is one line in each. */
 export const OVERLAY_BASE_ARMY: Record<string, string> = {
   'ok-renegade-v2': 'ogre-kingdoms',
+  'ok-renegade-v2-2026-12': 'ogre-kingdoms',
   'de-renegade-v2': 'dark-elves',
   'de-renegade-v2-2026-12': 'dark-elves',
   'sk-renegade-v2': 'skaven',
@@ -405,7 +407,11 @@ export function itemsForComposition(
   for (const [listId, arr] of Object.entries(items)) {
     if (!Array.isArray(arr)) continue;
     const passend = new Set(arr.filter((it) => it && dekt(it)).map(magicItemId));
+    // A variant tagged for THIS composition itself wins from one that only fits through `inherits`
+    // (25-12-2026): the December pack reprices Dragonhide Banner, and the inherited Renegade one stays beside it.
+    const eigen = new Set(arr.filter((it) => it && tagCovers(it.armyComposition, composition)).map(magicItemId));
     out[listId] = arr.flatMap((it): MagicItem[] => {
+      if (it && eigen.has(magicItemId(it)) && !tagCovers(it.armyComposition, composition) && it.armyComposition !== undefined) return [];
       if (!it || dekt(it)) return [it];
       if (passend.has(magicItemId(it))) return [];          // (1) de variant van een andere compositie
       return [{ ...it, foreign: true }];           // (2) geen alternatief: houden, markeren
