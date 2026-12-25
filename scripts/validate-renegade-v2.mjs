@@ -6,6 +6,9 @@ const REN = new URL('../public/renegade/', import.meta.url);
 const OWB = new URL('../public/owb/', import.meta.url);
 const PUBLIC = new URL('../public/', import.meta.url);
 const PACKS = ['de', 'sk', 'ok', 'cd', 'doc', 'lm', 'vc'];
+// Rijdieren die een pack echt NIEUW aan een unit geeft (nagelezen in het document), zodat de drift-toets
+// hieronder ze doorlaat. Dark Elves V1.5.3.2.1: "A Dark Elf Dreadlord or Master may be mounted on a: … Manticore".
+const BEDOELDE_MOUNTS = { 'de/dark-elf-master': ['Manticore {renegade}'] };
 const fail = (message) => { throw new Error(message); };
 const read = (name) => JSON.parse(readFileSync(new URL(name, REN), 'utf8'));
 const assert = (condition, message) => { if (!condition) fail(message); };
@@ -118,6 +121,7 @@ for (const key of PACKS) {
             for (const m of items ?? []) { if (m?.name_en) namen.add(norm(m.name_en)); loop(m.options); }
           };
           loop(bu.mounts);
+          for (const naam of BEDOELDE_MOUNTS[`${key}/${unitId}`] ?? []) namen.add(norm(naam));
           assert(namen.has(norm(option.name_en)),
             `${key}/${unitId}: overlay voegt mount "${option.name_en}" toe die de catalogus niet voor deze unit kent — waarschijnlijk anker-drift in de extractie`);
         }
@@ -178,8 +182,8 @@ const de = read('de-renegade-v2.json');
 const baseRules = JSON.parse(readFileSync(new URL('rules.json', PUBLIC), 'utf8'));
 assert(de.composition?.includeOnly === true, 'de: explicit V2 composition allow-list missing');
 assert(de.units['repeater-crossbowmen']?.minimum === 5, 'de: Repeater Crossbowmen minimum');
-assert(de.rules['har-ganeth-greatsword-profile']?.weaponProfile?.ap === '-2'
-  || de.rules['har-ganeth']?.weaponProfile?.ap === '-2', 'de: Har Ganeth greatsword AP');
+assert(de.packVersion === '1.5.3.2.1' && de.status === 'stable', 'de: pack version');
+assert(de.rules['har-ganeth-greatsword-profile']?.weaponProfile?.ap === '-2', 'de: Har Ganeth greatsword AP');
 assert(de.profiles.manticore?.stats?.[0]?.T === '(+2)', 'de: Manticore rider Toughness modifier');
 assert(de.profiles.manticore?.stats?.[0]?.W === '(+4)', 'de: Manticore rider Wounds modifier');
 assert(de.profiles.manticore?.specialRules?.includes('Wilful Beast'), 'de: Manticore popup rules missing');
@@ -195,8 +199,8 @@ const hydraRule = de.rules['if-one-head-is-severed-another-takes-its-place'];
 assert(de.units['war-hydra']?.specialRules?.split(',').map((rule) => norm(rule)).includes(norm(hydraRuleName)),
   'de: War Hydra does not reference its V2 regeneration rule');
 assert(norm(hydraRule?.name_en) === norm(hydraRuleName), 'de: War Hydra V2 regeneration rule name missing');
-assert(hydraRule?.body?.join(' ').includes('roll a D6 for each wound that the War Hydra has lost')
-  && hydraRule.body.join(' ').includes('On each roll of a 4+ the War Hydra immediately recovers a wound.'),
+assert(hydraRule?.body?.join(' ').includes('roll a D6 for each Wound the War Hydra is currently below its starting number of Wounds')
+  && hydraRule.body.join(' ').includes('On each roll of a 6+, the War Hydra immediately recovers a single lost Wound.'),
   'de: War Hydra V2 regeneration rule explanation missing or incomplete');
 assert(!(de.magicItems['dark-elves'] ?? []).some((item) =>
   /upgrade one model|may purchase magic items/i.test(item.name_en)),
@@ -213,12 +217,13 @@ for (const spell of naggarothPatch) {
   if (at >= 0) naggarothMerged[at] = spell;
   else naggarothMerged.push(spell);
 }
-assert(['Black Horror', 'Cursing Word', 'Power of Darkness'].every((name) =>
-  naggarothMerged.some((spell) => spell.name === name)),
-  'de: Lore of Naggaroth popup does not contain the complete V2 spell list');
-assert(/Casting Value: 9+/.test(bodyTekst(de.rules['spell-cursing-word']?.body))
-  && /Casting Value: 7+/.test(bodyTekst(de.rules['spell-power-of-darkness']?.body)),
-  'de: Lore of Naggaroth V2 spell text missing');
+// V1.5.3.2.1 schrapt Power of Darkness: precies deze twee spreuken, allebei op 9+ en 18".
+assert(naggarothMerged.map((spell) => spell.name).sort().join() === 'Black Horror,Cursing Word',
+  'de: Lore of Naggaroth popup does not contain exactly the V2 spell list');
+for (const slug of ['spell-cursing-word', 'spell-black-horror']) {
+  assert(bodyTekst(de.rules[slug]?.body).includes('Casting Value: 9+') && bodyTekst(de.rules[slug]?.body).includes('Range: 18"'),
+    `de: Lore of Naggaroth V2 spell text missing (${slug})`);
+}
 
 const sk = read('sk-renegade-v2.json');
 assert(sk.addedUnits?.core?.some((unit) => unit.id === 'skaven-dregs' && unit.points === 2), 'sk: Skaven Dregs missing');

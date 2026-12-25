@@ -1584,7 +1584,17 @@ function validate(list, getUnit, itemsData, campaignMods, compRules, usVoor) {
 		}
 		for (const names of exclusive.values()) if (names.length > 1) warnEntry(e.uid, `${unit.name_en}: choose only one of ${names.join(", ")}`);
 	}
-	for (const group of [...placementGroups.values(), ...upgradeGroups.values()]) {
+	const sharedGroups = /* @__PURE__ */ new Map();
+	for (const [key, group] of [...placementGroups, ...upgradeGroups]) {
+		const shared = sharedGroups.get(key) ?? {
+			max: group.max,
+			uids: /* @__PURE__ */ new Set()
+		};
+		shared.max = Math.min(shared.max, group.max);
+		for (const uid of group.uids) shared.uids.add(uid);
+		sharedGroups.set(key, shared);
+	}
+	for (const group of sharedGroups.values()) {
 		const uids = [...group.uids];
 		if (uids.length > group.max) for (const uid of uids) warnEntry(uid, `Shared choice limit: ${uids.length} units taken, ${group.max} allowed`);
 	}
@@ -2501,7 +2511,7 @@ function applyOverlayMountText(text, overlay) {
 		baseSize: profile.baseSize,
 		armourValue: profile.armourValue,
 		equipment: profile.equipment,
-		equipmentLinks: void 0,
+		equipmentLinks: profile.equipmentLinks,
 		notes: profile.notes
 	}]));
 	return Object.keys(additions).length ? {
@@ -2719,6 +2729,260 @@ function applyMountStatModifiers(rows, modifiers) {
 	});
 }
 //#endregion
+//#region src/lib/armyRules.ts
+const normalize = (s) => s.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+const stripParens = (s) => s.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+function buildRuleIndex(rules) {
+	const idx = /* @__PURE__ */ new Map();
+	const exact = /* @__PURE__ */ new Set();
+	for (const r of Object.values(rules)) {
+		const k = normalize(r.name);
+		if (!k) continue;
+		const huidig = idx.get(k);
+		if (!huidig || huidig.startsWith("spell-") && !r.slug.startsWith("spell-")) {
+			idx.set(k, r.slug);
+			exact.add(k);
+		}
+	}
+	const aliasCands = /* @__PURE__ */ new Map();
+	for (const r of Object.values(rules)) {
+		if (r.slug.endsWith("-profile")) continue;
+		const stripped = stripParens(r.name);
+		if (!stripped || stripped === r.name.trim()) continue;
+		const k = normalize(stripped);
+		if (!k || exact.has(k)) continue;
+		const list = aliasCands.get(k);
+		if (list) list.push({
+			slug: r.slug,
+			name: r.name
+		});
+		else aliasCands.set(k, [{
+			slug: r.slug,
+			name: r.name
+		}]);
+	}
+	for (const [k, cands] of aliasCands) {
+		if (new Set(cands.filter((c) => isFactionQualifier(c.name)).map((c) => c.slug)).size >= 2) continue;
+		const best = cands.reduce((a, b) => b.name.length < a.name.length ? b : a);
+		idx.set(k, best.slug);
+	}
+	for (const r of Object.values(rules)) {
+		if (r.slug.endsWith("-profile") || !r.name.includes("/")) continue;
+		for (const half of r.name.split("/")) {
+			const k = normalize(half);
+			if (k && !exact.has(k) && !idx.has(k)) idx.set(k, r.slug);
+		}
+	}
+	return idx;
+}
+function isFactionQualifier(name) {
+	const q = name.match(/\(([^)]*)\)/)?.[1]?.trim() ?? "";
+	return q.length > 0 && /[a-z]/i.test(q) && !/[0-9x]/i.test(q);
+}
+function resolveRuleSlug(label, idx, faction) {
+	if (faction) {
+		const fk = normalize(`${label.replace(/\([^)]*\)/g, " ").replace(/\{[^}]*\}/g, " ").replace(/\s*\d.*$/, "")} ${faction}`);
+		if (fk && idx.has(fk)) return idx.get(fk);
+	}
+	const withoutParen = label.replace(/\(.*?\)/g, " ");
+	const withoutBraces = label.replace(/\{.*?\}/g, " ");
+	const candidates = [
+		label,
+		withoutParen,
+		withoutParen.replace(/\s*\d.*$/, ""),
+		withoutBraces,
+		withoutBraces.replace(/\(.*?\)/g, " ")
+	];
+	for (const c of candidates) {
+		const k = normalize(c);
+		if (!k) continue;
+		if (idx.has(k)) return idx.get(k);
+		const words = k.split(" ");
+		const last = words[words.length - 1];
+		const swapped = /s$/.test(last) ? last.replace(/s$/, "") : last + "s";
+		const k2 = [...words.slice(0, -1), swapped].join(" ");
+		if (k2 !== k && idx.has(k2)) return idx.get(k2);
+	}
+	return null;
+}
+const ruleIndexCache = /* @__PURE__ */ new WeakMap();
+function getRuleIndex(rules) {
+	let i = ruleIndexCache.get(rules);
+	if (!i) {
+		i = buildRuleIndex(rules);
+		ruleIndexCache.set(rules, i);
+	}
+	return i;
+}
+/** Split an option label that names SEVERAL pieces of wargear at once into its parts.
+*
+*  A third of the catalogue's option labels are compounds — "Hand weapons, Additional hand weapon",
+*  "Light armour, Shields", "Demolition Rockets, Infernal Incendiaries, Hand weapons". No rule page
+*  is named after the combination, so resolving the whole string finds nothing and the option's eye
+*  did nothing at all. Each PART does have a page, so the parts are what to offer.
+*
+*  Splits only at the top level: "Hand weapons (Claws, fangs, tusks, teeth)" is one piece of wargear
+*  whose parenthetical happens to contain commas, and cutting there would leave four fragments that
+*  resolve to nothing. Returns a single-element array for an ordinary label, so callers can treat
+*  every label the same way. */
+function splitCompoundLabel(label) {
+	const parts = [];
+	let depth = 0;
+	let start = 0;
+	for (let i = 0; i < label.length; i++) {
+		const c = label[i];
+		if (c === "(" || c === "[" || c === "{") depth++;
+		else if (c === ")" || c === "]" || c === "}") depth = Math.max(0, depth - 1);
+		else if (c === "," && depth === 0) {
+			parts.push(label.slice(start, i));
+			start = i + 1;
+		}
+	}
+	parts.push(label.slice(start));
+	return parts.map((p) => p.trim()).filter(Boolean);
+}
+/** Number of models in a unit (the leading multiplier; single models = 1). */
+function unitSize(unit) {
+	return unit.count && unit.count > 0 ? unit.count : 1;
+}
+function parseW(v) {
+	const s = String(v ?? "").trim();
+	const m = s.match(/^\(?\s*\+\s*(\d+)\s*\)?$/);
+	if (m) return {
+		mod: parseInt(m[1], 10),
+		abs: null
+	};
+	const n = parseInt(s.replace(/[^\d]/g, ""), 10);
+	return {
+		mod: null,
+		abs: Number.isFinite(n) ? n : null
+	};
+}
+/**
+* Wounds for one model. Base = the `W` of the unit's first (main) profile, PLUS any mount/
+* steed wound modifiers on later profiles — e.g. a character on a Dark Pegasus whose profile
+* shows `W(+1)` gets +1 wound. Additional profiles with an absolute `W` (rank-and-file mounts
+* like a Cold One) don't add. A character riding a CHARIOT (Light/Heavy Chariot mount) adds the
+* chariot's own absolute `W` on top: rider + chariot wounds together. Defaults to 1.
+*/
+function woundsPerModel(unit) {
+	const profiles = unit.profiles ?? [];
+	let base = 0;
+	let bonus = 0;
+	profiles.forEach((p, idx) => {
+		const { mod, abs } = parseW(p.stats.find((s) => s.k.toUpperCase() === "W")?.v);
+		if (mod != null) bonus += mod;
+		else if (idx === 0 && abs != null && abs > 0) base = abs;
+	});
+	for (const m of unit.mounts ?? []) {
+		if (!(m.troopType ? /chariot|^[LH]Ch$/i.test(m.troopType.trim()) : /chariot/i.test(m.name))) continue;
+		const w = m.profiles.map((p) => parseW(p.stats.find((s) => s.k.toUpperCase() === "W")?.v)).find((x) => x.mod == null && x.abs != null && x.abs > 0)?.abs;
+		if (w) bonus += w;
+	}
+	const total = base + bonus;
+	return total > 0 ? total : 1;
+}
+const NON_PHYSICAL_SHIELD = /shieldwall|arcane shield|shield of (the lady|saphery)|oaken shield|ancestral shield/i;
+const TWO_HANDED_WEAPON = /great weapon|greatsword|great axe|great hammer|halberd|two[\s-]?hand|requires two hands/i;
+const clampSave = (n) => Math.max(2, Math.min(7, n));
+function unitArmourSave(unit) {
+	let base = null;
+	let baseName = "";
+	const notes = [];
+	const setBase = (v, name) => {
+		if (base == null || v < base) {
+			base = v;
+			baseName = name;
+		}
+	};
+	let shield = false;
+	let towerShield = false;
+	let barding = false;
+	let ironfist = false;
+	let has2H = false;
+	let handWeapon = false;
+	let armouredHide = 0;
+	let seaCloak = false;
+	let parry = false;
+	let unvalued = null;
+	const isStdArmour = (o) => /plate armou?r|full plate|heavy armou?r|light armou?r/.test(o);
+	for (const raw of unit.options) {
+		const o = ` ${raw.toLowerCase()} `;
+		const fixed = raw.trim().match(/^(\d)\+$/);
+		if (fixed) {
+			setBase(parseInt(fixed[1], 10), `Armour value ${fixed[1]}+ (profile)`);
+			continue;
+		}
+		if (/plate armou?r|full plate/.test(o)) setBase(4, "Full plate armour (4+)");
+		else if (/heavy armou?r/.test(o)) setBase(5, "Heavy armour (5+)");
+		else if (/light armou?r/.test(o)) setBase(6, "Light armour (6+)");
+		if (/tower shield/.test(o)) towerShield = true;
+		else if (/\bshields?\b/.test(o) && !NON_PHYSICAL_SHIELD.test(raw)) shield = true;
+		if (/barding|caparison/.test(o)) barding = true;
+		if (/ironfist|buckler/.test(o)) ironfist = true;
+		if (TWO_HANDED_WEAPON.test(o)) has2H = true;
+		if (/\bhand weapons?\b/.test(o) && !/additional hand weapon|two hand weapons/.test(o)) handWeapon = true;
+		if (!isStdArmour(o) && /armou?r/.test(o) && !/armoured hide/.test(o) && !/ironfist/.test(o)) unvalued = raw.trim();
+	}
+	for (const raw of unit.specialRules) {
+		const m = raw.match(/armoured hide\s*\(\s*(\d+)\s*\)/i);
+		if (m) armouredHide += parseInt(m[1], 10);
+		if (/sea dragon cloak|lion cloak/i.test(raw)) seaCloak = true;
+		if (/\bparry\b/i.test(raw)) parry = true;
+	}
+	const tt = String(unit.troopType ?? "").trim();
+	if (/^(RI|HI)$/i.test(tt) || /^(regular|heavy) infantry$/i.test(tt)) parry = true;
+	if (!(base != null || shield || towerShield || barding || ironfist || armouredHide > 0 || seaCloak) && !unvalued) return null;
+	const baseVal = base ?? 7;
+	if (base == null) baseName = "No armour (7+)";
+	let always = 0;
+	const parts = [baseName];
+	if (barding) {
+		always += 1;
+		parts.push("Barding (+1)");
+	}
+	if (armouredHide > 0) {
+		always += armouredHide;
+		parts.push(`Armoured Hide (+${armouredHide})`);
+	}
+	if (ironfist) {
+		always += 1;
+		parts.push("Ironfist/buckler (+1)");
+	}
+	const shieldInCombat = shield && !has2H ? 1 : 0;
+	const towerFront = towerShield ? 3 : 0;
+	const rawGeneral = baseVal - (always + shieldInCombat + towerFront);
+	const save = clampSave(rawGeneral);
+	if (shield && !towerShield) parts.push(has2H ? "Shield (+1, shooting only — 2H weapon)" : "Shield (+1)");
+	if (towerShield) parts.push("Tower shield (+3, front arc)");
+	const conditional = [];
+	const addCond = (val, when) => {
+		if (val !== save && !conditional.some((c) => c.when === when)) conditional.push({
+			save: val,
+			when
+		});
+	};
+	if (seaCloak || shield && has2H) addCond(clampSave(baseVal - (always + (shield ? 1 : 0) + towerFront + (seaCloak ? 1 : 0))), seaCloak ? "vs non-magical shooting" : "vs shooting");
+	if (towerShield) addCond(clampSave(baseVal - (always + shieldInCombat)), "to the flank or rear (no tower-shield cover)");
+	const parryTelt = parry && handWeapon && shield && !has2H;
+	const naParry = parryTelt ? Math.min(save, Math.max(3, save - 1)) : save;
+	if (parryTelt) {
+		parts.push(naParry < save ? "Parry (+1 with hand weapon & shield, close combat, max 3+)" : "Parry (no effect — already 3+ or better)");
+		if (naParry < save && !conditional.some((c) => /shooting/.test(c.when))) conditional.push({
+			save,
+			when: "vs shooting (Parry only counts in close combat)"
+		});
+	} else if (parry) notes.push("Parry: +1 armour in close combat with a hand weapon & shield (max 3+)");
+	if (unvalued) notes.push(`${unvalued} not auto-valued — check its rule`);
+	return {
+		save: naParry,
+		parts,
+		capped: rawGeneral < 2,
+		conditional: conditional.length ? conditional : void 0,
+		notes: notes.length ? notes : void 0
+	};
+}
+//#endregion
 //#region src/lib/notitieLijst.ts
 const KOP = /^notes:\s*/i;
 const PUNT = /^(\s*)- (.*)$/;
@@ -2879,7 +3143,7 @@ function builderListToArmy(list, catalogue, statsFor, opts = {}) {
 				};
 			})
 		}));
-		const specialRules = (u.specialRules?.name_en || "").split(",").map((s) => s.trim()).filter(Boolean);
+		const specialRules = splitCompoundLabel(u.specialRules?.name_en || "");
 		const selMagic = opts.itemsData ? selectedMagicItems(u, e, opts.itemsData, opts.armyItemLists) : [];
 		const magicItems = selMagic.map(({ item }) => {
 			const tx = opts.magicText?.[magicItemId(item)];
@@ -3074,6 +3338,17 @@ const bevat = (hooi, naald, waar = "overal") => {
 	if (!naald.length || naald.length > hooi.length) return false;
 	return (waar === "rand" ? [0, hooi.length - naald.length] : Array.from({ length: hooi.length - naald.length + 1 }, (_, i) => i)).some((s) => naald.every((w, j) => zelfde(hooi[s + j], w)));
 };
+/** The official per-model lines with those of the open pack on top (`equipmentPerModel` in the overlay): the
+*  Medusa on a Renegade V2 Bloodwrack Shrine carries a halberd and Bloodwrack Stare, not the official
+*  "Cavalry spear and petrifying gaze". A pack without that field changes nothing. */
+function detailsMetPack(details, profiles) {
+	const eigen = Object.entries(profiles ?? {}).filter(([, p]) => p.equipmentPerModel?.length);
+	if (!details || !eigen.length) return details;
+	return {
+		...details,
+		...Object.fromEntries(eigen.map(([k, p]) => [k, { equipment: p.equipmentPerModel }]))
+	};
+}
 /** The equipment lines of this unit, or null when unit-details.json does not know it. */
 function equipmentVoor(unit, details, factie) {
 	if (!details) return null;
@@ -3592,7 +3867,7 @@ async function getUnit(a) {
 		name: u.name_en,
 		datasheet: u.name_en,
 		statNaam: u.bronNaam ?? u.name_en
-	}, details.units, ctx.name) : null;
+	}, detailsMetPack(details.units, ctx.overlay?.profiles), ctx.name) : null;
 	if (eq?.length) out.push("", `Equipment per model (official datasheet, tow.whfb.app${ctx.overlay ? `; the ${pack ? "Renegade" : ctx.compLabel} options below win where they differ` : ""}):`, ...eq.map((e) => `  ${e.model ? `${e.model}: ` : ""}${e.line}`));
 	out.push("", "Options (Companion list builder):");
 	for (const g of GROUPS) {
@@ -4351,233 +4626,6 @@ async function listTacticsIndex() {
 	return out.join("\n");
 }
 //#endregion
-//#region src/lib/armyRules.ts
-const normalize = (s) => s.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
-const stripParens = (s) => s.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
-function buildRuleIndex(rules) {
-	const idx = /* @__PURE__ */ new Map();
-	const exact = /* @__PURE__ */ new Set();
-	for (const r of Object.values(rules)) {
-		const k = normalize(r.name);
-		if (!k) continue;
-		const huidig = idx.get(k);
-		if (!huidig || huidig.startsWith("spell-") && !r.slug.startsWith("spell-")) {
-			idx.set(k, r.slug);
-			exact.add(k);
-		}
-	}
-	const aliasCands = /* @__PURE__ */ new Map();
-	for (const r of Object.values(rules)) {
-		if (r.slug.endsWith("-profile")) continue;
-		const stripped = stripParens(r.name);
-		if (!stripped || stripped === r.name.trim()) continue;
-		const k = normalize(stripped);
-		if (!k || exact.has(k)) continue;
-		const list = aliasCands.get(k);
-		if (list) list.push({
-			slug: r.slug,
-			name: r.name
-		});
-		else aliasCands.set(k, [{
-			slug: r.slug,
-			name: r.name
-		}]);
-	}
-	for (const [k, cands] of aliasCands) {
-		if (new Set(cands.filter((c) => isFactionQualifier(c.name)).map((c) => c.slug)).size >= 2) continue;
-		const best = cands.reduce((a, b) => b.name.length < a.name.length ? b : a);
-		idx.set(k, best.slug);
-	}
-	for (const r of Object.values(rules)) {
-		if (r.slug.endsWith("-profile") || !r.name.includes("/")) continue;
-		for (const half of r.name.split("/")) {
-			const k = normalize(half);
-			if (k && !exact.has(k) && !idx.has(k)) idx.set(k, r.slug);
-		}
-	}
-	return idx;
-}
-function isFactionQualifier(name) {
-	const q = name.match(/\(([^)]*)\)/)?.[1]?.trim() ?? "";
-	return q.length > 0 && /[a-z]/i.test(q) && !/[0-9x]/i.test(q);
-}
-function resolveRuleSlug(label, idx, faction) {
-	if (faction) {
-		const fk = normalize(`${label.replace(/\([^)]*\)/g, " ").replace(/\{[^}]*\}/g, " ").replace(/\s*\d.*$/, "")} ${faction}`);
-		if (fk && idx.has(fk)) return idx.get(fk);
-	}
-	const withoutParen = label.replace(/\(.*?\)/g, " ");
-	const withoutBraces = label.replace(/\{.*?\}/g, " ");
-	const candidates = [
-		label,
-		withoutParen,
-		withoutParen.replace(/\s*\d.*$/, ""),
-		withoutBraces,
-		withoutBraces.replace(/\(.*?\)/g, " ")
-	];
-	for (const c of candidates) {
-		const k = normalize(c);
-		if (!k) continue;
-		if (idx.has(k)) return idx.get(k);
-		const words = k.split(" ");
-		const last = words[words.length - 1];
-		const swapped = /s$/.test(last) ? last.replace(/s$/, "") : last + "s";
-		const k2 = [...words.slice(0, -1), swapped].join(" ");
-		if (k2 !== k && idx.has(k2)) return idx.get(k2);
-	}
-	return null;
-}
-const ruleIndexCache = /* @__PURE__ */ new WeakMap();
-function getRuleIndex(rules) {
-	let i = ruleIndexCache.get(rules);
-	if (!i) {
-		i = buildRuleIndex(rules);
-		ruleIndexCache.set(rules, i);
-	}
-	return i;
-}
-/** Number of models in a unit (the leading multiplier; single models = 1). */
-function unitSize(unit) {
-	return unit.count && unit.count > 0 ? unit.count : 1;
-}
-function parseW(v) {
-	const s = String(v ?? "").trim();
-	const m = s.match(/^\(?\s*\+\s*(\d+)\s*\)?$/);
-	if (m) return {
-		mod: parseInt(m[1], 10),
-		abs: null
-	};
-	const n = parseInt(s.replace(/[^\d]/g, ""), 10);
-	return {
-		mod: null,
-		abs: Number.isFinite(n) ? n : null
-	};
-}
-/**
-* Wounds for one model. Base = the `W` of the unit's first (main) profile, PLUS any mount/
-* steed wound modifiers on later profiles — e.g. a character on a Dark Pegasus whose profile
-* shows `W(+1)` gets +1 wound. Additional profiles with an absolute `W` (rank-and-file mounts
-* like a Cold One) don't add. A character riding a CHARIOT (Light/Heavy Chariot mount) adds the
-* chariot's own absolute `W` on top: rider + chariot wounds together. Defaults to 1.
-*/
-function woundsPerModel(unit) {
-	const profiles = unit.profiles ?? [];
-	let base = 0;
-	let bonus = 0;
-	profiles.forEach((p, idx) => {
-		const { mod, abs } = parseW(p.stats.find((s) => s.k.toUpperCase() === "W")?.v);
-		if (mod != null) bonus += mod;
-		else if (idx === 0 && abs != null && abs > 0) base = abs;
-	});
-	for (const m of unit.mounts ?? []) {
-		if (!(m.troopType ? /chariot|^[LH]Ch$/i.test(m.troopType.trim()) : /chariot/i.test(m.name))) continue;
-		const w = m.profiles.map((p) => parseW(p.stats.find((s) => s.k.toUpperCase() === "W")?.v)).find((x) => x.mod == null && x.abs != null && x.abs > 0)?.abs;
-		if (w) bonus += w;
-	}
-	const total = base + bonus;
-	return total > 0 ? total : 1;
-}
-const NON_PHYSICAL_SHIELD = /shieldwall|arcane shield|shield of (the lady|saphery)|oaken shield|ancestral shield/i;
-const TWO_HANDED_WEAPON = /great weapon|greatsword|great axe|great hammer|halberd|two[\s-]?hand|requires two hands/i;
-const clampSave = (n) => Math.max(2, Math.min(7, n));
-function unitArmourSave(unit) {
-	let base = null;
-	let baseName = "";
-	const notes = [];
-	const setBase = (v, name) => {
-		if (base == null || v < base) {
-			base = v;
-			baseName = name;
-		}
-	};
-	let shield = false;
-	let towerShield = false;
-	let barding = false;
-	let ironfist = false;
-	let has2H = false;
-	let handWeapon = false;
-	let armouredHide = 0;
-	let seaCloak = false;
-	let parry = false;
-	let unvalued = null;
-	const isStdArmour = (o) => /plate armou?r|full plate|heavy armou?r|light armou?r/.test(o);
-	for (const raw of unit.options) {
-		const o = ` ${raw.toLowerCase()} `;
-		const fixed = raw.trim().match(/^(\d)\+$/);
-		if (fixed) {
-			setBase(parseInt(fixed[1], 10), `Armour value ${fixed[1]}+ (profile)`);
-			continue;
-		}
-		if (/plate armou?r|full plate/.test(o)) setBase(4, "Full plate armour (4+)");
-		else if (/heavy armou?r/.test(o)) setBase(5, "Heavy armour (5+)");
-		else if (/light armou?r/.test(o)) setBase(6, "Light armour (6+)");
-		if (/tower shield/.test(o)) towerShield = true;
-		else if (/\bshields?\b/.test(o) && !NON_PHYSICAL_SHIELD.test(raw)) shield = true;
-		if (/barding|caparison/.test(o)) barding = true;
-		if (/ironfist|buckler/.test(o)) ironfist = true;
-		if (TWO_HANDED_WEAPON.test(o)) has2H = true;
-		if (/\bhand weapons?\b/.test(o) && !/additional hand weapon|two hand weapons/.test(o)) handWeapon = true;
-		if (!isStdArmour(o) && /armou?r/.test(o) && !/armoured hide/.test(o) && !/ironfist/.test(o)) unvalued = raw.trim();
-	}
-	for (const raw of unit.specialRules) {
-		const m = raw.match(/armoured hide\s*\(\s*(\d+)\s*\)/i);
-		if (m) armouredHide += parseInt(m[1], 10);
-		if (/sea dragon cloak|lion cloak/i.test(raw)) seaCloak = true;
-		if (/\bparry\b/i.test(raw)) parry = true;
-	}
-	const tt = String(unit.troopType ?? "").trim();
-	if (/^(RI|HI)$/i.test(tt) || /^(regular|heavy) infantry$/i.test(tt)) parry = true;
-	if (!(base != null || shield || towerShield || barding || ironfist || armouredHide > 0 || seaCloak) && !unvalued) return null;
-	const baseVal = base ?? 7;
-	if (base == null) baseName = "No armour (7+)";
-	let always = 0;
-	const parts = [baseName];
-	if (barding) {
-		always += 1;
-		parts.push("Barding (+1)");
-	}
-	if (armouredHide > 0) {
-		always += armouredHide;
-		parts.push(`Armoured Hide (+${armouredHide})`);
-	}
-	if (ironfist) {
-		always += 1;
-		parts.push("Ironfist/buckler (+1)");
-	}
-	const shieldInCombat = shield && !has2H ? 1 : 0;
-	const towerFront = towerShield ? 3 : 0;
-	const rawGeneral = baseVal - (always + shieldInCombat + towerFront);
-	const save = clampSave(rawGeneral);
-	if (shield && !towerShield) parts.push(has2H ? "Shield (+1, shooting only — 2H weapon)" : "Shield (+1)");
-	if (towerShield) parts.push("Tower shield (+3, front arc)");
-	const conditional = [];
-	const addCond = (val, when) => {
-		if (val !== save && !conditional.some((c) => c.when === when)) conditional.push({
-			save: val,
-			when
-		});
-	};
-	if (seaCloak || shield && has2H) addCond(clampSave(baseVal - (always + (shield ? 1 : 0) + towerFront + (seaCloak ? 1 : 0))), seaCloak ? "vs non-magical shooting" : "vs shooting");
-	if (towerShield) addCond(clampSave(baseVal - (always + shieldInCombat)), "to the flank or rear (no tower-shield cover)");
-	const parryTelt = parry && handWeapon && shield && !has2H;
-	const naParry = parryTelt ? Math.min(save, Math.max(3, save - 1)) : save;
-	if (parryTelt) {
-		parts.push(naParry < save ? "Parry (+1 with hand weapon & shield, close combat, max 3+)" : "Parry (no effect — already 3+ or better)");
-		if (naParry < save && !conditional.some((c) => /shooting/.test(c.when))) conditional.push({
-			save,
-			when: "vs shooting (Parry only counts in close combat)"
-		});
-	} else if (parry) notes.push("Parry: +1 armour in close combat with a hand weapon & shield (max 3+)");
-	if (unvalued) notes.push(`${unvalued} not auto-valued — check its rule`);
-	return {
-		save: naParry,
-		parts,
-		capped: rawGeneral < 2,
-		conditional: conditional.length ? conditional : void 0,
-		notes: notes.length ? notes : void 0
-	};
-}
-//#endregion
 //#region mcp/rules.ts
 const RULES_FILE = "mcp/rules-compact.json";
 const SITE = "https://tow.whfb.app";
@@ -4914,9 +4962,12 @@ function parseWeaponProfile(rule, baseRule) {
 	const apNum = ap.match(/-?\d+/);
 	const specialRules = splitRules(sr);
 	const gesplitst = (v) => /\(/.test(v) ? v.replace(/\s*\(\s*/, " (").replace(/\s*\)\s*$/, ")").trim() : void 0;
-	const sLabel = gesplitst(s);
+	const sLabel = sTrim === "*" ? "*" : gesplitst(s);
 	const apSplit = gesplitst(ap);
 	const notesText = /Notes:/i.test(baseRule?.bodyIndex || "") ? (baseRule.bodyIndex.split(/Notes:/i)[1] || "").trim() : "";
+	const notes = /^Notes:/i.test(rule.bodyIndex) ? rule.bodyIndex : notesText;
+	const chargeAp = notes.match(/has an AP of (-\d) against enemy models the wielder charged this turn/i);
+	const additional = notes.match(/may make an additional (D3|D6|\d) attacks each turn, each of which must be made with this weapon/i);
 	const noToHit = specialRules.some((x) => /^(bombardment|cannon fire)$/i.test(x)) || /does not use its crew.s Ballistic Skill/i.test(notesText);
 	const msExpr = specialRules.find((x) => /multiple shots/i.test(x))?.match(/\(([^)]+)\)/)?.[1]?.trim();
 	const rapidFire = specialRules.some((x) => /rapid fire/i.test(x));
@@ -4932,7 +4983,11 @@ function parseWeaponProfile(rule, baseRule) {
 		ap: apNum ? parseInt(apNum[0], 10) : 0,
 		.../^N\/A$/i.test(ap.trim()) ? { apLabel: ap.trim() } : apSplit ? { apLabel: apSplit } : {},
 		...sLabel ? { sLabel } : {},
-		.../^Notes:/i.test(rule.bodyIndex) ? { notes: rule.bodyIndex } : notesText ? { notes: notesText } : {},
+		...notes ? { notes } : {},
+		...chargeAp ? { chargeAp: parseInt(chargeAp[1], 10) } : {},
+		.../substitute the target.s Toughness with its Initiative/i.test(notes) ? { woundsOnInitiative: true } : {},
+		.../No armour save is permitted against wounds caused by this weapon/i.test(notes) ? { noArmourSave: true } : {},
+		...additional ? { additionalAttacks: additional[1] } : {},
 		...noToHit ? { noToHit: true } : {},
 		shots: 1,
 		multiShots: msExpr ?? (rapidFire ? "D3+3" : null),
@@ -5037,7 +5092,7 @@ function effectiveMelee(baseS, w, charge) {
 	const apply = !w.chargeBonus || charge;
 	return {
 		s: baseS + (apply ? w.sMod ?? 0 : 0),
-		ap: apply ? w.ap : 0,
+		ap: charge && w.chargeAp != null ? w.chargeAp : apply ? w.ap : 0,
 		aMod: w.aMod
 	};
 }
@@ -5577,6 +5632,15 @@ const NIET_MET_REDEN = {
 	"gaze-of-the-gods": "Random in-game result — not known to the app",
 	"blood-rage": "Frenzy gained in-game — not known to the app"
 };
+const WARD_REGELS = new Set([
+	"dance-of-death",
+	"dark-runes",
+	"feint",
+	"feint-renegade-v2",
+	"altar-of-khaine",
+	"altar-of-khaine-renegade-v2"
+]);
+const WARD_ZIN = /^(?:Models with this special rule have|A model with this special rule has|This model has) a (\d)\+ Ward save against any wounds suffered(?:, and a (\d)\+ Ward save against any wounds suffered during the Combat phase)?\./;
 const WEAPON_HANDLED = new Set([
 	"multiple-shots",
 	"rapid-fire",
@@ -5652,6 +5716,10 @@ function regelParam(label) {
 		noot: null
 	};
 	const parts = m[1].split(/\s+-\s+|,\s*|\s+–\s+/).map((s) => s.trim()).filter(Boolean);
+	if (parts.length === 1 && /\bonly$/i.test(parts[0])) return {
+		waarde: null,
+		noot: parts[0]
+	};
 	return {
 		waarde: parts[0] ?? null,
 		noot: parts.length > 1 ? parts.slice(1).join(", ") : null
@@ -5745,10 +5813,18 @@ function instanties(u, rows, rules, metItems, uitsluitItems) {
 		const { waarde, noot } = regelParam(label);
 		let rijen = rijIdx == null ? null : new Set([rijIdx]);
 		let onmatchbaar = false;
-		if (noot && /only/i.test(noot)) {
+		let alleenRuiter = false;
+		if (noot && /only/i.test(noot)) if (waarde == null) {
+			const per = noot.replace(/\bonly\b/i, "").split(/\s+and\s+|\s*&\s*/i).map((deel) => matchNoot(deel, rows));
+			if (per.every((x) => x.length === 1)) rijen = new Set(per.flat());
+		} else {
 			const m = matchNoot(noot, rows);
 			if (m.length === 1) rijen = new Set(m);
 			else onmatchbaar = true;
+		}
+		else if (rijIdx == null && /[^*]\*$/.test(label) && (slug === "hatred" || slug === "strike-first") && rows.some((r) => r.wielder)) {
+			rijen = new Set(rows.flatMap((r, i) => r.wielder ? [i] : []));
+			alleenRuiter = true;
 		}
 		inst.push({
 			label,
@@ -5757,7 +5833,8 @@ function instanties(u, rows, rules, metItems, uitsluitItems) {
 			noot,
 			bron,
 			rijen,
-			onmatchbaar
+			onmatchbaar,
+			...alleenRuiter ? { alleenRuiter } : {}
 		});
 	};
 	const heel = [];
@@ -5770,7 +5847,7 @@ function instanties(u, rows, rules, metItems, uitsluitItems) {
 	for (const l of heel) {
 		add(l, "unit", null);
 		const s = slugVan(l, rules);
-		if (s) unitSlugs.add(s);
+		if (s && !inst[inst.length - 1].alleenRuiter) unitSlugs.add(s);
 	}
 	rows.forEach((r, ri) => {
 		for (const l of r.eigenRegels) {
@@ -6078,6 +6155,14 @@ function doelwitVan(d, soort, rules, uit, parryActief = true) {
 			break;
 		}
 	}
+	let i = null;
+	for (const p of d.profiles ?? []) {
+		const v = absGetal(cel(p.stats, "I"));
+		if (v != null) {
+			i = v;
+			break;
+		}
+	}
 	let t = null;
 	let w = null;
 	let tNote;
@@ -6172,6 +6257,14 @@ function doelwitVan(d, soort, rules, uit, parryActief = true) {
 		};
 	};
 	const wardInst = inst.filter((i) => i.slug === "ward-saves");
+	const wardTekst = inst.filter((x) => WARD_REGELS.has(x.slug ?? "") && !x.onmatchbaar).flatMap((x) => {
+		const m = (rules[x.slug]?.bodyIndex ?? "").match(WARD_ZIN);
+		if (!m) return [];
+		return [{
+			label: x.label,
+			v: parseInt(soort === "combat" && m[2] ? m[2] : m[1], 10)
+		}];
+	});
 	const daemonic = heeft("daemonic");
 	const daemonicR = heeft("daemonic-renegade");
 	const ward = (magisch) => {
@@ -6186,6 +6279,10 @@ function doelwitVan(d, soort, rules, uit, parryActief = true) {
 					label = wi.label;
 				}
 			}
+		}
+		for (const wt of wardTekst) if (v == null || wt.v < v) {
+			v = wt.v;
+			label = `${wt.label} (${wt.v}+ Ward save)`;
 		}
 		if (daemonicR && (v == null || 5 < v)) {
 			v = 5;
@@ -6238,6 +6335,7 @@ function doelwitVan(d, soort, rules, uit, parryActief = true) {
 	return {
 		ws,
 		t,
+		i,
 		w,
 		tt,
 		armour,
@@ -6276,6 +6374,7 @@ function classificeer(i, kant, soort, rules, uit) {
 		});
 		return;
 	}
+	if (WARD_REGELS.has(i.slug) && WARD_ZIN.test(rules[i.slug]?.bodyIndex ?? "")) return;
 	if (TELT[i.slug]) {
 		if (i.onmatchbaar) uit.nietMeegerekend.push({
 			regel: i.label,
@@ -6570,20 +6669,28 @@ function reken(a, d, o, rules, ctx, gv) {
 			"frenzy"
 		].some(heeftUnit);
 		const angst = (doel.causesFear || heeftUnit("fear-of-elves")) && !immuun ? ctx.sit("fearFailed", "Failed Fear test (−1 To Hit)") : false;
-		const hatInst = inst.find((i) => i.slug === "hatred" && !i.onmatchbaar);
-		let hatredActief = () => false;
-		if (hatInst) {
-			const x = (hatInst.waarde ?? "").trim();
-			const iedereen = /^all enemies$/i.test(x);
+		const hatInsts = inst.filter((i) => i.slug === "hatred" && !i.onmatchbaar);
+		let hatredActief = () => null;
+		if (hatInsts.length) {
 			const r1 = eersteRonde();
-			const gehaat = iedereen ? true : ctx.sit("hatedTarget", `Target is hated (${x || "see rule"})`);
-			let hoogElf = false;
 			const eternal = heeftUnit("eternal-hatred");
-			if (eternal) hoogElf = /^high elves$/i.test(x) ? gehaat : ctx.sit("highElves", "Target is High Elves");
+			const hoofdDoel = (hatInsts[0].waarde ?? "").trim();
+			const wrokken = hatInsts.filter((h) => rows.some((_, rij) => hatInsts.find((x) => geldtVoor(x, rij)) === h)).map((h) => {
+				const x = (h.waarde ?? "").trim();
+				const viaElf = eternal && h !== hatInsts[0] && /^high elves$/i.test(x) && !/^high elves$/i.test(hoofdDoel);
+				return {
+					h,
+					x,
+					gehaat: /^all enemies$/i.test(x) ? true : viaElf ? ctx.sit("highElves", "Target is High Elves") : ctx.sit("hatedTarget", `Target is hated (${x || "see rule"})`)
+				};
+			});
+			let hoogElf = false;
+			if (eternal) hoogElf = /^high elves$/i.test(hoofdDoel) ? !!wrokken[0]?.gehaat : ctx.sit("highElves", "Target is High Elves");
 			hatredActief = (rij) => {
-				if (!geldtVoor(hatInst, rij)) return false;
-				if (eternal && hoogElf && rows[rij].wielder) return true;
-				return r1 && gehaat;
+				const w = wrokken.find((y) => geldtVoor(y.h, rij));
+				if (!w) return null;
+				if (eternal && hoogElf && rows[rij].wielder) return w.h;
+				return r1 && w.gehaat ? w.h : null;
 			};
 		}
 		const attTT = effectiefTroopType(a);
@@ -6708,7 +6815,7 @@ function reken(a, d, o, rules, ctx, gv) {
 				wNote.push(`${w.name} only usable when charging → hand weapon`);
 				w = HAND_WEAPON;
 			}
-			const e = effectiveMelee(sBase, w, w.chargeBonus ? charged() : false);
+			const e = effectiveMelee(sBase, w, w.chargeBonus || w.chargeAp != null ? charged() : false);
 			let aMod = draagt ? e.aMod : 0;
 			for (const ei of instVan("extra-attacks", ri)) {
 				const n = (ei.waarde ?? "").match(/^\+?(\d+)$/);
@@ -6801,10 +6908,11 @@ function reken(a, d, o, rules, ctx, gv) {
 					mods.push("Fear −1");
 				}
 				let reroll = null;
-				if (hatredActief(ri)) {
+				const haat = hatredActief(ri);
+				if (haat) {
 					reroll = "failed";
 					mods.push("re-roll misses (Hatred)");
-					meeg(hatInst.label, "Re-roll failed To Hit rolls");
+					meeg(haat.label, "Re-roll failed To Hit rolls");
 				}
 				if (!reroll) {
 					const pf = heeftOp("primal-fury", ri) && ctx.sit("primalFury", "Subject to Primal Fury");
@@ -6854,6 +6962,36 @@ function reken(a, d, o, rules, ctx, gv) {
 			};
 			const rolHoofd = !multiModel ? "single" : !r.wielder ? "mount" : ri === eersteWielder ? "rf" : "champ";
 			if (n > 0) maak(label, aDist, n, perModelLabel ? `${perModelLabel}${aMod ? `+${aMod}` : ""}` : null, rolHoofd);
+			const eigenWapens = eigen ? eigen.melee : r.wielder && ri === eersteWielder ? melee : [];
+			for (const xw of eigenWapens) {
+				const dist = xw.additionalAttacks ? dobbelVerdeling(xw.additionalAttacks) : null;
+				if (!dist || n <= 0) continue;
+				const xr = regelsVan(xw);
+				for (const i of xr) if (!gebruikteRegels.has(i.label)) gebruikteRegels.set(i.label, i);
+				const xe = effectiveMelee(sBase, xw, false);
+				const sp = basisSpec(`${zonderAantal(r.label)} · ${xw.name} (additional)`, dist, n, xw.additionalAttacks, hit, hitWorp, hitNote);
+				vulWondEnSaves(sp, {
+					s: xe.s,
+					ap: xe.ap,
+					wapen: xw,
+					magisch: isMagic(xw) || xw.specialRules.some((y) => slugVan(y, rules) === "magical-attacks") || magisch,
+					rij: ri,
+					isMagicWeapon: isMagic(xw),
+					wHeeft: (slug) => xr.some((i) => i.slug === slug),
+					wapenRegels: xr,
+					combatRij: true
+				});
+				const xi = gv ? initiatief(r, ri, xw, xr) : null;
+				Object.assign(sp, {
+					rol: rolHoofd,
+					mult: r.mult,
+					laag,
+					ini: xi?.ini,
+					iniNote: xi?.note
+				});
+				specs.push(sp);
+				meeg(xw.name, `Additional ${xw.additionalAttacks} attacks each turn with this weapon`);
+			}
 			if (pobHier > 0) maak(`${label} · rank 2 (Press of Battle)`, [0, 1], pobHier, null, "pob");
 			if (supHier > 0) {
 				maak(`${label} · rank ${supIdx + 1} (supporting)`, [0, 1], supHier, null, "sup");
@@ -7064,7 +7202,20 @@ function reken(a, d, o, rules, ctx, gv) {
 		} else if (x.s <= 0) {
 			sp.woundNeed = 0;
 			sp.woundNote = `S${x.s}: cannot wound`;
+		} else if (x.wapen?.woundsOnInitiative) if (doel.i == null) {
+			sp.woundNeed = 0;
+			sp.woundNote = "Target has no Initiative value";
+			uit.nietMeegerekend.push({
+				regel: x.wapen.name,
+				van: "doelwit",
+				reden: "Rolls To Wound against Initiative, and the target has no Initiative value"
+			});
 		} else {
+			sp.woundNeed = TO_WOUND_CHART[chartIdx(x.s)][chartIdx(doel.i)];
+			sp.woundNote = sp.woundNeed > 0 ? `S${x.s} vs I${doel.i} (Initiative instead of Toughness)` : `S${x.s} vs I${doel.i}: too high to wound`;
+			meeg(x.wapen.name, `Rolls To Wound against the target's Initiative (${doel.i})`);
+		}
+		else {
 			sp.woundNeed = TO_WOUND_CHART[chartIdx(x.s)][chartIdx(t)];
 			const capNote = x.s > 10 || t > 10 ? " (chart stops at 10)" : "";
 			sp.woundNote = sp.woundNeed > 0 ? `S${x.s} vs T${t}${capNote}${doel.tNote ? ` — ${doel.tNote}` : ""}` : `S${x.s} vs T${t}: too tough to wound${capNote}`;
@@ -7073,16 +7224,23 @@ function reken(a, d, o, rules, ctx, gv) {
 			sp.poisoned = true;
 			sp.notes.push("Poisoned Attacks: natural 6 To Hit gives +2 To Wound");
 		}
-		if (x.combatRij && wielder && opModel("murderous") && handw) {
+		const murderousTekst = ["murderous", "murderous-renegade"].filter(opModel).map((s) => rules[s]?.bodyIndex ?? "").join(" ");
+		const murderousPack = /natural 6 made by a model with this special rule benefit from the Armour Bane \(1\)/i.test(murderousTekst) && /only applies to mundane weapons/i.test(murderousTekst);
+		const murderousNu = x.combatRij && wielder && murderousPack && !x.isMagicWeapon;
+		if (murderousNu) {
+			sp.reroll1Wound = true;
+			sp.notes.push("Murderous: re-roll To Wound 1s, natural 6 To Wound has Armour Bane (1)");
+		}
+		if (x.combatRij && wielder && opModel("murderous") && handw && !murderousPack) {
 			sp.reroll1Wound = true;
 			sp.notes.push("Murderous: re-roll To Wound 1s");
 		}
-		if (x.combatRij && wielder && opModel("murderous-renegade") && !x.isMagicWeapon && ctx.sit("firstRound", "First round of combat")) {
+		if (x.combatRij && wielder && opModel("murderous-renegade") && !x.isMagicWeapon && !murderousPack && ctx.sit("firstRound", "First round of combat")) {
 			sp.reroll1Wound = true;
 			sp.notes.push("Murderous: re-roll To Wound 1s (first round)");
 		}
 		sp.apImp = Math.max(0, -ap);
-		let bane = 0;
+		let bane = murderousNu ? 1 : 0;
 		if (!x.auto) for (const i of [...x.wapenRegels.filter((w) => w.slug === "armour-bane"), ...instVan("armour-bane", x.rij)]) {
 			const v = parseInt(i.waarde ?? "", 10);
 			if (Number.isFinite(v)) bane += v;
@@ -7095,6 +7253,11 @@ function reken(a, d, o, rules, ctx, gv) {
 		sp.bane = bane;
 		if (bane) sp.notes.push(`Armour Bane (${bane}): natural 6 To Wound improves AP by ${bane}`);
 		sp.armour = doel.armour(x.magisch).save;
+		if (x.wapen?.noArmourSave) {
+			sp.armour = null;
+			sp.notes.push("No armour save is permitted");
+			meeg(x.wapen.name, "No armour save is permitted");
+		}
 		if (x.combatRij && !x.auto) {
 			const kb = beide("killing-blow") && (isInfantry(doel.tt) || isCavalry(doel.tt));
 			const ms = beide("monster-slayer") && isMonster(doel.tt);
@@ -7563,7 +7726,7 @@ async function calculateAttack(a) {
 	let unit = gameUnit(att.ctx, att.found, opts, att.count);
 	const target = gameUnit(tgt.ctx, tgt.found, tgt.applied.opts, tgt.count);
 	if (!unit || !target) return "Could not build the units from the catalogue.";
-	let uitrusting = details ? equipmentVoor(unit, details.units, att.ctx.name) : null;
+	let uitrusting = details ? equipmentVoor(unit, detailsMetPack(details.units, att.ctx.overlay?.profiles), att.ctx.name) : null;
 	let wapens = wapensVoor(unit, soort, rules, uitrusting);
 	let wapenSlug;
 	if (a.weapon) {
@@ -7575,7 +7738,7 @@ async function calculateAttack(a) {
 			if (extra.applied.length > att.applied.applied.length) {
 				opts = extra.opts;
 				unit = gameUnit(att.ctx, att.found, opts, att.count);
-				uitrusting = details ? equipmentVoor(unit, details.units, att.ctx.name) : null;
+				uitrusting = details ? equipmentVoor(unit, detailsMetPack(details.units, att.ctx.overlay?.profiles), att.ctx.name) : null;
 				wapens = wapensVoor(unit, soort, rules, uitrusting);
 				w = pick(wapens);
 				if (w) notes.push(`Took the option "${extra.applied.at(-1)}" so the unit carries ${w.naam}.`);
@@ -7622,7 +7785,7 @@ async function calculateAttack(a) {
 	} else {
 		const tBr = breedteVoor(target, tgt.count);
 		const tWidth = tBr.vanToepassing ? Math.min(tBr.max, Math.max(1, Math.floor(a.target_width ?? tBr.standaard))) : void 0;
-		const tUitrusting = details ? equipmentVoor(target, details.units, tgt.ctx.name) : null;
+		const tUitrusting = details ? equipmentVoor(target, detailsMetPack(details.units, tgt.ctx.overlay?.profiles), tgt.ctx.name) : null;
 		out.push(`${describe("Target", tgt.ctx, tgt.found, target, tgt.count)}${tWidth != null ? ` · files: ${tWidth} wide` : ""}`);
 		const ik = {
 			modellen: att.count,

@@ -31,7 +31,7 @@
 import { useStatIndex, type StatIndex } from '../../lib/useStatIndex';
 import { statSleutels, extraMountSleutels } from '../../lib/statSleutel';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { allowedLores as resolveLores } from '../../lib/armyRules';
+import { allowedLores as resolveLores, splitCompoundLabel } from '../../lib/armyRules';
 import { useData } from '../../data';
 import { TOW, towFont, engraved } from '../../design/tow';
 import { useBackClose } from '../../lib/backStack';
@@ -793,7 +793,7 @@ export function UnitOptions(props: {
   // 25-08-2026: via allowedLores, want de catalogus-slug wijkt bij drie lores af van de
   // lore-data ('troll-magic' vs 'lore-of-troll-magic') en die vielen hier stil weg.
   const allowedLores = resolveLores(unit, lores);
-  const specialRules = (unit.specialRules?.name_en || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const specialRules = splitCompoundLabel(unit.specialRules?.name_en || '');
 
   // ── option rows ────────────────────────────────────────────────────────────────────────────────
   /** An option's cost as the spec's delta string. A per-model option ALWAYS carries the `/model`

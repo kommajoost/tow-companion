@@ -1,0 +1,450 @@
+{
+ "characters/dark-elf-dreadlord": {
+  "command": [
+   "General"
+  ],
+  "equipment": [
+   "Hand weapon",
+   "Additional hand weapon",
+   "Great weapon",
+   "Halberd",
+   "Lance"
+  ],
+  "armor": [
+   "Light armour",
+   "Heavy armour",
+   "Full plate armour"
+  ],
+  "options": [
+   "Shield",
+   "Repeater crossbow",
+   "Repeater handbow",
+   "Brace of Repeater handbows",
+   "Sea Dragon Cloak"
+  ],
+  "mounts": [
+   "On foot",
+   "Dark Steed",
+   "Cold One {dark elves}",
+   "Dark Pegasus",
+   "Cold One Chariot",
+   "Black Dragon",
+   "Manticore {dark elves} [hidden] > Venomous tail",
+   "Manticore {renegade} > Venomous tail"
+  ],
+  "items": [
+   "Magic Items weapon+armor+talisman+enchanted-item 100"
+  ]
+ },
+ "characters/dark-elf-master": {
+  "command": [
+   "General",
+   "Battle Standard Bearer"
+  ],
+  "equipment": [
+   "Hand weapon",
+   "Additional hand weapon",
+   "Great weapon",
+   "Halberd",
+   "Lance"
+  ],
+  "armor": [
+   "Light armour",
+   "Heavy armour",
+   "Full plate armour"
+  ],
+  "options": [
+   "Shield",
+   "Repeater crossbow",
+   "Repeater handbow",
+   "Brace of Repeater handbows",
+   "Sea Dragon Cloak"
+  ],
+  "mounts": [
+   "On foot",
+   "Dark Steed",
+   "Cold One {dark elves}",
+   "Dark Pegasus",
+   "Cold One Chariot"
+  ],
+  "items": [
+   "Magic Items weapon+armor+talisman+enchanted-item 50"
+  ]
+ },
+ "characters/supreme-sorceress": {
+  "command": [
+   "General"
+  ],
+  "equipment": [
+   "Hand weapon"
+  ],
+  "options": [
+   "Wizard > Level 3 Wizard / Level 4 Wizard"
+  ],
+  "mounts": [
+   "On foot",
+   "Dark Steed",
+   "Cold One {dark elves}",
+   "Dark Pegasus",
+   "Black Dragon"
+  ],
+  "items": [
+   "Magic Items weapon+talisman+arcane-item+enchanted-item+armor-mages 100"
+  ]
+ },
+ "characters/sorceress": {
+  "command": [
+   "General"
+  ],
+  "equipment": [
+   "Hand weapon"
+  ],
+  "options": [
+   "Wizard > Level 1 Wizard / Level 2 Wizard"
+  ],
+  "mounts": [
+   "On foot",
+   "Dark Steed",
+   "Cold One {dark elves}",
+   "Dark Pegasus"
+  ],
+  "items": [
+   "Magic Items weapon+armor-mages+talisman+arcane-item+enchanted-item 50"
+  ]
+ },
+ "characters/high-beastmaster": {
+  "command": [
+   "General"
+  ],
+  "equipment": [
+   "Hand weapon, Whip",
+   "Hand weapon, Whip, Cavalry spear"
+  ],
+  "armor": [
+   "Light armour",
+   "Heavy armour"
+  ],
+  "options": [
+   "Repeater crossbow",
+   "Shield",
+   "Sea Dragon Cloak"
+  ],
+  "mounts": [
+   "Scourgerunner Chariot",
+   "Manticore {dark elves} [hidden] > Venomous tail",
+   "Manticore {renegade} > Venomous tail"
+  ],
+  "items": [
+   "Magic Items weapon+armor+talisman+enchanted-item 75"
+  ]
+ },
+ "characters/death-hag": {
+  "equipment": [
+   "Two hand weapons"
+  ],
+  "mounts": [
+   "On foot",
+   "Cauldron of Blood {renegade}"
+  ],
+  "items": [
+   "Gifts of Khaine gift-of-khaine 20",
+   "Magic Items weapon+talisman+enchanted-item 75"
+  ]
+ },
+ "characters/khainite-assassin": {
+  "equipment": [
+   "Hand weapon, Throwing weapons",
+   "Hand weapon, Throwing weapons, Additional hand weapon",
+   "Hand weapon, Throwing weapons, Repeater handbow"
+  ],
+  "mounts": [
+   "On foot"
+  ],
+  "items": [
+   "Forbidden Poisons forbidden-poison 15",
+   "Magic Items weapon+talisman+enchanted-item 50"
+  ]
+ },
+ "core/dark-elf-warriors": {
+  "command": [
+   "Lordling (champion)",
+   "Standard bearer",
+   "Musician"
+  ],
+  "equipment": [
+   "Hand weapons",
+   "Thrusting spears"
+  ],
+  "armor": [
+   "Light armour, Shields"
+  ],
+  "options": [
+   "Veteran"
+  ],
+  "items": []
+ },
+ "core/repeater-crossbowmen": {
+  "command": [
+   "Lordling (champion)",
+   "Standard bearer",
+   "Musician"
+  ],
+  "equipment": [
+   "Hand weapons, Repeater crossbows"
+  ],
+  "armor": [
+   "Light armour"
+  ],
+  "options": [
+   "Shields",
+   "Veteran"
+  ],
+  "items": []
+ },
+ "core/black-ark-corsairs": {
+  "command": [
+   "Reaver (champion)",
+   "Standard bearer",
+   "Musician"
+  ],
+  "equipment": [
+   "Hand weapons, Additional hand weapon",
+   "Hand weapons, Repeater handbows"
+  ],
+  "armor": [
+   "Light armour"
+  ],
+  "options": [
+   "Veteran",
+   "Ambushers"
+  ],
+  "items": []
+ },
+ "core/dark-riders": {
+  "command": [
+   "Herald (champion)",
+   "Standard bearer",
+   "Musician"
+  ],
+  "equipment": [
+   "Hand weapons, Cavalry spears",
+   "Hand weapons, Cavalry spears, Repeater crossbows"
+  ],
+  "armor": [
+   "Light armour"
+  ],
+  "options": [
+   "Shields",
+   "Fire & Flee",
+   "Scouts"
+  ],
+  "items": []
+ },
+ "core/witch-elves": {
+  "command": [
+   "Hag (champion)",
+   "Standard bearer",
+   "Musician"
+  ],
+  "equipment": [
+   "Two hand weapons"
+  ],
+  "items": []
+ },
+ "special/har-ganeth-executioners": {
+  "command": [
+   "Draich Master (champion)",
+   "Standard bearer",
+   "Musician"
+  ],
+  "equipment": [
+   "Hand weapons, Har Ganeth greatswords"
+  ],
+  "armor": [
+   "Heavy armour"
+  ],
+  "options": [
+   "Drilled"
+  ],
+  "items": []
+ },
+ "special/witch-elves": {
+  "command": [
+   "Hag (champion)",
+   "Standard bearer",
+   "Musician"
+  ],
+  "equipment": [
+   "Two hand weapons"
+  ],
+  "items": []
+ },
+ "special/dark-elf-shades": {
+  "command": [
+   "Bloodshade (champion)"
+  ],
+  "equipment": [
+   "Hand weapons, Repeater crossbows",
+   "Hand weapons, Repeater crossbows, Additional hand weapons",
+   "Hand weapons, Repeater crossbows, Great weapons"
+  ],
+  "armor": [
+   "Light armour"
+  ],
+  "options": [
+   "Ambushers",
+   "Chariot Runners",
+   "Veteran",
+   "Feigned Flight"
+  ],
+  "items": []
+ },
+ "special/harpies": {
+  "equipment": [
+   "Hand weapons (Claws)"
+  ],
+  "items": []
+ },
+ "special/black-guard-of-naggarond": {
+  "command": [
+   "Tower Master (champion)",
+   "Standard bearer",
+   "Musician"
+  ],
+  "equipment": [
+   "Hand weapons, Dread halberds"
+  ],
+  "armor": [
+   "Full plate armour"
+  ],
+  "options": [
+   "Drilled"
+  ],
+  "items": []
+ },
+ "special/cold-one-knights": {
+  "command": [
+   "Dread Knight (champion)",
+   "Standard bearer",
+   "Musician"
+  ],
+  "equipment": [
+   "Hand weapons, Lances, Shields"
+  ],
+  "armor": [
+   "Heavy armour",
+   "Full plate armour"
+  ],
+  "items": []
+ },
+ "special/scourgerunner-chariots": {
+  "equipment": [
+   "Ravager harpoon*, Hand weapons, Cavalry spears, Repeater crossbows"
+  ],
+  "armor": [
+   "5+"
+  ],
+  "items": []
+ },
+ "special/cold-one-chariots": {
+  "equipment": [
+   "Hand weapons, Cavalry spears, Repeater crossbows"
+  ],
+  "armor": [
+   "4+"
+  ],
+  "items": []
+ },
+ "special/war-hydra": {
+  "equipment": [
+   "Wicked claws, Serrated maws, Fiery breath {dark elves}, Hand weapons, Whips"
+  ],
+  "armor": [
+   "4+"
+  ],
+  "items": []
+ },
+ "special/kharibdyss": {
+  "equipment": [
+   "Cavernous maw, Writhing tentacles {dark elves}, Hand weapons, Whips"
+  ],
+  "armor": [
+   "4+"
+  ],
+  "items": []
+ },
+ "rare/sisters-of-slaughter": {
+  "command": [
+   "Handmaiden of Shards (champion)",
+   "Standard bearer",
+   "Musician"
+  ],
+  "equipment": [
+   "Hand weapons, Lash & buckler"
+  ],
+  "items": []
+ },
+ "rare/bloodwrack-shrines": {
+  "equipment": [
+   "Cavalry spears, Halberd, Petrifying gaze"
+  ],
+  "armor": [
+   "4+"
+  ],
+  "items": []
+ },
+ "rare/war-hydra": {
+  "equipment": [
+   "Wicked claws, Serrated maws, Fiery breath {dark elves}, Hand weapons, Whips"
+  ],
+  "armor": [
+   "4+"
+  ],
+  "items": []
+ },
+ "rare/kharibdyss": {
+  "equipment": [
+   "Cavernous maw, Writhing tentacles {dark elves}, Hand weapons, Whips"
+  ],
+  "armor": [
+   "4+"
+  ],
+  "items": []
+ },
+ "rare/bloodwrack-medusas": {
+  "equipment": [
+   "Hand weapon, Halberd, Petrifying gaze"
+  ],
+  "armor": [
+   "Light armour"
+  ],
+  "items": []
+ },
+ "rare/doomfire-warlocks": {
+  "command": [
+   "Master (champion)"
+  ],
+  "equipment": [
+   "Hand weapon"
+  ],
+  "items": []
+ },
+ "rare/reaper-bolt-throwers": {
+  "equipment": [
+   "Repeater bolt thrower, Hand weapons"
+  ],
+  "armor": [
+   "Light armour"
+  ],
+  "items": []
+ },
+ "rare/merwyrms": {
+  "equipment": [
+   "Lashing talons, Serpentine tail, Briny breath"
+  ],
+  "armor": [
+   "Heavy armour (Iridescent scales)"
+  ],
+  "items": []
+ }
+}

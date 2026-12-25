@@ -26,6 +26,16 @@ export interface WeaponProfile {
   noToHit?: boolean;
   /** Explicit Notes carried by a compiled profile, e.g. Initiative instead of Toughness. */
   notes?: string;
+  /** halberd / dread halberd: "has an AP of -2 against enemy models the wielder charged this turn." */
+  chargeAp?: number;
+  /** petrifying gaze / Bloodwrack Stare: "When making a roll To Wound for an attack made with this weapon,
+   *  substitute the target's Toughness with its Initiative." */
+  woundsOnInitiative?: true;
+  /** "No armour save is permitted against wounds caused by this weapon (Ward and Regeneration saves can be
+   *  attempted as normal)." */
+  noArmourSave?: true;
+  /** "may make an additional D3 attacks each turn, each of which must be made with this weapon" → "D3". */
+  additionalAttacks?: string;
   /** Single-shot count (the "fire normally" mode) — almost always 1. */
   shots: number;
   /** The multiple-shots count when the weapon can fire more — the "X" of "Multiple Shots (X)"
@@ -111,10 +121,15 @@ export function parseWeaponProfile(rule: Rule, baseRule?: Rule): WeaponProfile |
   // 04-10-2026 (Joost, Empire Mortar): "2(6)" / "-2(-3)" is TWEE waarden: de tweede geldt voor het model
   // onder het gat van de template. Alleen het eerste getal tonen verzweeg de helft van het profiel.
   const gesplitst = (v: string) => /\(/.test(v) ? v.replace(/\s*\(\s*/, ' (').replace(/\s*\)\s*$/, ')').trim() : undefined;
-  const sLabel = gesplitst(s);
+  // "*" = the Notes set the Strength (Fiery Breath: "equal to this model's remaining Wounds"); never print it as S.
+  const sLabel = sTrim === '*' ? '*' : gesplitst(s);
   const apSplit = gesplitst(ap);
   // De Notes staan in de algemene wapenregel ("mortars", "stone-throwers"), niet in de profieltabel.
   const notesText = /Notes:/i.test(baseRule?.bodyIndex || '') ? (baseRule!.bodyIndex.split(/Notes:/i)[1] || '').trim() : '';
+  // What the Notes change about the attack itself (only these literal sentences; anything else stays text).
+  const notes = /^Notes:/i.test(rule.bodyIndex) ? rule.bodyIndex : notesText;
+  const chargeAp = notes.match(/has an AP of (-\d) against enemy models the wielder charged this turn/i);
+  const additional = notes.match(/may make an additional (D3|D6|\d) attacks each turn, each of which must be made with this weapon/i);
   const noToHit = specialRules.some((x) => /^(bombardment|cannon fire)$/i.test(x))
     || /does not use its crew.s Ballistic Skill/i.test(notesText);
   // Multiple Shots (X) → the player may fire X shots instead of 1 (at −1 To Hit). A Rapid Fire
@@ -135,7 +150,11 @@ export function parseWeaponProfile(rule: Rule, baseRule?: Rule): WeaponProfile |
     ap: apNum ? parseInt(apNum[0], 10) : 0,
     ...(/^N\/A$/i.test(ap.trim()) ? { apLabel: ap.trim() } : apSplit ? { apLabel: apSplit } : {}),
     ...(sLabel ? { sLabel } : {}),
-    ...(/^Notes:/i.test(rule.bodyIndex) ? { notes: rule.bodyIndex } : notesText ? { notes: notesText } : {}),
+    ...(notes ? { notes } : {}),
+    ...(chargeAp ? { chargeAp: parseInt(chargeAp[1], 10) } : {}),
+    ...(/substitute the target.s Toughness with its Initiative/i.test(notes) ? { woundsOnInitiative: true as const } : {}),
+    ...(/No armour save is permitted against wounds caused by this weapon/i.test(notes) ? { noArmourSave: true as const } : {}),
+    ...(additional ? { additionalAttacks: additional[1] } : {}),
     ...(noToHit ? { noToHit: true } : {}),
     shots: 1,
     multiShots: msExpr ?? (rapidFire ? 'D3+3' : null),
@@ -254,12 +273,13 @@ export function unitWeapons(unit: ArmyUnit, rules: Record<string, Rule>): {
 }
 
 // Effective melee Strength, AP and Attacks modifier for a model wielding `w`. Charge-only bonuses
-// (cavalry spear, lance) apply their Strength/AP only when `charge` is true; the Attacks modifier
-// (an additional hand weapon's +1) always applies.
+// (cavalry spear, lance) apply their Strength/AP only when `charge` is true, and a (dread) halberd's
+// second AP value replaces the first then; the Attacks modifier (an additional hand weapon's +1)
+// always applies.
 export function effectiveMelee(baseS: number, w: WeaponProfile, charge: boolean): { s: number; ap: number; aMod: number } {
   if (w.sAbs != null) return { s: w.sAbs, ap: w.ap, aMod: w.aMod };
   const apply = !w.chargeBonus || charge;
-  return { s: baseS + (apply ? w.sMod ?? 0 : 0), ap: apply ? w.ap : 0, aMod: w.aMod };
+  return { s: baseS + (apply ? w.sMod ?? 0 : 0), ap: charge && w.chargeAp != null ? w.chargeAp : apply ? w.ap : 0, aMod: w.aMod };
 }
 
 // Standard shooting To Hit modifiers (To Hit Modifiers chart + Enemy Fire (Skirmishers)). Each

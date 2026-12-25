@@ -88,9 +88,9 @@ const PATCHES = [
   {
     pack: 'de',
     why: 'notitie staat geel, maar hoort bij het wapen dat de speler kiest',
-    bron: 'Notes: A Lash & Buckler counts as both a handweapon and shield and allows the use of the Parry special rule.',
+    bron: 'Notes: A Lash & Buckler counts as both a hand weapon and shield and allows the use of the Parry special rule.',
     profiel: 'sisters of slaughter',
-    notitie: 'Notes: A Lash & Buckler counts as both a handweapon and shield and allows the use of the Parry special rule.',
+    notitie: 'Notes: A Lash & Buckler counts as both a hand weapon and shield and allows the use of the Parry special rule.',
     zoek: /Lash & Buckler/,
     doelen: ['profiles.sisters of slaughter.notes'],
     status: 'captured',

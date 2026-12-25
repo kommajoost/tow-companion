@@ -33,7 +33,7 @@ const PACKS = [
     slug: 'dark-elves',
     comp: 'de-renegade-v2',
     label: 'Dark Elves',
-    docId: '1DxVMfxgaDnemxkmqxatHZwGNv0i1rRoekbsmVKgmRmA',
+    docId: '1bBIh_5iF_xPgQOMYukj0gz_Q5OaLf7I5NpWYoYnoQtQ',
   },
   {
     slug: 'skaven',
@@ -99,6 +99,7 @@ function decodeHtml(value) {
     lt: '<',
     mdash: '—',
     nbsp: ' ',
+    deg: '°',
     ndash: '–',
     quot: '"',
     rdquo: '”',
@@ -709,7 +710,7 @@ for (const pack of PACKS) {
 
   const version = (flattenText(blocks.slice(0, 15).flatMap((block) =>
     block.type === 'paragraph' ? block.segments : [],
-  )).match(/DRAFT\s+V([\d.]+)/i) ?? [])[1] ?? null;
+  )).match(/(?:DRAFT|FINAL)\s+V([\d.]+)/i) ?? [])[1] ?? null;
   const changedBlockIds = blocks.filter((block) => block.changeKinds.length).map((block) => block.id);
   const armyListChangedBlockIds = blocks
     .filter((block) => block.scope === 'army-list' && block.changeKinds.length)

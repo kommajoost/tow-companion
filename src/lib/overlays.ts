@@ -88,6 +88,11 @@ export interface OverlayProfilePatch {
   baseSize?: string;
   armourValue?: string;
   equipment?: string[];
+  /** Per `equipment`-regel de wapens en pantsers die aantikbaar zijn (zelfde vorm als MountProfileText). */
+  equipmentLinks?: { text: string; rule: string }[][];
+  /** Welk model welk wapen draagt, in dezelfde vorm als unit-details.json. Wint daar voor dit pack van
+   *  (unitDetails.detailsMetPack) en stuurt de loadout en de rekenkern. */
+  equipmentPerModel?: { model: string | null; line: string }[];
   specialRules?: string[];
   notes?: string[];
 }
@@ -203,7 +208,13 @@ export interface CompositionOverlay {
   /** V2 wording for magic items and faction upgrades, keyed by the same stable item slug as
    *  `magic-item-text.json`. Kept beside the price patch so the eye/details view cannot show the
    *  old rule text for an item that the overlay has changed. */
-  magicItemText?: Record<string, { description?: string; body?: string }>;
+  magicItemText?: Record<string, {
+    description?: string;
+    body?: string;
+    /** Het wapenprofiel van het item in dezelfde vorm als magic-item-text.json. Zonder dit veld blijft het
+     *  profiel van de basistekst staan, ook als het pack een andere Strength of regel geeft. */
+    profiel?: { naam: string; range: string; strength: string; ap: string; specialRules: string }[];
+  }>;
   /** Special-rule prose, keyed by the pack's own slug. Absent on a points-only overlay. */
   rules?: Record<string, OverlayRule>;
   /** Lore spell-list additions/replacements introduced by the pack. Spell rules themselves live in
@@ -714,7 +725,7 @@ export interface MountProfileText {
   armourValue?: string;
   equipment?: string[];
   /** Per `equipment`-regel de woorden die op de wiki een link zijn, met de regel erachter
-   *  ("cavalry spears" → Cavalry Spear). Alleen uit mount-details.json; een overlay heeft ze niet. */
+   *  ("cavalry spears" → Cavalry Spear). Uit mount-details.json, of uit de overlay als die ze meegeeft. */
   equipmentLinks?: { text: string; rule: string }[][];
   notes?: string[];
 }
@@ -736,8 +747,8 @@ export function applyOverlayMountText<T extends Record<string, MountProfileText>
       baseSize: profile.baseSize,
       armourValue: profile.armourValue,
       equipment: profile.equipment,
-      // Bewust leeg: de links horen bij de wiki-regels, niet bij de eigen equipment-tekst van de overlay.
-      equipmentLinks: undefined,
+      // Niet die van de wiki: links horen bij hun eigen regel. Zonder eigen links blijft dit leeg.
+      equipmentLinks: profile.equipmentLinks,
       notes: profile.notes,
     }]));
   return (Object.keys(additions).length ? { ...text, ...additions } : text) as T & Record<string, MountProfileText>;

@@ -1625,7 +1625,18 @@ export function validate(
       warnEntry(e.uid, `${unit.name_en}: choose only one of ${names.join(', ')}`);
     }
   }
-  for (const group of [...placementGroups.values(), ...upgradeGroups.values()]) {
+  // EEN TELLER VOOR UNIT EN OPTIE. Draagt een plaatsing dezelfde groepsnaam als een optie, dan delen ze de
+  // grens: "0-1 Cauldron of Blood (including character mounts) per 1,000 points" (Dark Elves Renegade V2)
+  // telt de losse Cauldron en de Cauldron onder een Death Hag samen. Geen ander pack gebruikt dezelfde naam
+  // op beide plekken, dus elders verandert er niets.
+  const sharedGroups = new Map<string, { max: number; uids: Set<string> }>();
+  for (const [key, group] of [...placementGroups, ...upgradeGroups]) {
+    const shared = sharedGroups.get(key) ?? { max: group.max, uids: new Set<string>() };
+    shared.max = Math.min(shared.max, group.max);
+    for (const uid of group.uids) shared.uids.add(uid);
+    sharedGroups.set(key, shared);
+  }
+  for (const group of sharedGroups.values()) {
     const uids = [...group.uids];
     if (uids.length > group.max) for (const uid of uids) {
       warnEntry(uid, `Shared choice limit: ${uids.length} units taken, ${group.max} allowed`);

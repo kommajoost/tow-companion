@@ -7,6 +7,7 @@ import type { Army, ArmyUnit, UnitProfile } from '../types';
 import { CATEGORIES, campaignUnitId, detachmentLabel, findUnit, entryPoints, loadoutLabels, withDetachmentLabel, magicItemId, selectedMagicItems, selectedMountIndex, selectedOptions, validate, type BuilderList, type Category, type OwbArmy, type OwbUnit, type MagicItemsData } from './owbBuilder';
 import { applyMountStatModifiers, mountStatModifiers } from './mountModifiers';
 import { extraMountSleutels } from './statSleutel';
+import { splitCompoundLabel } from './armyRules';
 import { isNotitieLijst } from './notitieLijst';
 
 /** Per-item flavour + rules text snapshot (public/owb/magic-item-text.json), keyed by item slug. */
@@ -176,7 +177,8 @@ export function builderListToArmy(
         return { k, v: value, ...(modified ? { modified: true, base, source: mountName } : {}) };
       }),
     }));
-    const specialRules = (u.specialRules?.name_en || '').split(',').map((s) => s.trim()).filter(Boolean);
+    // Niet op de komma binnen haakjes: "Armour Bane (1, Cold One only)" is een regel.
+    const specialRules = splitCompoundLabel(u.specialRules?.name_en || '');
     // Selected magic items (one pass). `magicItems` = ALL of them (weapons, armour, talismans,
     // enchanted/arcane items, runes, banners) → tappable terms on the unit card. `magicWeapons` =
     // just the weapons, also surfaced as pickable loadout weapons in CombatStats.

@@ -321,7 +321,7 @@ test('search_rules: the named rule ranks first; FAQ entries are labelled', async
 test('get_unit Cold One Knights (Dark Elves): Renegade V2 by default, with what changed; official on request', async () => {
   const t = await tool('get_unit', { name: 'Cold One Knights', army: 'Dark Elves' });
   assert.match(t, /composition: Renegade V2/);
-  assert.match(t, /Points: 31 pts per model, min 5/);
+  assert.match(t, /Points: 27 pts per model, min 3/);
   assert.match(t, /Cold One Knight: M- WS5 BS4 S4 T4 W1 I5 A1 Ld9/);
   assert.match(t, /Special rules: .*Counter Charge/);
   assert.match(t, /Renegade V2 vs official: .*special-rules/);

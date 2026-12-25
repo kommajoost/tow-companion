@@ -56,6 +56,18 @@ const bevat = (hooi: string[], naald: string[], waar: 'overal' | 'rand' = 'overa
   return starts.some((s) => naald.every((w, j) => zelfde(hooi[s + j], w)));
 };
 
+/** The official per-model lines with those of the open pack on top (`equipmentPerModel` in the overlay): the
+ *  Medusa on a Renegade V2 Bloodwrack Shrine carries a halberd and Bloodwrack Stare, not the official
+ *  "Cavalry spear and petrifying gaze". A pack without that field changes nothing. */
+export function detailsMetPack(
+  details: UnitDetails | null,
+  profiles?: Record<string, { equipmentPerModel?: EquipmentLine[] }> | null,
+): UnitDetails | null {
+  const eigen = Object.entries(profiles ?? {}).filter(([, p]) => p.equipmentPerModel?.length);
+  if (!details || !eigen.length) return details;
+  return { ...details, ...Object.fromEntries(eigen.map(([k, p]) => [k, { equipment: p.equipmentPerModel! }])) };
+}
+
 /** The equipment lines of this unit, or null when unit-details.json does not know it. */
 export function equipmentVoor(unit: Pick<ArmyUnit, 'name' | 'datasheet' | 'statNaam'>, details: UnitDetails | null | undefined, factie?: string): EquipmentLine[] | null {
   if (!details) return null;

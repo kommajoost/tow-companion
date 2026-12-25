@@ -11,6 +11,7 @@
 // at that spot: `Violation.uid` needs entry identity that `validate()`'s flat `warnings: string[]`
 // cannot carry.
 
+import { splitCompoundLabel } from './armyRules';
 import {
   CATEGORIES, detachmentLabel, entryMinimum, loadoutLabels, withDetachmentLabel, selectedMagicItems, selectedOptions, subOptionGroups, validate,
   type BuilderList, type Category, type ListEntry, type MagicItemsData, type OwbArmy, type OwbUnit,
@@ -264,7 +265,7 @@ const clean = (s: string): string => (s || '').replace(/\{[^}]*\}/g, ' ').replac
 
 /** Split a catalogue label on commas the way `loadoutLabels` does, then clean each part. Used on both
  *  sides of every comparison below, so a bundled label always matches its unbundled counterpart. */
-const parts = (s?: string): string[] => (s || '').split(',').map(clean).filter(Boolean);
+const parts = (s?: string): string[] => splitCompoundLabel(s || '').map(clean).filter(Boolean);
 
 /** The universal free baseline — present on (almost) every entry in the game, so it carries no
  *  information about THIS entry. Deliberately tiny and regex-anchored. */

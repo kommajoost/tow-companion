@@ -30,6 +30,8 @@ interface DataContextValue extends RulesData {
    * builder or game roster, and cleared when that view closes.
    */
   setRuleOverlay: (overlay: CompositionOverlay | null) => void;
+  /** The pack that is active right now (its rules are already merged into `rules`). */
+  ruleOverlay: CompositionOverlay | null;
 }
 
 const DataContext = createContext<DataContextValue | null>(null);
@@ -94,6 +96,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       getLore: (slug) => (slug ? lores[slug] : undefined),
       companion,
       setRuleOverlay,
+      ruleOverlay,
     };
   }, [data, companion, ruleOverlay]);
 

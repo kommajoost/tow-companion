@@ -19,6 +19,7 @@ import { useMemo, useState } from 'react';
 import { BUILDER, fmt, HAIRLINE, SectionHeader } from './primitives';
 import type { BuilderCtx, PickerEntry } from './types';
 import { CATEGORIES, unitAllowedIn, type Category, type OwbUnit } from '../../lib/owbBuilder';
+import { splitCompoundLabel } from '../../lib/armyRules';
 import { TOW, towFont, engraved } from '../../design/tow';
 
 const eb = engraved as React.CSSProperties; // Cinzel 600 · uppercase · letterSpacing .22em
@@ -65,7 +66,7 @@ const entryFits = (e: PickerEntry, remaining: number): boolean =>
  *  "Close Order, Elven Reflexes, Hatred (High Elves), …"), so a rule search splits it first: a query
  *  must match inside a single rule name, not across the join. */
 const ruleNames = (unit: OwbUnit): string[] =>
-  (unit.specialRules?.name_en ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  splitCompoundLabel(unit.specialRules?.name_en ?? '');
 
 /** Case-insensitive substring match on the unit name OR on any one special-rule name. */
 function matchesQuery(unit: OwbUnit, q: string): boolean {

@@ -72,7 +72,7 @@ export function CombatStats({ unit, onProfileInfo }: { unit: ArmyUnit; onProfile
     return isWielder(stats) ? mw ?? null : null;
   };
   const rw = ranged[rangedSel];
-  const showCharge = melee.some((w) => w.chargeBonus);
+  const showCharge = melee.some((w) => w.chargeBonus || w.chargeAp != null);
   const bs = Math.max(0, ...unit.profiles.map((p) => statValue(p.stats, 'BS') ?? 0));
   // The firing model's Strength — used for ranged weapons whose profile S is relative ("S" = use the
   // wielder's Strength, e.g. thrown weapons), so the shooting table shows a number, not an em-dash.
@@ -169,9 +169,11 @@ export function CombatStats({ unit, onProfileInfo }: { unit: ArmyUnit; onProfile
         // A model that fights with another weapon than the chosen chip says which, under its name.
         const sub = (p: UnitProfile, i: number): string | undefined => {
           const rwp = perRij[i];
-          if (!on || !rwp || !isWielder(p.stats)) return undefined;
+          if (!on || !rwp) return undefined;
           const w = rijWapen(i, p.stats);
+          // Ook voor een model zonder Ld (de Medusa op haar Shrine): haar S en AP komen van HAAR wapen.
           if (w) return w.slug !== mw?.slug ? w.name : undefined;
+          if (!isWielder(p.stats)) return undefined;
           return mw && rwp.hand ? 'Hand weapon' : undefined;
         };
         return (

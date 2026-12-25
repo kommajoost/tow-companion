@@ -5,7 +5,7 @@
 //   2. de units: aantallen over de `•`-regels, command, komma's binnen haakjes, sub-items apart;
 //   3. de kop → OWC-leger + compositie + regel (Dark Elves · Renegades v2.0 → dark-elves · de-renegade-v2);
 //   4. de volledige omzetting tegen de echte Dark Elves-catalogus + Renegade V2-overlay: elke unit,
-//      General / Level 2 Wizard / Battle Magic / Manticore / magic items / command, en 1000 punten;
+//      General / Level 2 Wizard / Battle Magic / Manticore / magic items / command, en de punten;
 //   5. een Old World Builder-export leest nog precies zoals voorheen.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -80,7 +80,10 @@ Special Rules: Close Order, Elven Reflexes
 Created with "Old World Builder"
 `;
 
-const NR_OWC_POINTS = { 'High Beastmaster': 246, Sorceress: 139, 'Dark Elf Crossbowmen': 110, 'Dark Riders': 158, 'Cold One Knights': 182, 'War Hydra': 165 };
+// De export is van oktober 2026 (pack V1.5.2.2, samen 1000 punten). Het pack staat nu op V1.5.3.2.1: dezelfde keuzes
+// kosten daar Manticore 120 (was 130), Crossbowmen 9 (10), Dark Riders 15 (16), Cold One Knights 27 (31), War Hydra 175 (165).
+const NR_OWC_POINTS = { 'High Beastmaster': 236, Sorceress: 139, 'Dark Elf Crossbowmen': 100, 'Dark Riders': 151, 'Cold One Knights': 162, 'War Hydra': 175 };
+const NR_OWC_TOTAL = 963;
 
 test('herkenning: New Recruit wel, Old World Builder en leeg niet', () => {
   assert.equal(nrp.isNewRecruitText(NR_SAMPLE), true);
@@ -214,11 +217,11 @@ test('import: Dark Riders en Cold One Knights — command, Scouts, repeater cros
   assert(!ck.includes('Heavy armour'));
 });
 
-test('import: de punten kloppen per unit en in totaal met New Recruit (1000)', () => {
+test('import: de punten per unit en in totaal volgen het huidige pack (V1.5.3.2.1)', () => {
   const nrNames = nrp.parseNewRecruit(NR_SAMPLE).units.map((u) => u.name);
   result.entries.forEach((e, i) => assert.equal(pts(e), NR_OWC_POINTS[nrNames[i]], nrNames[i]));
   const list = { name: 'NR', composition: overlay.id, rule: result.header.rule, points: 1000, entries: result.entries };
-  assert.equal(bt.listTotal(list, cat, items), 1000);
+  assert.equal(bt.listTotal(list, cat, items), NR_OWC_TOTAL);
 });
 
 test('omzetting naar een speel-leger: profielen, rijdier-tab, magic items en lore komen mee', () => {
@@ -228,7 +231,7 @@ test('omzetting naar een speel-leger: profielen, rijdier-tab, magic items en lor
     faction: 'Dark Elves', composition: 'Renegade V2', overlayId: overlay.id, itemsData: items, armyItemLists: armyItems,
     mountText: ov.applyOverlayMountText(read('public/owb/mount-text.json'), overlay), factionNames: armies.map((a) => a.name),
   });
-  assert.equal(army.points, 1000);
+  assert.equal(army.points, NR_OWC_TOTAL);
   assert.equal(army.units.length, 6);
   const hb = army.units.find((u) => u.datasheet === 'High Beastmaster');
   assert(hb.profiles.length > 0, 'statline');

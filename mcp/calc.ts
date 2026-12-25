@@ -8,7 +8,7 @@ import {
   type AanvalsGroep, type MathResultaat, type Situatie,
 } from '../src/lib/mathhammer';
 import { unitWeapons } from '../src/lib/weaponStats';
-import { equipmentVoor, type UnitDetailsFile } from '../src/lib/unitDetails';
+import { detailsMetPack, equipmentVoor, type UnitDetailsFile } from '../src/lib/unitDetails';
 import { loadJson } from './data';
 import { applyOptionNames, gameUnit, locateUnit, unitIsMulti, unitMinimum, type ArmyCtx, type Found } from './armies';
 import { rulesWith } from './rules';
@@ -99,7 +99,7 @@ export async function calculateAttack(a: CalcArgs): Promise<string> {
   let unit = gameUnit(att.ctx, att.found, opts, att.count);
   const target = gameUnit(tgt.ctx, tgt.found, tgt.applied.opts, tgt.count);
   if (!unit || !target) return 'Could not build the units from the catalogue.';
-  let uitrusting = details ? equipmentVoor(unit, details.units, att.ctx.name) : null;
+  let uitrusting = details ? equipmentVoor(unit, detailsMetPack(details.units, att.ctx.overlay?.profiles), att.ctx.name) : null;
   let wapens = wapensVoor(unit, soort, rules, uitrusting);
   let wapenSlug: string | undefined;
   if (a.weapon) {
@@ -113,7 +113,7 @@ export async function calculateAttack(a: CalcArgs): Promise<string> {
       if (extra.applied.length > att.applied.applied.length) {
         opts = extra.opts;
         unit = gameUnit(att.ctx, att.found, opts, att.count)!;
-        uitrusting = details ? equipmentVoor(unit, details.units, att.ctx.name) : null;
+        uitrusting = details ? equipmentVoor(unit, detailsMetPack(details.units, att.ctx.overlay?.profiles), att.ctx.name) : null;
         wapens = wapensVoor(unit, soort, rules, uitrusting);
         w = pick(wapens);
         if (w) notes.push(`Took the option "${extra.applied.at(-1)}" so the unit carries ${w.naam}.`);
@@ -152,7 +152,7 @@ export async function calculateAttack(a: CalcArgs): Promise<string> {
   } else {
     const tBr = breedteVoor(target, tgt.count);
     const tWidth = tBr.vanToepassing ? Math.min(tBr.max, Math.max(1, Math.floor(a.target_width ?? tBr.standaard))) : undefined;
-    const tUitrusting = details ? equipmentVoor(target, details.units, tgt.ctx.name) : null;
+    const tUitrusting = details ? equipmentVoor(target, detailsMetPack(details.units, tgt.ctx.overlay?.profiles), tgt.ctx.name) : null;
     out.push(`${describe('Target', tgt.ctx, tgt.found, target, tgt.count)}${tWidth != null ? ` · files: ${tWidth} wide` : ''}`);
     const ik = { modellen: att.count, breedte, wapenSlug, uitrusting };
     const vijand = { modellen: tgt.count, breedte: tWidth, uitrusting: tUitrusting };

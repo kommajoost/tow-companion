@@ -19,7 +19,7 @@ import { builderListToArmy, type MountText, type StatRow } from '../src/lib/buil
 import { makeTroopTypeLookup } from '../src/lib/troopTypes';
 import { compName } from '../src/lib/armies';
 import { statSleutels } from '../src/lib/statSleutel';
-import { equipmentVoor, type EquipmentLine, type UnitDetailsFile } from '../src/lib/unitDetails';
+import { detailsMetPack, equipmentVoor, type EquipmentLine, type UnitDetailsFile } from '../src/lib/unitDetails';
 import { loadJson, need } from './data';
 import { norm, splitTopLevel, stripTags, tokens } from './text';
 
@@ -347,7 +347,7 @@ export async function getUnit(a: { name?: string; army?: string; composition?: s
   if (prof?.baseSize) out.push(`Base size (Renegade): ${prof.baseSize}`);
 
   const details = await loadJson<UnitDetailsFile>('unit-details.json');
-  const eq: EquipmentLine[] | null = details ? equipmentVoor({ name: u.name_en, datasheet: u.name_en, statNaam: u.bronNaam ?? u.name_en }, details.units, ctx.name) : null;
+  const eq: EquipmentLine[] | null = details ? equipmentVoor({ name: u.name_en, datasheet: u.name_en, statNaam: u.bronNaam ?? u.name_en }, detailsMetPack(details.units, ctx.overlay?.profiles), ctx.name) : null;
   if (eq?.length) out.push('', `Equipment per model (official datasheet, tow.whfb.app${ctx.overlay ? `; the ${pack ? 'Renegade' : ctx.compLabel} options below win where they differ` : ''}):`, ...eq.map((e) => `  ${e.model ? `${e.model}: ` : ''}${e.line}`));
 
   out.push('', 'Options (Companion list builder):');

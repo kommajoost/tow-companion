@@ -311,6 +311,13 @@ const NIET_MET_REDEN: Record<string, string> = {
   'blood-rage': 'Frenzy gained in-game — not known to the app',
 };
 
+// Dark Elves Renegade V2: rules that are a Ward save under their own name. dance-of-death: "Models with this special rule
+// have a 6+ Ward save against any wounds suffered, and a 5+ Ward save against any wounds suffered during the Combat
+// phase."; dark-runes (4+), feint (6+): "... against any wounds suffered."; altar-of-khaine: "This model has a 5+ Ward
+// save against any wounds suffered." (the 6+ for a Khainite unit it joins depends on the table: not counted).
+const WARD_REGELS = new Set<string>(['dance-of-death', 'dark-runes', 'feint', 'feint-renegade-v2', 'altar-of-khaine', 'altar-of-khaine-renegade-v2']);
+const WARD_ZIN = /^(?:Models with this special rule have|A model with this special rule has|This model has) a (\d)\+ Ward save against any wounds suffered(?:, and a (\d)\+ Ward save against any wounds suffered during the Combat phase)?\./;
+
 // Rules that may sit on a weapon or model and are implemented by weaponStats / the engine directly.
 const WEAPON_HANDLED = new Set<string>(['multiple-shots', 'rapid-fire', 'extra-attacks', 'two-hand-weapons-additional-hand-weapon']);
 
@@ -386,6 +393,8 @@ function regelParam(label: string): { waarde: string | null; noot: string | null
   const m = label.match(/\(([^)]*)\)/);
   if (!m) return { waarde: null, noot: null };
   const parts = m[1].split(/\s+-\s+|,\s*|\s+–\s+/).map((s) => s.trim()).filter(Boolean);
+  // "Furious Charge (Bloodwrack Medusa only)": no value, only the model it belongs to.
+  if (parts.length === 1 && /\bonly$/i.test(parts[0])) return { waarde: null, noot: parts[0] };
   return { waarde: parts[0] ?? null, noot: parts.length > 1 ? parts.slice(1).join(', ') : null };
 }
 
@@ -479,6 +488,8 @@ interface Inst {
   rijen: Set<number> | null;
   /** The note could not be matched to exactly one row. */
   onmatchbaar?: boolean;
+  /** The label carries the "*" of "these special rules do not apply to this model's mount". */
+  alleenRuiter?: boolean;
 }
 
 function matchNoot(noot: string, rows: Rij[]): number[] {
@@ -500,13 +511,26 @@ function instanties(u: ArmyUnit, rows: Rij[], rules: Record<string, Rule>, metIt
     const { waarde, noot } = regelParam(label);
     let rijen: Set<number> | null = rijIdx == null ? null : new Set([rijIdx]);
     let onmatchbaar = false;
+    let alleenRuiter = false;
     // A per-model note ("Armour Bane (1, Cold One only)") applies to the matching profile row only.
     if (noot && /only/i.test(noot)) {
-      const m = matchNoot(noot, rows);
-      if (m.length === 1) rijen = new Set(m);
-      else onmatchbaar = true;
+      if (waarde == null) {
+        // "(Tomb Guard Crew only)", "(Wild Riders & Wild Hunter only)": the named rows. When a name is no row of
+        // this unit ("Javelins only", "Gors only") the rule stays on the whole unit, as before.
+        const per = noot.replace(/\bonly\b/i, '').split(/\s+and\s+|\s*&\s*/i).map((deel) => matchNoot(deel, rows));
+        if (per.every((x) => x.length === 1)) rijen = new Set(per.flat());
+      } else {
+        const m = matchNoot(noot, rows);
+        if (m.length === 1) rijen = new Set(m);
+        else onmatchbaar = true;
+      }
+    } else if (rijIdx == null && /[^*]\*$/.test(label) && (slug === 'hatred' || slug === 'strike-first') && rows.some((r) => r.wielder)) {
+      // "Hatred (all enemies)*", "Strike First*": "*Note that these special rules do not apply to this model's mount
+      // (should it have one)." Only these two carry that asterisk in the catalogue.
+      rijen = new Set(rows.flatMap((r, i) => (r.wielder ? [i] : [])));
+      alleenRuiter = true;
     }
-    inst.push({ label, slug, waarde: noot && /only/i.test(noot) ? waarde : waarde && noot ? `${waarde}, ${noot}` : waarde, noot, bron, rijen, onmatchbaar });
+    inst.push({ label, slug, waarde: noot && /only/i.test(noot) ? waarde : waarde && noot ? `${waarde}, ${noot}` : waarde, noot, bron, rijen, onmatchbaar, ...(alleenRuiter ? { alleenRuiter } : {}) });
   };
   // A list pasted before 22-11-2026 had its special rules split on EVERY comma, so "Armour Bane (1, Cold One
   // only)" sits in a saved game as "Armour Bane (1" + "Cold One only)". Glue such halves back together.
@@ -520,7 +544,8 @@ function instanties(u: ArmyUnit, rows: Rij[], rules: Record<string, Rule>, metIt
   for (const l of heel) {
     add(l, 'unit', null);
     const s = slugVan(l, rules);
-    if (s) unitSlugs.add(s);
+    // A rule limited to the rider ("Hatred (all enemies)*") does not replace the mount's own version of it.
+    if (s && !inst[inst.length - 1].alleenRuiter) unitSlugs.add(s);
   }
   // A row's / mount's own rules. split-profile-cavalry/-chariots/-ridden-monster say "Unless noted otherwise, any
   // special rules that apply to one element ... apply to the other as well" — but the mount data drops the per-model
@@ -801,6 +826,8 @@ function rangenVan(n: number, breedte: number): number[] {
 interface Doelwit {
   ws: number | null;
   t: number | null;
+  /** Initiative of the row whose Weapon Skill counts (rider, crew or character first). */
+  i: number | null;
   w: number | null; // null = Wounds unknown
   tt: TT | null;
   armour: (magisch: boolean) => { save: number | null; note: string };
@@ -826,6 +853,9 @@ function doelwitVan(d: ArmyUnit, soort: AanvalSoort, rules: Record<string, Rule>
   // character's Weapon Skill" → the first row that has a Weapon Skill (rider, crew or character come first).
   let ws: number | null = null;
   for (const p of d.profiles ?? []) { const v = absGetal(cel(p.stats, 'WS')); if (v != null) { ws = v; break; } }
+
+  let i: number | null = null;
+  for (const p of d.profiles ?? []) { const v = absGetal(cel(p.stats, 'I')); if (v != null) { i = v; break; } }
 
   let t: number | null = null;
   let w: number | null = null;
@@ -905,6 +935,13 @@ function doelwitVan(d: ArmyUnit, soort: AanvalSoort, rules: Record<string, Rule>
 
   // Ward saves
   const wardInst = inst.filter((i) => i.slug === 'ward-saves');
+  // Named rules that ARE an unconditional Ward save (WARD_REGELS), read from the text that is active now. The base
+  // wording of dance-of-death and dark-runes says something else and yields nothing here.
+  const wardTekst = inst.filter((x) => WARD_REGELS.has(x.slug ?? '') && !x.onmatchbaar).flatMap((x) => {
+    const m = (rules[x.slug!]?.bodyIndex ?? '').match(WARD_ZIN);
+    if (!m) return [];
+    return [{ label: x.label, v: parseInt(soort === 'combat' && m[2] ? m[2] : m[1], 10) }];
+  });
   const daemonic = heeft('daemonic');
   const daemonicR = heeft('daemonic-renegade');
   const ward = (magisch: boolean) => {
@@ -914,6 +951,7 @@ function doelwitVan(d: ArmyUnit, soort: AanvalSoort, rules: Record<string, Rule>
       const m = (wi.waarde ?? '').match(/^(\d)\+$/);
       if (m && !wi.noot && !wi.onmatchbaar) { const x = parseInt(m[1], 10); if (v == null || x < v) { v = x; label = wi.label; } }
     }
+    for (const wt of wardTekst) if (v == null || wt.v < v) { v = wt.v; label = `${wt.label} (${wt.v}+ Ward save)`; }
     if (daemonicR && (v == null || 5 < v)) { v = 5; label = 'Daemonic (5+ Ward save)'; }
     if (daemonic && !magisch && (v == null || 5 < v)) { v = 5; label = 'Daemonic (5+ Ward save vs non-magical attacks)'; }
     return { v, label };
@@ -937,7 +975,7 @@ function doelwitVan(d: ArmyUnit, soort: AanvalSoort, rules: Record<string, Rule>
   for (const p of proza) uit.nietMeegerekend.push({ regel: p.item, van: 'doelwit', reden: 'Magic item with a free-text effect — not evaluated' });
 
   return {
-    ws, t, w, tt, armour, ward, regen, regenLabel,
+    ws, t, i, w, tt, armour, ward, regen, regenLabel,
     flammable: heeft('flammable'), warpSpawned: heeft('warp-spawned') || daemonic || daemonicR, ethereal: heeft('ethereal'),
     causesFear, largeTarget: heeft('large-target'), skirmishers: heeft('skirmishers'), tNote,
   };
@@ -957,6 +995,7 @@ function classificeer(i: Inst, kant: 'aanvaller' | 'doelwit' | 'wapen', soort: A
     if (relevant) uit.nietMeegerekend.push({ regel: i.label, van, reden: NIET_MET_REDEN[i.slug] });
     return;
   }
+  if (WARD_REGELS.has(i.slug) && WARD_ZIN.test(rules[i.slug]?.bodyIndex ?? '')) return; // valued by doelwitVan
   const t = TELT[i.slug];
   if (t) {
     if (i.onmatchbaar) uit.nietMeegerekend.push({ regel: i.label, van, reden: `Note "${i.noot}" cannot be matched to exactly one profile row` });
@@ -1234,20 +1273,30 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
     const angst = (doel.causesFear || heeftUnit('fear-of-elves')) && !immuun ? ctx.sit('fearFailed', 'Failed Fear test (−1 To Hit)') : false;
 
     // Hatred
-    const hatInst = inst.find((i) => i.slug === 'hatred' && !i.onmatchbaar);
-    let hatredActief: (rij: number) => boolean = () => false;
-    if (hatInst) {
-      const x = (hatInst.waarde ?? '').trim();
-      const iedereen = /^all enemies$/i.test(x);
+    // The first Hatred that applies to a row counts for that row: a Dreadlord's "Hatred (all enemies)*" is his own,
+    // his Black Dragon has "Hatred (High Elves)".
+    const hatInsts = inst.filter((i) => i.slug === 'hatred' && !i.onmatchbaar);
+    let hatredActief: (rij: number) => Inst | null = () => null;
+    if (hatInsts.length) {
       const r1 = eersteRonde();
-      const gehaat = iedereen ? true : ctx.sit('hatedTarget', `Target is hated (${x || 'see rule'})`);
-      let hoogElf = false;
       const eternal = heeftUnit('eternal-hatred');
-      if (eternal) hoogElf = /^high elves$/i.test(x) ? gehaat : ctx.sit('highElves', 'Target is High Elves');
+      const hoofdDoel = (hatInsts[0].waarde ?? '').trim();
+      const wrokken = hatInsts.filter((h) => rows.some((_, rij) => hatInsts.find((x) => geldtVoor(x, rij)) === h)).map((h) => {
+        const x = (h.waarde ?? '').trim();
+        // With Eternal Hatred the "Target is High Elves" switch below already asks this.
+        const viaElf = eternal && h !== hatInsts[0] && /^high elves$/i.test(x) && !/^high elves$/i.test(hoofdDoel);
+        const gehaat = /^all enemies$/i.test(x) ? true
+          : viaElf ? ctx.sit('highElves', 'Target is High Elves')
+            : ctx.sit('hatedTarget', `Target is hated (${x || 'see rule'})`);
+        return { h, x, gehaat };
+      });
+      let hoogElf = false;
+      if (eternal) hoogElf = /^high elves$/i.test(hoofdDoel) ? !!wrokken[0]?.gehaat : ctx.sit('highElves', 'Target is High Elves');
       hatredActief = (rij: number) => {
-        if (!geldtVoor(hatInst, rij)) return false;
-        if (eternal && hoogElf && rows[rij].wielder) return true; // eternal-hatred: every round (not the mount)
-        return r1 && gehaat;
+        const w = wrokken.find((y) => geldtVoor(y.h, rij));
+        if (!w) return null;
+        if (eternal && hoogElf && rows[rij].wielder) return w.h; // eternal-hatred: every round (not the mount)
+        return r1 && w.gehaat ? w.h : null;
       };
     }
 
@@ -1360,7 +1409,7 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
         wNote.push(`${w.name} only usable when charging → hand weapon`);
         w = HAND_WEAPON;
       }
-      const e = effectiveMelee(sBase, w, w.chargeBonus ? charged() : false);
+      const e = effectiveMelee(sBase, w, w.chargeBonus || w.chargeAp != null ? charged() : false);
       let aMod = draagt ? e.aMod : 0;
       // extra-attacks (on the model, not the weapon — the weapon's is already in aMod)
       for (const ei of instVan('extra-attacks', ri)) {
@@ -1438,7 +1487,8 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
         const mods: string[] = [];
         if (angst) { need += 1; mods.push('Fear −1'); }
         let reroll: HitSpec['reroll'] = null;
-        if (hatredActief(ri)) { reroll = 'failed'; mods.push('re-roll misses (Hatred)'); meeg(hatInst!.label, 'Re-roll failed To Hit rolls'); }
+        const haat = hatredActief(ri);
+        if (haat) { reroll = 'failed'; mods.push('re-roll misses (Hatred)'); meeg(haat.label, 'Re-roll failed To Hit rolls'); }
         if (!reroll) {
           const pf = heeftOp('primal-fury', ri) && ctx.sit('primalFury', 'Subject to Primal Fury');
           const ith = heeftOp('ithilmar-weapons', ri) && r.wielder && isHandWeapon(w) && !isMagic(w);
@@ -1466,6 +1516,25 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
       };
       const rolHoofd: NonNullable<Spec['rol']> = !multiModel ? 'single' : !r.wielder ? 'mount' : ri === eersteWielder ? 'rf' : 'champ';
       if (n > 0) maak(label, aDist, n, perModelLabel ? `${perModelLabel}${aMod ? `+${aMod}` : ''}` : null, rolHoofd);
+      // "In combat, a Bloodwrack Medusa may make an additional D3 attacks each turn, each of which must be made with this
+      // weapon": next to the row's own Attacks, whatever weapon those use, by the model that carries the weapon.
+      const eigenWapens = eigen ? eigen.melee : r.wielder && ri === eersteWielder ? melee : [];
+      for (const xw of eigenWapens) {
+        const dist = xw.additionalAttacks ? dobbelVerdeling(xw.additionalAttacks) : null;
+        if (!dist || n <= 0) continue;
+        const xr = regelsVan(xw);
+        for (const i of xr) if (!gebruikteRegels.has(i.label)) gebruikteRegels.set(i.label, i);
+        const xe = effectiveMelee(sBase, xw, false);
+        const sp = basisSpec(`${zonderAantal(r.label)} · ${xw.name} (additional)`, dist, n, xw.additionalAttacks!, hit, hitWorp, hitNote);
+        vulWondEnSaves(sp, {
+          s: xe.s, ap: xe.ap, wapen: xw, magisch: isMagic(xw) || xw.specialRules.some((y) => slugVan(y, rules) === 'magical-attacks') || magisch, rij: ri, isMagicWeapon: isMagic(xw),
+          wHeeft: (slug) => xr.some((i) => i.slug === slug), wapenRegels: xr, combatRij: true,
+        });
+        const xi = gv ? initiatief(r, ri, xw, xr) : null;
+        Object.assign(sp, { rol: rolHoofd, mult: r.mult, laag, ini: xi?.ini, iniNote: xi?.note });
+        specs.push(sp);
+        meeg(xw.name, `Additional ${xw.additionalAttacks} attacks each turn with this weapon`);
+      }
       // how-many-attacks: "If a model is able to fight but is not in base contact with an enemy model, it can make
       // only one attack, regardless of its Attacks characteristic." — the Press of Battle second rank. A supporting
       // attack is "a 'supporting attack'" (one) by a model that is not in base contact.
@@ -1628,6 +1697,14 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
       sp.woundNeed = 0; sp.woundNote = 'Ethereal: only Magical attacks can wound';
     } else if (x.s <= 0) {
       sp.woundNeed = 0; sp.woundNote = `S${x.s}: cannot wound`;
+    } else if (x.wapen?.woundsOnInitiative) {
+      // petrifying-gaze / bloodwrack-stare: "substitute the target's Toughness with its Initiative"
+      if (doel.i == null) { sp.woundNeed = 0; sp.woundNote = 'Target has no Initiative value'; uit.nietMeegerekend.push({ regel: x.wapen.name, van: 'doelwit', reden: 'Rolls To Wound against Initiative, and the target has no Initiative value' }); }
+      else {
+        sp.woundNeed = TO_WOUND_CHART[chartIdx(x.s)][chartIdx(doel.i)];
+        sp.woundNote = sp.woundNeed > 0 ? `S${x.s} vs I${doel.i} (Initiative instead of Toughness)` : `S${x.s} vs I${doel.i}: too high to wound`;
+        meeg(x.wapen.name, `Rolls To Wound against the target's Initiative (${doel.i})`);
+      }
     } else {
       sp.woundNeed = TO_WOUND_CHART[chartIdx(x.s)][chartIdx(t)];
       const capNote = x.s > 10 || t > 10 ? ' (chart stops at 10)' : '';
@@ -1638,13 +1715,21 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
       sp.poisoned = true;
       sp.notes.push('Poisoned Attacks: natural 6 To Hit gives +2 To Wound');
     }
+    // Murderous (Dark Elves Renegade V2, FINAL V1.5.3.2.1): "When engaged in combat, a model with this special rule may
+    // re-roll any rolls To Wound of a natural 1. In addition, any rolls To Wound of a natural 6 ... benefit from the
+    // Armour Bane (1) special rule. Note that this special rule only applies to mundane weapons and does not apply to
+    // a model's mount". Read from the rule text that is active, because the pack replaces the rule under its own name.
+    const murderousTekst = ['murderous', 'murderous-renegade'].filter(opModel).map((s) => rules[s]?.bodyIndex ?? '').join(' ');
+    const murderousPack = /natural 6 made by a model with this special rule benefit from the Armour Bane \(1\)/i.test(murderousTekst) && /only applies to mundane weapons/i.test(murderousTekst);
+    const murderousNu = x.combatRij && wielder && murderousPack && !x.isMagicWeapon;
+    if (murderousNu) { sp.reroll1Wound = true; sp.notes.push('Murderous: re-roll To Wound 1s, natural 6 To Wound has Armour Bane (1)'); }
     // Murderous (rulebook): hand weapon only; Murderous (Renegade): first round, non-magical weapons. Not the mount.
-    if (x.combatRij && wielder && opModel('murderous') && handw) { sp.reroll1Wound = true; sp.notes.push('Murderous: re-roll To Wound 1s'); }
-    if (x.combatRij && wielder && opModel('murderous-renegade') && !x.isMagicWeapon && ctx.sit('firstRound', 'First round of combat')) { sp.reroll1Wound = true; sp.notes.push('Murderous: re-roll To Wound 1s (first round)'); }
+    if (x.combatRij && wielder && opModel('murderous') && handw && !murderousPack) { sp.reroll1Wound = true; sp.notes.push('Murderous: re-roll To Wound 1s'); }
+    if (x.combatRij && wielder && opModel('murderous-renegade') && !x.isMagicWeapon && !murderousPack && ctx.sit('firstRound', 'First round of combat')) { sp.reroll1Wound = true; sp.notes.push('Murderous: re-roll To Wound 1s (first round)'); }
 
     // Armour, AP, Armour Bane (cumulative-special-rules: duplicate versions combine)
     sp.apImp = Math.max(0, -ap);
-    let bane = 0;
+    let bane = murderousNu ? 1 : 0;
     if (!x.auto) {
       for (const i of [...x.wapenRegels.filter((w) => w.slug === 'armour-bane'), ...instVan('armour-bane', x.rij)]) {
         const v = parseInt(i.waarde ?? '', 10);
@@ -1655,6 +1740,7 @@ function reken(a: ArmyUnit, d: ArmyUnit, o: AanvalOpties, rules: Record<string, 
     sp.bane = bane;
     if (bane) sp.notes.push(`Armour Bane (${bane}): natural 6 To Wound improves AP by ${bane}`);
     sp.armour = doel.armour(x.magisch).save;
+    if (x.wapen?.noArmourSave) { sp.armour = null; sp.notes.push('No armour save is permitted'); meeg(x.wapen.name, 'No armour save is permitted'); }
 
     // Natural-6 To Wound specials — combat only, and not on attacks that wound automatically.
     if (x.combatRij && !x.auto) {
