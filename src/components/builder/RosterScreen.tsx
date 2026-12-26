@@ -108,6 +108,56 @@ const TYPED_COUNTERPART: readonly RegExp[] = [
   /: (?:below minimum|above maximum) size \(/,  // ← Violation 'unit-size' (identical wording, in fact)
 ];
 
+/**
+ * De lijstnaam in de kop (Joost 26-12-2026: "de naam van de list past er al snel niet meer op").
+ * Past hij op één regel, dan staat hij er groot, zoals altijd. Past hij niet, dan gaat hij naar twee
+ * kleinere regels in hetzelfde vak: de kop blijft even hoog en er hoeft geen knop voor weg. We METEN of hij
+ * past (een onzichtbare kopie op volle grootte) in plaats van letters te tellen: het lettertype verschilt per
+ * thema en het vak is op een tablet breder dan op een telefoon.
+ */
+function KopNaam({ naam, children }: { naam: string; children?: React.ReactNode }): React.JSX.Element {
+  const vak = useRef<HTMLSpanElement | null>(null);
+  const maat = useRef<HTMLSpanElement | null>(null);
+  const [krap, setKrap] = useState(false);
+  useLayoutEffect(() => {
+    const meet = () => {
+      if (vak.current && maat.current) setKrap(maat.current.offsetWidth > vak.current.clientWidth + 0.5);
+    };
+    meet();
+    const kijker = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(meet) : null;
+    if (vak.current) kijker?.observe(vak.current);
+    // Het weblettertype kan na de eerste meting pas binnenkomen en is breder dan de terugval.
+    void document.fonts?.ready.then(meet);
+    return () => kijker?.disconnect();
+  }, [naam]);
+  const letter: React.CSSProperties = { fontFamily: towFont.display, fontWeight: 700, color: TOW.ink };
+  return (
+    <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+    <span ref={vak} title={naam} style={{ position: 'relative', display: 'block', minWidth: 0, overflow: 'hidden' }}>
+      <span ref={maat} aria-hidden style={{ ...letter, fontSize: 15.5, position: 'absolute', left: 0, top: 0, whiteSpace: 'nowrap', visibility: 'hidden', pointerEvents: 'none' }}>{naam}</span>
+      <span
+        data-kop-naam={krap ? 'twee' : 'een'}
+        style={krap
+          ? { ...letter, fontSize: 11, lineHeight: 1.04, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', overflowWrap: 'anywhere' }
+          : { ...letter, fontSize: 15.5, lineHeight: 1, display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
+      >
+        {naam}
+      </span>
+    </span>
+      {/* De regel eronder: plek in de rij, leger, compositie en game mode. In de krappe stand iets kleiner,
+          zodat twee naamregels en deze regel samen binnen het vak van 36px blijven. */}
+      <span
+        style={{
+          ...eb, fontSize: krap ? 7 : 7.5, letterSpacing: '0.18em', lineHeight: 1, marginTop: krap ? 1 : 2,
+          color: TOW.muted, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+        }}
+      >
+        {children}
+      </span>
+    </span>
+  );
+}
+
 /** Hoe ver elke lijst gescrold stond, zolang de app open is (26-12-2026). Bij heen en weer vegen tussen
  *  twee lijsten zie je dan dezelfde sectie terug, en dat is wat vergelijken bruikbaar maakt. */
 const scrollPerLijst = new Map<string, number>();
@@ -312,29 +362,14 @@ export function RosterScreen(props: {
               } : {}),
             }}
           >
-            <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-              <span
-                style={{
-                  fontFamily: towFont.display, fontWeight: 700, fontSize: 15.5, lineHeight: 1,
-                  color: TOW.ink, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
-                }}
-              >
-                {list?.name || 'Untitled list'}
-              </span>
-              <span
-                style={{
-                  ...eb, fontSize: 7.5, letterSpacing: '0.18em', lineHeight: 1, marginTop: 2,
-                  color: TOW.muted, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
-                }}
-              >
-                {wissel && wissel.totaal > 1 && (
-                  <span title="Swipe the header left or right to switch lists" style={{ color: TOW.goldDeep }}>
-                    {wissel.positie}/{wissel.totaal}{' · '}
-                  </span>
-                )}
-                {[labels?.faction, labels?.composition, labels?.rule].filter(Boolean).join(' · ')}
-              </span>
-            </span>
+            <KopNaam naam={list?.name || 'Untitled list'}>
+              {wissel && wissel.totaal > 1 && (
+                <span title="Swipe the header left or right to switch lists" style={{ color: TOW.goldDeep }}>
+                  {wissel.positie}/{wissel.totaal}{' · '}
+                </span>
+              )}
+              {[labels?.faction, labels?.composition, labels?.rule].filter(Boolean).join(' · ')}
+            </KopNaam>
             {onEditList && (
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={TOW.goldDeep} strokeWidth="2" aria-hidden="true" style={{ flexShrink: 0 }}>
                 <circle cx="12" cy="12" r="3.2" />
