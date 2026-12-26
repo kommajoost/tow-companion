@@ -1,6 +1,7 @@
-// Vegen over de kop van een lijst = naar de vorige of volgende lijst (Joost 26-12-2026: "zoals Chrome dat je
-// over de header swipet om naar volgende of vorige te gaan"). Alleen op de kop: de roster eronder scrolt
-// verticaal en de schermrand is van het terug-gebaar van de telefoon, dus daar mag dit niet meedoen.
+// Vegen over de kop van een open lijst (Joost 26-12-2026: "zoals Chrome dat je over de header swipet om naar
+// volgende of vorige te gaan"). Opzij = vorige of volgende lijst, omlaag = terug naar het overzicht, net als
+// de werkbalk van Chrome. Alleen op de kop: de roster eronder scrolt verticaal en de schermrand is van het
+// terug-gebaar van de telefoon, dus daar mag dit niet meedoen. Omhoog kan niet: de kop zit al bovenaan.
 import { useRef, useState } from 'react';
 import type React from 'react';
 
@@ -16,28 +17,30 @@ export interface LijstWissel {
   binnen?: 1 | -1 | 0;
 }
 
-/** Vanaf hier telt een veeg als "wissel". Ruim boven een onvaste tik, ruim onder een halve schermbreedte. */
+/** Vanaf hier telt een veeg. Ruim boven een onvaste tik, ruim onder een halve schermbreedte. */
 const DREMPEL = 56;
-/** Zoveel moet de vinger bewegen voor we kiezen tussen horizontaal (vegen) en verticaal (scrollen). */
+/** Zoveel moet de vinger bewegen voor we kiezen tussen opzij en omlaag. */
 const SPELING = 10;
 
 export interface KopVegen {
-  /** Hoe ver de kop nu meebeweegt met de vinger, in px (0 = in rust). */
+  /** Hoe ver het scherm nu meebeweegt met de vinger, in px (0 = in rust). Nooit allebei tegelijk. */
   dx: number;
-  /** Op het element zetten waar je over veegt. Leeg als er niets te wisselen valt. */
+  dy: number;
+  /** Op het element zetten waar je over veegt. Leeg als er niets te vegen valt. */
   kop: React.HTMLAttributes<HTMLElement>;
 }
 
-export function useKopVegen(wissel: LijstWissel | undefined): KopVegen {
-  const [dx, setDx] = useState(0);
+export function useKopVegen(wissel: LijstWissel | undefined, omlaag?: () => void): KopVegen {
+  const [d, setD] = useState({ dx: 0, dy: 0 });
   const start = useRef<{ x: number; y: number; as: 'h' | 'v' | null } | null>(null);
-  const laatsteDx = useRef(0);
+  const laatste = useRef({ x: 0, y: 0 });
   const geveegdOp = useRef(0);
-  if (!wissel || wissel.totaal < 2) return { dx: 0, kop: {} };
+  const opzij = wissel && wissel.totaal > 1 ? wissel : null;
+  if (!opzij && !omlaag) return { dx: 0, dy: 0, kop: {} };
 
-  const klaar = () => { start.current = null; laatsteDx.current = 0; setDx(0); };
+  const klaar = () => { start.current = null; laatste.current = { x: 0, y: 0 }; setD({ dx: 0, dy: 0 }); };
   return {
-    dx,
+    ...d,
     kop: {
       onTouchStart: (e) => {
         if (e.touches.length !== 1) { klaar(); return; }
@@ -49,21 +52,23 @@ export function useKopVegen(wissel: LijstWissel | undefined): KopVegen {
         const x = e.touches[0].clientX - s.x;
         const y = e.touches[0].clientY - s.y;
         if (!s.as && Math.max(Math.abs(x), Math.abs(y)) > SPELING) s.as = Math.abs(x) > Math.abs(y) * 1.2 ? 'h' : 'v';
-        if (s.as !== 'h') return;
-        // Aan het eind van de rij geeft de kop nog een klein beetje mee: je voelt dat er niets meer komt.
-        const kan = x < 0 ? wissel.volgende : wissel.vorige;
-        laatsteDx.current = x;
-        setDx(kan ? x : x * 0.18);
+        laatste.current = { x, y };
+        if (s.as === 'h' && opzij) {
+          // Aan het eind van de rij geeft de kop nog een klein beetje mee: je voelt dat er niets meer komt.
+          setD({ dx: (x < 0 ? opzij.volgende : opzij.vorige) ? x : x * 0.18, dy: 0 });
+        } else if (s.as === 'v' && omlaag) {
+          setD({ dx: 0, dy: Math.max(0, y) * 0.6 });
+        }
       },
       onTouchEnd: () => {
         const s = start.current;
-        const x = laatsteDx.current;
+        const { x, y } = laatste.current;
         klaar();
-        if (s?.as !== 'h') return;
+        if (!s?.as) return;
         // Ook een veeg die net te kort was mag de tik eronder (lijstinstellingen) niet afvuren.
         geveegdOp.current = Date.now();
-        if (Math.abs(x) < DREMPEL) return;
-        (x < 0 ? wissel.volgende : wissel.vorige)?.();
+        if (s.as === 'h' && opzij && Math.abs(x) >= DREMPEL) (x < 0 ? opzij.volgende : opzij.vorige)?.();
+        else if (s.as === 'v' && omlaag && y >= DREMPEL) omlaag();
       },
       onTouchCancel: klaar,
       onClickCapture: (e) => {

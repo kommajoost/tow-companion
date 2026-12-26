@@ -138,13 +138,14 @@ export function RosterScreen(props: {
    *  zolang hij open staat — anders dan `highlightUid`, dat alleen de laatste wijziging aanwijst. Op
    *  de telefoon blijft hij leeg: daar ligt het optiescherm óver de roster en is er niets te markeren. */
   selectedUid?: string;
-  /** Vegen over de kop naar de vorige/volgende lijst, plus "3/7" onder de naam. Weglaten = geen van beide. */
+  /** Vegen over de kop naar de vorige/volgende lijst, plus "3/7" onder de naam. Weglaten = geen van beide.
+   *  Omlaag vegen over de kop gaat altijd terug naar het overzicht (`onBack`). */
   wissel?: LijstWissel;
   /** Sleutel waaronder de scrollstand van deze lijst wordt onthouden. */
   lijstId?: string;
 }): React.JSX.Element {
   const { ctx, rows, onBack, onAddUnit, onSelectUnit, onDuplicate, onRemove, onResolve, highlightUid, onEditList, onExport, onPdf, pdfBezig, selectedUid, wissel, lijstId } = props;
-  const vegen = useKopVegen(wissel);
+  const vegen = useKopVegen(wissel, onBack);
   const { derived, labels, list } = ctx;
 
   // LONG-PRESS ACTIONS — chosen shape and why.
@@ -247,8 +248,9 @@ export function RosterScreen(props: {
         display: 'flex', flexDirection: 'column', overflow: 'hidden',
         background: TOW.bg, color: TOW.parch,
         // De hele lijst schuift mee met de vinger op de kop; loslaten zonder wissel veert terug.
-        transform: vegen.dx ? `translateX(${vegen.dx}px)` : undefined,
-        transition: vegen.dx ? 'none' : 'transform 180ms ease-out',
+        transform: vegen.dx ? `translateX(${vegen.dx}px)` : vegen.dy ? `translateY(${vegen.dy}px)` : undefined,
+        opacity: vegen.dy ? Math.max(0.55, 1 - vegen.dy / 260) : undefined,
+        transition: vegen.dx || vegen.dy ? 'none' : 'transform 180ms ease-out, opacity 180ms ease-out',
       }}
     >
       {/* ═══════════════ header — exactly 74px, band or no band ═══════════════
@@ -264,7 +266,9 @@ export function RosterScreen(props: {
         style={{
           flexShrink: 0, height: BUILDER.headerH, boxSizing: 'border-box',
           padding: `12px ${BUILDER.gutter}px 10px`, overflow: 'hidden',
-          touchAction: 'pan-y',
+          // De kop scrolt zelf niet: alle gebaren die hier beginnen zijn van ons (ook omlaag, dus geen
+          // pull-to-refresh van de browser erdoorheen).
+          touchAction: 'none',
           background: `linear-gradient(180deg, ${TOW.paper2}, ${TOW.leatherDark})`,
           borderBottom: `1px solid ${TOW.lineStrong}`,
         }}

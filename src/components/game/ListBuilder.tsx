@@ -930,13 +930,14 @@ export function ListBuilder() {
   };
 
   // DE VOLGORDE VAN HET OVERZICHT, als één rij (26-12-2026). Vegen over de kop van een open lijst loopt
-  // hierlangs: eerst wat in het campagnekader staat, dan de secties zoals het overzicht ze nu toont. Ook
-  // lijsten in een ingeklapte map doen mee, anders zou je er met vegen nooit bij kunnen.
+  // hierlangs: de secties zoals het overzicht ze nu toont. Ook lijsten in een ingeklapte map doen mee,
+  // anders zou je er met vegen nooit bij kunnen. De campagnelijst NIET (Joost 26-12-2026: "Campaignlijst
+  // hoeft er niet bij"): die staat in zijn eigen kader en hoort niet tussen de lijsten die je vergelijkt.
   const secties = ordening === 'faction' ? perFactie().map((x) => x.ls)
     : ordening === 'points' ? perPunten().map((x) => x.ls)
     : groups.length === 0 ? [ungrouped]
     : [...groups.map((g) => listsInGroup(g.id)), ungrouped];
-  const volgorde = [...lists.filter((l) => inKader.has(l.id)), ...secties.flat()];
+  const volgorde = secties.flat();
   const wisselVoor = (id: string): LijstWissel | undefined => {
     const i = volgorde.findIndex((l) => l.id === id);
     if (i < 0 || volgorde.length < 2) return undefined;
@@ -962,7 +963,6 @@ export function ListBuilder() {
           fase={campagne.fase}
           cap={campagne.puntenCap}
           onBack={() => setActiveId(null)}
-          wissel={wisselVoor(active.id)}
           onDuplicate={() => duplicateAsPlain(active)}
           onVersterking={() => maakVersterking(active)}
           versterkingPunten={helftVan(battleGrootteVan(active))}
