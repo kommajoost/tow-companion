@@ -11,9 +11,9 @@
 //                  "catalogue still loading" window (`itemsData === undefined`) is a non-event here
 //                  — the screen renders `rows` as handed to it and `opts` cannot be damaged.
 //
-// LAYOUT — three bands in one column: a fixed 74px header, the body (THE ONLY scroll container) and
+// LAYOUT — three bands in one column: a fixed 62px header, the body (THE ONLY scroll container) and
 // a fixed 63px footer. The over-budget warning band is a SIBLING between header and body, never a
-// child of the header and never an inserted card, so the header stays exactly 74px whether or not
+// child of the header and never an inserted card, so the header stays exactly 62px whether or not
 // anything is wrong (acceptance criterion 6).
 //
 // No statline appears on this screen (`StatStrip` is intentionally not imported): the roster row is
@@ -24,7 +24,7 @@ import { TOW, towFont, engraved } from '../../design/tow';
 import { useBackClose } from '../../lib/backStack';
 import { useKopVegen, type LijstWissel } from '../../lib/kopVegen';
 import type { Category } from '../../lib/owbBuilder';
-import { BudgetBar, BUILDER, fmt, SectionHeader, UnitRow, type BudgetSegment } from './primitives';
+import { BUILDER, fmt, SectionHeader, UnitRow, type BudgetSegment } from './primitives';
 import type { BuilderCtx, RosterRow } from './types';
 
 const eb = engraved as React.CSSProperties; // Cinzel 600 · uppercase · letterSpacing .22em
@@ -57,18 +57,14 @@ const SHORT_LABEL: Record<BudgetSegment['key'], string> = {
   characters: 'Chr', core: 'Core', special: 'Spec', rare: 'Rare',
 };
 
-/** De twee actieknoppen in rij 1 van de header (Share en PDF), in één stijl zodat ze als paar lezen.
+/** De knoppen in rij 1 van de header (terug naar de lijsten, en delen), in één stijl.
  *
- *  36px raakvlak, teruggetrokken tot een 24px layout-voetafdruk met negatieve marges — dezelfde
- *  behandeling als de terugknop ernaast. Zonder dat rekt zo'n knop rij 1 van 24 naar 36px op, loopt
- *  de header 15px over z'n vaste 74px heen en snijdt `overflow: hidden` de categorie-totalen
- *  doormidden: op een smal scherm lijkt het dan alsof de waarschuwingsband eroverheen ligt (Joost,
- *  17-08). Er staan er nu TWEE naast elkaar, dus ook horizontaal een beetje negatief (-3px): de
- *  rij heeft een gap van 10px, dus tussen de twee knoppen blijft 4px licht over — bij -6px zouden
- *  de randen elkaar 2px overlappen. Samen kosten ze zo 60px in plaats van 82px.
+ *  36px raakvlak, teruggetrokken tot een 24px layout-voetafdruk met negatieve marges. Zonder dat rekt
+ *  zo'n knop rij 1 van 24 naar 36px op, loopt de header over z'n vaste hoogte heen en snijdt
+ *  `overflow: hidden` de categorie-totalen doormidden: op een smal scherm lijkt het dan alsof de
+ *  waarschuwingsband eroverheen ligt (Joost, 17-08).
  *
- *  Goud met een rand, want een kaal pijltje in `TOW.faint` las niet als knop (Joost, 09-09). De
- *  MAAT blijft gelijk aan de oude enkele knop, dus de 74px staat nog. */
+ *  Goud met een rand, want een kaal pijltje in `TOW.faint` las niet als knop (Joost, 09-09). */
 const KOP_KNOP: React.CSSProperties = {
   flexShrink: 0, width: 36, height: 36, padding: 0,
   margin: '-6px -3px',
@@ -110,18 +106,24 @@ const TYPED_COUNTERPART: readonly RegExp[] = [
 
 /**
  * De lijstnaam in de kop (Joost 26-12-2026: "de naam van de list past er al snel niet meer op").
- * Past hij op één regel, dan staat hij er groot, zoals altijd. Past hij niet, dan gaat hij naar twee
- * kleinere regels in hetzelfde vak: de kop blijft even hoog en er hoeft geen knop voor weg. We METEN of hij
- * past (een onzichtbare kopie op volle grootte) in plaats van letters te tellen: het lettertype verschilt per
- * thema en het vak is op een tablet breder dan op een telefoon.
+ * Past hij op één regel, dan staat hij er groot, zoals altijd. Scheelt het weinig, dan blijft hij op één
+ * regel maar iets kleiner. Past ook dat niet, dan gaat hij naar twee kleine regels in hetzelfde vak: de kop
+ * blijft even hoog. We METEN of hij past (een onzichtbare kopie op volle grootte) in plaats van letters te
+ * tellen: het lettertype verschilt per thema en het vak is op een tablet breder dan op een telefoon.
  */
+const GROOT = 15.5, KLEIN = 13;
 function KopNaam({ naam, children }: { naam: string; children?: React.ReactNode }): React.JSX.Element {
   const vak = useRef<HTMLSpanElement | null>(null);
   const maat = useRef<HTMLSpanElement | null>(null);
-  const [krap, setKrap] = useState(false);
+  /** 0 = past groot, 1 = past op één regel als hij iets kleiner is, 2 = twee regels. */
+  const [stand, setStand] = useState<0 | 1 | 2>(0);
+  const krap = stand === 2;
   useLayoutEffect(() => {
     const meet = () => {
-      if (vak.current && maat.current) setKrap(maat.current.offsetWidth > vak.current.clientWidth + 0.5);
+      if (!vak.current || !maat.current) return;
+      // De maat-kopie staat op 15.5px; op 13px is dezelfde tekst 13/15.5 zo breed.
+      const breed = maat.current.offsetWidth, ruimte = vak.current.clientWidth + 0.5;
+      setStand(breed <= ruimte ? 0 : breed * (KLEIN / GROOT) <= ruimte ? 1 : 2);
     };
     meet();
     const kijker = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(meet) : null;
@@ -134,12 +136,13 @@ function KopNaam({ naam, children }: { naam: string; children?: React.ReactNode 
   return (
     <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
     <span ref={vak} title={naam} style={{ position: 'relative', display: 'block', minWidth: 0, overflow: 'hidden' }}>
-      <span ref={maat} aria-hidden style={{ ...letter, fontSize: 15.5, position: 'absolute', left: 0, top: 0, whiteSpace: 'nowrap', visibility: 'hidden', pointerEvents: 'none' }}>{naam}</span>
+      <span ref={maat} aria-hidden style={{ ...letter, fontSize: GROOT, position: 'absolute', left: 0, top: 0, whiteSpace: 'nowrap', visibility: 'hidden', pointerEvents: 'none' }}>{naam}</span>
       <span
-        data-kop-naam={krap ? 'twee' : 'een'}
+        data-kop-naam={stand === 2 ? 'twee' : stand === 1 ? 'klein' : 'een'}
         style={krap
           ? { ...letter, fontSize: 11, lineHeight: 1.04, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', overflowWrap: 'anywhere' }
-          : { ...letter, fontSize: 15.5, lineHeight: 1, display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
+          // Regelhoogte in px, zodat de regel eronder niet verspringt tussen groot en iets kleiner.
+          : { ...letter, fontSize: stand === 1 ? KLEIN : GROOT, lineHeight: `${GROOT}px`, display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
       >
         {naam}
       </span>
@@ -172,15 +175,11 @@ export function RosterScreen(props: {
   onRemove: (uid: string) => void;
   onResolve?: () => void;
   highlightUid?: string;
-  /** Opent de deel-sheet (klembord / .txt). Op een telefoon was er geen enkele ingang: de knop
-   *  bestond alleen in de desktop-topbar, terwijl je je lijst juist op je telefoon bij je hebt. */
+  /** Opent de deel-sheet (deel-link, PDF, klembord, .txt). Op een telefoon was er geen enkele ingang:
+   *  de knop bestond alleen in de desktop-topbar, terwijl je je lijst juist op je telefoon bij je hebt.
+   *  De PDF had tot 26-12-2026 een eigen knop ernaast; die zit nu in de sheet, zodat de lijstnaam de
+   *  ruimte krijgt (Joost: "die pdf export kan ook wel bij de deelknop in"). */
   onExport?: () => void;
-  /** Maakt de PDF en start de download. Eigen knop naast Share, want het is een andere handeling:
-   *  delen levert tekst op, dit levert een bestand op (Joost, 09-09). */
-  onPdf?: () => void;
-  /** Staat de PDF nog te bouwen? Dan is de knop uit en half doorzichtig, zodat een tweede tik geen
-   *  tweede download start. */
-  pdfBezig?: boolean;
   /** Opens the container's list-settings sheet (rename, army composition). Without it the header
    *  title is inert text, exactly as it was before. */
   onEditList?: () => void;
@@ -194,7 +193,7 @@ export function RosterScreen(props: {
   /** Sleutel waaronder de scrollstand van deze lijst wordt onthouden. */
   lijstId?: string;
 }): React.JSX.Element {
-  const { ctx, rows, onBack, onAddUnit, onSelectUnit, onDuplicate, onRemove, onResolve, highlightUid, onEditList, onExport, onPdf, pdfBezig, selectedUid, wissel, lijstId } = props;
+  const { ctx, rows, onBack, onAddUnit, onSelectUnit, onDuplicate, onRemove, onResolve, highlightUid, onEditList, onExport, selectedUid, wissel, lijstId } = props;
   const vegen = useKopVegen(wissel, onBack);
   const { derived, labels, list } = ctx;
 
@@ -248,11 +247,6 @@ export function RosterScreen(props: {
     [derived.categoryTotals],
   );
 
-  const segments = useMemo<BudgetSegment[]>(
-    () => SPEC_KEYS.map((key) => ({ key, points: totalFor.get(key)?.points ?? 0 })),
-    [totalFor],
-  );
-
   const bandMessages = useMemo(() => {
     const out: string[] = [];
     const seen = new Set<string>();
@@ -303,13 +297,10 @@ export function RosterScreen(props: {
         transition: vegen.dx || vegen.dy ? 'none' : 'transform 180ms ease-out, opacity 180ms ease-out',
       }}
     >
-      {/* ═══════════════ header — exactly 74px, band or no band ═══════════════
-          Vertical budget, for the record: 12 (pad) + 24 (row 1: 15.5/16 + 1 + 7.5/7) + 11 (gap)
-          + 5 (bar) + 6 (gap) + 9 (row 3) = 67, inside a fixed 74px border-box. The spec's own
-          numbers over-book the box — its 12/10 paddings plus its 11+6 gaps leave 30px for two text
-          rows that need ~33 — so the HEIGHT wins (it is hard, and the 12-row body budget is measured
-          against it) and the effective bottom padding lands at ~7px instead of 10px. Nothing is
-          clipped: content is laid out from the top and ends 7px above the bottom edge. */}
+      {/* ═══════════════ header — exactly `BUILDER.headerH` (62px), band or no band ═══════════════
+          Vertical budget: 12 (pad) + 24 (row 1; de knoppen steken daar 6px onder uit) + 11 (gap)
+          + 9 (category totals) = 56, inside a fixed 62px border-box. Tot 26-12-2026 stond er een
+          budgetbalk tussen en was de kop 74px. */}
       <div
         {...vegen.kop}
         {...(wissel && wissel.totaal > 1 ? { 'data-lijst-kop': `${wissel.positie}/${wissel.totaal}` } : {})}
@@ -327,7 +318,7 @@ export function RosterScreen(props: {
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
           {/* TERUG NAAR DE LIJSTEN (Joost 25-10-2026: "de terugknop is niet zo duidelijk"). Was een los
               "‹"-tekentje zonder rand, dat je makkelijk voor versiering hield. Nu hetzelfde soort knop als
-              delen en PDF ernaast: een vlak met een pijl, en het woord eronder zodat je niet hoeft te raden
+              delen ernaast: een vlak met een pijl, en het woord eronder zodat je niet hoeft te raden
               waar hij heen gaat. */}
           <button
             type="button"
@@ -378,55 +369,24 @@ export function RosterScreen(props: {
             )}
           </span>
 
-          {/* Share en PDF — twee glyphs naast de punten, want de titel is al de weg naar de
-              instellingen en tekstknoppen passen niet in een 74px-header.
-              APART, niet één knop met een menu: delen levert TEKST op (klembord/.txt), PDF levert
-              een BESTAND op. Dat zijn twee handelingen, en de PDF is de handeling die het vaakst
-              gevraagd wordt — die hoort niet twee tikken diep te liggen (Joost, 09-09).
-              Verschillende pijlen dus ook: omhoog-uit-een-bakje = delen, omlaag-in-een-bakje =
-              downloaden. Twee dezelfde pijltjes naast elkaar zeggen niets. */}
+          {/* Delen: één glyph naast de punten. De PDF zit sinds 26-12-2026 in het deelscherm, bovenaan. */}
           {onExport && (
             <button
               type="button"
               onClick={onExport}
-              aria-label="Share this list"
-              title="Share this list"
+              aria-label="Share this list or save it as PDF"
+              title="Share or save as PDF"
               style={KOP_KNOP}
             >
               {/* Het bekende deel-icoon: drie verbonden bolletjes. Het oude pijltje-uit-een-bakje
                   las als "exporteren" (Joost, 22-11-2026: "Export knop kan beter de herkenbare
-                  share knop hebben"). De PDF-knop houdt zijn pijl omlaag. */}
+                  share knop hebben"). */}
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
                 <circle cx="18" cy="5" r="2.6" />
                 <circle cx="6" cy="12" r="2.6" />
                 <circle cx="18" cy="19" r="2.6" />
                 <path d="M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4" strokeLinecap="round" />
               </svg>
-            </button>
-          )}
-
-          {onPdf && (
-            <button
-              type="button"
-              onClick={onPdf}
-              disabled={pdfBezig}
-              aria-label={pdfBezig ? 'Building the PDF' : 'Save as PDF'}
-              aria-busy={pdfBezig || undefined}
-              title={pdfBezig ? 'Building the PDF…' : 'Save as PDF'}
-              style={{
-                ...KOP_KNOP,
-                cursor: pdfBezig ? 'default' : 'pointer',
-                opacity: pdfBezig ? 0.5 : 1,
-              }}
-            >
-              {/* Pijl + het woord eronder. De letters zijn klein (6.5px) maar ze passen binnen de
-                  36px en ze zijn het waard: "PDF" is precies wat je zoekt, en een pijl alleen laat
-                  je gokken welke van de twee knoppen het is. */}
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-                <path d="M12 3v12m0 0l-4-4m4 4l4-4" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" strokeLinecap="round" />
-              </svg>
-              <span aria-hidden style={{ ...eb, fontSize: 6.5, letterSpacing: '0.1em', lineHeight: 1 }}>PDF</span>
             </button>
           )}
 
@@ -470,17 +430,11 @@ export function RosterScreen(props: {
           />
         </div>
 
-        {/* ── row 2: the budget bar, 11px below row 1 ── */}
-        <div style={{ marginTop: 11 }}>
-          {/* Always the REAL total: BudgetBar draws its hatched overage tail itself as soon as
-              total > cap, which is exactly the spec-2c bar state. */}
-          <BudgetBar segments={segments} cap={cap} total={derived.totalPoints} height={5} />
-        </div>
-
-        {/* ── row 3: the four category totals, 6px below the bar ── */}
+        {/* ── row 2: the four category totals. Het gekleurde balkje dat hier tussen stond is weg (Joost
+            26-12-2026: "dat balkje met die kleuren en verdeling is niet relevant"); de getallen zeggen het al. ── */}
         <div
           style={{
-            marginTop: 6, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
+            marginTop: 11, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
             gap: 6,
           }}
         >

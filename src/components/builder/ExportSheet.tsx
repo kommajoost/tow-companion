@@ -46,7 +46,7 @@ const kortDatum = (iso: string): string => {
 };
 
 export function ExportSheet({
-  rows, meta, statsFor, lijst, onClose,
+  rows, meta, statsFor, lijst, onPdf, pdfBezig, onClose,
 }: {
   rows: ExportRow[];
   meta: ExportMeta;
@@ -55,6 +55,12 @@ export function ExportSheet({
    *  (bv. een lijst die nog niet is opgeslagen), dan verdwijnt het deel-blok en blijven klembord en
    *  .txt gewoon werken. */
   lijst?: DeelbareLijst;
+  /** Maakt de PDF en start de download. Staat bovenaan de sheet: het is de uitgang die het vaakst
+   *  gevraagd wordt, en je hoeft er dus niet voor te scrollen (Joost 26-12-2026: de losse PDF-knop in
+   *  de kop mocht hierheen). Ontbreekt hij, dan is er geen PDF-knop. */
+  onPdf?: () => void;
+  /** Staat de PDF nog te bouwen? Dan is de knop uit, zodat een tweede tik geen tweede download start. */
+  pdfBezig?: boolean;
   onClose: () => void;
 }): React.JSX.Element {
   const [listType, setListType] = useState<ListType>('regular');
@@ -221,6 +227,28 @@ export function ExportSheet({
           </div>
           <button onClick={close} aria-label="Close" className="m-press" style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 22, lineHeight: 1, color: TOW.muted, padding: '0 4px' }}>×</button>
         </div>
+
+        {/* ── PDF ── Los van de tekst-opties hieronder: die veranderen de PDF niet. */}
+        {onPdf && (
+          <button
+            type="button"
+            data-deel-pdf
+            onClick={onPdf}
+            disabled={pdfBezig}
+            aria-busy={pdfBezig || undefined}
+            style={{
+              ...knopPrimair, flexShrink: 0, marginBottom: 12,
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 9,
+              cursor: pdfBezig ? 'default' : 'pointer', opacity: pdfBezig ? 0.6 : 1,
+            }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={TOW.goldDeep} strokeWidth="1.9" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" strokeLinecap="round" />
+            </svg>
+            {pdfBezig ? 'Building the PDF…' : 'Save as PDF'}
+          </button>
+        )}
 
         {/* ── Deel-code ──────────────────────────────────────────────────────────────────────────
             Bovenaan, in een eigen omlijst blok: dit is een ANDER soort delen dan de twee eronder.

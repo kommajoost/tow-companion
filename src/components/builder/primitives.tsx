@@ -27,7 +27,7 @@ export const BUILDER = {
   gutter: 14,          // links/rechts overal
   rowH: 44,            // UnitRow (2 regels, 7px verticale padding)
   compactH: 30,        // CompactRow (1 regel)
-  headerH: 74,         // roster-header
+  headerH: 62,         // roster-header (was 74 met de budgetbalk erin, tot 26-12-2026)
   footerH: 63,         // incl. 16px safe-area
   radius: { frame: 28, button: 9, chip: 8, pill: 99, check: 4 },
   control: { stepper: 30, back: 34, chip: 26, primary: 38 },

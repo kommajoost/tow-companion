@@ -47,7 +47,7 @@ import {
 } from '../../lib/owbBuilder';
 import { planPromotion, promotionTargets, type PromotionTarget } from '../../lib/promotions';
 import { applyMountStatModifiers, mountStatModifiers } from '../../lib/mountModifiers';
-import { BUILDER, BudgetBar, fmt, HAIRLINE, SectionHeader, StatStrip, type BudgetSegment } from './primitives';
+import { BUILDER, fmt, HAIRLINE, SectionHeader, StatStrip } from './primitives';
 import type { BuilderCtx } from './types';
 import { useCampagnes, isCampagneLijst } from '../../lib/campaign';
 
@@ -741,12 +741,6 @@ export function UnitOptions(props: {
   const cap = ctx.list.points || 0;
   const listTotal = ctx.derived.totalPoints;
   const overCap = listTotal > cap;
-  const segments: BudgetSegment[] = [];
-  for (const t of ctx.derived.categoryTotals ?? []) {
-    if (t.key === 'characters' || t.key === 'core' || t.key === 'special' || t.key === 'rare') {
-      segments.push({ key: t.key, points: t.points });
-    }
-  }
 
   const effCat = unitCategoryFor(unit, ctx.list.composition, entry.cat);
   // De KOP is altijd het datasheet. De eigen naam van de speler staat in de naam-rij eronder, groot
@@ -1043,7 +1037,7 @@ export function UnitOptions(props: {
     }}>
       {/* ── header ─────────────────────────────────────────────────────────────────────────────── */}
       <div style={{ flexShrink: 0, background: TOW.panel2, borderBottom: `1px solid ${TOW.lineStrong}` }}>
-        {/* Army strip — list name, running budget bar, total. It is here because on a phone this screen
+        {/* Army strip — list name and total (de budgetbalk ertussen is weg, Joost 26-12-2026). It is here because on a phone this screen
             covers the whole app and the budget would otherwise be out of sight while you spend points.
             In the desktop inspector the top bar shows all three of those things a few hundred pixels
             up, so here it is pure repetition and it is dropped: 21px of a 176px header, spent saying
@@ -1055,12 +1049,9 @@ export function UnitOptions(props: {
           padding: `6px ${BUILDER.gutter}px`, borderBottom: `1px solid ${TOW.line}`,
         }}>
           <span style={{
-            ...eb, fontSize: 7.5, color: TOW.goldDeep, flexShrink: 0, maxWidth: 118,
+            ...eb, fontSize: 7.5, color: TOW.goldDeep, flex: 1, minWidth: 0,
             whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
           }}>{ctx.list.name}</span>
-          <span style={{ flex: 1, minWidth: 30, display: 'flex' }}>
-            <BudgetBar segments={segments} cap={cap} total={listTotal} height={4} />
-          </span>
           <span style={{
             fontFamily: towFont.serif, fontSize: 10.5, color: overCap ? TOW.gold : TOW.faint,
             fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', flexShrink: 0,

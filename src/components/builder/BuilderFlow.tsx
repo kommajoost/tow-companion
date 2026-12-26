@@ -917,8 +917,6 @@ export function BuilderFlow({
         onBack={onBack}
         onEditList={onEditArmyField ? () => onEditArmyField('composition') : undefined}
         onExport={() => setExportOpen(true)}
-        onPdf={onPdf ?? maakPdf}
-        pdfBezig={pdfBezig}
         onAddUnit={(category) => setScreen({ kind: 'picker', category })}
         onSelectUnit={(uid) => setScreen({ kind: 'options', uid })}
         onDuplicate={duplicateUnit}
@@ -1012,8 +1010,6 @@ export function BuilderFlow({
             onBack={verlaatLijst}
             onEditList={onEditArmyField ? () => onEditArmyField('composition') : undefined}
             onExport={() => setExportOpen(true)}
-            onPdf={onPdf ?? maakPdf}
-            pdfBezig={pdfBezig}
             onAddUnit={(category) => setScreen({ kind: 'picker', category })}
             onSelectUnit={(uid) => { setHighlightUid(undefined); setScreen({ kind: 'options', uid }); }}
             onDuplicate={duplicateUnit}
@@ -1075,12 +1071,14 @@ export function BuilderFlow({
           } satisfies ExportMeta}
           statsFor={statsFor}
           lijst={deelLijst}
+          onPdf={onPdf ?? maakPdf}
+          pdfBezig={pdfBezig}
           onClose={() => setExportOpen(false)}
         />
       )}
       {/* PDF-fout — zie `maakPdf` voor waarom dit een balkje is en geen toast of alert. Onderin en
           `position: fixed`, zodat hij in beide shells (telefoon én desktop) op dezelfde plek staat
-          zonder ergens een vaste hoogte te verstoren: de telefoon-header is precies 74px en de
+          zonder ergens een vaste hoogte te verstoren: de telefoon-header heeft een vaste hoogte en de
           desktop-topbar heeft z'n eigen meting. */}
       {pdfFout && (
         <div
