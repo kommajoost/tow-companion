@@ -28,16 +28,16 @@ export const raiderGoud = (beurten: number): number =>
   RAIDER_GOUD + RAIDER_PER_BEURT * Math.min(RAIDER_MAX_BEURTEN, Math.max(0, Math.floor(beurten)));
 
 /**
- * WAT TELT OP DEZE PLEK ALS OBJECTIVE VOOR DE RAIDER? Joost beslist dit nog. Vul hier per scenario een
- * korte Engelse omschrijving in (bijvoorbeeld 'the square, or the artefact'); hij verschijnt dan vanzelf
- * onder de raider-vraag, in het potje en in het rapport. Leeg = de tekst zegt alleen "an objective".
+ * WAT TELT OP DEZE PLEK ALS OBJECTIVE VOOR DE RAIDER? (akkoord Joost 26-12-2026) Dezelfde tabel staat in de
+ * campagnesite (site/src/data/duel.ts). De tekst verschijnt onder de raider-vraag, in het potje en in het
+ * rapport. NOG OPEN: 'ad-breakthrough' (The Phoenix Gate) heeft geen objective; leeg = de algemene zin.
  */
 export const RAIDER_OBJECTIVE: Record<string, string> = {
-  'act5-the-square': '',
-  'ad-loot-cart': '',
-  'ad-special-feature': '',
+  'act5-the-square': 'the square',
+  'ad-loot-cart': 'one of the two storage buildings',
+  'ad-special-feature': 'the Forge',
   'ad-breakthrough': '',
-  'ad-strategic': '',
+  'ad-strategic': 'one of the three markers',
 };
 
 export const VERBORGEN_TEKST = 'Hidden until the War phase.';
