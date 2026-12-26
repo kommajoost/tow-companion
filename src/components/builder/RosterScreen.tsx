@@ -19,9 +19,10 @@
 // No statline appears on this screen (`StatStrip` is intentionally not imported): the roster row is
 // a two-line summary, characteristics belong to the unit-options screen.
 
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { TOW, towFont, engraved } from '../../design/tow';
 import { useBackClose } from '../../lib/backStack';
+import { useKopVegen, type LijstWissel } from '../../lib/kopVegen';
 import type { Category } from '../../lib/owbBuilder';
 import { BudgetBar, BUILDER, fmt, SectionHeader, UnitRow, type BudgetSegment } from './primitives';
 import type { BuilderCtx, RosterRow } from './types';
@@ -107,6 +108,10 @@ const TYPED_COUNTERPART: readonly RegExp[] = [
   /: (?:below minimum|above maximum) size \(/,  // ← Violation 'unit-size' (identical wording, in fact)
 ];
 
+/** Hoe ver elke lijst gescrold stond, zolang de app open is (26-12-2026). Bij heen en weer vegen tussen
+ *  twee lijsten zie je dan dezelfde sectie terug, en dat is wat vergelijken bruikbaar maakt. */
+const scrollPerLijst = new Map<string, number>();
+
 export function RosterScreen(props: {
   ctx: BuilderCtx;
   rows: RosterRow[];              // AL gebouwd door de container — bouw ze niet zelf op
@@ -133,8 +138,13 @@ export function RosterScreen(props: {
    *  zolang hij open staat — anders dan `highlightUid`, dat alleen de laatste wijziging aanwijst. Op
    *  de telefoon blijft hij leeg: daar ligt het optiescherm óver de roster en is er niets te markeren. */
   selectedUid?: string;
+  /** Vegen over de kop naar de vorige/volgende lijst, plus "3/7" onder de naam. Weglaten = geen van beide. */
+  wissel?: LijstWissel;
+  /** Sleutel waaronder de scrollstand van deze lijst wordt onthouden. */
+  lijstId?: string;
 }): React.JSX.Element {
-  const { ctx, rows, onBack, onAddUnit, onSelectUnit, onDuplicate, onRemove, onResolve, highlightUid, onEditList, onExport, onPdf, pdfBezig, selectedUid } = props;
+  const { ctx, rows, onBack, onAddUnit, onSelectUnit, onDuplicate, onRemove, onResolve, highlightUid, onEditList, onExport, onPdf, pdfBezig, selectedUid, wissel, lijstId } = props;
+  const vegen = useKopVegen(wissel);
   const { derived, labels, list } = ctx;
 
   // LONG-PRESS ACTIONS — chosen shape and why.
@@ -156,6 +166,10 @@ export function RosterScreen(props: {
   useBackClose(actionUid !== null, closeActions);
 
   const bodyRef = useRef<HTMLDivElement | null>(null);
+  useLayoutEffect(() => {
+    const stand = lijstId ? scrollPerLijst.get(lijstId) : undefined;
+    if (stand && bodyRef.current) bodyRef.current.scrollTop = stand;
+  }, [lijstId]);
   // The total pulses (m-pop) when it changes, but not on mount (opening the roster is not a change)
   // and not when the magic-item data lands and the total is merely completed.
   const seenTotal = useRef<{ pts: number; items: boolean } | null>(null);
@@ -227,10 +241,14 @@ export function RosterScreen(props: {
 
   return (
     <div
+      className={wissel?.binnen === 1 ? 'm-veeg-rechts' : wissel?.binnen === -1 ? 'm-veeg-links' : undefined}
       style={{
         width: '100%', height: '100%', minHeight: 0, boxSizing: 'border-box',
         display: 'flex', flexDirection: 'column', overflow: 'hidden',
         background: TOW.bg, color: TOW.parch,
+        // De hele lijst schuift mee met de vinger op de kop; loslaten zonder wissel veert terug.
+        transform: vegen.dx ? `translateX(${vegen.dx}px)` : undefined,
+        transition: vegen.dx ? 'none' : 'transform 180ms ease-out',
       }}
     >
       {/* ═══════════════ header — exactly 74px, band or no band ═══════════════
@@ -241,9 +259,12 @@ export function RosterScreen(props: {
           against it) and the effective bottom padding lands at ~7px instead of 10px. Nothing is
           clipped: content is laid out from the top and ends 7px above the bottom edge. */}
       <div
+        {...vegen.kop}
+        {...(wissel && wissel.totaal > 1 ? { 'data-lijst-kop': `${wissel.positie}/${wissel.totaal}` } : {})}
         style={{
           flexShrink: 0, height: BUILDER.headerH, boxSizing: 'border-box',
           padding: `12px ${BUILDER.gutter}px 10px`, overflow: 'hidden',
+          touchAction: 'pan-y',
           background: `linear-gradient(180deg, ${TOW.paper2}, ${TOW.leatherDark})`,
           borderBottom: `1px solid ${TOW.lineStrong}`,
         }}
@@ -302,6 +323,11 @@ export function RosterScreen(props: {
                   color: TOW.muted, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
                 }}
               >
+                {wissel && wissel.totaal > 1 && (
+                  <span title="Swipe the header left or right to switch lists" style={{ color: TOW.goldDeep }}>
+                    {wissel.positie}/{wissel.totaal}{' · '}
+                  </span>
+                )}
                 {[labels?.faction, labels?.composition, labels?.rule].filter(Boolean).join(' · ')}
               </span>
             </span>
@@ -490,7 +516,10 @@ export function RosterScreen(props: {
       {/* ═══════════════ body — THE ONLY scroll container ═══════════════ */}
       <div
         ref={bodyRef}
-        onScroll={actionUid !== null ? closeActions : undefined}
+        onScroll={(e) => {
+          if (lijstId) scrollPerLijst.set(lijstId, e.currentTarget.scrollTop);
+          if (actionUid !== null) closeActions();
+        }}
         style={{
           flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden',
           WebkitOverflowScrolling: 'touch', boxSizing: 'border-box',

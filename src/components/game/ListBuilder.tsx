@@ -31,6 +31,7 @@ import { extraMountSleutels } from '../../lib/statSleutel';
 import { serverPunten } from '../../lib/renderedLists';
 import { helftVan, isVersterkingLijst, maakVersterkingLijst, versterkingBasis } from '../../lib/versterking';
 import { useAanraakSlepen } from './useAanraakSlepen';
+import type { LijstWissel } from '../../lib/kopVegen';
 
 const BASE = import.meta.env.BASE_URL;
 const eb = engraved as React.CSSProperties;
@@ -150,6 +151,14 @@ export function ListBuilder() {
   const [setupOpen, setSetupOpen] = useState(false);
   /** Open het instellingen-blad van de open lijst (naam + army composition). */
   const [instellingenOpen, setInstellingenOpen] = useState(false);
+  // Naar welke kant er net geveegd is: de nieuwe lijst schuift van die kant binnen. Kort daarna weer 0,
+  // anders speelt het binnenschuiven opnieuw elke keer dat je van een unit terugkomt op de roster.
+  const [veegRichting, setVeegRichting] = useState<1 | -1 | 0>(0);
+  useEffect(() => {
+    if (!veegRichting) return;
+    const t = setTimeout(() => setVeegRichting(0), 400);
+    return () => clearTimeout(t);
+  }, [veegRichting, activeId]);
   // De campagne(s) van het ingelogde account — bepaalt de band bovenaan en of een lijst op slot staat.
   const { actief: campagne } = useCampagnes();
   const sync = useListSync();
@@ -889,6 +898,55 @@ export function ListBuilder() {
     );
   }
 
+  // ── De indeling van "My lists": hier al, want de open lijst hieronder veegt langs dezelfde rij ──
+  const UNGROUPED = '__ungrouped__'; // synthetic section id for the Ungrouped drop target
+  const groupIds = new Set(groups.map((g) => g.id));
+  // MANUAL order = the `lists` array order (drag to reorder; new lists prepend via createListWith).
+  // DE CAMPAGNE-LIJST STAAT AL BOVENAAN (24-09-2026). CeledonPanel toont hem in zijn eigen kader --
+  // met dezelfde filter (isCampagneLijst op de ACTIEVE campagne) -- dus hem hieronder nog eens in
+  // "My lists" zetten is één lijst op twee plekken op hetzelfde scherm. Joost: "Laat de campaign list
+  // alleen bovenaan zien in het kader. niet ook nog eens in de lijst." Lijsten van een ANDERE campagne
+  // (wie er twee heeft) blijven gewoon staan: het kader laat die niet zien.
+  const inKader = new Set(campagneLijsten.map((l) => l.id));
+  // Ook de lijst die net als eerste campagnelijst is voorgesteld: die hoort al bij het kader.
+  if (eersteLijst && campagne && eersteLijst.key === campagne.key) inKader.add(eersteLijst.id);
+  const overzicht = lists.filter((l) => !inKader.has(l.id));
+
+  const listsInGroup = (gid: string) => overzicht.filter((l) => l.groupId === gid);
+  // Ungrouped = no/null groupId OR a groupId that no longer maps to an existing group.
+  const ungrouped = overzicht.filter((l) => !l.groupId || !groupIds.has(l.groupId));
+
+  const perFactie = () => {
+    const m = new Map<string, SavedList[]>();
+    for (const l of overzicht) { const k = l.army || '?'; if (!m.has(k)) m.set(k, []); m.get(k)!.push(l); }
+    return [...m.entries()].map(([slug, ls]) => ({ key: 'faction:' + slug, title: armyName(slug), ls }))
+      .sort((a, b) => a.title.localeCompare(b.title));
+  };
+  const perPunten = () => {
+    const m = new Map<number, SavedList[]>();
+    for (const l of overzicht) { const k = Number(l.points) || 0; if (!m.has(k)) m.set(k, []); m.get(k)!.push(l); }
+    return [...m.entries()].sort((a, b) => a[0] - b[0])
+      .map(([cap, ls]) => ({ key: 'points:' + cap, title: cap ? fmt(cap) + ' pts' : 'No points cap', ls }));
+  };
+
+  // DE VOLGORDE VAN HET OVERZICHT, als één rij (26-12-2026). Vegen over de kop van een open lijst loopt
+  // hierlangs: eerst wat in het campagnekader staat, dan de secties zoals het overzicht ze nu toont. Ook
+  // lijsten in een ingeklapte map doen mee, anders zou je er met vegen nooit bij kunnen.
+  const secties = ordening === 'faction' ? perFactie().map((x) => x.ls)
+    : ordening === 'points' ? perPunten().map((x) => x.ls)
+    : groups.length === 0 ? [ungrouped]
+    : [...groups.map((g) => listsInGroup(g.id)), ungrouped];
+  const volgorde = [...lists.filter((l) => inKader.has(l.id)), ...secties.flat()];
+  const wisselVoor = (id: string): LijstWissel | undefined => {
+    const i = volgorde.findIndex((l) => l.id === id);
+    if (i < 0 || volgorde.length < 2) return undefined;
+    const naar = (stap: 1 | -1) => {
+      const doel = volgorde[i + stap];
+      return doel ? () => { setVeegRichting(stap); setInstellingenOpen(false); setActiveId(doel.id); } : null;
+    };
+    return { positie: i + 1, totaal: volgorde.length, vorige: naar(-1), volgende: naar(1), binnen: veegRichting };
+  };
+
   // ── open list → the responsive builder (wait for that army's catalogue to load) ──
   if (active) {
     if (!activeCatalogue) return <div style={{ padding: 24, fontFamily: towFont.serif, color: TOW.muted }}>Loading the catalogue…</div>;
@@ -904,6 +962,7 @@ export function ListBuilder() {
           fase={campagne.fase}
           cap={campagne.puntenCap}
           onBack={() => setActiveId(null)}
+          wissel={wisselVoor(active.id)}
           onDuplicate={() => duplicateAsPlain(active)}
           onVersterking={() => maakVersterking(active)}
           versterkingPunten={helftVan(battleGrootteVan(active))}
@@ -945,11 +1004,16 @@ export function ListBuilder() {
     return (
       <>
       <BuilderFlow
+        // Per lijst een verse builder: na een veeg naar een andere lijst mag er geen open unit, picker of
+        // markering van de vorige blijven hangen.
+        key={active.id}
         list={active}
         name={active.name}
         onUpdate={updateActive}
         onSetName={setName}
         onBack={() => setActiveId(null)}
+        wissel={wisselVoor(active.id)}
+        lijstId={active.id}
         army={activeCatalogue}
         armySlug={active.army}
         statsFor={statsFor}
@@ -1156,24 +1220,7 @@ export function ListBuilder() {
     );
   }
 
-  // ── My lists ──
-  const UNGROUPED = '__ungrouped__'; // synthetic section id for the Ungrouped drop target
-  const groupIds = new Set(groups.map((g) => g.id));
-  // MANUAL order = the `lists` array order (drag to reorder; new lists prepend via createListWith).
-  // DE CAMPAGNE-LIJST STAAT AL BOVENAAN (24-09-2026). CeledonPanel toont hem in zijn eigen kader --
-  // met dezelfde filter (isCampagneLijst op de ACTIEVE campagne) -- dus hem hieronder nog eens in
-  // "My lists" zetten is één lijst op twee plekken op hetzelfde scherm. Joost: "Laat de campaign list
-  // alleen bovenaan zien in het kader. niet ook nog eens in de lijst." Lijsten van een ANDERE campagne
-  // (wie er twee heeft) blijven gewoon staan: het kader laat die niet zien.
-  const inKader = new Set(campagneLijsten.map((l) => l.id));
-  // Ook de lijst die net als eerste campagnelijst is voorgesteld: die hoort al bij het kader.
-  if (eersteLijst && campagne && eersteLijst.key === campagne.key) inKader.add(eersteLijst.id);
-  const overzicht = lists.filter((l) => !inKader.has(l.id));
-
-  const listsInGroup = (gid: string) => overzicht.filter((l) => l.groupId === gid);
-  // Ungrouped = no/null groupId OR a groupId that no longer maps to an existing group.
-  const ungrouped = overzicht.filter((l) => !l.groupId || !groupIds.has(l.groupId));
-
+  // ── My lists ── (de indeling zelf staat hierboven, bij `volgorde`)
   // One saved-list card. `sectionId` is the section it currently sits in (so a drop adopts that group).
   const renderCard = (l: SavedList, sectionId: string, sleepbaar = true) => {
     // Same sum as the builder — via `puntenVan`, so a Renegade composition is counted at ITS prices.
@@ -1307,19 +1354,6 @@ export function ListBuilder() {
       </div>
     );
   };
-  const perFactie = () => {
-    const m = new Map<string, SavedList[]>();
-    for (const l of overzicht) { const k = l.army || '?'; if (!m.has(k)) m.set(k, []); m.get(k)!.push(l); }
-    return [...m.entries()].map(([slug, ls]) => ({ key: 'faction:' + slug, title: armyName(slug), ls }))
-      .sort((a, b) => a.title.localeCompare(b.title));
-  };
-  const perPunten = () => {
-    const m = new Map<number, SavedList[]>();
-    for (const l of overzicht) { const k = Number(l.points) || 0; if (!m.has(k)) m.set(k, []); m.get(k)!.push(l); }
-    return [...m.entries()].sort((a, b) => a[0] - b[0])
-      .map(([cap, ls]) => ({ key: 'points:' + cap, title: cap ? fmt(cap) + ' pts' : 'No points cap', ls }));
-  };
-
   // Folder actions as quiet glyphs, not outlined buttons. Two bordered "Rename"/"Delete" pills sat in
   // every section header and out-shouted the folder name they belonged to — a divider should not be the
   // loudest thing between two lists.

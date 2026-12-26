@@ -1,6 +1,7 @@
 import { TOW, towFont, engraved } from '../../design/tow';
 import { findUnit, validate, type Category, type OwbArmy, type OwbUnit, type MagicItemsData, type ListEntry } from '../../lib/owbBuilder';
 import { COMPOSITION_RULES } from '../../lib/owbBuilder';
+import { useKopVegen, type LijstWissel } from '../../lib/kopVegen';
 import { VERSTERKING_OVERAL } from '../../lib/versterking';
 
 // EEN LIJST DIE JE ALLEEN MAG LEZEN. Twee gebruikers:
@@ -45,7 +46,7 @@ export interface LeesBanner {
 export function LockedListView({
   list, army, armyName, compName, itemsData, fase, cap, onBack, onDuplicate,
   onVersterking, versterkingPunten,
-  banner, backLabel = 'My lists', inhoud,
+  banner, backLabel = 'My lists', inhoud, wissel,
 }: {
   list: Lijst;
   army: OwbArmy;
@@ -71,7 +72,10 @@ export function LockedListView({
    *  (TegenLegerKaarten); band, kop en puntenregel blijven van dit scherm. Weglaten = het vertrouwde
    *  roster, dus de campagne-lock en de gedeelde lijst merken niets. */
   inhoud?: React.ReactNode;
+  /** Vegen over de bovenste regel naar de vorige/volgende lijst, zoals in de builder (26-12-2026). */
+  wissel?: LijstWissel;
 }) {
+  const vegen = useKopVegen(wissel);
   const getUnit = (c: Category, id: string): OwbUnit | undefined => findUnit(army, c, id); // alle categorieën, 22-09-2026
   const v = validate(list, getUnit, itemsData);
 
@@ -92,11 +96,16 @@ export function LockedListView({
   const cats = Array.from(new Set(list.entries.map((e) => e.cat)));
 
   return (
-    <div className="tow-field m-fade" style={{ height: '100%', overflowY: 'auto', color: TOW.ink }}>
+    <div className={`tow-field ${wissel?.binnen === 1 ? 'm-veeg-rechts' : wissel?.binnen === -1 ? 'm-veeg-links' : 'm-fade'}`}
+      style={{ height: '100%', overflowY: 'auto', color: TOW.ink,
+        transform: vegen.dx ? `translateX(${vegen.dx}px)` : undefined, transition: vegen.dx ? 'none' : 'transform 180ms ease-out' }}>
       <div style={{ maxWidth: 680, margin: '0 auto', padding: '14px 14px 48px' }}>
+        {/* De bovenste regel is de "kop" van dit scherm: terugknop links, en erover vegen wisselt van lijst. */}
+        <div {...vegen.kop} {...(wissel && wissel.totaal > 1 ? { 'data-lijst-kop': `${wissel.positie}/${wissel.totaal}` } : {})}
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, margin: '-14px -14px 0', padding: '14px 14px 12px', touchAction: 'pan-y' }}>
         <button onClick={onBack} style={{
           display: 'inline-flex', alignItems: 'center', gap: 6, border: 'none', background: 'transparent',
-          cursor: 'pointer', padding: 0, marginBottom: 12, color: TOW.muted,
+          cursor: 'pointer', padding: 0, color: TOW.muted,
           fontFamily: towFont.display, fontWeight: 600, fontSize: 13,
         }}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
@@ -104,6 +113,12 @@ export function LockedListView({
           </svg>
           {backLabel}
         </button>
+          {wissel && wissel.totaal > 1 && (
+            <span title="Swipe here left or right to switch lists" style={{ fontFamily: towFont.display, fontWeight: 600, fontSize: 12, color: TOW.goldDeep, fontVariantNumeric: 'tabular-nums' }}>
+              {wissel.positie}/{wissel.totaal}
+            </span>
+          )}
+        </div>
 
         <div style={{
           border: `1px solid ${TOW.goldDeep}`, borderRadius: 12, padding: '12px 14px',

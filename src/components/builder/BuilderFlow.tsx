@@ -33,6 +33,7 @@ import { makeTroopTypeLookup, makeUnitStrengthLookup } from '../../lib/troopType
 import { useCampagnes, groeiPlafonds, KRIMP_CAP, isCampagneLijst } from '../../lib/campaign';
 import { NaamDialoog } from '../game/NaamDialoog';
 import { RosterScreen } from './RosterScreen';
+import type { LijstWissel } from '../../lib/kopVegen';
 import { PickerScreen } from './PickerScreen';
 import { UnitOptions } from './UnitOptions';
 import { DesktopShell } from './DesktopShell';
@@ -55,6 +56,10 @@ export interface BuilderFlowProps {
   onUpdate: (p: Partial<BuilderList> | ((l: SavedListLike) => Partial<BuilderList>)) => void;
   onSetName: (name: string) => void;
   onBack: () => void;
+  /** Vegen over de kop naar de vorige/volgende lijst (zie lib/kopVegen). */
+  wissel?: LijstWissel;
+  /** Id van de open lijst: de roster onthoudt daarop zijn scrollstand. */
+  lijstId?: string;
   army: OwbArmy;
   armySlug: string;
   statsFor: (unitName: string) => { Name: string; M: string; WS: string; BS: string; S: string; T: string; W: string; I: string; A: string; Ld: string }[];
@@ -140,7 +145,7 @@ const ruleLabel = (slug: string): string =>
 // still to come. `statsFor` in particular is redundant here because `UnitOptions` resolves statlines
 // from the rules-index itself.
 export function BuilderFlow({
-  list, name, onUpdate, onBack, army, armyName, compName, itemsData, armyItemLists, compRules,
+  list, name, onUpdate, onBack, wissel, lijstId, army, armyName, compName, itemsData, armyItemLists, compRules,
   statsFor, statIdx, onShowInfo,
   onEditArmyField, onImportOwb, onExport, onPdf,
   magicText, mountText, overlayId, factionNames, deelLijst,
@@ -907,6 +912,8 @@ export function BuilderFlow({
       <RosterScreen
         ctx={ctx}
         rows={rows}
+        wissel={wissel}
+        lijstId={lijstId}
         onBack={onBack}
         onEditList={onEditArmyField ? () => onEditArmyField('composition') : undefined}
         onExport={() => setExportOpen(true)}
@@ -1000,6 +1007,8 @@ export function BuilderFlow({
           <RosterScreen
             ctx={ctx}
             rows={rows}
+            wissel={wissel}
+            lijstId={lijstId}
             onBack={verlaatLijst}
             onEditList={onEditArmyField ? () => onEditArmyField('composition') : undefined}
             onExport={() => setExportOpen(true)}

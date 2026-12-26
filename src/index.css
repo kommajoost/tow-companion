@@ -495,6 +495,13 @@
 @keyframes m-rise-out {
   to { opacity: 0; translate: 0 8px; }
 }
+/* Een lijst die na een veeg over de kop binnenkomt: van de kant waar je naartoe veegde. */
+@keyframes m-veeg-rechts {
+  from { opacity: 0; translate: 44px 0; }
+}
+@keyframes m-veeg-links {
+  from { opacity: 0; translate: -44px 0; }
+}
 @keyframes m-pop {
   40% { scale: 1.08; }
 }
@@ -518,6 +525,12 @@
   }
   .m-fade {
     animation: m-fade-in var(--m-base) var(--m-ease-out) backwards;
+  }
+  .m-veeg-rechts {
+    animation: m-veeg-rechts 220ms var(--m-ease-out) backwards;
+  }
+  .m-veeg-links {
+    animation: m-veeg-links 220ms var(--m-ease-out) backwards;
   }
   .m-stagger > * {
     animation: m-rise-in var(--m-base) var(--m-ease-out) backwards;
@@ -680,6 +693,8 @@ html[data-vt='pop']::view-transition-new(root) {
   .m-backdrop,
   .m-sheet,
   .m-dialog,
+  .m-veeg-rechts,
+  .m-veeg-links,
   .m-layer,
   .m-rise,
   .m-fade,
