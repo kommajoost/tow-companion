@@ -137,6 +137,16 @@ test('bladen: 72x48, 1500 punten, geldige posten en de juiste eerste beurt', () 
   }
 });
 
+test('The Phoenix Gate: marker 6 inch voor de zone, 30 VP per spelerbeurt voor beide kanten', () => {
+  const s = BLADEN['ad-breakthrough'];
+  assert.deepEqual(s.secLayout.objectives, [{ x: 36, y: 18, n: 1 }]);
+  assert.equal(s.secLayout.objectives[0].y - s.layout.zones[0].h, 6);
+  const p = sb.parseScenarioBonus(s.scenarioBonus).posten.find((x) => x.id === 'gate-turn');
+  assert.deepEqual([p.kant, p.soort, p.vp, p.max], ['beide', 'per-beurt', 30, 12]);
+  for (const id of s.secondaries) assert.ok(cs.CAMPAGNE_OBJECTIVES[id], id);
+  assert.ok(d.RAIDER_OBJECTIVE['ad-breakthrough']);
+});
+
 test('foto-stap van een Act 4-tafel: elke general aan zijn eigen battle', () => {
   const tafel = require(path.join(root, 'src/lib/tafel.ts'));
   const g = (id, battleId) => ({ id, naam: id, battleId });

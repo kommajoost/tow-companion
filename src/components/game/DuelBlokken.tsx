@@ -5,7 +5,7 @@ import { raiderStand, type CampaignBattle } from '../../lib/campaignBattle';
 import { scenarioBonusVan } from '../../lib/campaignScenario';
 import { ARTEFACT_REGELS, SOORT, tabelVoorArtefact } from '../../lib/artefactTabellen';
 import {
-  ALLIANTIE_NAAM, POST_ARTEFACT, RAIDER_GOUD, RAIDER_MAX_BEURTEN, RAIDER_OBJECTIVE, RAIDER_PER_BEURT, artefactVraag,
+  ALLIANTIE_NAAM, POST_ARTEFACT, RAIDER_GOUD, RAIDER_MAX_BEURTEN, RAIDER_OBJECTIVE, RAIDER_PER_BEURT, artefactVraag, raiderControle,
   boekingZinnen, controleurVan, duelRapport, duelVan, metControleur, raiderGoud, raiderRollen,
   type Duel, type DuelBoeking, type DuelRapport,
 } from '../../lib/act5Duel';
@@ -122,7 +122,7 @@ export function DuelKanten({ battle }: { battle: CampaignBattle }) {
 
 const objectiveZin = (duel: Duel): string | null => {
   const t = RAIDER_OBJECTIVE[duel.scenario];
-  return t ? `Here an objective is ${t}.` : null;
+  return t ? `Here an objective is ${t}. ${raiderControle(duel.scenario)}` : null;
 };
 
 /** In hoeveel eigen beurten had deze raider een objective? Aantikken, ook 0: niets ingevuld is geen antwoord. */
