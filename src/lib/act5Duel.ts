@@ -30,13 +30,13 @@ export const raiderGoud = (beurten: number): number =>
 /**
  * WAT TELT OP DEZE PLEK ALS OBJECTIVE VOOR DE RAIDER? (akkoord Joost 26-12-2026) Dezelfde tabel staat in de
  * campagnesite (site/src/data/duel.ts). De tekst verschijnt onder de raider-vraag, in het potje en in het
- * rapport. The Phoenix Gate heeft sinds 27-12-2026 een eigen marker.
+ * rapport. The Phoenix Gate heeft sinds 27-12-2026 een eigen marker: supplies.
  */
 export const RAIDER_OBJECTIVE: Record<string, string> = {
   'act5-the-square': 'the square',
   'ad-loot-cart': 'one of the two storage buildings',
   'ad-special-feature': 'the Forge',
-  'ad-breakthrough': 'the gate marker',
+  'ad-breakthrough': 'the supplies',
   'ad-strategic': 'one of the three markers',
 };
 
@@ -44,7 +44,9 @@ export const RAIDER_OBJECTIVE: Record<string, string> = {
 export const raiderControle = (scenario: string): string =>
   scenario === 'act5-the-square'
     ? 'You control it with the most Unit Strength on the square.'
-    : 'You control it with the closest unit within 6″ that is not fleeing.';
+    : scenario === 'ad-breakthrough'
+      ? 'You control them like any objective marker: the closest Core unit with Unit Strength 10+ within 6″ that is not fleeing; at equal distance, the higher Unit Strength.'
+      : 'You control it with the closest unit within 6″ that is not fleeing; at equal distance, the higher Unit Strength.';
 
 export const VERBORGEN_TEKST = 'Hidden until the War phase.';
 

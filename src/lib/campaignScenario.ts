@@ -52,8 +52,8 @@ export const CAMPAGNE_OBJECTIVES: Record<string, { naam: string; uitleg: string 
   },
   // 27-12-2026 (Joost): alleen het duel op The Phoenix Gate (Act 5).
   'phoenix-gate': {
-    naam: 'The gate',
-    uitleg: "One 40mm marker in the middle of the table width, its centre 6″ in front of the defender's deployment zone. The closest unit within 6″ that is not fleeing controls it; two enemy units equally close and nobody does. Both players score 30 VP for it at the end of each player's turn.",
+    naam: 'Supplies',
+    uitleg: "One 40mm objective marker in the middle of the table width, its centre 6″ in front of the defender's deployment zone. The closest Core unit with Unit Strength 10+ within 6″ that is not fleeing and has not succumbed to Stupidity controls it; at equal distance the higher Unit Strength, still equal: contested. Both players score 30 VP for it at the end of each player's turn.",
   },
   'special-feature-def': {
     naam: "Special Feature (defender's half)",

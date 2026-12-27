@@ -144,7 +144,10 @@ test('The Phoenix Gate: marker 6 inch voor de zone, 30 VP per spelerbeurt voor b
   const p = sb.parseScenarioBonus(s.scenarioBonus).posten.find((x) => x.id === 'gate-turn');
   assert.deepEqual([p.kant, p.soort, p.vp, p.max], ['beide', 'per-beurt', 30, 12]);
   for (const id of s.secondaries) assert.ok(cs.CAMPAGNE_OBJECTIVES[id], id);
-  assert.ok(d.RAIDER_OBJECTIVE['ad-breakthrough']);
+  assert.equal(d.RAIDER_OBJECTIVE['ad-breakthrough'], 'the supplies');
+  // Gewone objective control (tow.whfb.app/matched-play/strategic-locations): Core, US 10+, bij gelijke afstand US.
+  for (const t of [p.uitleg, s.gameEnd, d.raiderControle('ad-breakthrough'), cs.CAMPAGNE_OBJECTIVES['phoenix-gate'].uitleg]) assert.match(t, /Core unit with Unit Strength 10.*equal distance.*higher Unit Strength/);
+  assert.doesNotMatch(JSON.stringify(s), /the gate\b/i);
 });
 
 test('foto-stap van een Act 4-tafel: elke general aan zijn eigen battle', () => {
