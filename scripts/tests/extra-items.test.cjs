@@ -62,7 +62,7 @@ test('a Renegade overlay still wins over an extra item with the same name', () =
   assert.equal(found[0].points, it.points + 5);
 });
 
-test('The Briar-bow: on a Glade Guard champion (Lord\'s Bowmen), 25 points, with its NR text', () => {
+test('The Briar-bow: on a Glade Guard champion (Lord\'s Bowmen), 25 points, with its profile and book reference', () => {
   const briar = Object.values(EXTRA).flat().find((it) => it.name_en === 'The Briar-bow');
   assert.ok(briar, 'The Briar-bow is in extra-items.json');
   assert.equal(briar.points, 25);
@@ -90,28 +90,21 @@ test('The Briar-bow: on a Glade Guard champion (Lord\'s Bowmen), 25 points, with
 // is een opsomming met inspringing. Die moet als lijst leesbaar zijn, en de tekst blijft letterlijk.
 const NL = require(path.join(root, 'src/lib/notitieLijst.ts'));
 
-test('every New Recruit item text reads as a list, and no word of it is changed', () => {
-  for (const [id, tx] of Object.entries(EXTRA_TEXT)) {
-    if (!tx.body) continue;
-    const lijst = NL.parseNotitieLijst(tx.body);
-    assert.ok(lijst && lijst.length > 1, `${id} parses as a list`);
-    const terug = lijst.map((r) => [r.label ? `${r.label}:` : '', r.tekst].filter(Boolean).join(' ')).join(' ');
-    const bron = tx.body.replace(/^Notes:\s*/, '').split('\n').map((r) => r.replace(/^\s*- /, '').trim()).join(' ');
-    assert.equal(terug, bron, `${id}: text is verbatim`);
-    // De regels blijven bewaard op weg naar het speelscherm, zodat de sheet de inspringing kent.
-    const regels = BT.magicItemRules(tx.body);
-    assert.equal(regels.length, 1);
-    assert.deepEqual(NL.parseNotitieLijst(regels[0]), lijst);
-  }
-});
+// 28-12-2026 (Joost bij The Briar-bow: "in plaats van de officiële tekst staat er restriction, condition,
+// result"): de eigen samenvatting van New Recruit staat nergens meer. Wel boek, pagina en de link.
+const OUDE_NOTITIE = 'Notes: - Restriction: Barrow-dirt\n- Limits: 0-1 per model; single use\n- Result: breath weapon\n'
+  + '  - Special Rules: Breath Weapon, Magical Attacks, Multiple Wounds (2)\n  - Profile: R: N/A, S: 3, AP: -3\n'
+  + '  - once the breath weapon is resolved: the bearer takes an Initiative test';
 
-test('Barrow-dirt: three main points, three indented under Result', () => {
-  const lijst = NL.parseNotitieLijst(EXTRA_TEXT['barrow-dirt'].body);
-  assert.deepEqual(lijst.map((r) => [r.niveau, r.label ?? null]), [
-    [0, 'Restriction'], [0, 'Limits'], [0, 'Result'], [1, 'Special Rules'], [1, 'Profile'], [1, null],
-  ]);
-  assert.equal(lijst[3].tekst, 'Breath Weapon, Magical Attacks, Multiple Wounds (2)');
-  assert.match(lijst[5].tekst, /^once the breath weapon is resolved: the bearer takes an Initiative test/);
+test('no New Recruit summary anywhere: every item points to the book and the official page', () => {
+  assert.equal(Object.keys(EXTRA_TEXT).length, 13);
+  for (const [id, tx] of Object.entries(EXTRA_TEXT)) {
+    assert.match(tx.body, /^Official rule: Arcane Journal: The River of Bones, p\. 4[678]\.\nhttps:\/\/tow\.whfb\.app\/magic-item\/[a-z-]+$/, id);
+    assert.doesNotMatch(JSON.stringify(tx), /(Restriction|Condition|Result|Select|Timing|Duration|Drawback):/, id);
+    assert.equal(NL.parseNotitieLijst(tx.body), null, id);
+    assert.deepEqual(BT.magicItemRules(tx.body), [tx.body], `${id}: stays one piece`);
+  }
+  assert.equal(EXTRA_TEXT['barrow-dirt'].profiel[0].ap, '-3');
 });
 
 test('list parser: prose stays prose, and a flattened list from a running game still reads as a list', () => {
@@ -119,7 +112,8 @@ test('list parser: prose stays prose, and a flattened list from a running game s
   assert.equal(NL.parseNotitieLijst('Armour Bane (1), Magical Attacks'), null);
   assert.equal(NL.parseNotitieLijst('R S AP Special Rules\n\nWhip of Agony Combat S+1 -1 Magical Attacks\n\nNotes: High Beastmasters only.'), null);
   for (const tx of Object.values(TEXT)) assert.equal(NL.parseNotitieLijst(tx.body), null, 'no OWB text is turned into a list');
-  const plat = EXTRA_TEXT['barrow-dirt'].body.replace(/\s+/g, ' ');
+  // Een lopend spel kan de oude tekst nog in zich dragen; die blijft leesbaar.
+  const plat = OUDE_NOTITIE.replace(/\s+/g, ' ');
   const lijst = NL.parseNotitieLijst(plat);
   assert.equal(lijst.length, 6);
   assert.ok(lijst.every((r) => r.niveau === 0));
