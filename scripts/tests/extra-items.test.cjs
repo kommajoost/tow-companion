@@ -96,15 +96,17 @@ const OUDE_NOTITIE = 'Notes: - Restriction: Barrow-dirt\n- Limits: 0-1 per model
   + '  - Special Rules: Breath Weapon, Magical Attacks, Multiple Wounds (2)\n  - Profile: R: N/A, S: 3, AP: -3\n'
   + '  - once the breath weapon is resolved: the bearer takes an Initiative test';
 
-test('no New Recruit summary anywhere: every item points to the book and the official page', () => {
+test('no New Recruit summary anywhere: official wording, or the book and the official page', () => {
   assert.equal(Object.keys(EXTRA_TEXT).length, 13);
   for (const [id, tx] of Object.entries(EXTRA_TEXT)) {
-    assert.match(tx.body, /^Official rule: Arcane Journal: The River of Bones, p\. 4[678]\.\nhttps:\/\/tow\.whfb\.app\/magic-item\/[a-z-]+$/, id);
+    if (tx.officieel) assert.match(tx.body, /^Notes: [A-Z].*\.$/s, id);
+    else assert.match(tx.body, /^Official rule: Arcane Journal: The River of Bones, p\. 4[678]\.\nhttps:\/\/tow\.whfb\.app\/magic-item\/[a-z-]+$/, id);
     assert.doesNotMatch(JSON.stringify(tx), /(Restriction|Condition|Result|Select|Timing|Duration|Drawback):/, id);
     assert.equal(NL.parseNotitieLijst(tx.body), null, id);
     assert.deepEqual(BT.magicItemRules(tx.body), [tx.body], `${id}: stays one piece`);
   }
   assert.equal(EXTRA_TEXT['barrow-dirt'].profiel[0].ap, '-3');
+  assert.match(EXTRA_TEXT['the-briar-bow'].body, /equal to the roll of an Artillery dice/);
 });
 
 test('list parser: prose stays prose, and a flattened list from a running game still reads as a list', () => {

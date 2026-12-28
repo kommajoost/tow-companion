@@ -32,7 +32,8 @@
     "nrUrl": "https://www.newrecruit.eu/wiki/tow/warhammer-the-old-world/magic-items/671a-6a55-cbfb-44b9/the-axe-of-abandon"
   },
   "the-briar-bow": {
-    "body": "Official rule: Arcane Journal: The River of Bones, p. 46.\nhttps://tow.whfb.app/magic-item/the-briar-bow",
+    "description": "Arrows fired from this twisted bow shatter into deadly splinters that seek the heart of their prey.",
+    "body": "Notes: If the roll To Hit is successful, the Briar-bow causes a number of hits equal to the roll of an Artillery dice. However, if a Misfire is rolled, the wielder is hit once instead and, once this hit has been resolved, this weapon shatters and cannot be used again.",
     "profiel": [
       {
         "naam": "The Briar-bow",
@@ -42,6 +43,7 @@
         "specialRules": "Magical Attacks"
       }
     ],
+    "officieel": true,
     "bron": "New Recruit",
     "bronKort": "NR",
     "publicatie": "Arcane Journal: The River of Bones, p. 46",

@@ -352,6 +352,8 @@ for (const { it, ours: o, variant } of matched) {
 // Missing → extra files.
 const extraItems = {};
 const extraText = {};
+const TEKST_PAD = join(REPO, 'public/extra-item-text.json');
+const bestaandeTekst = existsSync(TEKST_PAD) ? JSON.parse(readFileSync(TEKST_PAD, 'utf8')) : {};
 const added = [];
 const unclear = [];
 for (const it of missing) {
@@ -373,7 +375,9 @@ for (const it of missing) {
     nrUrl: SITE + it.url,
   };
   for (const g of av.groups) (extraItems[g] ??= []).push(item);
-  const tx = textFor(it);
+  // Official wording that Joost supplied himself (`officieel: true`) is never overwritten by a rerun.
+  const eigen = bestaandeTekst[slug(item.name)];
+  const tx = eigen?.officieel ? eigen : textFor(it);
   if (tx) extraText[slug(item.name)] = tx;
   added.push({ it, item, groups: av.groups, how: av.how, hasText: !!tx });
 }
