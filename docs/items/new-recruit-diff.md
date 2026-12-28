@@ -12,7 +12,7 @@ Names are matched after normalising case, accents, apostrophes, "&"/"and" and th
 - Spelling variants (treated as the same item): 3
 - Points or type differences (report only, nothing changed): 1
 
-New Recruit shows no publication or page for these entries, and no flavour text; its rule text is only its own summary, so that text is not used. The app shows the book, the page and a link to the official rule.
+New Recruit shows no publication or page for these entries, and no flavour text; its rule text is only its own summary, so that text is not used. The official wording in public/extra-item-text.json was supplied by hand.
 
 ## Missing items, added to `public/extra-items.json`
 

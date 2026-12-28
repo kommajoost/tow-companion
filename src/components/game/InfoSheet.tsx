@@ -316,24 +316,6 @@ export function InfoSheet({ info, onClose }: { info: InfoSheetData | null; onClo
               </ul>
             );
           }
-          // Een item waarvan wij de officiële tekst niet hebben, verwijst naar het boek en de pagina
-          // (extra-item-text.json). Het adres op de laatste regel wordt een knop.
-          const link = /^([\s\S]*?)\s*(https:\/\/tow\.whfb\.app\/\S+)$/.exec(label);
-          if (link) {
-            return (
-              <div key={i}>
-                <p style={p}>{link[1]}</p>
-                <a
-                  href={link[2]} target="_blank" rel="noreferrer" data-officiele-regel
-                  style={{
-                    display: 'inline-block', marginTop: 9, padding: '9px 13px', borderRadius: 10, textDecoration: 'none',
-                    border: `1px solid ${TOW.goldDeep}`, background: 'rgba(184,134,47,0.10)', color: TOW.goldDeep,
-                    fontFamily: towFont.display, fontWeight: 600, fontSize: 13,
-                  }}
-                >Read the official rule</a>
-              </div>
-            );
-          }
           const sp = splitsBoundSpell(label);
           if (!sp) return <p key={i} style={p}>{label}</p>;
           return (

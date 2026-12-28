@@ -1,6 +1,7 @@
 {
   "helmcutter": {
-    "body": "Official rule: Arcane Journal: The River of Bones, p. 46.\nhttps://tow.whfb.app/magic-item/helmcutter",
+    "description": "In the hands of a skilled warrior, this ancient bronze blade can cleave through even the finest armour.",
+    "body": "Notes: Enemy models are not permitted an armour save against an attack made with this weapon if the wielder rolls a natural 6 when making the roll To Wound.",
     "profiel": [
       {
         "naam": "Helmcutter",
@@ -10,22 +11,25 @@
         "specialRules": "Magical Attacks"
       }
     ],
+    "officieel": true,
     "bron": "New Recruit",
     "bronKort": "NR",
     "publicatie": "Arcane Journal: The River of Bones, p. 46",
     "nrUrl": "https://www.newrecruit.eu/wiki/tow/warhammer-the-old-world/magic-items/0fcd-913a-1fcd-d0ff/helmcutter"
   },
   "the-axe-of-abandon": {
-    "body": "Official rule: Arcane Journal: The River of Bones, p. 46.\nhttps://tow.whfb.app/magic-item/the-axe-of-abandon",
+    "description": "Those that wield this axe rain blows with such reckless abandon that few strike true.",
+    "body": "Notes: If a 3 is rolled for the Extra Attacks (+D3) special rule, the wielder of this weapon suffers a -1 modifier to their rolls To Hit until the end of this Combat phase.",
     "profiel": [
       {
         "naam": "The Axe of Abandon",
         "range": "Combat",
         "strength": "S+1",
         "ap": "-2",
-        "specialRules": "Extra Attacks (D3), Magical Attacks"
+        "specialRules": "Extra Attacks (+D3), Magical Attacks"
       }
     ],
+    "officieel": true,
     "bron": "New Recruit",
     "bronKort": "NR",
     "publicatie": "Arcane Journal: The River of Bones, p. 46",
@@ -50,7 +54,8 @@
     "nrUrl": "https://www.newrecruit.eu/wiki/tow/warhammer-the-old-world/magic-items/e53a-4c6b-a328-b9db/the-briar-bow"
   },
   "the-flaming-sword": {
-    "body": "Official rule: Arcane Journal: The River of Bones, p. 46.\nhttps://tow.whfb.app/magic-item/the-flaming-sword",
+    "description": "Magical flames crawl along the pitted and rusted blade of this otherwise modest-looking sword.",
+    "body": "Notes: Against models with the Flammable special rule, this weapon always wounds on a roll of 4+, regardless of the target's Toughness. However, the wielder of this weapon cannot join a unit with the Regeneration (X+) special rule.",
     "profiel": [
       {
         "naam": "The Flaming Sword",
@@ -60,48 +65,60 @@
         "specialRules": "Flaming Attacks, Magical Attacks"
       }
     ],
+    "officieel": true,
     "bron": "New Recruit",
     "bronKort": "NR",
     "publicatie": "Arcane Journal: The River of Bones, p. 46",
     "nrUrl": "https://www.newrecruit.eu/wiki/tow/warhammer-the-old-world/magic-items/ff99-3836-e5ac-7ffa/the-flaming-sword"
   },
   "the-armour-of-jet": {
-    "body": "Official rule: Arcane Journal: The River of Bones, p. 47.\nhttps://tow.whfb.app/magic-item/the-armour-of-jet",
+    "description": "Magic is drawn to this jet-inlaid armour, but too much magic can overwhelm a Wizard.",
+    "body": "The Armour of Jet is a suit of heavy armour that may be worn by a Wizard without penalty. However, should a Wizard miscast a spell or be outclassed in the art whilst wearing it, they suffer a -1 modifier to their roll on the Miscast table.\n*Extremely Common",
+    "officieel": true,
     "bron": "New Recruit",
     "bronKort": "NR",
     "publicatie": "Arcane Journal: The River of Bones, p. 47",
     "nrUrl": "https://www.newrecruit.eu/wiki/tow/warhammer-the-old-world/magic-items/d81f-dbd0-09fb-a06a/the-armour-of-jet"
   },
   "the-banner-of-the-resolute-dead": {
-    "body": "Official rule: Arcane Journal: The River of Bones, p. 47.\nhttps://tow.whfb.app/magic-item/the-banner-of-the-resolute-dead",
+    "description": "Though it saps their vigour, the bearers of this tattered shroud fight with grim determination.",
+    "body": "A unit carrying the Banner of the Resolute Dead may use it when making a Leadership test or a Break test. When it does, it may roll an extra D6 and discard the highest result. However, a unit carrying this banner suffers a -1 modifier to its Movement characteristic.",
+    "officieel": true,
     "bron": "New Recruit",
     "bronKort": "NR",
     "publicatie": "Arcane Journal: The River of Bones, p. 47",
     "nrUrl": "https://www.newrecruit.eu/wiki/tow/warhammer-the-old-world/magic-items/8d63-5c34-acf0-a918/the-banner-of-the-resolute-dead"
   },
   "the-mouldering-banner": {
-    "body": "Official rule: Arcane Journal: The River of Bones, p. 47.\nhttps://tow.whfb.app/magic-item/the-mouldering-banner",
+    "description": "Thick clouds of dust fall from this mouldering banner, clogging the eyes and obscuring vision.",
+    "body": "Any enemy unit that targets a unit carrying the Mouldering Banner during the Shooting phase suffers an additional -1 To Hit modifier. However, friendly units suffer an additional -1 To Hit modifier to their shooting attacks whilst within 6\" of a unit carrying this banner.",
+    "officieel": true,
     "bron": "New Recruit",
     "bronKort": "NR",
     "publicatie": "Arcane Journal: The River of Bones, p. 47",
     "nrUrl": "https://www.newrecruit.eu/wiki/tow/warhammer-the-old-world/magic-items/6ba0-5da2-6eaa-1a5d/the-mouldering-banner"
   },
   "the-obsidian-pendant": {
-    "body": "Official rule: Arcane Journal: The River of Bones, p. 47.\nhttps://tow.whfb.app/magic-item/the-obsidian-pendant",
+    "description": "Magic is repelled by this fine, if fragile, pendant, but such fragility has no place upon the battlefield.",
+    "body": "The bearer of the Obsidian Pendant gains a 4+ Ward save against any wounds suffered that were caused by a Magic Missile. However, should the bearer fail this Ward save, the pendant crumbles to dust and cannot be used again.",
+    "officieel": true,
     "bron": "New Recruit",
     "bronKort": "NR",
     "publicatie": "Arcane Journal: The River of Bones, p. 47",
     "nrUrl": "https://www.newrecruit.eu/wiki/tow/warhammer-the-old-world/magic-items/3888-ebe5-457e-e278/the-obsidian-pendant"
   },
   "the-pariah-stone": {
-    "body": "Official rule: Arcane Journal: The River of Bones, p. 47.\nhttps://tow.whfb.app/magic-item/the-pariah-stone",
+    "description": "The pale light emanating from the Pariah Stone is hard for even the bearer's comrades to endure.",
+    "body": "Should a model (friend or foe) wish to target the bearer of the Pariah Stone with a spell or a Bound spell, they must first make a Leadership test (using their own Leadership). If this test is failed, they must choose a different target. If this test is passed, they may target the bearer as normal.",
+    "officieel": true,
     "bron": "New Recruit",
     "bronKort": "NR",
     "publicatie": "Arcane Journal: The River of Bones, p. 47",
     "nrUrl": "https://www.newrecruit.eu/wiki/tow/warhammer-the-old-world/magic-items/7c25-7071-2bd2-578f/the-pariah-stone"
   },
   "barrow-dirt": {
-    "body": "Official rule: Arcane Journal: The River of Bones, p. 48.\nhttps://tow.whfb.app/magic-item/barrow-dirt",
+    "description": "Vials of dust scraped from the floor of ancient tombs can desiccate the flesh and sap the strength of those they come into contact with.",
+    "body": "0-1 per model. Single use. Barrow-dirt is a breath weapon with the following profile:\nNotes: After using Barrow-dirt, the bearer must make an Initiative test. If this test is failed, they risk being hit as if they were partially under the flame template.",
     "profiel": [
       {
         "naam": "Barrow-dirt",
@@ -111,27 +128,34 @@
         "specialRules": "Breath Weapon, Magical Attacks, Multiple Wounds (2)"
       }
     ],
+    "officieel": true,
     "bron": "New Recruit",
     "bronKort": "NR",
     "publicatie": "Arcane Journal: The River of Bones, p. 48",
     "nrUrl": "https://www.newrecruit.eu/wiki/tow/warhammer-the-old-world/magic-items/e037-dcb5-958b-a948/barrow-dirt"
   },
   "the-crown-of-fury": {
-    "body": "Official rule: Arcane Journal: The River of Bones, p. 48.\nhttps://tow.whfb.app/magic-item/the-crown-of-fury",
+    "description": "Cold fury overwhelms any that would place the gilded crown of a forgotten king upon their brow.",
+    "body": "The wearer of the Crown of Fury (but not their mount) gains the Furious Charge and Impetuous special rules.",
+    "officieel": true,
     "bron": "New Recruit",
     "bronKort": "NR",
     "publicatie": "Arcane Journal: The River of Bones, p. 48",
     "nrUrl": "https://www.newrecruit.eu/wiki/tow/warhammer-the-old-world/magic-items/4f08-9a09-c155-fc45/the-crown-of-fury"
   },
   "crude-canopics": {
-    "body": "Official rule: Arcane Journal: The River of Bones, p. 48.\nhttps://tow.whfb.app/magic-item/crude-canopics",
+    "description": "Crude clay jars, filled with foul magic and resembling Nehekharan canopics can often be found in ancient barrows.",
+    "body": "When the bearer of a Crude Canopic makes a Wizardly dispel attempt, any roll of a natural double, other than a natural double 1, will result in an unbinding. However, should the bearer roll a natural double 1, they have been outclassed in the art as usual, but must roll twice on the Miscast table and apply both results.\n*Extremely Common",
+    "officieel": true,
     "bron": "New Recruit",
     "bronKort": "NR",
     "publicatie": "Arcane Journal: The River of Bones, p. 48",
     "nrUrl": "https://www.newrecruit.eu/wiki/tow/warhammer-the-old-world/magic-items/7f3c-0ca7-3d5c-836a/crude-canopics"
   },
   "morithein-s-magnifier": {
-    "body": "Official rule: Arcane Journal: The River of Bones, p. 48.\nhttps://tow.whfb.app/magic-item/moritheins-magnifier",
+    "description": "This cracked crystal lens of great age supposedly magnifies the range of a Wizard's magic.",
+    "body": "Once per turn, the bearer of Morithein's Magnifier may use it before declaring a spell's target. If they do so, they may increase the spell's range by 3\". However, using this item increases the spell's Casting Value by 1.",
+    "officieel": true,
     "bron": "New Recruit",
     "bronKort": "NR",
     "publicatie": "Arcane Journal: The River of Bones, p. 48",

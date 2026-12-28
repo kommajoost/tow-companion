@@ -22,7 +22,7 @@
 //   - hidden unless "ancestor is Faction: X"   → that army's own list
 //   - anything else                            → NOT written; listed under "Unclear" in the diff doc
 // Text: NR only has its own summary, not the official rule, so that summary is NOT taken over (Joost,
-// 28-12-2026). An item gets its weapon profile plus the book, the page and a link to the official text.
+// 28-12-2026). The official wording is supplied by hand and kept on a rerun.
 // public/owb/ and public/renegade/ are only READ, never written.
 //
 //   node scripts/sync-new-recruit-items.mjs [--repo <dir>] [--out <dir>] [--cache <dir>] [--delay 700]
@@ -265,28 +265,12 @@ function availability(it, ours) {
 }
 
 // ---------------------------------------------------------------------------------------------------
-// 4. Text: the weapon profile, and WHERE the official rule is. Never New Recruit's own wording.
+// 4. The weapon profile. Never New Recruit's own wording.
 // ---------------------------------------------------------------------------------------------------
 // New Recruit does not carry the rule text, only its own analysis ("Restriction: … Condition: …
 // Result: …"). Joost, 28-12-2026: that is not the official text and must not be shown as if it were.
-// So an item gets a reference to the book plus the page on tow.whfb.app that has the official wording.
-const BOEK = 'Arcane Journal: The River of Bones';
-const PAGINA = {
-  'helmcutter': 46, 'the-axe-of-abandon': 46, 'the-briar-bow': 46, 'the-flaming-sword': 46,
-  'the-armour-of-jet': 47, 'the-banner-of-the-resolute-dead': 47, 'the-mouldering-banner': 47,
-  'the-obsidian-pendant': 47, 'the-pariah-stone': 47,
-  'barrow-dirt': 48, 'the-crown-of-fury': 48, 'crude-canopics': 48, 'morithein-s-magnifier': 48,
-};
-// Where the site's slug differs from ours.
-const SITE_SLUG = { 'morithein-s-magnifier': 'moritheins-magnifier' };
-// Profile that New Recruit writes inside its note instead of in the profile fields.
-const PROFIEL = {
-  'barrow-dirt': [{ naam: 'Barrow-dirt', range: 'N/A', strength: '3', ap: '-3', specialRules: 'Breath Weapon, Magical Attacks, Multiple Wounds (2)' }],
-};
-const officieleVerwijzing = (id) => (PAGINA[id]
-  ? `Official rule: ${BOEK}, p. ${PAGINA[id]}.\nhttps://tow.whfb.app/magic-item/${SITE_SLUG[id] ?? id}`
-  : null);
-
+// The official wording of the items we have was supplied by Joost and lives in extra-item-text.json
+// (`officieel: true`); a new item gets its profile only, until its official text is supplied too.
 function textFor(it) {
   const notes = [];
   const profiel = [];
@@ -307,14 +291,10 @@ function textFor(it) {
   }
   if (!notes.length && !profiel.length) return null;
   const out = {};
-  const id = slug(it.name.toLowerCase());
-  const verwijzing = officieleVerwijzing(id);
-  if (verwijzing) out.body = verwijzing;
-  if (!profiel.length && PROFIEL[id]) profiel.push(...PROFIEL[id]);
   if (profiel.length) out.profiel = profiel;
   out.bron = 'New Recruit';
   out.bronKort = 'NR';
-  out.publicatie = PAGINA[id] ? `${BOEK}, p. ${PAGINA[id]}` : it.publication;
+  out.publicatie = it.publication;
   out.nrUrl = SITE + it.url;
   return out;
 }
@@ -411,7 +391,7 @@ md.push(`- Missing from ours: ${missing.length} (added: ${added.length}, unclear
 md.push(`- Spelling variants (treated as the same item): ${variants.length}`);
 md.push(`- Points or type differences (report only, nothing changed): ${diffs.length}`);
 md.push('');
-md.push('New Recruit shows no publication or page for these entries, and no flavour text; its rule text is only its own summary, so that text is not used. The app shows the book, the page and a link to the official rule.');
+md.push('New Recruit shows no publication or page for these entries, and no flavour text; its rule text is only its own summary, so that text is not used. The official wording in public/extra-item-text.json was supplied by hand.');
 md.push('');
 md.push('## Missing items, added to `public/extra-items.json`');
 md.push('');
