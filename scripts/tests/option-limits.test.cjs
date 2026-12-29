@@ -422,3 +422,58 @@ test('minor adjustments: the message and the unit rows say which units became ch
     units: [{ uid: 'u1', naam: 'Dark Riders', punten: 50 }, { uid: 'u2', naam: 'B', punten: 5 }, { uid: 'n', naam: 'C', punten: 5 }],
   }), [{ uid: 'u1', naam: 'Dark Riders', van: 70, naar: 50 }]);
 });
+
+// ── Combined Arms: een eigen beperking gaat voor (FAQ & Errata 1.5.3) ───────────────────────────
+test('Combined Arms: vijf Doomseekers mogen met twee Slayer-characters, met een geldt de eigen 0-4', () => {
+  const c = ctx('dwarfen-mountain-holds', SH);
+  const dragon = () => entry(c.unit('dragon-slayer'), 'characters');
+  const doom = Array.from({ length: 5 }, () => entry(c.unit('doomseeker'), 'special'));
+  const slayers = entry(c.unit('slayers'), 'core', { count: 20 });
+  const twee = run(c, SH, [dragon(), dragon(), slayers, ...doom], 1500, 'combined-arms-grand-melee');
+  assert.ok(!twee.warnings.some((w) => /Doomseeker/.test(w)), twee.warnings.join(' | '));
+  const een = run(c, SH, [dragon(), slayers, ...doom], 1500, 'combined-arms-grand-melee');
+  assert.ok(een.warnings.some((w) => /Doomseeker: 5 taken, 4 allowed/.test(w)) || een.entryWarnings.some((w) => /Doomseeker: 5 taken, 4 allowed/.test(w.message)));
+  assert.ok(!een.warnings.some((w) => /Combined Arms allows/.test(w)));
+});
+
+test('Combined Arms: zonder eigen beperking blijft de grens, en 1+ is geen beperking', () => {
+  const c = ctx('dwarfen-mountain-holds', SH);
+  const vijf = run(c, SH, Array.from({ length: 5 }, () => entry(c.unit('slayers'), 'core', { count: 10 })), 2000, 'combined-arms');
+  assert.ok(vijf.warnings.some((w) => /Slayers: 5 taken, Combined Arms allows 0-4/.test(w)), vijf.warnings.join(' | '));
+  const w = ctx('wood-elf-realms', 'wood-elf-realms');
+  const gg = run(w, 'wood-elf-realms', Array.from({ length: 5 }, () => entry(w.unit('glade-guard'), 'core', { count: 10 })), 2000, 'combined-arms');
+  assert.ok(gg.warnings.some((x) => /Glade Guard: 5 taken, Combined Arms allows 0-4/.test(x)), gg.warnings.join(' | '));
+});
+
+test('eigenMaximum: maximum wel; minimum, upgrade, mount, detachment en een andere unit niet', () => {
+  const max = (note, naam, punten = 2000) => B.eigenMaximum(note, naam, punten);
+  for (const [t, naam, grens] of [
+    ['0-1 per 1000 points', 'Varghulf', 2],
+    ['0-1 Lord Magistrate, Gate Master or Supreme Astromancer per 1,000 points', 'Gate Master', 2],
+    ['0-3', 'Corpse Cart', 3], ['0-4 Doomseeker per army', 'Doomseeker', 4],
+    ['1 Bear of Loren per Beast Keeper', 'Bear of Loren', null], ['1-3 Forest Cats per Beast Keeper', 'Forest Cat', null],
+    ['0-4 Doomseekers per Daemon Slayer or Dragon Slayer taken', 'Doomseeker', null],
+    ['1+ High Priest or Mortuary Priest, 0-1 Tomb King or High Priest per 1000 points', 'High Priest', 2],
+    ['0-2 war machines chosen from the following list per 1000 points: Helblaster Volley Gun, Helstorm Rocket Battery, 0-1 Steam Tank per 1000 points', 'Helblaster Volley Gun', 4],
+    ['If your General is a King, 0-1 unit of Longbeards may be taken as a Core choice', 'Longbeards', 1],
+  ]) assert.deepEqual(max(t, naam), { bovengrens: grens }, t);
+  for (const [t, naam] of [
+    [undefined, 'Slayers'], ['', 'Slayers'], ['1+', 'Infernal Guard'], ['1+ per 1,000 points', 'Clanrats'],
+    ['If your General is a Daemon of Khorne', 'Bloodletters of Khorne'],
+    ['1+ High Priest or Mortuary Priest, 0-1 Tomb King or High Priest per 1000 points', 'Mortuary Priest'],
+    ['0-1 Cauldron of Blood per 1000 points (taken as a mount for a Death Hag)', 'Death Hag'],
+    ['0-1 Grand Master or Chapter Master in your army may be upgraded to belong to your chosen Knightly Order', 'Chapter Master'],
+    ['0-1 unit of Imperial Dwarf Mercenaries per 1000 points may purchase Standard runes', 'Imperial Dwarf Mercenaries'],
+    ['0-1 unit per 1000 points may have one of the following: The Scouts special rule, The Vanguard special rule', 'Skink Skirmishers'],
+    ['1+ regiment of Nuln State Troops or Nuln Veteran State Troops, 1-2 detachments of State Missile Troops and/or State Troops', 'Nuln State Troops'],
+  ]) assert.equal(max(t, naam), null, String(t));
+});
+
+test('Combined Arms: boven het eigen maximum noemt de melding de legerlijst, precies een keer', () => {
+  const c = ctx('empire-of-man', 'city-state-of-nuln');
+  const vts = c.unit('veteran-state-troops');
+  const v = run(c, 'city-state-of-nuln', Array.from({ length: 5 }, () => entry(vts, 'core', { count: 10 })), 2000, 'combined-arms');
+  const m = v.warnings.filter((w) => /Veteran State Troops: 5 taken/.test(w));
+  assert.equal(m.length, 1, v.warnings.join(' | '));
+  assert.match(m[0], /2 allowed \(0-1 unit of Veteran State Troops per 1000 points\)/);
+});

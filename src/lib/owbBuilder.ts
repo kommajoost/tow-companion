@@ -385,6 +385,36 @@ export function parseCompNote(note?: string, mode?: { optie?: boolean }): { limi
   return { limits, unparsed };
 }
 
+/** Het eigen maximum dat deze notitie op het aantal keuzes van de unit zet ("0-4 Doomseekers per Daemon
+ *  Slayer or Dragon Slayer taken", "0-1 per 1000 points", "1 Bear of Loren per Beast Keeper"), of null
+ *  als er geen staat.
+ *
+ *  Voor Combined Arms (29-12-2026). FAQ & Errata 1.5.3, Matched Play Guide: "Combined Arms composition
+ *  rules only restrict units with no other restriction on them. If a unit has any form of restriction,
+ *  that takes precedence. Note, however, that 1+ is not a restriction, it's a minimum requirement."
+ *  (Versie 1.5.2 zei over 1+ nog het omgekeerde.) Een grens op een upgrade, een mount, losse detachments
+ *  of een andere unit in dezelfde notitie beperkt het aantal van DEZE unit niet.
+ *
+ *  `bovengrens` is het hoogste aantal dat onder geen enkele lezing meer mag; null als het van andere
+ *  units afhangt ("per Beast Keeper"). */
+export function eigenMaximum(note: string | undefined, naam: string, punten: number): { bovengrens: number | null } | null {
+  const kaal = naam.replace(/\{[^}]*\}/g, ' ').replace(/\*/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const alle = (note ?? '').replace(/(\d),(\d{3})\b/g, '$1$2').split(/,\s*(?=\d+(?:-\d+|\+)?\s)/);
+  const genoemd = alle.filter((c) => kaal && c.toLowerCase().includes(kaal));
+  const clauses = (genoemd.length ? genoemd : alle)
+    .filter((c) => (/\b\d+-\d+\b/.test(c) || /^\s*\d+ .+ per /i.test(c))
+      && !/\bmay (?:be upgraded|purchase|have)\b|\bdetachments?\b|\btaken as a mount\b/i.test(c));
+  if (!clauses.length) return null;
+  let hoogste = 0;
+  for (const c of clauses) {
+    const max = Number((c.match(/\b\d+-(\d+)\b/) ?? c.match(/^\s*(\d+)/))![1]);
+    const perPunten = c.match(/\bper (\d+) ?(?:points|pts)\b/i);
+    if (perPunten ? punten <= 0 : /\bper (?!army\b)/i.test(c)) return { bovengrens: null };
+    hoogste = Math.max(hoogste, perPunten ? max * Math.floor(punten / Number(perPunten[1])) : max);
+  }
+  return { bovengrens: hoogste };
+}
+
 /** Catalogue bookkeeping out of a name, for comparing a note's wording with an entry's name. */
 const plainName = (s: string): string => (s || '').replace(/\{[^}]*\}/g, ' ').replace(/\*/g, '').replace(/\s+/g, ' ').trim();
 
@@ -1579,7 +1609,16 @@ export function validate(
   // 0-4 Core, 0-3 Special, 0-2 Rare/Mercenary, +1 per full 1,000 pts above 2,000. (Detachments and
   // named characters are exempt in the rules. Named characters are still counted -- the catalogue
   // flag is not trusted for this yet -- but since 16-10-2026 a detachment entry is skipped.)
+  // Een unit die in de legerlijst zelf al een maximum heeft, valt hier helemaal buiten: dat maximum gaat
+  // voor, ook als het ruimer is (zie `eigenMaximum`). Olafs Slayer Host met vijf Doomseekers, 29-12-2026.
+  // Gaat zo'n unit ook over dat eigen maximum en ziet geen van de checks hieronder dat (de notitie-parser
+  // laat veel vormen liggen), dan meldt `boven` het alsnog, met de tekst uit de legerlijst.
+  const boven: { naam: string; n: number; max: number; note: string; uids: string[] }[] = [];
   if (hasCombinedArms) {
+    // Een `requires`-regel zonder getal in de notitie telt niet: die wordt nergens getoetst (Black Orc Bigboss).
+    const gestructureerd = (unit: OwbUnit, cat: Category): boolean => unit.armyComposition?.[list.composition]?.maxUnits != null
+      || Object.entries(compRules?.[list.composition] ?? {}).some(([catId, blok]) => (blok?.units ?? [])
+        .some((u) => u.max != null && !(u.requires && !u.requiresGeneral) && u.ids?.includes(unit.id) && (catId === cat || u.requiredByType === 'all')));
     const extra = target > 2000 ? Math.floor((target - 2000) / 1000) : 0;
     const baseCap: Partial<Record<Category, number>> = { characters: 3, core: 4, special: 3, rare: 2, mercenaries: 2 };
     const perUnit = new Map<string, { unit: OwbUnit; cat: Category; n: number }>();
@@ -1593,7 +1632,14 @@ export function validate(
       const base = baseCap[cat];
       if (base == null) continue;
       const capN = base + extra;
-      if (n > capN) warnings.push(`${unit.name_en}: ${n} taken, Combined Arms allows 0-${capN} of this unit`);
+      if (n <= capN || gestructureerd(unit, cat)) continue;
+      const note = unitNote(unit, list.composition);
+      const eigen = eigenMaximum(note, unit.name_en, target);
+      if (eigen) {
+        if (eigen.bovengrens != null && n > eigen.bovengrens) boven.push({ naam: plainName(unit.name_en), n, max: eigen.bovengrens, note: note!, uids: rows.filter((r) => r.unit.id === unit.id && r.cat === cat && !isDetachmentEntry(r.unit, r.e)).map((r) => r.e.uid) });
+        continue;
+      }
+      warnings.push(`${unit.name_en}: ${n} taken, Combined Arms allows 0-${capN} of this unit`);
     }
   }
 
@@ -2099,6 +2145,14 @@ export function validate(
     const message = `Battle March allows a single "0-X per 1,000 points" option — you have ${nul_x_gebruikt}: ${namen.join(', ')}`;
     warnings.push(message);
     for (const x of nul_x_rijen) warnEntry(x.e.uid, `One of your "0-X per 1,000 points" options — Battle March allows only one`);
+  }
+
+  // Combined Arms-units boven hun eigen maximum die geen enkele check hierboven al meldde.
+  for (const b of boven) {
+    if (entryWarnings.some((w) => b.uids.includes(w.uid) && /taken, \d+ allowed|Over the 0-/.test(w.message))) continue;
+    const message = `${b.naam}: ${b.n} taken, ${b.max} allowed (${b.note})`;
+    warnings.push(message);
+    for (const uid of b.uids) entryWarnings.push({ uid, message });
   }
 
   const grens = campaignMods?.puntenGrens ?? (rfBasis != null ? (list.points || 0) : target);
