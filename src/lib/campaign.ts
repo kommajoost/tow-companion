@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { supabase, IS_TEST_DB } from './supabase';
 import { cleanKey } from './listSync';
+import { krimpUitKeuring, krimpUitleg } from './krimp';
 import { getPersisted, setPersisted } from '../store';
 
 // Client-laag voor de koppeling met de campagne-app "Isle of Celedon" (zelfde Supabase-project).
@@ -464,7 +465,7 @@ function parseKeuring(raw: unknown): LijstKeuring {
     cap: num(d.cap),
     punten: num(d.punten),
     puntenBekend: bool(d.puntenBekend),
-    fouten: strs(d.fouten),
+    fouten: strs(d.fouten).map((f) => (f.startsWith('MINOR_ADJUSTMENTS') ? `${f} ${krimpUitleg(krimpUitKeuring(d))}`.trim() : f)),
     waarschuwingen: strs(d.waarschuwingen),
     // Geen expliciet oordeel (oude server, of ok=false) ⇒ niet indienen. Nooit stilzwijgend "mag wel".
     mag: bool(d.mag),

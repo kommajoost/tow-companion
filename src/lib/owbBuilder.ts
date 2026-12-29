@@ -1,3 +1,5 @@
+import { krimpUitleg, type KrimpUnit } from './krimp';
+
 // Army-list builder logic (Stap 2 PoC, Dark Elves). Points totalling + composition validation,
 // using the Old World Builder catalogue (public/owb/) and composition rules ported from OWB's
 // src/utils/rules.js (CC BY 4.0). Underlying data © Games Workshop — unofficial personal-use aid.
@@ -1387,6 +1389,7 @@ export function validate(
   const rows: { e: ListEntry; unit: OwbUnit; p: number; level: number; cat: Category }[] = [];
   // Optelsom voor de minor-adjustments-regel: hoeveel punten er in totaal van bestaande units af gaat.
   let krimpTotaal = 0;
+  const krimpUnits: KrimpUnit[] = [];
 
   const advisories: Validation['advisories'] = [];
   for (const e of list.entries) {
@@ -1479,7 +1482,10 @@ export function validate(
     // tot 50 punten van je bestaande units afhalen en die elders inzetten — herverdeeld over andere
     // bestaande units, of opgeteld bij je 250 nieuwe punten. Per unit is er dus geen grens meer; het
     // gaat om het totaal, en dat tellen we hieronder na de lus op.
-    if (g?.laatsteKosten != null && p < g.laatsteKosten) krimpTotaal += g.laatsteKosten - p;
+    if (g?.laatsteKosten != null && p < g.laatsteKosten) {
+      krimpTotaal += g.laatsteKosten - p;
+      krimpUnits.push({ uid: e.uid, naam: e.customName?.trim() || unit.name_en, van: g.laatsteKosten, naar: p });
+    }
   }
 
   // "Each Vampiric Power may only be chosen once per army" — the builder blocks a second copy while
@@ -1516,10 +1522,14 @@ export function validate(
   // het bouwen ziet.
   if (campaignMods?.krimpCap != null && krimpTotaal > campaignMods.krimpCap) {
     warnings.push(
-      `Minor adjustments: you have taken ${krimpTotaal} pts off existing units — the limit is `
-      + `${campaignMods.krimpCap} pts per Act. Put ${krimpTotaal - campaignMods.krimpCap} pts back, `
-      + 'or spend the freed points on new units instead.',
+      `Minor adjustments: your existing units are ${krimpTotaal} pts cheaper than in your last submitted list. `
+      + `The limit is ${campaignMods.krimpCap} pts per Act, so put ${krimpTotaal - campaignMods.krimpCap} pts back. `
+      + krimpUitleg(krimpUnits),
     );
+    // Ook op de rij van elke unit zelf, zodat je ziet WAAR de punten weg zijn (Joost, 29-12-2026).
+    for (const k of krimpUnits) {
+      entryWarnings.push({ uid: k.uid, message: `${k.van - k.naar} pts less than in your last submitted list (${k.van} → ${k.naar})` });
+    }
   }
 
   for (const c of CATEGORIES) {

@@ -396,3 +396,29 @@ test('percentages per compositie: ruimere waarden uit de data overgenomen, stren
   assert.equal(B.limitsFor('open-war', 'expeditionary-force').rare.maxPercent, 33);
   assert.equal(B.limitsFor('open-war', DW).core.minPercent, 25);
 });
+
+// 29-12-2026 (Joost): de minor-adjustments-melding zei alleen hoeveel, niet welke unit.
+test('minor adjustments: the message and the unit rows say which units became cheaper', () => {
+  const K = require(path.join(root, 'src/lib/krimp.ts'));
+  const W = require(path.join(root, 'src/lib/owbBuilder.ts'));
+  const units = { a: { id: 'a', name_en: 'Dark Riders', points: 10 }, b: { id: 'b', name_en: 'Warriors', points: 10 } };
+  const entries = [
+    { uid: 'u1', cat: 'core', unitId: 'a', count: 5, opts: [] },
+    { uid: 'u2', cat: 'core', unitId: 'b', count: 10, opts: [], customName: 'Guard' },
+    { uid: 'u3', cat: 'core', unitId: 'b', count: 10, opts: [] },
+  ];
+  const g = (laatsteKosten) => ({ max: null, basis: 1, introFase: 1, staffel: 25, laatsteKosten });
+  const check = (krimpCap) => W.validate({ name: 't', composition: 'x', rule: 'grand-army', points: 2000, entries },
+    (_c, id) => units[id], undefined, { groei: { u1: g(70), u2: g(144), u3: g(90) }, krimpCap });
+  const v = check(50);
+  const msg = v.warnings.filter((w) => /Minor adjustments/.test(w));
+  assert.equal(msg.length, 1);
+  assert.match(msg[0], /64 pts cheaper .* put 14 pts back\. Now cheaper: Guard -44 \(144 → 100\), Dark Riders -20 \(70 → 50\)\.$/);
+  const rij = v.entryWarnings.filter((w) => /last submitted list/.test(w.message));
+  assert.deepEqual(rij.map((w) => w.uid), ['u1', 'u2']);
+  assert.ok(!check(64).entryWarnings.some((w) => /last submitted list/.test(w.message)), 'binnen het budget: geen melding');
+  assert.deepEqual(K.krimpUitKeuring({
+    baseline: [{ uid: 'u1', laatsteKosten: 70 }, { uid: 'u2', laatsteKosten: null }],
+    units: [{ uid: 'u1', naam: 'Dark Riders', punten: 50 }, { uid: 'u2', naam: 'B', punten: 5 }, { uid: 'n', naam: 'C', punten: 5 }],
+  }), [{ uid: 'u1', naam: 'Dark Riders', van: 70, naar: 50 }]);
+});
